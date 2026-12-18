@@ -759,6 +759,11 @@ html.hascrumb #hdr{display:flex;align-items:center;gap:2px;text-transform:none;l
 .cdet summary{cursor:pointer;color:var(--accent);font-weight:600;font-size:.9rem}
 .list button.it{background:none;border:0;border-bottom:1px solid var(--line);border-radius:0;color:inherit;font:inherit;cursor:pointer}
 .list button.it:last-child{border-bottom:0}
+/* 5.42: Buch-Hinweis auf der Anmeldeseite */
+.signbook{background:var(--surface);border-radius:16px;padding:12px 14px;text-align:left}
+.signbook .eyebrow{color:var(--accent);margin-bottom:4px}
+.signbook p{margin:0;font-size:.9rem;line-height:1.45;color:var(--muted)}
+.signhero{padding-top:5vh}
 </style>
 
 <header class="top"><div class="wrap">
@@ -783,7 +788,7 @@ html.hascrumb #hdr{display:flex;align-items:center;gap:2px;text-transform:none;l
 <script>
 (function(){
 "use strict";
-const APP_VERSION="5.41";
+const APP_VERSION="5.42";
 /* Netz: normal über fetch; schlägt das fehl, über den Browser-fetch der WebView (CORS-fähige Ziele) */
 function xfetch(u,o){return fetch(u,o).catch(e=>{if(window.CapacitorWebFetch&&window.CapacitorWebFetch!==fetch)return window.CapacitorWebFetch(u,o);throw e;});}
 /* ---------------- Grunddaten aus dem Buch ---------------- */
@@ -972,6 +977,7 @@ Object.assign(I18N_EN,{"Speichern fehlgeschlagen – Speicher des Handys voll?":
 Object.assign(I18N_EN,{"Zurück zu":"Back to"});
 Object.assign(I18N_EN,{"Lang & locker":"Long & easy","Noch keine Ausdauer-Einheit mit Dauer eingetragen.":"No endurance session with a duration logged yet.","Besser wird’s, wenn du bei gleichem Puls schneller bist oder mehr Runden schaffst.":"You’re improving when you go faster at the same heart rate or finish more rounds.","Alle Werte":"All values","Hier wächst dein Fortschritt":"Your progress grows here","Nach deiner ersten Einheit siehst du hier, wie du stärker und fitter wirst.":"After your first session you’ll see here how you get stronger and fitter.","Wie entwickelt sich eine Übung?":"How is an exercise developing?","Letzte Einheiten":"Recent sessions","Einheiten pro Woche":"Sessions per week","Los geht’s – jede Einheit zählt.":"Let’s go – every session counts.","Woche geschafft – stark!":"Week done – great job!","diese Woche":"this week","{0} Einheiten geschafft – weiter so!":"{0} sessions done – keep it up!","Ausdauer & Rest":"Endurance & more","jetzt":"now","Zum Training":"Go to training"});
 Object.assign(I18N_EN,{"Vorlagen & eigene Pläne":"Templates & your own plans"});
+Object.assign(I18N_EN,{"Nach dem Buch «Protocols» von Andrew D. Huberman":"Based on the book “Protocols” by Andrew D. Huberman","Das Buch erklärt, wie du Schlaf, Training, Ernährung und Stress mit einfachen, wissenschaftlich begründeten Routinen verbesserst.":"The book explains how to improve sleep, training, nutrition and stress with simple, science-based routines.","Jedes Protokoll ist so gebaut, dass es mit wenig Zeit möglichst viel bringt.":"Each protocol is designed to give the most benefit for little time.","Die App nutzt das Buch als Vorlage, damit dein Training einem klaren Plan folgt und du – wie im Buch empfohlen – deine Ergebnisse festhältst und Schritt für Schritt anpasst.":"The app uses the book as its template so your training follows a clear plan and – as the book recommends – you record your results and adjust step by step."});
 /* ---------------- Übersetzen: tr() für Texte, trDom() nach jedem Rendern ---------------- */
 function isEN(){return S&&S.cfg&&S.cfg.lang==="en";}
 function applyLang(){const L=isEN()?L_EN:L_DE;WD.splice(0,7,...L.WD);WDM.splice(0,7,...L.WDM);MON.splice(0,12,...L.MON);document.documentElement.lang=isEN()?"en":"de";}
@@ -4081,6 +4087,8 @@ function vOnboard(){const st=S.ob.step;let h=obHead();
       (S.ob.set?'<div class="card stack signsetp" style="gap:10px"><div class="ci-f"><span class="ci-l">Sprache / Language</span><div class="seg"><button type="button" data-act="setlang" data-l=""'+(isEN()?'':' class="on"')+'>Deutsch</button><button type="button" data-act="setlang" data-l="en"'+(isEN()?' class="on"':'')+'>English</button></div></div>'+
         '<div class="ci-f"><span class="ci-l">Design</span><div class="seg"><button type="button" data-act="settheme" data-t="dark"'+(S.cfg.theme==="light"?'':' class="on"')+'>◐ Dunkel</button><button type="button" data-act="settheme" data-t="light"'+(S.cfg.theme==="light"?' class="on"':'')+'>☀ Hell</button></div></div></div>':'')+
       '<div class="obhero signhero"><div class="oblogo" data-act="devtap">'+ICONS.start+'</div><h2 class="xxl">Body Transform</h2><p class="muted">Training, Puls und Gesundheit an einem Ort.</p></div>'+
+      /* 5.42: Olivers Wunsch – das Buch gleich auf der ersten Seite nennen */
+      '<div class="signbook"><div class="eyebrow">'+tr("Nach dem Buch «Protocols» von Andrew D. Huberman")+'</div><p>'+tr("Das Buch erklärt, wie du Schlaf, Training, Ernährung und Stress mit einfachen, wissenschaftlich begründeten Routinen verbesserst.")+' '+tr("Jedes Protokoll ist so gebaut, dass es mit wenig Zeit möglichst viel bringt.")+' '+tr("Die App nutzt das Buch als Vorlage, damit dein Training einem klaren Plan folgt und du – wie im Buch empfohlen – deine Ergebnisse festhältst und Schritt für Schritt anpasst.")+'</p></div>'+
       '<div class="signbtns">'+
       (rd?'<button class="btn block gbtn" data-act="gglogin" type="button"'+(busy?' disabled':'')+'>'+(busy?tr("verbinde…"):G_LOGO+'<span>'+tr("Weiter mit Google")+'</span>')+'</button>'+
         (S.gg.state==="err"?'<p class="small" style="color:var(--cardio);text-align:center">'+esc(S.gg.msg)+'</p>':'')+
