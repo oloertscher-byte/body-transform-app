@@ -764,6 +764,7 @@ html.hascrumb #hdr{display:flex;align-items:center;gap:2px;text-transform:none;l
 .signbook .eyebrow{color:var(--accent);margin-bottom:4px}
 .signbook p{margin:0;font-size:.9rem;line-height:1.45;color:var(--muted)}
 .signhero{padding-top:5vh}
+.tip ul.tight{margin:6px 0;padding-left:18px}.tip ul.tight li{margin:3px 0}
 </style>
 
 <header class="top"><div class="wrap">
@@ -788,7 +789,7 @@ html.hascrumb #hdr{display:flex;align-items:center;gap:2px;text-transform:none;l
 <script>
 (function(){
 "use strict";
-const APP_VERSION="5.45";
+const APP_VERSION="5.46";
 /* Netz: normal über fetch; schlägt das fehl, über den Browser-fetch der WebView (CORS-fähige Ziele) */
 function xfetch(u,o){return fetch(u,o).catch(e=>{if(window.CapacitorWebFetch&&window.CapacitorWebFetch!==fetch)return window.CapacitorWebFetch(u,o);throw e;});}
 /* ---------------- Grunddaten aus dem Buch ---------------- */
@@ -980,6 +981,7 @@ Object.assign(I18N_EN,{"Vorlagen & eigene Pläne":"Templates & your own plans"})
 Object.assign(I18N_EN,{"Nach dem Buch «Protocols» von Andrew D. Huberman":"Based on the book “Protocols” by Andrew D. Huberman","Das Buch erklärt, wie du Schlaf, Training, Ernährung und Stress mit einfachen, wissenschaftlich begründeten Routinen verbesserst.":"The book explains how to improve sleep, training, nutrition and stress with simple, science-based routines.","Jedes Protokoll ist so gebaut, dass es mit wenig Zeit möglichst viel bringt.":"Each protocol is designed to give the most benefit for little time.","Die App nutzt das Buch als Vorlage, damit dein Training einem klaren Plan folgt und du – wie im Buch empfohlen – deine Ergebnisse festhältst und Schritt für Schritt anpasst.":"The app uses the book as its template so your training follows a clear plan and – as the book recommends – you record your results and adjust step by step."});
 Object.assign(I18N_EN,{"Gewicht, Körperfett, Ernährung, Max-Puls":"Weight, body fat, nutrition, max heart rate","Programm, Google, Health Connect, Sicherung":"Program, Google, Health Connect, backup"});
 Object.assign(I18N_EN,{"{0} g reichen ({1} g × fettfreie Masse = {2} g pro Pfund, hochwertiges Protein).":"{0} g is enough ({1} g × lean mass = {2} g per pound, high-quality protein).","Protein ca. {0} g pro kg fettfreier Masse ({1} g pro Pfund); viel Gemüse, etwas Obst, unverarbeitete Kohlenhydrate, gesunde Fette.":"Protein approx. {0} g per kg of lean mass ({1} g per pound); lots of vegetables, some fruit, unprocessed carbs, healthy fats."});
+Object.assign(I18N_EN,{"So liest du die Tabelle":"How to read the table","Du hast kein Körperfett eingetragen. Darum rechnet die App mit drei Annahmen – nimm die Zeile, die am ehesten zu dir passt.":"You haven’t entered your body fat. So the app calculates with three assumptions – pick the row that fits you best.","«Ziel kcal» ist schon der Wert zum Abnehmen: dein Tagesverbrauch minus {0}–{1} kcal, wie im Buch empfohlen. Zusammen mit Krafttraining bleiben die Muskeln, das Fett geht.":"“Target kcal” is already the value for losing weight: your daily burn minus {0}–{1} kcal, as the book recommends. Combined with strength training you keep the muscle and lose the fat.","Dein Tagesverbrauch (Erhaltung) je Annahme:":"Your daily burn (maintenance) per assumption:","Weniger Körperfett heisst bei gleichem Gewicht mehr Muskeln. Muskeln verbrauchen mehr Energie – darum ist der Wert höher, liegt aber immer unter deinem Verbrauch.":"Less body fat at the same weight means more muscle. Muscle burns more energy – so the value is higher, but always below your burn.","Falsche Zeile erwischt? Du nimmst dann langsamer ab, aber nicht zu. Im Zweifel die Zeile mit mehr Körperfett nehmen.":"Picked the wrong row? You’ll lose weight more slowly, but you won’t gain. When in doubt, take the row with more body fat.","Protein: {0} g pro kg fettfreie Masse ({1} g pro Pfund).":"Protein: {0} g per kg of lean mass ({1} g per pound).","Trägst du dein Körperfett oben ein, rechnet die App nur noch mit deinem Wert.":"If you enter your body fat above, the app uses only your value."});
 /* ---------------- Übersetzen: tr() für Texte, trDom() nach jedem Rendern ---------------- */
 function isEN(){return S&&S.cfg&&S.cfg.lang==="en";}
 function applyLang(){const L=isEN()?L_EN:L_DE;WD.splice(0,7,...L.WD);WDM.splice(0,7,...L.WDM);MON.splice(0,12,...L.MON);document.documentElement.lang=isEN()?"en":"de";}
@@ -4356,7 +4358,7 @@ function vProfil(){
 function vKoerperDaten(){
   const c=S.cfg; const w=num(c.weight), k=num(c.kfa);
   let nut='<p class="small">Körperfett unbekannt? Das Buch empfiehlt eine kostenlose Schätzung über Vergleichsfotos im Internet; genauere Messungen gibt es, sind aber teuer (S. 261–262). Bis dahin als Orientierung:</p>';
-  if(w&&k==null){nut+='<div class="tbl"><table><thead><tr><th>Annahme KFA</th><th class="num">Ziel kcal</th><th class="num">Protein</th></tr></thead><tbody>'+[18,22,26].map(kk=>{const ffm=w*(1-kk/100),td=(370+21.6*ffm)*(+c.act||1.55);return '<tr><td>'+kk+' %</td><td class="num">'+Math.round(td-500)+'–'+Math.round(td-300)+'</td><td class="num">'+Math.round(2.2*ffm)+' g</td></tr>';}).join('')+'</tbody></table></div><p class="small muted" style="margin-top:6px">Beispielwerte, nicht dein gemessener Wert. Mit einer Körperfettwaage oder einem DEXA-Scan wird es genauer.</p>';}
+  if(w&&k==null){nut+='<div class="tbl"><table><thead><tr><th>Annahme KFA</th><th class="num">Ziel kcal</th><th class="num">Protein</th></tr></thead><tbody>'+[18,22,26].map(kk=>{const ffm=w*(1-kk/100),td=(370+21.6*ffm)*(+c.act||1.55);return '<tr><td>'+kk+' %</td><td class="num">'+Math.round(td-500)+'–'+Math.round(td-300)+'</td><td class="num">'+Math.round(2.2*ffm)+' g</td></tr>';}).join('')+'</tbody></table></div><p class="small muted" style="margin-top:6px">Beispielwerte, nicht dein gemessener Wert. Mit einer Körperfettwaage oder einem DEXA-Scan wird es genauer.</p>'+kfaTabTip(w,c);}
   if(w&&k!=null){
     const ffm=w*(1-k/100), bmr=370+21.6*ffm, tdee=bmr*(+c.act||1.55);
     nut='<div class="tbl"><table><tbody>'+
@@ -4378,6 +4380,17 @@ function vKoerperDaten(){
     nut+'</div>';
   h+='<div class="card row" style="gap:10px;align-items:center"><span class="small" style="flex:1"><b>Gewicht & Bauch</b><br><span class="muted">Werden im Wochen-Check erfasst (oder kommen über Health Connect).</span></span><button class="btn sm" data-tab="check" type="button">Wochen-Check</button></div>';
   return h;}
+
+/* 5.46: Olivers Wunsch – Tabelle «Annahme KFA» in einer Infozeile zum Ausklappen erklären (Buch engl. S. 200–203) */
+function kfaTabTip(w,c){const act=+c.act||1.55,erh=kk=>Math.round((370+21.6*w*(1-kk/100))*act);
+  return tip(tr("So liest du die Tabelle"),'<ul class="tight">'+
+    '<li>'+tr("Du hast kein Körperfett eingetragen. Darum rechnet die App mit drei Annahmen – nimm die Zeile, die am ehesten zu dir passt.")+'</li>'+
+    '<li>'+tr("«Ziel kcal» ist schon der Wert zum Abnehmen: dein Tagesverbrauch minus 300–500 kcal, wie im Buch empfohlen. Zusammen mit Krafttraining bleiben die Muskeln, das Fett geht.")+'</li>'+
+    '<li>'+tr("Dein Tagesverbrauch (Erhaltung) je Annahme:")+' 18&nbsp;% ≈&nbsp;'+erh(18)+' · 22&nbsp;% ≈&nbsp;'+erh(22)+' · 26&nbsp;% ≈&nbsp;'+erh(26)+'&nbsp;kcal.</li>'+
+    '<li>'+tr("Weniger Körperfett heisst bei gleichem Gewicht mehr Muskeln. Muskeln verbrauchen mehr Energie – darum ist der Wert höher, liegt aber immer unter deinem Verbrauch.")+'</li>'+
+    '<li>'+tr("Falsche Zeile erwischt? Du nimmst dann langsamer ab, aber nicht zu. Im Zweifel die Zeile mit mehr Körperfett nehmen.")+'</li>'+
+    '<li>'+tr("Protein: 2,2 g pro kg fettfreie Masse (1 g pro Pfund).")+'</li>'+
+    '<li>'+tr("Trägst du dein Körperfett oben ein, rechnet die App nur noch mit deinem Wert.")+'</li></ul>');}/* keine Quellenangabe im UI – Quellen stehen im Quellenverzeichnis (Olivers Wunsch, 5.24) */
 /* ---------------- ÜBUNGEN: Zeichnungen ---------------- */
 const G=200;
 function V(a,L){const r=a*Math.PI/180;return [L*Math.sin(r),L*Math.cos(r)];}
