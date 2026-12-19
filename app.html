@@ -788,7 +788,7 @@ html.hascrumb #hdr{display:flex;align-items:center;gap:2px;text-transform:none;l
 <script>
 (function(){
 "use strict";
-const APP_VERSION="5.43";
+const APP_VERSION="5.44";
 /* Netz: normal über fetch; schlägt das fehl, über den Browser-fetch der WebView (CORS-fähige Ziele) */
 function xfetch(u,o){return fetch(u,o).catch(e=>{if(window.CapacitorWebFetch&&window.CapacitorWebFetch!==fetch)return window.CapacitorWebFetch(u,o);throw e;});}
 /* ---------------- Grunddaten aus dem Buch ---------------- */
@@ -978,6 +978,7 @@ Object.assign(I18N_EN,{"Zurück zu":"Back to"});
 Object.assign(I18N_EN,{"Lang & locker":"Long & easy","Noch keine Ausdauer-Einheit mit Dauer eingetragen.":"No endurance session with a duration logged yet.","Besser wird’s, wenn du bei gleichem Puls schneller bist oder mehr Runden schaffst.":"You’re improving when you go faster at the same heart rate or finish more rounds.","Alle Werte":"All values","Hier wächst dein Fortschritt":"Your progress grows here","Nach deiner ersten Einheit siehst du hier, wie du stärker und fitter wirst.":"After your first session you’ll see here how you get stronger and fitter.","Wie entwickelt sich eine Übung?":"How is an exercise developing?","Letzte Einheiten":"Recent sessions","Einheiten pro Woche":"Sessions per week","Los geht’s – jede Einheit zählt.":"Let’s go – every session counts.","Woche geschafft – stark!":"Week done – great job!","diese Woche":"this week","{0} Einheiten geschafft – weiter so!":"{0} sessions done – keep it up!","Ausdauer & Rest":"Endurance & more","jetzt":"now","Zum Training":"Go to training"});
 Object.assign(I18N_EN,{"Vorlagen & eigene Pläne":"Templates & your own plans"});
 Object.assign(I18N_EN,{"Nach dem Buch «Protocols» von Andrew D. Huberman":"Based on the book “Protocols” by Andrew D. Huberman","Das Buch erklärt, wie du Schlaf, Training, Ernährung und Stress mit einfachen, wissenschaftlich begründeten Routinen verbesserst.":"The book explains how to improve sleep, training, nutrition and stress with simple, science-based routines.","Jedes Protokoll ist so gebaut, dass es mit wenig Zeit möglichst viel bringt.":"Each protocol is designed to give the most benefit for little time.","Die App nutzt das Buch als Vorlage, damit dein Training einem klaren Plan folgt und du – wie im Buch empfohlen – deine Ergebnisse festhältst und Schritt für Schritt anpasst.":"The app uses the book as its template so your training follows a clear plan and – as the book recommends – you record your results and adjust step by step."});
+Object.assign(I18N_EN,{"Gewicht, Körperfett, Ernährung, Max-Puls":"Weight, body fat, nutrition, max heart rate","Programm, Google, Health Connect, Sicherung":"Program, Google, Health Connect, backup"});
 /* ---------------- Übersetzen: tr() für Texte, trDom() nach jedem Rendern ---------------- */
 function isEN(){return S&&S.cfg&&S.cfg.lang==="en";}
 function applyLang(){const L=isEN()?L_EN:L_DE;WD.splice(0,7,...L.WD);WDM.splice(0,7,...L.WDM);MON.splice(0,12,...L.MON);document.documentElement.lang=isEN()?"en":"de";}
@@ -1481,7 +1482,7 @@ const MEHR=["kdaten","konfig","plaene","check","kraft","ausdauer","knie","cooper
 function initials(){const n=String(S.cfg.name||"").trim();if(!n)return "";const p=n.split(/\s+/);return (p[0][0]+(p[1]?p[1][0]:"")).toUpperCase();}
 function vMehr(){const row=(t,ic,l,sub)=>'<button type="button" class="it irow" data-tab="'+t+'"><span class="mi">'+(ICONS[ic]||"")+'</span><span style="flex:1;min-width:0"><b style="display:block">'+tr(l)+'</b><span class="src" style="display:block">'+sub+'</span></span><span class="muted">›</span></button>';
   let h='<div class="card row" style="gap:14px;align-items:center"><div class="avatar lg">'+(esc(initials())||ICONS.profil||"")+'</div><div style="min-width:0"><h2 style="margin:0">'+esc(S.cfg.name||tr("Profil"))+'</h2><span class="small muted">'+(ggOn()?"Google Drive":ghTok()?"GitHub":tr("nur auf diesem Handy"))+'</span></div></div>';
-  h+='<div class="card list ilist">'+row("kdaten","gesund","Körper & Gesundheit",tr("Health Connect, Gewicht, Körperfett, Ernährung"))+row("profil","profil","Konto & Daten",tr("Programm, Anmeldung, Sicherung, Erinnerungen"))+row("konfig","konfig","Einstellungen",tr("Funktionen, Sprache, Design"))+'</div>';
+  h+='<div class="card list ilist">'+row("kdaten","gesund","Körper & Gesundheit",tr("Gewicht, Körperfett, Ernährung, Max-Puls"))+row("profil","profil","Konto & Daten",tr("Programm, Google, Health Connect, Sicherung"))+row("konfig","konfig","Einstellungen",tr("Funktionen, Sprache, Design"))+'</div>';
   h+='<div class="card list ilist">'+row("bibel","bibel","Buch – Kurzfassung",tr("Die wichtigsten Regeln aus «Protocols»"))+row("buch","bibel","Buch – Original",tr("Kaufen, Videos, Podcast"))+row("qv","bibel","Quellen",tr("Seitenzahlen und Studien"))+'</div>';
   return h+'<p class="small muted" style="text-align:center">Version '+APP_VERSION+(betaOn()?' · <b style="color:var(--pause)">BETA</b>':'')+' · Updates kommen automatisch</p>';}
 const SUBTABS={};
@@ -4344,7 +4345,7 @@ function vProfil(){
     '<label class="f">Wochen bis zur Pausenwoche (10–16)<input inputmode="numeric" data-cfg="blockWeeks" value="'+esc(c.blockWeeks)+'"></label>'+
     '<label class="f">Wochen Grundlagenphase<input inputmode="numeric" data-cfg="phaseWeeks" value="'+esc(c.phaseWeeks)+'"></label></div>'+
     '<p class="small muted">Danach folgt automatisch eine Pausenwoche (S. 269). Phasenwechsel alle 4–8 Wochen (S. 227).</p></div>';
-  h+=sigCard();h+=ggCard();h+=ghCard();h+=betaCard();h+=privacyCard();h+=pvCard();
+  h+=sigCard();h+=ggCard();h+=hcCard();h+=ghCard();h+=betaCard();h+=privacyCard();h+=pvCard();
   h+='<div class="card stack" style="gap:10px"><h3>Daten</h3><p class="small">'+(S.mode==="cloud"?"Alles wird automatisch beim Artifact gespeichert und ist auf jedem Gerät verfügbar, auf dem du angemeldet bist.":(ggOn()&&ghTok()?"Daten liegen auf dem Handy. Hauptspeicher ist dein Google Drive, GitHub bekommt automatisch eine Kopie zum Auswerten.":ggOn()?"Daten liegen auf dem Handy und werden automatisch in deinem Google Drive gesichert.":ghTok()?"Daten liegen auf dem Handy und werden automatisch auf GitHub gesichert (siehe GitHub-Sync).":"Daten liegen nur auf diesem Gerät – mit Google sichern (oben) oder regelmässig exportieren."))+'</p>'+
     '<div class="row"><button class="btn" data-act="export" type="button">Sicherung (JSON)</button><button class="btn" data-act="exportcsv" type="button">Tabelle (CSV)</button><label class="btn" style="display:inline-flex;align-items:center">Import<input type="file" id="imp" accept=".json,application/json" hidden></label></div>'+
     '</div>';
@@ -4365,8 +4366,7 @@ function vKoerperDaten(){
       '<tr><td><b>Protein</b> (2 g × FFM)</td><td class="num"><b>'+Math.round(2*ffm)+' g</b></td></tr></tbody></table></div>'+
       '<p class="small muted" style="margin-top:6px">Richtwert, nicht jeden Tag zählen. Ab und zu mit einer App prüfen (S. 263–264).</p>';
   }
-  let h='';
-  h+=hcCard();
+  let h='';/* 5.44: Health Connect steht jetzt unter Konto & Daten neben Google (Olivers Entscheid) */
   h+='<div class="card stack" style="gap:10px"><h3>Körper & Ernährung</h3>'+
     '<div class="grid2"><label class="f">Alter<input inputmode="numeric" data-cfg="age" value="'+esc(c.age)+'"></label>'+
     '<label class="f">Geschlecht<select data-cfg="sex"><option value="m"'+(c.sex!=="w"?" selected":"")+'>Mann</option><option value="w"'+(c.sex==="w"?" selected":"")+'>Frau</option></select></label>'+
