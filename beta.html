@@ -699,9 +699,6 @@ html[data-nav="bottom"] .fab .fabc{margin-top:-18px;width:62px;height:62px}
 .dashedit{align-self:center;margin-top:4px}
 /* Anmeldeseite (5.29) */
 .signin{position:relative;display:flex;flex-direction:column;min-height:calc(100dvh - 60px);gap:14px}
-.signset{position:absolute;top:0;right:0;width:42px;height:42px;border-radius:50%;border:0;background:transparent;color:var(--muted);display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:2}
-.signset svg{width:24px;height:24px}.signset.on{background:var(--surface-2);color:var(--fg)}
-.signsetp{margin-top:48px}
 .signhero{padding-top:9vh}.signhero .oblogo{width:92px;height:92px;border-radius:26px}.signhero .oblogo svg{width:46px;height:46px}
 .signbtns{margin-top:auto;display:flex;flex-direction:column;gap:10px}
 .gbtn{display:flex;align-items:center;justify-content:center;gap:12px;background:#fff;color:#1f1f1f;border:1px solid #c7c7c7;font-weight:600;padding-block:14px;text-transform:none;letter-spacing:0}
@@ -789,7 +786,7 @@ html.hascrumb #hdr{display:flex;align-items:center;gap:2px;text-transform:none;l
 <script>
 (function(){
 "use strict";
-const APP_VERSION="5.47";
+const APP_VERSION="5.48";
 /* Netz: normal über fetch; schlägt das fehl, über den Browser-fetch der WebView (CORS-fähige Ziele) */
 function xfetch(u,o){return fetch(u,o).catch(e=>{if(window.CapacitorWebFetch&&window.CapacitorWebFetch!==fetch)return window.CapacitorWebFetch(u,o);throw e;});}
 /* ---------------- Grunddaten aus dem Buch ---------------- */
@@ -983,6 +980,8 @@ Object.assign(I18N_EN,{"Gewicht, Körperfett, Ernährung, Max-Puls":"Weight, bod
 Object.assign(I18N_EN,{"{0} g reichen ({1} g × fettfreie Masse = {2} g pro Pfund, hochwertiges Protein).":"{0} g is enough ({1} g × lean mass = {2} g per pound, high-quality protein).","Protein ca. {0} g pro kg fettfreier Masse ({1} g pro Pfund); viel Gemüse, etwas Obst, unverarbeitete Kohlenhydrate, gesunde Fette.":"Protein approx. {0} g per kg of lean mass ({1} g per pound); lots of vegetables, some fruit, unprocessed carbs, healthy fats."});
 Object.assign(I18N_EN,{"So liest du die Tabelle":"How to read the table","Du hast kein Körperfett eingetragen. Darum rechnet die App mit drei Annahmen – nimm die Zeile, die am ehesten zu dir passt.":"You haven’t entered your body fat. So the app calculates with three assumptions – pick the row that fits you best.","«Ziel kcal» ist schon der Wert zum Abnehmen: dein Tagesverbrauch minus {0}–{1} kcal, wie im Buch empfohlen. Zusammen mit Krafttraining bleiben die Muskeln, das Fett geht.":"“Target kcal” is already the value for losing weight: your daily burn minus {0}–{1} kcal, as the book recommends. Combined with strength training you keep the muscle and lose the fat.","Dein Tagesverbrauch (Erhaltung) je Annahme:":"Your daily burn (maintenance) per assumption:","Weniger Körperfett heisst bei gleichem Gewicht mehr Muskeln. Muskeln verbrauchen mehr Energie – darum ist der Wert höher, liegt aber immer unter deinem Verbrauch.":"Less body fat at the same weight means more muscle. Muscle burns more energy – so the value is higher, but always below your burn.","Falsche Zeile erwischt? Du nimmst dann langsamer ab, aber nicht zu. Im Zweifel die Zeile mit mehr Körperfett nehmen.":"Picked the wrong row? You’ll lose weight more slowly, but you won’t gain. When in doubt, take the row with more body fat.","Protein: {0} g pro kg fettfreie Masse ({1} g pro Pfund).":"Protein: {0} g per kg of lean mass ({1} g per pound).","Trägst du dein Körperfett oben ein, rechnet die App nur noch mit deinem Wert.":"If you enter your body fat above, the app uses only your value."});
 Object.assign(I18N_EN,{"Mindestens Kraft oder Ausdauer":"At least strength or endurance"});
+Object.assign(I18N_EN,{"Beides kannst du später unter Einstellungen ändern.":"You can change both later under Settings."});
+Object.assign(I18N_EN,{"Ziel: ca. {0} % Körperfett":"Goal: approx. {0} % body fat","Körperfett-Ziel":"Body fat goal","Montag: Körperfett-Check":"Monday: body fat check","Morgens nüchtern wiegen und Bauchumfang auf Nabelhöhe messen – auf der Seite „Körperfett-Ziel“ eintragen. Die App prüft dann, ob deine Kalorien passen.":"Weigh yourself in the morning on an empty stomach and measure your waist at navel height – enter it on the “Body fat goal” page. The app then checks whether your calories fit.","Körperfett-Ziel – dein Fahrplan":"Body fat goal – your roadmap","Jeden Montag: Gewicht + Bauchumfang auf der Seite „Körperfett-Ziel“ – die App passt die Kalorien an.":"Every Monday: weight + waist on the “Body fat goal” page – the app adjusts the calories.","Körperfett-Ziel: Etappen und Körperfett-Richtwerte (Männer ca. {0}–{1} %, Frauen ca. {2}–{3} %): allgemeine Richtwerte":"Body fat goal: stages and body fat guidelines (men approx. {0}–{1} %, women approx. {2}–{3} %): general guidelines","Dein Körperfett-Ziel läuft mit Kaloriendefizit – das dann unbedingt ansprechen.":"Your body fat goal runs on a calorie deficit – be sure to mention that."});
 /* ---------------- Übersetzen: tr() für Texte, trDom() nach jedem Rendern ---------------- */
 function isEN(){return S&&S.cfg&&S.cfg.lang==="en";}
 function applyLang(){const L=isEN()?L_EN:L_DE;WD.splice(0,7,...L.WD);WDM.splice(0,7,...L.WDM);MON.splice(0,12,...L.MON);document.documentElement.lang=isEN()?"en":"de";}
@@ -1092,7 +1091,7 @@ function vSixpack(){
   const c=spCalc(), p=c.p, t=todayStr();
   const eta=w=>fmtD(addDays(t,Math.ceil(w*7)),false)+" "+parseD(addDays(t,Math.ceil(w*7))).getFullYear();
   const prog=Math.max(0,Math.min(1,(p.w0-c.wNow)/Math.max(.1,p.w0-c.goalW)));
-  let h='<div class="card"><div class="eyebrow">Ziel: Sixpack bei ca. '+p.goal+' % Körperfett</div><h2 style="margin-top:2px">Sixpack-Plan</h2>'+
+  let h='<div class="card"><div class="eyebrow">Ziel: ca. '+p.goal+' % Körperfett</div><h2 style="margin-top:2px">Körperfett-Ziel</h2>'+
     '<div class="grid3" style="margin-top:12px"><div><div class="small muted">Jetzt</div><b class="num" style="font-size:1.35rem">'+fmtKg(c.wNow)+'</b> <span class="small muted">kg</span><div class="small muted">≈ '+Math.round(c.kfaNow)+' % KFA</div></div>'+
     '<div><div class="small muted">Ziel</div><b class="num" style="font-size:1.35rem">'+fmtKg(c.goalW)+'</b> <span class="small muted">kg</span><div class="small muted">'+p.goal+' % KFA</div></div>'+
     '<div><div class="small muted">Noch</div><b class="num" style="font-size:1.35rem">'+fmtKg(c.toLose)+'</b> <span class="small muted">kg Fett</span><div class="small muted">≈ '+Math.ceil(c.weeks)+' Wochen</div></div></div>'+
@@ -1618,7 +1617,7 @@ function appBack(){if($("ci")){ciClose();return;}if(S.ob&&S.tab==="setup"){obBac
   if(!t){if(S.tab==="start"){if(!backHint){backHint=1;toast("Zurück ist gesperrt – App über Home verlassen");}return;}t=S.tab==="setup"?"mehr":S.tab==="log"?"training":HUB[S.tab]||"start";}
   NAVBACK=1;go(t);}
 try{const A=window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.App;if(A&&A.addListener)A.addListener("backButton",()=>appBack());}catch(e){}
-const PAGE_T={start:"Heute",training:"Training",gesund:"Körper",heute:"Plan",log:"Training",puls:"Puls",verlauf:"Fortschritt",mehr:"Profil",kdaten:"Körper & Gesundheit",plan:"Wochenplan",check:"Wochen-Check",kraft:"Kraft",ausdauer:"Ausdauer",knie:"Reha",cooper:"Ausdauer",buch:"Buch",bibel:"Buchzusammenfassung",qv:"Quellen",uebungen:"Übungen",sixpack:"Sixpack",profil:"Konto & Daten",zyklus:"Women’s Health",konfig:"Einstellungen",plaene:"Pläne",frei:"Freies Training"};
+const PAGE_T={start:"Heute",training:"Training",gesund:"Körper",heute:"Plan",log:"Training",puls:"Puls",verlauf:"Fortschritt",mehr:"Profil",kdaten:"Körper & Gesundheit",plan:"Wochenplan",check:"Wochen-Check",kraft:"Kraft",ausdauer:"Ausdauer",knie:"Reha",cooper:"Ausdauer",buch:"Buch",bibel:"Buchzusammenfassung",qv:"Quellen",uebungen:"Übungen",sixpack:"Körperfett-Ziel",profil:"Konto & Daten",zyklus:"Women’s Health",konfig:"Einstellungen",plaene:"Pläne",frei:"Freies Training"};
 function autoHead(tab){const i=info(todayStr()),hz=zones(),m=num(S.cfg.hfmax);
   const H={puls:["Max-Puls "+Math.round(hz.hf)+" · "+(m&&m>120?"gemessen":"geschätzt"),"Puls"],verlauf:["Seit "+fmtD(S.cfg.startDate),"Fortschritt"],plan:[i.before?"Start "+fmtD(S.cfg.startDate):(i.pause?"Pausenwoche":phaseName(i.phase))+" · Woche "+i.week,"Plan"]}[tab];
   return H?'<div class="dhead"><div class="eyebrow">'+H[0]+'</div></div>':'';}
@@ -1935,7 +1934,7 @@ function banners(i){
   if(i.phase==="basis"&&i.wib===2) b.push(['info','Diese Woche optional: leicht','Bei Einzelübungen gelegentlich leichtere Gewichte mit 20–25 Wdh. bis Versagen – spricht andere Muskelfasern an.','S. 250–251']);
   if(i.phase==="basis"&&i.wib===4) b.push(['info','Diese Woche optional: schwer','Etwa einmal im Monat bei Grundübungen schwerere Gewichte mit 3–5 Wdh. ausprobieren.','S. 254']);
   if(!kneeMode()&&coopTestWeek(i)&&!(i.week===1&&coopLast()!=null)) b.push(['info','Diese Woche: Cooper-Test','12 Min auf dem Laufband (1 % Steigung) so weit wie möglich, auf der Seite „Cooper“ eintragen. Daraus berechnet die App die Lauf-Intervalle bis zum nächsten Test.','nicht im Buch']);
-  {const tw=new Date().getDay(), bl=spBody(), lastB=bl.length?bl[bl.length-1].date:null; if(tw===1&&(!lastB||lastB<addDays(todayStr(),-5))) b.push(['info','Montag: Sixpack-Check','Morgens nüchtern wiegen und Bauchumfang auf Nabelhöhe messen – auf der Seite „Sixpack“ eintragen. Die App prüft dann, ob deine Kalorien passen.','nicht im Buch']);}
+  {const tw=new Date().getDay(), bl=spBody(), lastB=bl.length?bl[bl.length-1].date:null; if(tw===1&&(!lastB||lastB<addDays(todayStr(),-5))) b.push(['info','Montag: Körperfett-Check','Morgens nüchtern wiegen und Bauchumfang auf Nabelhöhe messen – auf der Seite „Körperfett-Ziel“ eintragen. Die App prüft dann, ob deine Kalorien passen.','nicht im Buch']);}
   const st=stalledList(); if(st.length) b.push(['warn','Kein Fortschritt seit 2 Wochen',esc(st.join(", "))+': Satzvolumen reduzieren oder Pausenwoche einlegen. Schlaf, Essen, Koffein prüfen.','S. 256']);
   return b;
 }
@@ -1964,7 +1963,7 @@ function dashList(t){
 function ciRow(t){const ce=ciWeekEntry(t),L=ciList(),lc=L[L.length-1];return '<button type="button" class="mrow" data-act="ciopen"><span class="mi" style="--c:var(--mob)">'+ICONS.verlauf+'</span><span class="mt"><b>Wochen-Check</b><span>'+(ce?'✓ diese Woche erledigt':'offen – jetzt eintragen')+'</span></span><b class="mv num">'+(lc&&num(lc.u)!=null?fmtKg(num(lc.u))+' cm':'')+'</b><span class="chev">›</span></button>';}
 /* Körper-Zeilen für Gesundheit › Körper: Sixpack-Ziel, Wochen-Check, VO₂max */
 function bodyRows(t){let c=null;try{c=spCalc();}catch(e){}let h='<div class="mlist">';
-  if(c)h+=mrow("sixpack","var(--mob)",ICONS.sixpack,"Sixpack-Ziel","Ziel "+fmtKg(c.goalW)+" kg · Kalorien & Protein",fmtKg(c.wNow)+' kg');
+  if(c)h+=mrow("sixpack","var(--mob)",ICONS.sixpack,"Körperfett-Ziel","Ziel "+fmtKg(c.goalW)+" kg · Kalorien & Protein",fmtKg(c.wNow)+' kg');
   h+=ciRow(t);
   if(modOn("vo2")){const vn=vo2Now();const vr=vn?vo2Rate(vn.v):null,vt=vn?vo2Trend():null;h+=mrow("check","#ff8a5b",ICONS.ausdauer,"VO₂max · Fitness-Alter",vn?'<span style="color:'+vr.col+';font-weight:600">'+vr.lab+'</span>'+(vt?' · Trend '+(vt.d>0.2?'↑':vt.d<-0.2?'↓':'→'):''):"Ruhepuls im Wochen-Check eintragen",vn?fmtKg(vn.v)+' · '+vn.fa+(isEN()?' y':' J.'):'–');}
   return h+'</div>';}
@@ -3623,7 +3622,7 @@ function vStart(){const o=dbBuild(),t=o.t;
 /* Körper (5.25): oben Erholung, darunter Kacheln statt Reiter – Schlaf, Aktivität, Körperwerte, Puls, Zyklus, Datenquellen öffnen eine eigene Ansicht mit «← Körper» */
 function vGesund(){const sub=HSUBS.some(x=>x[0]===S.hsub)?S.hsub:"erholung",o=dbBuild(),t=o.t;
   let h='';/* Unterseite: Weg zurück steht oben in der Kopfzeile (crumb) */
-  const more='<div class="eyebrow" style="margin-top:6px">'+tr("Mehr")+'</div>'+hubTiles(o.gate?[["check","Wochen-Check","Gewicht, Bauch & Co."],modOn("sixpack")?["sixpack","Sixpack","Etappen & Körperfett"]:null,["puls","Puls","Live & Zonen"],whOn()?["zyklus","Zyklus","Women’s Health"]:null]:[["hs:schlaf","Schlaf","Dauer, Phasen, Rhythmus"],["hs:aktiv","Aktivität","Schritte, Puls, Einheiten"],["hs:koerper","Körperwerte","Gewicht, Fett, Belastung"],["check","Wochen-Check","Gewicht, Bauch & Co."],modOn("sixpack")?["sixpack","Sixpack","Etappen & Körperfett"]:null,["puls","Puls","Live & Zonen"],whOn()?["zyklus","Zyklus","Women’s Health"]:null,["hs:quellen","Datenquellen","Uhr, Health Connect"]]);
+  const more='<div class="eyebrow" style="margin-top:6px">'+tr("Mehr")+'</div>'+hubTiles(o.gate?[["check","Wochen-Check","Gewicht, Bauch & Co."],modOn("sixpack")?["sixpack","Körperfett-Ziel","Etappen & Körperfett"]:null,["puls","Puls","Live & Zonen"],whOn()?["zyklus","Zyklus","Women’s Health"]:null]:[["hs:schlaf","Schlaf","Dauer, Phasen, Rhythmus"],["hs:aktiv","Aktivität","Schritte, Puls, Einheiten"],["hs:koerper","Körperwerte","Gewicht, Fett, Belastung"],["check","Wochen-Check","Gewicht, Bauch & Co."],modOn("sixpack")?["sixpack","Körperfett-Ziel","Etappen & Körperfett"]:null,["puls","Puls","Live & Zonen"],whOn()?["zyklus","Zyklus","Women’s Health"]:null,["hs:quellen","Datenquellen","Uhr, Health Connect"]]);
   if(o.gate)return h+o.gate+(sub==="erholung"?more:"");
   h+=o.ban;
   if(sub==="erholung")h+=o.top+o.erh+more;
@@ -4049,14 +4048,14 @@ function ggCard(){if(!slP())return '';const a=ggAcc();let h='<div class="card st
 /* ---------------- Erster Start: Onboarding (Konto → Name → Health Connect → Bluetooth → Mitteilungen → Funktionen → Daten) ----------------
    Anmeldung/Registrierung nur mit Google (Daten im eigenen Google Drive) oder ohne Konto – kein GitHub (Olivers Entscheid 15.12.2026).
    Entwickler-Optionen (5× aufs Logo oder auf «Profil» tippen) zeigen nur im Profil die GitHub-Kopie. */
-const OB_STEPS=["konto","name","hc","bt","notify","mods","form"];
+const OB_STEPS=["start","konto","name","hc","bt","notify","mods","form"];
 function devOn(){try{return localStorage.getItem(LS+"-dev")==="1";}catch(e){return false;}}
 let devTaps=0,devTapT=0;
 function devTap(){const n=Date.now();devTaps=n-devTapT<1500?devTaps+1:1;devTapT=n;if(devTaps<5)return;devTaps=0;const on=!devOn();try{on?localStorage.setItem(LS+"-dev","1"):localStorage.removeItem(LS+"-dev");}catch(e){}toast(on?"Entwickler-Optionen an":"Entwickler-Optionen aus");render();}
-function obLoad(){try{const o=JSON.parse(localStorage.getItem(LS+"-ob")||"null");if(o&&(o.step==="github"||o.step==="welcome"))o.step="konto";return o;}catch(e){return null;}}
+function obLoad(){try{const o=JSON.parse(localStorage.getItem(LS+"-ob")||"null");if(o&&(o.step==="github"||o.step==="welcome"))o.step="start";return o;}catch(e){return null;}}
 function obSave(){try{localStorage.setItem(LS+"-ob",JSON.stringify(S.ob));}catch(e){}}
 function obClear(){S.ob=null;try{localStorage.removeItem(LS+"-ob");}catch(e){}}
-function obStart(){if(!S.ob){S.ob={step:"konto",name:"",pre:{}};obSave();}}
+function obStart(){if(!S.ob){S.ob={step:"start",name:"",pre:{}};obSave();}}
 function obGo(st){S.ob.step=st;obSave();render();window.scrollTo(0,0);}
 /* Profil-ID: zufällig (nie «oliver»). Das Hauptprofil erkennt die App an cfg.main (kommt mit den Daten aus Google Drive). */
 function newProfId(){const a=new Uint8Array(4);try{crypto.getRandomValues(a);}catch(e){a.forEach((_,i)=>a[i]=Math.random()*256|0);}return "u-"+[...a].map(x=>x.toString(16).padStart(2,"0")).join("");}
@@ -4065,7 +4064,7 @@ function obNext(){let i=OB_STEPS.indexOf(S.ob.step)+1;while(i<OB_STEPS.length-1&
   if((st==="mods"||st==="form")&&S.ob.found){obFinishExisting();return;}obGo(st);}
 function obBack(){let i=OB_STEPS.indexOf(S.ob.step)-1;while(i>0&&obSkip(OB_STEPS[i]))i--;if(i<0)return;obGo(OB_STEPS[i]);}
 const G_LOGO='<svg class="glogo" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.6 13.3l7.9 6.1C12.4 13.7 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.4c-.5 2.9-2.2 5.3-4.6 6.9l7.4 5.7c4.3-4 6.9-9.9 6.9-17.1z"/><path fill="#FBBC05" d="M10.5 28.6c-.5-1.4-.8-3-.8-4.6s.3-3.2.8-4.6l-7.9-6.1C1 16.6 0 20.2 0 24s1 7.4 2.6 10.7l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.8-5.8l-7.4-5.7c-2.1 1.4-4.8 2.3-8.4 2.3-6.3 0-11.6-4.2-13.5-9.9l-7.9 6.1C6.6 42.6 14.6 48 24 48z"/></svg>';
-function obHead(){const i=OB_STEPS.indexOf(S.ob.step);if(!i)return "";return '<div class="obdots">'+OB_STEPS.map((x,k)=>'<i class="'+(k<i?'done':k===i?'now':'')+'"></i>').join("")+'</div>';}
+function obHead(){const i=OB_STEPS.indexOf(S.ob.step);if(i<=1)return "";return '<div class="obdots">'+OB_STEPS.map((x,k)=>'<i class="'+(k<i?'done':k===i?'now':'')+'"></i>').join("")+'</div>';}
 function obPrefill(){const p=S.ob.pre||{};return {name:S.ob.name,weight:p.w!=null?String(p.w).replace(".",isEN()?".":","):"",height:p.h||"",kfa:p.kfa!=null?String(p.kfa).replace(".",isEN()?".":","):""};}
 function obPreCard(){const p=S.ob.pre||{},L=[];if(p.w!=null)L.push("Gewicht "+fmtKg(p.w)+" kg");if(p.h)L.push("Grösse "+p.h+" cm");if(p.kfa!=null)L.push("Körperfett "+fmtKg(p.kfa)+" %");if(p.rhr)L.push("Ruhepuls "+p.rhr);
   return '<div class="dhead"><div class="eyebrow">Letzter Schritt</div><h2 class="xl">Deine Daten</h2></div>'+(L.length?'<div class="card stack" style="gap:6px;border:2px solid var(--accent)"><b>⌚ Aus Health Connect übernommen</b><span class="small">'+L.join(" · ")+'</span><span class="small muted">Bitte prüfen. Ergänzen musst du nur, was fehlt – mindestens Alter und Geschlecht.</span></div>':'<p class="small muted">Alter und Gewicht sind Pflicht, der Rest hilft beim Plan.</p>');}
@@ -4082,15 +4081,21 @@ async function obFinishExisting(){const keep={lang:S.cfg.lang,theme:S.cfg.theme,
   obClear();go("start");toast(isEN()?"Loading your data from Google Drive…":"Lade deine Daten aus Google Drive…");await ghSync();
   if(keep.hc&&!S.cfg.hc){S.cfg.hc=1;save("config","main",0);}if(keep.notif){S.cfg.notif=Object.assign(notifCfg(),{on:1});save("config","main",0);notifQueue();}if(keep.theme&&!S.cfg.theme){S.cfg.theme=keep.theme;}render();}
 function vOnboard(){const st=S.ob.step;let h=obHead();
+  /* 5.48: Sprache und Design als erste Seite, noch vor der Anmeldung (Olivers Wunsch) – vorher versteckt hinter dem Zahnrad */
+  if(S.ob.lang!=null&&S.cfg.lang!==S.ob.lang)S.cfg.lang=S.ob.lang;if(S.ob.theme&&S.cfg.theme!==S.ob.theme){S.cfg.theme=S.ob.theme;applyTheme();}
+  if(st==="start"){const lt=S.cfg.theme==="light";
+    return '<div class="signin obfirst"><div class="obhero signhero"><div class="oblogo" data-act="devtap">'+ICONS.start+'</div><h2 class="xxl">Body Transform</h2></div>'+
+      '<div class="card stack" style="gap:16px"><div class="ci-f"><span class="ci-l">Sprache / Language</span><div class="seg"><button type="button" data-act="setlang" data-l=""'+(isEN()?'':' class="on"')+'>Deutsch</button><button type="button" data-act="setlang" data-l="en"'+(isEN()?' class="on"':'')+'>English</button></div></div>'+
+      '<div class="ci-f"><span class="ci-l">'+tr("Design")+'</span><div class="seg"><button type="button" data-act="settheme" data-t="dark"'+(lt?'':' class="on"')+'>◐ '+tr("Dunkel")+'</button><button type="button" data-act="settheme" data-t="light"'+(lt?' class="on"':'')+'>☀ '+tr("Hell")+'</button></div></div>'+
+      '<p class="small muted" style="margin:0">'+tr("Beides kannst du später unter Einstellungen ändern.")+'</p></div>'+
+      '<div class="signbtns"><button class="btn primary block cta" data-act="obfirst" type="button">'+tr("Weiter")+'</button></div></div>';}
   const nav=(next,skip)=>'<div class="stack" style="gap:8px;margin-top:6px">'+next+(skip?'<button class="btn block ghost" data-act="obskip" type="button">'+skip+'</button>':'')+(st!=="konto"?'<button class="btn block ghost" data-act="obback" type="button">← Zurück</button>':'')+'</div>';
   if(st==="konto"&&ggOn()){const a=ggAcc(),c=S.ob.gcheck;h+='<div class="dhead"><div class="eyebrow">Schritt 1 · Konto</div><h2 class="xl">'+(S.ob.found?'Willkommen zurück':'Konto')+'</h2></div><div class="card stack" style="gap:10px"><p>✅ <b>Angemeldet als '+esc(a.email||a.name)+'</b></p>'+
       (c==="busy"?'<p class="small">Suche deine Daten in Google Drive…</p>':S.ob.found?'<p class="small"><b>Gesicherte Daten gefunden.</b> Sie werden gleich geladen – du musst nichts neu eintragen.</p>':c==="ok"?'<p class="small">Neues Konto angelegt. Ab jetzt wird alles automatisch in deinem Google Drive gesichert.</p>':c==="err"?'<p class="small" style="color:var(--cardio)">Google Drive nicht erreichbar.</p><button class="btn" data-act="obgcheck" type="button">Nochmals prüfen</button>':'')+
       '<button class="btn sm ghost" data-act="obggout" type="button" style="align-self:flex-start">Anderes Konto</button></div>'+nav(c==="ok"?'<button class="btn primary block cta" data-act="obnext" type="button">Weiter</button>':'');}
   else if(st==="konto"){/* Anmeldeseite (5.29, wie grosse Apps): Logo, «Weiter mit Google», «oder», «Ohne Konto starten» – kein E-Mail/Passwort */
     const rd=ggReady(),busy=S.gg.state==="login";
-    h='<div class="signin"><button type="button" class="signset'+(S.ob.set?' on':'')+'" data-act="obset" aria-label="'+tr("Sprache und Design")+'">'+(ICONS.konfig||"⚙")+'</button>'+
-      (S.ob.set?'<div class="card stack signsetp" style="gap:10px"><div class="ci-f"><span class="ci-l">Sprache / Language</span><div class="seg"><button type="button" data-act="setlang" data-l=""'+(isEN()?'':' class="on"')+'>Deutsch</button><button type="button" data-act="setlang" data-l="en"'+(isEN()?' class="on"':'')+'>English</button></div></div>'+
-        '<div class="ci-f"><span class="ci-l">Design</span><div class="seg"><button type="button" data-act="settheme" data-t="dark"'+(S.cfg.theme==="light"?'':' class="on"')+'>◐ Dunkel</button><button type="button" data-act="settheme" data-t="light"'+(S.cfg.theme==="light"?' class="on"':'')+'>☀ Hell</button></div></div></div>':'')+
+    h='<div class="signin">'+
       '<div class="obhero signhero"><div class="oblogo" data-act="devtap">'+ICONS.start+'</div><h2 class="xxl">Body Transform</h2><p class="muted">Training, Puls und Gesundheit an einem Ort.</p></div>'+
       /* 5.42: Olivers Wunsch – das Buch gleich auf der ersten Seite nennen */
       '<div class="signbook"><div class="eyebrow">'+tr("Nach dem Buch «Protocols» von Andrew D. Huberman")+'</div><p>'+tr("Das Buch erklärt, wie du Schlaf, Training, Ernährung und Stress mit einfachen, wissenschaftlich begründeten Routinen verbesserst.")+' '+tr("Jedes Protokoll ist so gebaut, dass es mit wenig Zeit möglichst viel bringt.")+' '+tr("Die App nutzt das Buch als Vorlage, damit dein Training einem klaren Plan folgt und du – wie im Buch empfohlen – deine Ergebnisse festhältst und Schritt für Schritt anpasst.")+'</p></div>'+
@@ -4279,11 +4284,11 @@ function vBibel(){
     "Grundumsatz (Katch-McArdle) = 370 + 21,6 × fettfreie Masse; × Aktivitätsfaktor. Galpin: eine Stufe tiefer schätzen, als man denkt.",
     "Die eigentliche Anpassung passiert in den 2–4 Tagen danach, vor allem im Schlaf.",
     "Supplemente braucht es nicht – Training, Schlaf und Ernährung entscheiden. <span class=\"pg\">S. 269</span>"]);
-  h+=B("Sixpack – dein Fahrplan","S. 260–264, 271–274",[
+  h+=B("Körperfett-Ziel – dein Fahrplan","S. 260–264, 271–274",[
     "Sixpack = niedriger Körperfettanteil. Training allein reicht nicht.",
     "Täglich 300–500 kcal unter dem Verbrauch, Protein 2,2 g pro kg fettfreie Masse, Krafttraining bleibt.",
     "Bauch nur 1–2× pro Woche, 10–30 Wdh., keine schrägen Bauchmuskeln direkt.",
-    "Jeden Montag: Gewicht + Bauchumfang auf der Seite „Sixpack“ – die App passt die Kalorien an. <span class=\"pg\">nicht im Buch</span>"]);
+    "Jeden Montag: Gewicht + Bauchumfang auf der Seite „Körperfett-Ziel“ – die App passt die Kalorien an. <span class=\"pg\">nicht im Buch</span>"]);
   h+=B("Haltung im Gym","S. 230–232",[
     "Es ist Training, kein Work-out: üben, um gezielte Anpassungen auszulösen. „Für das Leben!“",
     "Handy in den Flugmodus, nur für Musik und dieses Log. Nicht chatten, nicht scrollen.",
@@ -4316,7 +4321,7 @@ const QV_EXT=[
     ["Liegestütze am Brusttag, Klimmzug-Progression, als «Vorschlag» markierte Übungen: Vorschläge für deine Ziele",""]]],
   ["Ausdauer & Puls",[["VO₂max aus Ruhepuls: Uth et al. 2004/2005",""],["Fitness-Alter und Vergleichswerte: HUNT-Studie (Aspenes/Loe 2011–2013)",""],["Pulszonen Z1–Z5 in 10-%-Schritten: übliche Anzeige von Polar/Garmin",""],
     ["Karvonen-Rechnung ergibt höhere Werte – die App nutzt die Buch-Formel (% HFmax)",""],["Puls-Geräte: Hersteller-Hilfen Google/Fitbit, Garmin, Huawei, Honor, Polar, Coros, Amazfit; Suunto-Forum; Pulsoid; Samsung-Community (Stand 12/2026)",""]]],
-  ["Körper, Erholung, Wochen-Check",[["Sixpack-Etappen und Körperfett-Richtwerte (Männer ca. 10–12 %, Frauen ca. 18–20 %): allgemeine Richtwerte",""],["Lebensmittel-Auswahl und Nährwerte: typische Angaben, Etikett gilt",""],
+  ["Körper, Erholung, Wochen-Check",[["Körperfett-Ziel: Etappen und Körperfett-Richtwerte (Männer ca. 10–12 %, Frauen ca. 18–20 %): allgemeine Richtwerte",""],["Lebensmittel-Auswahl und Nährwerte: typische Angaben, Etikett gilt",""],
     ["Tagesform, Nacht-Check, «Erholung beachten»: eigene Formeln der App, kein Google- oder Readiness-Score",""],["Auswahl und Deutung der Wochen-Check-Werte: eigene Auswahl",""],["Yoga: kein Programm im Buch (nur Yoga Nidra / NSDR)",""]]],
   ["Bedienung",[["Konfigurator: Hinweise zu Modulen (Studien zur Bedienung, Sportwissenschaft)",""]]]];
 function vQuellen(){const ex={};const add=e=>{if(e&&e.id&&!ex[e.id])ex[e.id]={n:e.name,s:e.src||""};};
@@ -4783,9 +4788,9 @@ document.addEventListener("click",ev=>{const mgb=ev.target.closest("#view .mseg 
     S.coopOpen=pfx==="gc";toast("Cooper gespeichert: "+r.dist+" m · "+fmtKmh(r.kmh)+" km/h · "+paceOf(r.kmh)+" min/km");render();}
   else if(a==="coopmode"){S.cfg.coopKnee=!kneeMode();save("config","main",0);toast(kneeMode()?"Knie-Aufbau aktiv":"Lauf-Intervalle aktiv");render();}
   else if(a==="ciopen"){ciShow();}
-  else if(a==="setlang"){S.cfg.lang=b.dataset.l;render();}
+  else if(a==="setlang"){S.cfg.lang=b.dataset.l;if(S.ob){S.ob.lang=S.cfg.lang;obSave();}render();}
   else if(a==="theme"){S.cfg.theme=S.cfg.theme==="light"?"dark":"light";save("config","main",0);applyTheme();render();}
-  else if(a==="settheme"){S.cfg.theme=b.dataset.t;applyTheme();render();}
+  else if(a==="settheme"){S.cfg.theme=b.dataset.t;if(S.ob){S.ob.theme=S.cfg.theme;obSave();}applyTheme();render();}
   else if(a==="cycstart"){cycAddStart(todayStr());}
   else if(a==="cycend"){cycEnd(todayStr());}
   else if(a==="cycadd"){const st=($("cy-s")||{}).value,en=($("cy-e")||{}).value;if(!st){toast("Startdatum fehlt");return;}if(en&&en<st){toast("Ende liegt vor dem Start");return;}cycAddStart(st,en||"");}
@@ -4799,7 +4804,7 @@ document.addEventListener("click",ev=>{const mgb=ev.target.closest("#view .mseg 
   else if(a==="ggcid"){const v=(($("gg-cid")||{}).value||"").trim();try{if(v)localStorage.setItem(LS+"-ggcid",v);else localStorage.removeItem(LS+"-ggcid");}catch(e){}ggInitDone=false;toast("Gespeichert");render();}
   else if(a==="obnext"){obNext();}
   else if(a==="obskip"){obNext();}
-  else if(a==="obset"){S.ob.set=!S.ob.set;render();}
+  else if(a==="obfirst"){obGo("konto");}
   else if(a==="obback"){obBack();}
   else if(a==="obname"){const n=(($("ob-name")||{}).value||"").trim();if(!n){toast("Bitte Vornamen eintragen");return;}S.ob.name=n;obSave();obNext();}
   else if(a==="devtap"){devTap();}
@@ -5098,7 +5103,7 @@ function whCheck(C,I){const st=cycStarts(C),horm=cycHormonal(C),F=[],t=todayStr(
     if(rec.some(d=>d<24))F.push(["Kurzer Zyklus (unter 24 Tagen)","Normal sind 24–38 Tage. Kommt das öfter vor: ärztlich anschauen lassen."]);
     if(rec.some(d=>d>38))F.push(["Langer Zyklus (über 38 Tage)","Kann bei Stress, viel Training oder zu wenig Energie vorkommen – bleibt es so, ärztlich abklären."]);
     if(rec.length>=3&&Math.max(...rec)-Math.min(...rec)>9)F.push(["Unregelmässig","Deine Zykluslänge schwankt um mehr als 9 Tage."]);
-    if(dDiff(st[st.length-1],t)>90)F.push(["Seit über 3 Monaten keine Periode eingetragen","Falls sie wirklich ausbleibt: ärztlich abklären (ausser Schwangerschaft/Stillzeit). Viel Training plus Kaloriendefizit kann die Periode stoppen – laut IOC-Konsens (REDs 2023) ein Warnsignal für zu wenig Energie, u. a. mit Folgen für die Knochen."+(hasGoal("kraft")&&S.cfg.sp?" Dein Sixpack-Plan läuft mit Kaloriendefizit – das dann unbedingt ansprechen.":"")]);}
+    if(dDiff(st[st.length-1],t)>90)F.push(["Seit über 3 Monaten keine Periode eingetragen","Falls sie wirklich ausbleibt: ärztlich abklären (ausser Schwangerschaft/Stillzeit). Viel Training plus Kaloriendefizit kann die Periode stoppen – laut IOC-Konsens (REDs 2023) ein Warnsignal für zu wenig Energie, u. a. mit Folgen für die Knochen."+(hasGoal("kraft")&&S.cfg.sp?" Dein Körperfett-Ziel läuft mit Kaloriendefizit – das dann unbedingt ansprechen.":"")]);}
   const pl=C.periods.filter(p=>p.e&&p.e>=p.s).slice(-4);if(pl.some(p=>dDiff(p.s,p.e)+1>8))F.push(["Lange Blutung (über 8 Tage)","Normal sind bis 8 Tage. Ärztlich abklären lassen."]);
   const sym=C.sym||{},hvC=st.slice(-3).filter(s=>Object.keys(sym).some(d=>d>=s&&dDiff(s,d)<10&&sym[d].hv)).length;
   if(hvC>=2)F.push(["Oft starke Blutung","Starke Blutungen sind bei Sportlerinnen häufig und eine Hauptursache für Eisenmangel (Bruinvels 2016). Eisenwert (Ferritin) beim Arzt prüfen lassen – besonders, wenn du oft müde bist."]);
