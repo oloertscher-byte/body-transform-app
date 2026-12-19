@@ -763,7 +763,6 @@ html.hascrumb #hdr{display:flex;align-items:center;gap:2px;text-transform:none;l
 .signhero{padding-top:5vh}
 .tip ul.tight{margin:6px 0;padding-left:18px}.tip ul.tight li{margin:3px 0}
 /* 5.50: Leiste mit «Zyklus» (6 Plätze) */
-#tabs.hasfab.wh6{grid-template-columns:1fr 1fr 1.15fr 1fr 1fr 1fr}
 .whrow{cursor:pointer;gap:12px}
 </style>
 
@@ -789,7 +788,7 @@ html.hascrumb #hdr{display:flex;align-items:center;gap:2px;text-transform:none;l
 <script>
 (function(){
 "use strict";
-const APP_VERSION="5.50";
+const APP_VERSION="5.51";
 /* Netz: normal über fetch; schlägt das fehl, über den Browser-fetch der WebView (CORS-fähige Ziele) */
 function xfetch(u,o){return fetch(u,o).catch(e=>{if(window.CapacitorWebFetch&&window.CapacitorWebFetch!==fetch)return window.CapacitorWebFetch(u,o);throw e;});}
 /* ---------------- Grunddaten aus dem Buch ---------------- */
@@ -988,6 +987,7 @@ Object.assign(I18N_EN,{"Ziel: ca. {0} % Körperfett":"Goal: approx. {0} % body f
 Object.assign(I18N_EN,{"Ziele, Start, Ruhetag":"Goals, start, rest day","Google, Health Connect, Erinnerungen, Sicherung":"Google, Health Connect, reminders, backup","Hauptprofil":"Main profile","Nur für dich als Entwickler: macht dieses Profil wieder zum Hauptprofil (GitHub-Kopie, Beta-Schalter).":"Developers only: makes this profile the main profile again (GitHub copy, beta switch).","Als Hauptprofil markieren":"Mark as main profile"});
 Object.assign(I18N_EN,{"Buch «Protocols»":"Book “Protocols”","Kurzfassung, Original, Quellen":"Summary, original, sources","Die wichtigsten Regeln":"The key rules"});
 Object.assign(I18N_EN,{"Buch von Andrew D. Huberman":"Book by Andrew D. Huberman"});
+Object.assign(I18N_EN,{"Körper & Zyklus":"Body & cycle"});
 /* ---------------- Übersetzen: tr() für Texte, trDom() nach jedem Rendern ---------------- */
 function isEN(){return S&&S.cfg&&S.cfg.lang==="en";}
 function applyLang(){const L=isEN()?L_EN:L_DE;WD.splice(0,7,...L.WD);WDM.splice(0,7,...L.WDM);MON.splice(0,12,...L.MON);document.documentElement.lang=isEN()?"en":"de";}
@@ -1470,11 +1470,11 @@ const HUB={heute:"training",plan:"training",frei:"training",plaene:"training",ue
 const BAR_OPTS=Object.entries(BAR_LBL);
 function barTabs(){return BAR_FIX.slice();}
 function barLabel(k){return BAR_LBL[k]||k;}
-function hubOf(t){if(t==="log")return "training";if(t==="zyklus"&&whOn())return "zyklus";/* 5.50: eigener Knopf in der Leiste */if(BAR_FIX.includes(t)||t==="mehr")return t;let h=HUB[t]||null;if(h&&HUB[h])h=HUB[h];/* 5.50: zweite Ebene (Buch › Kurzfassung) */return h;}
+function hubOf(t){if(t==="log")return "training";if(BAR_FIX.includes(t)||t==="mehr")return t;let h=HUB[t]||null;if(h&&HUB[h])h=HUB[h];/* 5.50: zweite Ebene (Buch › Kurzfassung) */return h;}
 function inMehr(t){return hubOf(t)==="mehr";}
 /* 5.37: Brotkrumen in der Kopfzeile statt «← Bereich»-Knopf im Inhalt (Olivers Wunsch): «‹  Körper › Schlaf».
    Gilt für alle Seiten in HUB und die Unterseiten von «Körper» (S.hsub). */
-function crumb(){const h=S.tab==="zyklus"&&whOn()?null:HUB[S.tab];
+function crumb(){const h=HUB[S.tab];
   if(h)return {back:'data-tab="'+h+'"',up:tr(BAR_LBL[h]||PAGE_T[h]||h),here:tr(PAGE_T[S.tab]||S.tab)};
   if(S.tab==="gesund"&&S.hsub&&S.hsub!=="erholung"&&typeof HSUBS!=="undefined"){const x=HSUBS.find(z=>z[0]===S.hsub);if(x)return {back:'data-act="hsub" data-s="erholung"',up:tr("Körper"),here:tr(x[1])};}
   return null;}
@@ -1492,7 +1492,7 @@ function initials(){const n=String(S.cfg.name||"").trim();if(!n)return "";const 
 function vMehr(){const row=(t,ic,l,sub)=>'<button type="button" class="it irow" data-tab="'+t+'"><span class="mi">'+(ICONS[ic]||"")+'</span><span style="flex:1;min-width:0"><b style="display:block">'+tr(l)+'</b><span class="src" style="display:block">'+sub+'</span></span><span class="muted">›</span></button>';
   let h='<div class="card row" style="gap:14px;align-items:center"><div class="avatar lg">'+(esc(initials())||ICONS.profil||"")+'</div><div style="min-width:0"><h2 style="margin:0">'+esc(S.cfg.name||tr("Profil"))+'</h2><span class="small muted">'+(ggOn()?"Google Drive":ghTok()?"GitHub":tr("nur auf diesem Handy"))+'</span></div></div>';
   h+='<div class="card list ilist">'+row("kdaten","gesund","Körper & Gesundheit",tr("Gewicht, Körperfett, Ernährung, Max-Puls"))+row("profil","profil","Konto & Daten",tr("Google, Health Connect, Erinnerungen, Sicherung"))+row("konfig","konfig","Einstellungen",tr("Funktionen, Sprache, Design"))+'</div>';
-  /* 5.50: Women’s Health als eigener Menüpunkt mit Schalter (Olivers Wunsch) – an = Knopf «Zyklus» in der Leiste */
+  /* 5.50: Women’s Health als eigener Menüpunkt mit Schalter (Olivers Wunsch) – an = Bereich Körper heisst «Körper & Zyklus» mit Zyklus-Karte oben (5.51) */
   h+='<div class="card list ilist"><label class="it irow swrow whrow"><span class="mi">'+(ICONS.zyklus||"")+'</span><span style="flex:1;min-width:0"><b style="display:block">Women’s Health</b><span class="src" style="display:block">'+tr("Zyklus, Beschwerden & Hinweise im Training")+'</span></span><input type="checkbox" data-mod="wh"'+(whOn()?' checked':'')+'><i class="sw"></i></label></div>';
   /* 5.50: Kurzfassung, Original und Quellen unter einem Menüpunkt «Buch» (Olivers Wunsch) */
   h+='<div class="card list ilist">'+row("buecher","bibel","Buch «Protocols»",tr("Kurzfassung, Original, Quellen"))+'</div>';
@@ -1504,9 +1504,9 @@ function subTabs(t){const k=Object.keys(SUBTABS).find(g=>SUBTABS[g].some(x=>x[0]
 document.addEventListener("click",ev=>{const b=ev.target.closest&&ev.target.closest('[data-act="subtab"]');if(!b)return;S.tab=b.dataset.t;try{localStorage.setItem(LS+"-tab",S.tab);}catch(e){}render();window.scrollTo(0,0);});
 function renderTabs(){const cur=hubOf(S.tab);
   const btn=k=>'<button type="button" data-tab="'+k+'"'+(cur===k?' aria-current="page"':'')+'>'+(ICONS[k==="training"?"heute":k]||"")+'<span>'+esc(tr(barLabel(k)))+'</span></button>';
-  /* 5.50: Women’s Health eingeschaltet → eigener Knopf «Zyklus» ganz rechts (Olivers Wahl) */
-  const wh=whOn();$("tabs").style.setProperty("--ntab",wh?6:5);$("tabs").classList.remove("t7");$("tabs").classList.add("hasfab");$("tabs").classList.toggle("wh6",wh);
-  $("tabs").innerHTML=btn("start")+btn("training")+fabHtml()+btn("verlauf")+btn("gesund")+(wh?btn("zyklus"):"");
+  /* 5.51: wieder 5 Plätze – Women’s Health steckt im Bereich Körper («Körper & Zyklus», Zyklus-Karte oben), Olivers Entscheid */
+  $("tabs").style.setProperty("--ntab",5);$("tabs").classList.remove("t7");$("tabs").classList.add("hasfab");
+  $("tabs").innerHTML=btn("start")+btn("training")+fabHtml()+btn("verlauf")+btn("gesund");
   const mb=$("menubtn");if(mb){mb.hidden=false;mb.classList.add("avatar");mb.classList.toggle("on",cur==="mehr");mb.setAttribute("aria-label",tr("Profil"));const ini=initials();mb.innerHTML=ini?'<span>'+esc(ini)+'</span>':(ICONS.profil||"");}
 }
 let NAVH=[],NAVBACK=0,backHint=0;
@@ -1649,7 +1649,7 @@ function render(){
   document.documentElement.classList.toggle("hashead",!!v.querySelector(".dhead"));document.documentElement.classList.toggle("signon",!!v.querySelector(".signin"));
   const i=info(todayStr());
   const cr=crumb();document.documentElement.classList.toggle("hascrumb",!!cr);if(cr)document.documentElement.classList.remove("hashead");
-  if(cr)$("hdr").innerHTML=crumbHtml(cr);else $("hdr").textContent=PAGE_T[S.tab]?tr(PAGE_T[S.tab]):S.tab==="setup"?(S.setupEdit?"Profil":"Einrichtung"):(i.before?"Start "+fmtD(S.cfg.startDate):"Woche "+i.week+" · "+phaseName(i.phase));
+  if(cr)$("hdr").innerHTML=crumbHtml(cr);else $("hdr").textContent=S.tab==="gesund"&&whOn()?tr("Körper & Zyklus"):PAGE_T[S.tab]?tr(PAGE_T[S.tab]):S.tab==="setup"?(S.setupEdit?"Profil":"Einrichtung"):(i.before?"Start "+fmtD(S.cfg.startDate):"Woche "+i.week+" · "+phaseName(i.phase));
   if(S.tab==="log") swAfter();
   if(S.tab==="verlauf") drawCharts();
   if(S.tab==="cooper") drawCoopChart();
@@ -3635,6 +3635,7 @@ function vStart(){const o=dbBuild(),t=o.t;
 function vGesund(){const sub=HSUBS.some(x=>x[0]===S.hsub)?S.hsub:"erholung",o=dbBuild(),t=o.t;
   let h='';/* Unterseite: Weg zurück steht oben in der Kopfzeile (crumb) */
   const more='<div class="eyebrow" style="margin-top:6px">'+tr("Mehr")+'</div>'+hubTiles(o.gate?[["check","Wochen-Check","Gewicht, Bauch & Co."],modOn("sixpack")?["sixpack","Körperfett-Ziel","Etappen & Körperfett"]:null,["puls","Puls","Live & Zonen"],null]:[["hs:schlaf","Schlaf","Dauer, Phasen, Rhythmus"],["hs:aktiv","Aktivität","Schritte, Puls, Einheiten"],["hs:koerper","Körperwerte","Gewicht, Fett, Belastung"],["check","Wochen-Check","Gewicht, Bauch & Co."],modOn("sixpack")?["sixpack","Körperfett-Ziel","Etappen & Körperfett"]:null,["puls","Puls","Live & Zonen"],null,["hs:quellen","Datenquellen","Uhr, Health Connect"]]);
+  if(sub==="erholung"&&whOn())h+=whMini(t);/* 5.51: Women’s Health an → Zyklus-Karte ganz oben auf Körper */
   if(o.gate)return h+o.gate+(sub==="erholung"?more:"");
   h+=o.ban;
   if(sub==="erholung")h+=o.top+o.erh+more;
