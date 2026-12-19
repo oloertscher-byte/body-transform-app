@@ -788,7 +788,7 @@ html.hascrumb #hdr{display:flex;align-items:center;gap:2px;text-transform:none;l
 <script>
 (function(){
 "use strict";
-const APP_VERSION="5.42";
+const APP_VERSION="5.43";
 /* Netz: normal über fetch; schlägt das fehl, über den Browser-fetch der WebView (CORS-fähige Ziele) */
 function xfetch(u,o){return fetch(u,o).catch(e=>{if(window.CapacitorWebFetch&&window.CapacitorWebFetch!==fetch)return window.CapacitorWebFetch(u,o);throw e;});}
 /* ---------------- Grunddaten aus dem Buch ---------------- */
@@ -4144,7 +4144,7 @@ function vSetup(){const ed=!!S.setupEdit,ob=!ed&&!!S.ob,c=ed?S.cfg:ob?obPrefill(
     '<label class="f">Aktivität im Alltag<select id="su-act">'+[[1.2,"sitzend"],[1.375,"leicht aktiv"],[1.55,"moderat aktiv"],[1.725,"sehr aktiv"],[1.9,"extrem aktiv"]].map(x=>opt(x[0],x[1],c.act||1.55)).join("")+'</select></label>'+
     tip("Körperfett unbekannt?","Mit Vergleichsfotos im Internet schätzen – reicht als Start (Buch S. 261–262). Männer mit Sixpack ca. 10–12 %, Frauen ca. 18–20 % (Richtwert, nicht im Buch).")+'</div>';
   h+='<div class="card stack su"><h3><span class="sun">3</span>Puls (optional)</h3><label class="f">Maximalpuls, falls gemessen<input id="su-hf" inputmode="numeric" value="'+esc(c.hfmax||"")+'" placeholder="leer = geschätzt ≈ '+hfF+'"></label>'+tip("Wozu?","Aus der maximalen Herzfrequenz rechnet die App deine Zonen (Zone 2, 3/4, 5). Gemessen ist besser als die Formel 208 − 0,7 × Alter.")+'</div>';
-  h+='<div class="card stack su"><h3><span class="sun">4</span>Programm</h3><div class="grid2"><label class="f">Startdatum<input type="date" id="su-start" value="'+esc(ed?c.startDate:nextMonday())+'"></label>'+
+  h+='<div class="card stack su"><h3><span class="sun">4</span>Programm</h3><div class="grid2"><label class="f">Startdatum<input type="date" id="su-start" min="'+suStartMin(ed?c.startDate:"")+'" value="'+esc(ed?c.startDate:nextMonday())+'"></label>'+
     '<label class="f">Ruhetag<select id="su-off">'+opt(1,"Dienstag",c.cycleOffset!=null?+c.cycleOffset:1)+opt(0,"Mittwoch",+c.cycleOffset)+opt(6,"Donnerstag",+c.cycleOffset)+'</select></label></div>'+
     '<div class="ci-f"><span class="ci-l">Wie trainierst du am liebsten?</span><div class="seg envseg" data-seg="env">'+[["gym","Maschinen","z. B. im Gym"],["hotel","Therabänder / Freihanteln","z. B. im Hotel"],["bw","Körpergewicht","z. B. zuhause"]].map(x=>'<button type="button" data-v="'+x[0]+'"'+((S.cfg.setup&&S.cfg.setup.env||"gym")===x[0]?' class="on"':'')+'><b>'+tr(x[1])+'</b><span>'+tr(x[2])+'</span></button>').join("")+'</div></div></div>';
   /* Knie (5.31): Klartext statt «Stufe 1–5» – Neulinge kennen die Stufen nicht */
@@ -4159,7 +4159,7 @@ function suFinish(){const g=id=>($(id)||{}).value||"",name=g("su-name").trim(),a
     const slug=S.ob?(S.ob.name=name,newProfId()):(slugify(name)||"person");try{localStorage.setItem(LS+"-profile",slug);localStorage.removeItem(LS+"-hrdev");}catch(e){}}
   const c=S.cfg,seg=k=>{const b=document.querySelector('.seg[data-seg="'+k+'"] button.on');return b?b.dataset.v:null;};
   c.name=name;c.age=age;c.sex=seg("sex")||"m";const h=num(g("su-h"));if(h)c.height=h;else if(!ed)c.height="";c.weight=w;c.kfa=g("su-kfa").trim();c.act=+g("su-act")||1.55;c.hfmax=g("su-hf").trim();
-  c.startDate=g("su-start")||c.startDate;c.cycleOffset=+g("su-off");if(!ed)c.seqMode="";/* Wochenfolge und freie Tage nicht mehr in der Einrichtung (5.30) – verwirrend ohne Buchkenntnis; Einstellung unter Konto & Daten › Programm */c.setup=Object.assign({},c.setup||{},{env:seg("env")||"gym"});
+  {const st=g("su-start"),mn=suStartMin(ed?c.startDate:"");c.startDate=st?(st<mn?mn:st):(ed&&c.startDate?c.startDate:nextMonday());}c.cycleOffset=+g("su-off");if(!ed)c.seqMode="";/* Wochenfolge und freie Tage nicht mehr in der Einrichtung (5.30) – verwirrend ohne Buchkenntnis; Einstellung unter Konto & Daten › Programm */c.setup=Object.assign({},c.setup||{},{env:seg("env")||"gym"});
   const kOn=seg("knee")==="1";c.kneeOff=!kOn;c.coopKnee=kOn;c.knee=Object.assign({},ed?c.knee:{start:todayStr(),env:"band"},{stage:+seg("ks")||1});
   const goal=num(g("su-goal"));c.sp=ed?Object.assign({},c.sp||{},goal?{goal}:{}):{start:todayStr(),w0:w,kfa0:num(c.kfa)!=null?num(c.kfa):(c.sex==="w"?28:22),def:400,goal:goal||(c.sex==="w"?20:12),adj:0};
   {const gs=[...document.querySelectorAll("#su-goals button.on")].map(b=>b.dataset.v);c.goals=gs.length?gs:["kraft","ausdauer"];if(!ed)c.offDays="rest";
@@ -4174,6 +4174,13 @@ function suLoad(){const name=($("su-name")||{}).value||"";const slug=slugify(nam
   try{localStorage.setItem(LS+"-profile",slug);}catch(e){}S.cfg=clone(DEFAULT_CFG);S.cfg.name=name.trim();S.setupEdit=false;
   toast(isEN()?"Profile “"+name.trim()+"” – sign in with GitHub to load your data":"Profil „"+name.trim()+"“ – mit GitHub anmelden, dann kommen die Daten");go("profil");if(!ghTok())ghLogin();else ghSync();}
 
+
+/* 5.43: Schätzung «leer = geschätzt ≈ …» beim Tippen des Alters sofort nachführen (vorher blieb der Wert für Alter 35 stehen) */
+document.addEventListener("input",ev=>{const t=ev.target;if(!t||t.id!=="su-age")return;const f=$("su-hf");if(!f)return;const a=num(t.value);
+  f.placeholder=tr("leer = geschätzt ≈ "+Math.round(208-0.7*(a&&a>9&&a<100?a:35)));});
+
+/* 5.43: Startdatum nicht vor heute (Olivers Wunsch). Beim Bearbeiten bleibt ein schon laufender, früherer Start erlaubt. */
+function suStartMin(cur){const t=todayStr();return cur&&cur<t?cur:t;}
 /* ---------------- BUCH: Buchzusammenfassung und Links zum Original ---------------- */
 function vBuch(){
   const L=[["In Google Play Books suchen","Wenn du das E-Book dort kaufst, liest du es direkt in der Play-Books-App","https://play.google.com/store/search?q=9783426284872&c=books"],
