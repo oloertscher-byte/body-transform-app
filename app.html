@@ -714,9 +714,9 @@ html[data-nav="bottom"] .fab .fabc{margin-top:-18px;width:62px;height:62px}
 .signnote,.signpriv{font-size:.82rem;color:var(--muted);line-height:1.4}
 html.signon .top{display:none}html.signon main{padding-top:calc(14px + env(safe-area-inset-top,0px))}
 /* Trainingsart in der Einrichtung (5.31): untereinander, mit Beispiel */
-.su .seg.envseg{flex-direction:column;gap:6px}
-.su .seg.envseg button{height:auto;padding:10px 14px;text-align:left;display:flex;flex-direction:column;gap:2px}
-.su .seg.envseg button b{font-size:.95rem}.su .seg.envseg button span{font-size:.8rem;opacity:.75;font-weight:400}
+.seg.envseg{flex-direction:column;gap:6px}
+.seg.envseg button{height:auto;padding:10px 14px;text-align:left;display:flex;flex-direction:column;gap:2px;font-family:var(--f-body)}
+.seg.envseg button b{font-size:.95rem}.seg.envseg button span{font-size:.8rem;opacity:.75;font-weight:400}
 /* 5.33: Felder einer Zeile bündig, auch wenn eine Beschriftung zweizeilig ist */
 .grid2>label.f,.grid3>label.f{justify-content:flex-end}
 a.vidbtn{text-decoration:none;display:inline-flex;align-items:center;gap:6px}
@@ -789,7 +789,7 @@ html.hascrumb #hdr{display:flex;align-items:center;gap:2px;text-transform:none;l
 <script>
 (function(){
 "use strict";
-const APP_VERSION="5.46";
+const APP_VERSION="5.47";
 /* Netz: normal über fetch; schlägt das fehl, über den Browser-fetch der WebView (CORS-fähige Ziele) */
 function xfetch(u,o){return fetch(u,o).catch(e=>{if(window.CapacitorWebFetch&&window.CapacitorWebFetch!==fetch)return window.CapacitorWebFetch(u,o);throw e;});}
 /* ---------------- Grunddaten aus dem Buch ---------------- */
@@ -982,6 +982,7 @@ Object.assign(I18N_EN,{"Nach dem Buch «Protocols» von Andrew D. Huberman":"Bas
 Object.assign(I18N_EN,{"Gewicht, Körperfett, Ernährung, Max-Puls":"Weight, body fat, nutrition, max heart rate","Programm, Google, Health Connect, Sicherung":"Program, Google, Health Connect, backup"});
 Object.assign(I18N_EN,{"{0} g reichen ({1} g × fettfreie Masse = {2} g pro Pfund, hochwertiges Protein).":"{0} g is enough ({1} g × lean mass = {2} g per pound, high-quality protein).","Protein ca. {0} g pro kg fettfreier Masse ({1} g pro Pfund); viel Gemüse, etwas Obst, unverarbeitete Kohlenhydrate, gesunde Fette.":"Protein approx. {0} g per kg of lean mass ({1} g per pound); lots of vegetables, some fruit, unprocessed carbs, healthy fats."});
 Object.assign(I18N_EN,{"So liest du die Tabelle":"How to read the table","Du hast kein Körperfett eingetragen. Darum rechnet die App mit drei Annahmen – nimm die Zeile, die am ehesten zu dir passt.":"You haven’t entered your body fat. So the app calculates with three assumptions – pick the row that fits you best.","«Ziel kcal» ist schon der Wert zum Abnehmen: dein Tagesverbrauch minus {0}–{1} kcal, wie im Buch empfohlen. Zusammen mit Krafttraining bleiben die Muskeln, das Fett geht.":"“Target kcal” is already the value for losing weight: your daily burn minus {0}–{1} kcal, as the book recommends. Combined with strength training you keep the muscle and lose the fat.","Dein Tagesverbrauch (Erhaltung) je Annahme:":"Your daily burn (maintenance) per assumption:","Weniger Körperfett heisst bei gleichem Gewicht mehr Muskeln. Muskeln verbrauchen mehr Energie – darum ist der Wert höher, liegt aber immer unter deinem Verbrauch.":"Less body fat at the same weight means more muscle. Muscle burns more energy – so the value is higher, but always below your burn.","Falsche Zeile erwischt? Du nimmst dann langsamer ab, aber nicht zu. Im Zweifel die Zeile mit mehr Körperfett nehmen.":"Picked the wrong row? You’ll lose weight more slowly, but you won’t gain. When in doubt, take the row with more body fat.","Protein: {0} g pro kg fettfreie Masse ({1} g pro Pfund).":"Protein: {0} g per kg of lean mass ({1} g per pound).","Trägst du dein Körperfett oben ein, rechnet die App nur noch mit deinem Wert.":"If you enter your body fat above, the app uses only your value."});
+Object.assign(I18N_EN,{"Mindestens Kraft oder Ausdauer":"At least strength or endurance"});
 /* ---------------- Übersetzen: tr() für Texte, trDom() nach jedem Rendern ---------------- */
 function isEN(){return S&&S.cfg&&S.cfg.lang==="en";}
 function applyLang(){const L=isEN()?L_EN:L_DE;WD.splice(0,7,...L.WD);WDM.splice(0,7,...L.WDM);MON.splice(0,12,...L.MON);document.documentElement.lang=isEN()?"en":"de";}
@@ -1617,7 +1618,7 @@ function appBack(){if($("ci")){ciClose();return;}if(S.ob&&S.tab==="setup"){obBac
   if(!t){if(S.tab==="start"){if(!backHint){backHint=1;toast("Zurück ist gesperrt – App über Home verlassen");}return;}t=S.tab==="setup"?"mehr":S.tab==="log"?"training":HUB[S.tab]||"start";}
   NAVBACK=1;go(t);}
 try{const A=window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.App;if(A&&A.addListener)A.addListener("backButton",()=>appBack());}catch(e){}
-const PAGE_T={start:"Heute",training:"Training",gesund:"Körper",heute:"Plan",log:"Training",puls:"Puls",verlauf:"Fortschritt",mehr:"Profil",kdaten:"Körper & Gesundheit",plan:"Wochenplan",check:"Wochen-Check",kraft:"Kraft",ausdauer:"Ausdauer",knie:"Reha",cooper:"Ausdauer",buch:"Buch",bibel:"Buchzusammenfassung",qv:"Quellen",uebungen:"Übungen",sixpack:"Sixpack",profil:"Profil",zyklus:"Women’s Health",konfig:"Einstellungen",plaene:"Pläne",frei:"Freies Training"};
+const PAGE_T={start:"Heute",training:"Training",gesund:"Körper",heute:"Plan",log:"Training",puls:"Puls",verlauf:"Fortschritt",mehr:"Profil",kdaten:"Körper & Gesundheit",plan:"Wochenplan",check:"Wochen-Check",kraft:"Kraft",ausdauer:"Ausdauer",knie:"Reha",cooper:"Ausdauer",buch:"Buch",bibel:"Buchzusammenfassung",qv:"Quellen",uebungen:"Übungen",sixpack:"Sixpack",profil:"Konto & Daten",zyklus:"Women’s Health",konfig:"Einstellungen",plaene:"Pläne",frei:"Freies Training"};
 function autoHead(tab){const i=info(todayStr()),hz=zones(),m=num(S.cfg.hfmax);
   const H={puls:["Max-Puls "+Math.round(hz.hf)+" · "+(m&&m>120?"gemessen":"geschätzt"),"Puls"],verlauf:["Seit "+fmtD(S.cfg.startDate),"Fortschritt"],plan:[i.before?"Start "+fmtD(S.cfg.startDate):(i.pause?"Pausenwoche":phaseName(i.phase))+" · Woche "+i.week,"Plan"]}[tab];
   return H?'<div class="dhead"><div class="eyebrow">'+H[0]+'</div></div>':'';}
@@ -4337,11 +4338,14 @@ function vQuellen(){const ex={};const add=e=>{if(e&&e.id&&!ex[e.id])ex[e.id]={n:
 function vProfil(){
   const c=S.cfg;
   const bw=Object.values(S.body).sort((a,b)=>a.date<b.date?1:-1);
-  let h='<div class="card hero-today" style="--tc:var(--accent)"><div class="eyebrow" style="color:var(--accent)" data-act="devtap">'+(isMain()?'Profil · Hauptprofil':'Profil')+'</div><h2 class="xxl">'+esc(c.name||"Ohne Name")+'</h2>'+
-    '<div class="chips"><span class="chip">'+esc(c.age)+' J.</span><span class="chip">'+esc(c.weight)+' kg</span><span class="chip">Max-Puls '+Math.round(zones().hf)+'</span><span class="chip">'+(kneeOn()?'Knie-Reha Stufe '+rehaCfg().stage:'ohne Knie-Reha')+'</span><span class="chip">'+(ggOn()?'Google Drive ✓':ghTok()?'GitHub ✓':'nur Handy')+'</span></div>'+
-    '<button class="btn primary block cta" data-act="suedit" type="button">Daten bearbeiten</button></div>';
+  /* 5.47: grüne Kachel «Name / Daten bearbeiten» weg – Körperwerte nur noch unter «Körper & Gesundheit», Programm hier (Olivers Entscheid).
+     Die Zeile «Profil · Hauptprofil» bleibt als Schalter für die Entwickler-Optionen (5× tippen). */
+  const G=goals(),env=(c.setup&&c.setup.env)||"gym";
+  let h='<div class="dhead"><div class="eyebrow" data-act="devtap">'+(isMain()?'Profil · Hauptprofil':'Profil')+'</div></div>';
   h+='<div class="card stack" style="gap:10px"><h3>Programm</h3>'+
-    '<div class="grid2"><label class="f">Startdatum<input type="date" data-cfg="startDate" value="'+esc(c.startDate)+'"></label>'+
+    '<div class="ci-f"><span class="ci-l">'+tr("Was willst du machen?")+'</span><div class="mseg">'+[["kraft","💪","Kraft"],["ausdauer","🫀","Ausdauer"]].map(x=>'<button type="button" data-act="pgoal" data-v="'+x[0]+'"'+(G.includes(x[0])?' class="on"':'')+'><span class="e">'+x[1]+'</span>'+tr(x[2])+'</button>').join("")+'</div></div>'+
+    '<div class="ci-f"><span class="ci-l">'+tr("Wie trainierst du am liebsten?")+'</span><div class="seg envseg">'+[["gym","Maschinen","z. B. im Gym"],["hotel","Therabänder / Freihanteln","z. B. im Hotel"],["bw","Körpergewicht","z. B. zuhause"]].map(x=>'<button type="button" data-act="penv" data-v="'+x[0]+'"'+(env===x[0]?' class="on"':'')+'><b>'+tr(x[1])+'</b><span>'+tr(x[2])+'</span></button>').join("")+'</div></div>'+
+    '<div class="grid2"><label class="f">Startdatum<input type="date" data-cfg="startDate" min="'+suStartMin(c.startDate)+'" value="'+esc(c.startDate)+'"></label>'+
     '<label class="f">Ruhetag<select data-cfg="cycleOffset"><option value="1"'+(+c.cycleOffset===1?' selected':'')+'>Dienstag (Mo Beine)</option><option value="6"'+(+c.cycleOffset===6?' selected':'')+'>Donnerstag (Mi Beine)</option><option value="0"'+(!+c.cycleOffset?' selected':'')+'>Mittwoch (Di Beine)</option></select></label>'+
     '<label class="f">Reihenfolge der Ausdauertage<select data-cfg="seqMode"><option value=""'+(c.seqMode!=="buch"?' selected':'')+'>Kurzes Intervall unter der Woche, längere Einheit später (Standard)</option><option value="buch"'+(c.seqMode==="buch"?' selected':'')+'>Genau wie im Buch</option></select></label>'+
     (!(goals().includes("kraft")&&goals().includes("ausdauer"))?'<label class="f">Tage, die du nicht trainierst<select data-cfg="offDays"><option value="rest"'+(c.offDays!=="frei"?' selected':'')+'>Erholung (Ruhetag)</option><option value="frei"'+(c.offDays==="frei"?' selected':'')+'>Frei – trainiere, worauf du Lust hast</option></select></label>':'')+
@@ -4369,10 +4373,13 @@ function vKoerperDaten(){
       '<tr><td><b>Protein</b> (2,2 g × FFM)</td><td class="num"><b>'+Math.round(2.2*ffm)+' g</b></td></tr></tbody></table></div>'+
       '<p class="small muted" style="margin-top:6px">Richtwert, nicht jeden Tag zählen. Ab und zu mit einer App prüfen (S. 263–264).</p>';
   }
-  let h='';/* 5.44: Health Connect steht jetzt unter Konto & Daten neben Google (Olivers Entscheid) */
+  /* 5.47: Kopf mit Name + Kurzinfo (vorher grüne Kachel unter Konto & Daten). Einzige Stelle für Name und Körperwerte. */
+  let h='<div class="dhead"><h2 class="xl">'+esc(c.name||tr("Ohne Name"))+'</h2><div class="small muted">'+esc(c.age)+' '+tr("J.")+' · '+esc(fmtKg(num(c.weight)||0))+' kg · '+tr("Max-Puls")+' '+Math.round(zones().hf)+'</div></div>';
   h+='<div class="card stack" style="gap:10px"><h3>Körper & Ernährung</h3>'+
+    '<label class="f">'+tr("Name")+'<input data-cfg="name" autocomplete="given-name" value="'+esc(c.name||"")+'"></label>'+
     '<div class="grid2"><label class="f">Alter<input inputmode="numeric" data-cfg="age" value="'+esc(c.age)+'"></label>'+
     '<label class="f">Geschlecht<select data-cfg="sex"><option value="m"'+(c.sex!=="w"?" selected":"")+'>Mann</option><option value="w"'+(c.sex==="w"?" selected":"")+'>Frau</option></select></label>'+
+    '<label class="f">'+tr("Grösse cm")+'<input inputmode="numeric" data-cfg="height" value="'+esc(c.height||"")+'"></label>'+
     '<label class="f">Gewicht kg<input inputmode="decimal" data-cfg="weight" value="'+esc(c.weight)+'"></label>'+
     '<label class="f">Körperfett %<input inputmode="decimal" data-cfg="kfa" value="'+esc(c.kfa)+'" placeholder="z. B. 22"></label>'+
     '<label class="f">Aktivität<select data-cfg="act">'+[[1.2,"sitzend 1,2"],[1.375,"leicht 1,375"],[1.55,"moderat 1,55"],[1.725,"sehr 1,725"],[1.9,"extrem 1,9"]].map(([v,l])=>'<option value="'+v+'"'+(+c.act===v?" selected":"")+'>'+l+'</option>').join("")+'</select></label>'+
@@ -4734,7 +4741,7 @@ async function uploadPhoto(exId,file){
 
 /* ---------------- Events ---------------- */
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)setTimeout(ciMaybe,1500);});
-document.addEventListener("click",ev=>{const mgb=ev.target.closest("#view .mseg button");if(mgb){mgb.classList.toggle("on");if(mgb.dataset.v==="wh"){const w=$("su-wh-w");if(w)w.hidden=!mgb.classList.contains("on");}return;}const sgb=ev.target.closest("#view .seg button");if(sgb&&!sgb.dataset.act){sgb.parentNode.querySelectorAll("button").forEach(x=>x.classList.remove("on"));sgb.classList.add("on");if(sgb.parentNode.dataset.seg==="knee"){const w=$("su-ks-w");if(w)w.hidden=sgb.dataset.v!=="1";}return;}
+document.addEventListener("click",ev=>{const mgb=ev.target.closest("#view .mseg button:not([data-act])");if(mgb){mgb.classList.toggle("on");if(mgb.dataset.v==="wh"){const w=$("su-wh-w");if(w)w.hidden=!mgb.classList.contains("on");}return;}const sgb=ev.target.closest("#view .seg button");if(sgb&&!sgb.dataset.act){sgb.parentNode.querySelectorAll("button").forEach(x=>x.classList.remove("on"));sgb.classList.add("on");if(sgb.parentNode.dataset.seg==="knee"){const w=$("su-ks-w");if(w)w.hidden=sgb.dataset.v!=="1";}return;}
   const tb=ev.target.closest("[data-tab]"); if(tb){go(tb.dataset.tab);return;}
   const b=ev.target.closest("[data-act]"); if(!b) return;
   const a=b.dataset.act;
@@ -4814,6 +4821,9 @@ document.addEventListener("click",ev=>{const mgb=ev.target.closest("#view .mseg 
   else if(a==="sufinish"){suFinish();}
   else if(a==="suload"){suLoad();}
   else if(a==="suedit"){S.setupEdit=true;go("setup");}
+  /* 5.47: Programm unter Konto & Daten – Trainingsart und Ziele direkt ändern (vorher nur über «Daten bearbeiten») */
+  else if(a==="pgoal"){const v=b.dataset.v,g=goals().slice(),i=g.indexOf(v);if(i>=0){if(!g.filter(x=>x!==v&&x!=="wh").length){toast(tr("Mindestens Kraft oder Ausdauer"));return;}g.splice(i,1);}else g.push(v);S.cfg.goals=g;save("config","main",0);render();}
+  else if(a==="penv"){S.cfg.setup=Object.assign({},S.cfg.setup||{},{env:b.dataset.v});save("config","main",0);render();}
   else if(a==="ciedit"){ciShow({date:b.dataset.date});}
   else if(a==="spadj"){const p=spCfg();p.adj=(p.adj||0)+(+b.dataset.d);S.cfg.sp=p;save("config","main",0);toast("Kalorien angepasst");render();}
   else if(a==="askdelcoop"){S.confirm="dc-"+b.dataset.date;render();}
@@ -4852,7 +4862,7 @@ document.addEventListener("change",ev=>{
   else if(t.dataset.c&&t.type==="checkbox"){const s=S.sessions[S.active];s.cardio=s.cardio||{};s.cardio[t.dataset.c]=t.checked;save("sessions",S.active);}
   else if(t.id==="s-date"){moveSession(t.value);}
   else if(t.dataset.pe&&(t.type==="checkbox"||t.tagName==="SELECT")){const d=day(+t.dataset.n);varArr(d,t.dataset.v||"ex")[+t.dataset.k][t.dataset.pe]=t.type==="checkbox"?t.checked:t.value;save("config","plan");}
-  else if(t.dataset.cfg){const k=t.dataset.cfg;let v=t.value;if(k==="seqMode")delete S.cfg.seqCustom;if(["age","blockWeeks","phaseWeeks","act"].includes(k))v=num(v)||DEFAULT_CFG[k];if(k==="cycleOffset")v=num(v)||0;if(k==="blockWeeks")v=Math.max(10,Math.min(16,v));if(k==="phaseWeeks")v=Math.max(1,Math.min(+S.cfg.blockWeeks-1,v));if(k==="weight")v=num(v)==null?"":num(v);if(k==="kfa")v=num(v)==null?"":num(v);if(k==="hfmax")v=num(v)==null?"":num(v);if(k==="startDate"&&!v)v=DEFAULT_CFG.startDate;S.cfg[k]=v;save("config","main",300);render();}
+  else if(t.dataset.cfg){const k=t.dataset.cfg;let v=t.value;if(k==="seqMode")delete S.cfg.seqCustom;if(["age","blockWeeks","phaseWeeks","act"].includes(k))v=num(v)||DEFAULT_CFG[k];if(k==="cycleOffset")v=num(v)||0;if(k==="blockWeeks")v=Math.max(10,Math.min(16,v));if(k==="phaseWeeks")v=Math.max(1,Math.min(+S.cfg.blockWeeks-1,v));if(k==="weight")v=num(v)==null?"":num(v);if(k==="kfa")v=num(v)==null?"":num(v);if(k==="hfmax")v=num(v)==null?"":num(v);if(k==="startDate"&&!v)v=S.cfg.startDate||DEFAULT_CFG.startDate;if(k==="startDate"&&v<suStartMin(S.cfg.startDate))v=suStartMin(S.cfg.startDate);if(k==="height")v=num(v)==null?"":num(v);if(k==="name"){v=v.trim();if(!v)v=S.cfg.name||"";}S.cfg[k]=v;save("config","main",300);render();}
   else if(t.dataset.sp){const p=spCfg();const k=t.dataset.sp;p[k]=k==="start"?(t.value||p.start):(num(t.value)!=null?num(t.value):p[k]);S.cfg.sp=p;save("config","main",0);render();}
   else if(t.id==="histex"){S.histEx=t.value;render();}
   else if(t.id==="imp"){doImport(t.files&&t.files[0]);t.value="";}
