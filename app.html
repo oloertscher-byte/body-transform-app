@@ -788,7 +788,7 @@ html.hascrumb #hdr{display:flex;align-items:center;gap:2px;text-transform:none;l
 <script>
 (function(){
 "use strict";
-const APP_VERSION="5.44";
+const APP_VERSION="5.45";
 /* Netz: normal über fetch; schlägt das fehl, über den Browser-fetch der WebView (CORS-fähige Ziele) */
 function xfetch(u,o){return fetch(u,o).catch(e=>{if(window.CapacitorWebFetch&&window.CapacitorWebFetch!==fetch)return window.CapacitorWebFetch(u,o);throw e;});}
 /* ---------------- Grunddaten aus dem Buch ---------------- */
@@ -979,6 +979,7 @@ Object.assign(I18N_EN,{"Lang & locker":"Long & easy","Noch keine Ausdauer-Einhei
 Object.assign(I18N_EN,{"Vorlagen & eigene Pläne":"Templates & your own plans"});
 Object.assign(I18N_EN,{"Nach dem Buch «Protocols» von Andrew D. Huberman":"Based on the book “Protocols” by Andrew D. Huberman","Das Buch erklärt, wie du Schlaf, Training, Ernährung und Stress mit einfachen, wissenschaftlich begründeten Routinen verbesserst.":"The book explains how to improve sleep, training, nutrition and stress with simple, science-based routines.","Jedes Protokoll ist so gebaut, dass es mit wenig Zeit möglichst viel bringt.":"Each protocol is designed to give the most benefit for little time.","Die App nutzt das Buch als Vorlage, damit dein Training einem klaren Plan folgt und du – wie im Buch empfohlen – deine Ergebnisse festhältst und Schritt für Schritt anpasst.":"The app uses the book as its template so your training follows a clear plan and – as the book recommends – you record your results and adjust step by step."});
 Object.assign(I18N_EN,{"Gewicht, Körperfett, Ernährung, Max-Puls":"Weight, body fat, nutrition, max heart rate","Programm, Google, Health Connect, Sicherung":"Program, Google, Health Connect, backup"});
+Object.assign(I18N_EN,{"{0} g reichen ({1} g × fettfreie Masse = {2} g pro Pfund, hochwertiges Protein).":"{0} g is enough ({1} g × lean mass = {2} g per pound, high-quality protein).","Protein ca. {0} g pro kg fettfreier Masse ({1} g pro Pfund); viel Gemüse, etwas Obst, unverarbeitete Kohlenhydrate, gesunde Fette.":"Protein approx. {0} g per kg of lean mass ({1} g per pound); lots of vegetables, some fruit, unprocessed carbs, healthy fats."});
 /* ---------------- Übersetzen: tr() für Texte, trDom() nach jedem Rendern ---------------- */
 function isEN(){return S&&S.cfg&&S.cfg.lang==="en";}
 function applyLang(){const L=isEN()?L_EN:L_DE;WD.splice(0,7,...L.WD);WDM.splice(0,7,...L.WDM);MON.splice(0,12,...L.MON);document.documentElement.lang=isEN()?"en":"de";}
@@ -1082,7 +1083,7 @@ function spCalc(){
     else if(-tr>wNow*0.01) rec={d:150,t:"Du verlierst mehr als 1 % pro Woche ("+fmtKg(-tr)+" kg) → 150 kcal mehr, damit die Muskeln bleiben."};
     else rec={d:0,t:"Tempo passt ("+fmtKg(-tr)+" kg/Woche). Kalorien so lassen."};
   }
-  return {p,ffm,wNow,kfaNow,tW,bmr,tdee,kcal,rate,goalW,toLose,weeks,bl,tr,rec,last,prot:Math.round(2*ffm)};
+  return {p,ffm,wNow,kfaNow,tW,bmr,tdee,kcal,rate,goalW,toLose,weeks,bl,tr,rec,last,prot:Math.round(2.2*ffm)};
 }
 function vSixpack(){
   const c=spCalc(), p=c.p, t=todayStr();
@@ -1118,7 +1119,7 @@ function vSixpack(){
     '<li><b>Vorkochen:</b> 2× pro Woche Poulet oder Linsen auf Vorrat.</li>'+
     '<li><b>Shakes:</b> 1–2 pro Tag sind ok – nötig sind Supplemente nicht. <span class="pg">S. 269</span></li>'+
     '<li><b>Abends in der App prüfen:</b> fehlt noch Protein, schliesst ein Skyr die Lücke.</li>'+
-    '<li>'+c.prot+' g reichen (2 g × fettfreie Masse, hochwertiges Protein). <span class="pg">S. 260</span></li></ul>'+
+    '<li>'+c.prot+' g reichen (2,2 g × fettfreie Masse = 1 g pro Pfund, hochwertiges Protein). <span class="pg">S. 260</span></li></ul>'+
     '<p class="small muted">Nährwerte gerundet nach typischen Angaben – Etikett gilt. Lebensmittel-Auswahl nicht im Buch.</p></div></details>';}
   // Wochen-Check
   const rows=c.bl.slice().reverse().slice(0,8).map((b,k,arr)=>{const prev=arr[k+1];const dw=prev?num(b.w)-num(prev.w):null;const du=prev&&num(b.u)!=null&&num(prev.u)!=null?num(b.u)-num(prev.u):null;
@@ -4271,13 +4272,13 @@ function vBibel(){
   h+=B("Ernährung & Regeneration","S. 228, 260–264",[
     "Fettabbau ist Folge eines Kaloriendefizits, keine spezifische Trainingsanpassung.",
     "Abnehmen: täglich 300–500 kcal unter dem Verbrauch, dabei Krafttraining = Muskeln halten, Fett verlieren.",
-    "Protein ca. 2 g pro kg fettfreier Masse; viel Gemüse, etwas Obst, unverarbeitete Kohlenhydrate, gesunde Fette.",
+    "Protein ca. 2,2 g pro kg fettfreier Masse (1 g pro Pfund); viel Gemüse, etwas Obst, unverarbeitete Kohlenhydrate, gesunde Fette.",
     "Grundumsatz (Katch-McArdle) = 370 + 21,6 × fettfreie Masse; × Aktivitätsfaktor. Galpin: eine Stufe tiefer schätzen, als man denkt.",
     "Die eigentliche Anpassung passiert in den 2–4 Tagen danach, vor allem im Schlaf.",
     "Supplemente braucht es nicht – Training, Schlaf und Ernährung entscheiden. <span class=\"pg\">S. 269</span>"]);
   h+=B("Sixpack – dein Fahrplan","S. 260–264, 271–274",[
     "Sixpack = niedriger Körperfettanteil. Training allein reicht nicht.",
-    "Täglich 300–500 kcal unter dem Verbrauch, Protein 2 g pro kg fettfreie Masse, Krafttraining bleibt.",
+    "Täglich 300–500 kcal unter dem Verbrauch, Protein 2,2 g pro kg fettfreie Masse, Krafttraining bleibt.",
     "Bauch nur 1–2× pro Woche, 10–30 Wdh., keine schrägen Bauchmuskeln direkt.",
     "Jeden Montag: Gewicht + Bauchumfang auf der Seite „Sixpack“ – die App passt die Kalorien an. <span class=\"pg\">nicht im Buch</span>"]);
   h+=B("Haltung im Gym","S. 230–232",[
@@ -4355,7 +4356,7 @@ function vProfil(){
 function vKoerperDaten(){
   const c=S.cfg; const w=num(c.weight), k=num(c.kfa);
   let nut='<p class="small">Körperfett unbekannt? Das Buch empfiehlt eine kostenlose Schätzung über Vergleichsfotos im Internet; genauere Messungen gibt es, sind aber teuer (S. 261–262). Bis dahin als Orientierung:</p>';
-  if(w&&k==null){nut+='<div class="tbl"><table><thead><tr><th>Annahme KFA</th><th class="num">Ziel kcal</th><th class="num">Protein</th></tr></thead><tbody>'+[18,22,26].map(kk=>{const ffm=w*(1-kk/100),td=(370+21.6*ffm)*(+c.act||1.55);return '<tr><td>'+kk+' %</td><td class="num">'+Math.round(td-500)+'–'+Math.round(td-300)+'</td><td class="num">'+Math.round(2*ffm)+' g</td></tr>';}).join('')+'</tbody></table></div><p class="small muted" style="margin-top:6px">Beispielwerte, nicht dein gemessener Wert. Mit einer Körperfettwaage oder einem DEXA-Scan wird es genauer.</p>';}
+  if(w&&k==null){nut+='<div class="tbl"><table><thead><tr><th>Annahme KFA</th><th class="num">Ziel kcal</th><th class="num">Protein</th></tr></thead><tbody>'+[18,22,26].map(kk=>{const ffm=w*(1-kk/100),td=(370+21.6*ffm)*(+c.act||1.55);return '<tr><td>'+kk+' %</td><td class="num">'+Math.round(td-500)+'–'+Math.round(td-300)+'</td><td class="num">'+Math.round(2.2*ffm)+' g</td></tr>';}).join('')+'</tbody></table></div><p class="small muted" style="margin-top:6px">Beispielwerte, nicht dein gemessener Wert. Mit einer Körperfettwaage oder einem DEXA-Scan wird es genauer.</p>';}
   if(w&&k!=null){
     const ffm=w*(1-k/100), bmr=370+21.6*ffm, tdee=bmr*(+c.act||1.55);
     nut='<div class="tbl"><table><tbody>'+
@@ -4363,7 +4364,7 @@ function vKoerperDaten(){
       '<tr><td>Grundumsatz</td><td class="num">'+Math.round(bmr)+' kcal</td></tr>'+
       '<tr><td>Verbrauch (× '+c.act+')</td><td class="num">'+Math.round(tdee)+' kcal</td></tr>'+
       '<tr><td><b>Ziel Fettabbau</b> (−300 bis −500)</td><td class="num"><b>'+Math.round(tdee-500)+'–'+Math.round(tdee-300)+' kcal</b></td></tr>'+
-      '<tr><td><b>Protein</b> (2 g × FFM)</td><td class="num"><b>'+Math.round(2*ffm)+' g</b></td></tr></tbody></table></div>'+
+      '<tr><td><b>Protein</b> (2,2 g × FFM)</td><td class="num"><b>'+Math.round(2.2*ffm)+' g</b></td></tr></tbody></table></div>'+
       '<p class="small muted" style="margin-top:6px">Richtwert, nicht jeden Tag zählen. Ab und zu mit einer App prüfen (S. 263–264).</p>';
   }
   let h='';/* 5.44: Health Connect steht jetzt unter Konto & Daten neben Google (Olivers Entscheid) */
