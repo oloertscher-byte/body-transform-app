@@ -826,7 +826,7 @@ body.pip #pipt{font-size:10vh;opacity:.7}
 <script>
 (function(){
 "use strict";
-const APP_VERSION="5.56";
+const APP_VERSION="5.57";
 /* Netz: normal über fetch; schlägt das fehl, über den Browser-fetch der WebView (CORS-fähige Ziele) */
 function xfetch(u,o){return fetch(u,o).catch(e=>{if(window.CapacitorWebFetch&&window.CapacitorWebFetch!==fetch)return window.CapacitorWebFetch(u,o);throw e;});}
 /* ---------------- Grunddaten aus dem Buch ---------------- */
@@ -2646,7 +2646,7 @@ function liveTxt(){const b=HR.bpm,r=HR.rec,bd=b?HR_BANDS[hrBand(hrPct(b))]:null;
   const title=HR.st==="lost"?tr("Verbindung weg – verbinde neu…"):bd?"♥ "+b+" bpm · "+bd[2]+" "+tr(bd[3]):tr("warte auf Puls…");
   let body=tr("Puls-Aufzeichnung läuft");
   if(r){const sec=Math.round((Date.now()-r.t0)/1000),avg=r.ms?Math.round(r.sum/r.ms):0;body="● "+fmtSec(sec)+(avg?" · Ø "+avg+" · max "+r.max:"");}
-  return {title,body,chip:bd&&HR.st!=="lost"?bd[2]:""};}
+  return {title,body,chip:bd&&HR.st!=="lost"?bd[2]:"",color:bd&&HR.st!=="lost"?bd[4]:"#e5383b"};}
 function liveNote(force){const L=capP("BtLive");if(!L||!NAT.fgs)return;const now=Date.now();if(!force&&now-LIVE.t<2000)return;
   const t=liveTxt(),k=(HR.bpm||0)+"|"+t.title+"|"+t.body;if(!force&&k===LIVE.k)return;LIVE.t=now;LIVE.k=k;
   try{L.update(Object.assign({bpm:HR.st==="lost"?0:(HR.bpm||0)},t)).catch(()=>{});}catch(e){}}
