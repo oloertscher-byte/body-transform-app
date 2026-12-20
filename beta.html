@@ -826,7 +826,7 @@ body.pip #pipt{font-size:10vh;opacity:.7}
 <script>
 (function(){
 "use strict";
-const APP_VERSION="5.57.1";
+const APP_VERSION="5.58";
 /* Netz: normal über fetch; schlägt das fehl, über den Browser-fetch der WebView (CORS-fähige Ziele) */
 function xfetch(u,o){return fetch(u,o).catch(e=>{if(window.CapacitorWebFetch&&window.CapacitorWebFetch!==fetch)return window.CapacitorWebFetch(u,o);throw e;});}
 /* ---------------- Grunddaten aus dem Buch ---------------- */
@@ -1035,6 +1035,10 @@ Object.assign(I18N_EN,{"automatisch":"automatic"});
 Object.assign(I18N_EN,{"Schnitt der letzten {0} Tage: {1} kcal ({2} Tage erfasst)":"Average of the last {0} days: {1} kcal ({2} days logged)","Ziel {0} kcal":"Goal {0} kcal","Noch nichts erfasst. Füge auf Heute den Ring «Gegessen» hinzu (Startseite anpassen › Ringe) und trag ein, was du isst – oder hol es aus MyFitnessPal, Cronometer oder Yazio.":"Nothing logged yet. Add the “Eaten” ring on Today (Customise home › Rings) and log what you eat – or import it from MyFitnessPal, Cronometer or Yazio."});
 Object.assign(I18N_EN,{"Verbindung weg": "Connection lost", "Puls in der Statusleiste und als kleines Fenster über anderen Apps: braucht die neue App-Version (APK).": "Heart rate in the status bar and as a small window over other apps: needs the new app version (APK).", "Puls als kleines Fenster": "Heart rate as a small window", "Läuft die Aufzeichnung und du verlässt die App, bleibt der Puls in einem kleinen Fenster sichtbar – z. B. über einem Film. In der Statusleiste steht er immer.": "While recording, leaving the app keeps your heart rate visible in a small window – e.g. over a movie. It always shows in the status bar."});
 Object.assign(I18N_EN,{"erhöhen (+{0}–{1} %, S. {2})": "(+{0}–{1} %, p. {2})", "erhöhen (+{0}–{1} %)": "(+{0}–{1} %)"});
+Object.assign(I18N_EN,{"auf diesem Handy": "on this phone", "in deinem Google Drive": "in your Google Drive", "auf GitHub": "on GitHub", "Alles zurücksetzen": "Reset everything", "Löscht alle deine Daten – Trainings, Körperwerte, Plan, Einstellungen und Fotos. Danach startet die App wie beim ersten Mal.": "Deletes all your data – workouts, body values, plan, settings and photos. Afterwards the app starts like the first time.", "Wirklich alles löschen?": "Really delete everything?", "Das lässt sich nicht rückgängig machen.": "This cannot be undone.", "Ja, alles löschen": "Yes, delete everything", "Nichts gelöscht:": "Nothing deleted:", "lösche…": "deleting…"});
+Object.assign(I18N_EN,{"Neustart: Foto gelöscht": "Reset: photo deleted", "Neustart: alle Daten gelöscht": "Reset: all data deleted"});
+Object.assign(I18N_EN,{"Wirklich alles löschen": "Really delete everything"});
+Object.assign(I18N_EN,{"und": "and"});
 /* ---------------- Übersetzen: tr() für Texte, trDom() nach jedem Rendern ---------------- */
 function isEN(){return S&&S.cfg&&S.cfg.lang==="en";}
 function applyLang(){const L=isEN()?L_EN:L_DE;WD.splice(0,7,...L.WD);WDM.splice(0,7,...L.WDM);MON.splice(0,12,...L.MON);document.documentElement.lang=isEN()?"en":"de";}
@@ -1237,7 +1241,7 @@ async function lsLoad(){let a=null,b=null;
   if(a&&!b)lsSaveNow();/* bisherige Daten nur in localStorage → einmalig nach IndexedDB übernehmen */}
 let lsTimer=null;
 function lsSave(){clearTimeout(lsTimer);lsTimer=setTimeout(lsSaveNow,400);}
-function lsSaveNow(){clearTimeout(lsTimer);lsTimer=null;let s;try{s=JSON.stringify({cfg:S.cfg,plan:S.plan,sessions:S.sessions,body:S.body,tests:S.tests,photos:S.photos,diary:S.diary||{},tomb:S.tomb||{},_ts:Date.now()});}catch(e){return Promise.resolve(false);}
+function lsSaveNow(){clearTimeout(lsTimer);lsTimer=null;if(S.wipe)return Promise.resolve(true);let s;try{s=JSON.stringify({cfg:S.cfg,plan:S.plan,sessions:S.sessions,body:S.body,tests:S.tests,photos:S.photos,diary:S.diary||{},tomb:S.tomb||{},_ts:Date.now()});}catch(e){return Promise.resolve(false);}
   let ls=true;try{localStorage.setItem(LS,s);}catch(e){ls=false;try{localStorage.removeItem(LS);}catch(_){}}
   return kvPut(LS,s).then(ok=>{const bad=!ok&&!ls;if(bad&&!S.storeErr)toast(tr("Speichern fehlgeschlagen – Speicher des Handys voll?"));S.storeErr=bad?1:0;return !bad;});}
 /* Ausstehendes Speichern nicht verlieren, wenn die App in den Hintergrund geht */
@@ -1270,7 +1274,7 @@ S.gh={state:"off",msg:"",last:0,code:null,uri:""}; S.tomb=S.tomb||{};
 function ghTok(){try{return localStorage.getItem(LS+"-ghtok")||"";}catch(e){return "";}}
 function ghCid(){try{return localStorage.getItem(LS+"-ghcid")||GH.clientId;}catch(e){return GH.clientId;}}
 let ghTimer=null,ghBusy=false,ghAgain=false;
-function ghQueue(){if(!ghTok()&&!ggOn())return;clearTimeout(ghTimer);ghTimer=setTimeout(ghSync,2500);}
+function ghQueue(){if(S.wipe||(!ghTok()&&!ggOn()))return;clearTimeout(ghTimer);ghTimer=setTimeout(ghSync,2500);}
 function b64e(str){return btoa(unescape(encodeURIComponent(str)));}
 function b64d(b){return decodeURIComponent(escape(atob(String(b).replace(/\s/g,""))));}
 function ghApi(path,opt){opt=opt||{};return xfetch("https://api.github.com/repos/"+GH.owner+"/"+GH.repo+path,Object.assign({},opt,{headers:Object.assign({"Accept":"application/vnd.github+json","Authorization":"Bearer "+ghTok(),"Content-Type":"application/json"},opt.headers||{})}));}
@@ -1288,8 +1292,8 @@ function mergeIn(rem){const tomb=Object.assign({},rem.tomb||{});Object.entries(S
   if(Array.isArray(rem.hrfree)&&rem.hrfree.length){const L=hrFree(),seen=new Set(L.map(x=>x.d+"|"+x.t0));rem.hrfree.forEach(x=>{if(x&&!seen.has(x.d+"|"+x.t0)){L.push(x);seen.add(x.d+"|"+x.t0);}});L.sort((a,b)=>(b.d+(b.t0||0))>(a.d+(a.t0||0))?1:-1);try{localStorage.setItem(LS+"-hrfree",JSON.stringify(L.slice(0,60)));}catch(e){}}
   if(rem.cycle&&Array.isArray(rem.cycle.periods)){cycSave(cycMerge(cyc(),JSON.parse(JSON.stringify(rem.cycle))),true);}
   if(rem.cyc&&rem.cyc.ct){const loc=cycEncGet();if(!loc||(rem.cyc.t||0)>(loc.t||0)){cycEncPut(rem.cyc);cycRemote(rem.cyc);}}}
-async function ghSync(){if(ggOn())await gdSync();if(ghTok())await ghSyncGH();}
-async function ghSyncGH(){if(pvOn())return;
+async function ghSync(){if(S.wipe)return;if(ggOn())await gdSync();if(ghTok())await ghSyncGH();}
+async function ghSyncGH(){if(pvOn()||S.wipe)return;
   if(!ghTok()||S.mode==="cloud"||!profId())return; if(ghBusy){ghAgain=true;return;}
   ghBusy=true;S.gh.state="sync";setSync();
   try{
@@ -4155,7 +4159,7 @@ async function gdApi(url,opt,retry){const tok=await ggToken();if(!tok)throw {cod
 const GD="https://www.googleapis.com/drive/v3/files",GDU="https://www.googleapis.com/upload/drive/v3/files";
 async function gdFind(){const q=encodeURIComponent("name='"+GG.file+"' and trashed=false");const r=await gdApi(GD+"?spaces=appDataFolder&fields=files(id,modifiedTime)&q="+q);if(!r.ok)throw {code:"Google Drive "+r.status};const j=await r.json();return (j.files||[])[0]||null;}
 let gdBusy=false;
-async function gdSync(){if(!ggOn()||!profId()||gdBusy)return;gdBusy=true;S.gg.state="sync";setSync();
+async function gdSync(){if(S.wipe||!ggOn()||!profId()||gdBusy)return;gdBusy=true;S.gg.state="sync";setSync();
   try{let f=await gdFind();
     if(f){const r=await gdApi(GD+"/"+f.id+"?alt=media");if(r.ok){const txt=await r.text();try{mergeIn(JSON.parse(txt));}catch(e){}}}
     lsSaveNow();if(pvOn()){S.gg.state="ok";S.gg.last=Date.now();gdBusy=false;setSync();render();return;}const body=JSON.stringify(ghSnapshot());
@@ -4206,6 +4210,43 @@ function ggCard(){if(!slP())return '';const a=ggAcc();let h='<div class="card st
       (S.gg.state==="err"?'<p class="small" style="color:var(--cardio)">'+esc(S.gg.msg)+'</p>':'');}
   return h+tip("Technisch","Web-Client-ID der Google-Cloud-App:<br><input id=\"gg-cid\" value=\""+esc(ggCid())+"\" placeholder=\"….apps.googleusercontent.com\" autocapitalize=\"off\" autocomplete=\"off\" style=\"margin-top:6px\"><button class=\"btn sm\" data-act=\"ggcid\" type=\"button\" style=\"margin-top:6px\">Speichern</button>")+'</div>';}
 
+/* ---------------- Alles zurücksetzen (5.58, Olivers Wunsch 20.12.2026): Daten auf dem Handy, in Google Drive und auf GitHub
+   löschen, danach startet die App wie bei einer neuen Person. Erst die Kopien im Netz löschen – klappt das nicht, bleibt alles,
+   sonst würde die Synchronisierung die alten Daten zurückholen. Behalten: nur die technischen Client-IDs und der App-Code. ---------------- */
+const RESET_KEEP=[LS+"-ggcid",LS+"-ghcid"];
+async function ghWipeRemote(){if(!ghTok()||!profId())return;
+  const del=async(path,sha,msg)=>{const r=await ghApi("/contents/"+path,{method:"DELETE",body:JSON.stringify({message:msg,sha,branch:GH.branch})});
+    if(r.status===401)throw {code:"GitHub: Anmeldung abgelaufen"};if(!r.ok&&r.status!==404)throw {code:"GitHub "+r.status};};
+  const L=await ghApi("/contents/"+ghPhotoDir().replace(/\/$/,"")+"?ref="+GH.branch+"&_="+Date.now());
+  if(L.status===200){const arr=await L.json();if(Array.isArray(arr))for(const f of arr){if(f&&f.type==="file")await del(f.path,f.sha,"Neustart: Foto gelöscht");}}
+  else if(L.status===401)throw {code:"GitHub: Anmeldung abgelaufen"};
+  const g=await ghApi("/contents/"+ghPath()+"?ref="+GH.branch+"&_="+Date.now());
+  if(g.status===200){const j=await g.json();await del(ghPath(),j.sha,"Neustart: alle Daten gelöscht");}
+  else if(g.status===401)throw {code:"GitHub: Anmeldung abgelaufen"};
+  else if(g.status!==404)throw {code:"GitHub "+g.status};}
+async function gdWipeRemote(){if(!ggOn())return;const f=await gdFind();if(f){const r=await gdApi(GD+"/"+f.id,{method:"DELETE"});if(!r.ok&&r.status!==404)throw {code:"Google Drive "+r.status};}}
+async function kvWipe(pre){const db=await kvDb();if(!db)return;await new Promise(res=>{try{const x=db.transaction("kv","readwrite"),q=x.objectStore("kv").openCursor();
+  q.onsuccess=()=>{const c=q.result;if(c){if(String(c.key).indexOf(pre)===0)c.delete();c.continue();}};x.oncomplete=res;x.onerror=res;x.onabort=res;}catch(e){res();}});}
+async function resetAll(){if(S.rst==="run")return;S.rst="run";S.rstErr="";render();
+  S.wipe=1;clearTimeout(ghTimer);for(let i=0;i<60&&(ghBusy||gdBusy);i++)await new Promise(r=>setTimeout(r,200));
+  try{await gdWipeRemote();await ghWipeRemote();}
+  catch(e){S.wipe=0;S.rst=0;S.rstErr=String((e&&e.code)||(e&&e.message)||e).slice(0,160);render();ghSync();return;}/* gleich wieder hochladen, falls ein Teil schon gelöscht war */
+  clearTimeout(lsTimer);lsTimer=null;
+  try{if(NAT.fgs)await fgsStop();}catch(e){}
+  try{const N=capP("LocalNotifications");if(N){const p=await N.getPending();const n=(p&&p.notifications)||[];if(n.length)await N.cancel({notifications:n.map(x=>({id:x.id}))});}}catch(e){}
+  try{if(ggOn())await ggLogout();}catch(e){}
+  const K=[];for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.indexOf(LS)===0&&!RESET_KEEP.includes(k))K.push(k);}
+  K.forEach(k=>{try{localStorage.removeItem(k);}catch(e){}});try{sessionStorage.clear();}catch(e){}
+  await kvWipe(LS);location.reload();}
+function resetCard(){if(S.mode!=="local"||pvOn())return "";
+  const where=[tr("auf diesem Handy")].concat(ggOn()?[tr("in deinem Google Drive")]:[]).concat(ghTok()?[tr("auf GitHub")]:[]);
+  let h='<div class="card stack" style="gap:8px"><h3>'+tr("Alles zurücksetzen")+'</h3><p class="small">'+tr("Löscht alle deine Daten – Trainings, Körperwerte, Plan, Einstellungen und Fotos. Danach startet die App wie beim ersten Mal.")+'</p>';
+  if(S.rst==="ask")h+='<div class="confirm"><span>'+tr("Wirklich alles löschen")+' – '+(where.length>1?where.slice(0,-1).join(", ")+' '+tr("und")+' '+where[where.length-1]:where[0])+'? '+tr("Das lässt sich nicht rückgängig machen.")+'</span><button class="btn sm danger" data-act="rstok" type="button">'+tr("Ja, alles löschen")+'</button><button class="btn sm" data-act="rstno" type="button">'+tr("Abbrechen")+'</button></div>';
+  else h+='<button class="btn sm ghost danger" data-act="rstask" type="button" style="align-self:flex-start"'+(S.rst==="run"?' disabled':'')+'>'+(S.rst==="run"?tr("lösche…"):tr("Alles zurücksetzen"))+'</button>';
+  if(S.rstErr)h+='<p class="small" style="color:var(--cardio)">'+tr("Nichts gelöscht:")+' '+esc(S.rstErr)+'</p>';
+  return h+'</div>';}
+document.addEventListener("click",ev=>{const b=ev.target.closest&&ev.target.closest("[data-act]");if(!b)return;const a=b.dataset.act;
+  if(a==="rstask"){S.rst="ask";S.rstErr="";render();}else if(a==="rstno"){S.rst=0;render();}else if(a==="rstok"){resetAll();}});
 /* ---------------- Erster Start: Onboarding (Konto → Name → Health Connect → Bluetooth → Mitteilungen → Funktionen → Daten) ----------------
    Anmeldung/Registrierung nur mit Google (Daten im eigenen Google Drive) oder ohne Konto – kein GitHub (Olivers Entscheid 15.12.2026).
    Entwickler-Optionen (5× aufs Logo oder auf «Profil» tippen) zeigen nur im Profil die GitHub-Kopie. */
@@ -4630,7 +4671,7 @@ function vProfil(){
   let h='<div class="dhead"><div class="eyebrow" data-act="devtap">'+(isMain()?'Profil · Hauptprofil':'Profil')+'</div></div>';
   /* 5.49: Programm in den Tab Training verschoben (vProgramm) – hier nur noch Konto, Verbindungen, Sicherung. */
   if(devOn()&&!isMain())h+='<div class="card stack" style="gap:8px"><h3>Hauptprofil</h3><p class="small">Nur für dich als Entwickler: macht dieses Profil wieder zum Hauptprofil (GitHub-Kopie, Beta-Schalter).</p><button class="btn" data-act="setmain" type="button">Als Hauptprofil markieren</button></div>';
-  h+=sigCard();h+=ggCard();h+=hcCard();h+=ghCard();h+=betaCard();h+=privacyCard();h+=pvCard();
+  h+=sigCard();h+=ggCard();h+=hcCard();h+=ghCard();h+=betaCard();h+=privacyCard();h+=pvCard();h+=resetCard();
   h+='<div class="card stack" style="gap:10px"><h3>Daten</h3><p class="small">'+(S.mode==="cloud"?"Alles wird automatisch beim Artifact gespeichert und ist auf jedem Gerät verfügbar, auf dem du angemeldet bist.":(ggOn()&&ghTok()?"Daten liegen auf dem Handy. Hauptspeicher ist dein Google Drive, GitHub bekommt automatisch eine Kopie zum Auswerten.":ggOn()?"Daten liegen auf dem Handy und werden automatisch in deinem Google Drive gesichert.":ghTok()?"Daten liegen auf dem Handy und werden automatisch auf GitHub gesichert (siehe GitHub-Sync).":"Daten liegen nur auf diesem Gerät – mit Google sichern (oben) oder regelmässig exportieren."))+'</p>'+
     '<div class="row"><button class="btn" data-act="export" type="button">Sicherung (JSON)</button><button class="btn" data-act="exportcsv" type="button">Tabelle (CSV)</button><label class="btn" style="display:inline-flex;align-items:center">Import<input type="file" id="imp" accept=".json,application/json" hidden></label></div>'+
     '</div>';
