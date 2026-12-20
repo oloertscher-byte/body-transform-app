@@ -788,7 +788,7 @@ html.hascrumb #hdr{display:flex;align-items:center;gap:2px;text-transform:none;l
 <script>
 (function(){
 "use strict";
-const APP_VERSION="5.51";
+const APP_VERSION="5.52";
 /* Netz: normal über fetch; schlägt das fehl, über den Browser-fetch der WebView (CORS-fähige Ziele) */
 function xfetch(u,o){return fetch(u,o).catch(e=>{if(window.CapacitorWebFetch&&window.CapacitorWebFetch!==fetch)return window.CapacitorWebFetch(u,o);throw e;});}
 /* ---------------- Grunddaten aus dem Buch ---------------- */
@@ -988,6 +988,7 @@ Object.assign(I18N_EN,{"Ziele, Start, Ruhetag":"Goals, start, rest day","Google,
 Object.assign(I18N_EN,{"Buch «Protocols»":"Book “Protocols”","Kurzfassung, Original, Quellen":"Summary, original, sources","Die wichtigsten Regeln":"The key rules"});
 Object.assign(I18N_EN,{"Buch von Andrew D. Huberman":"Book by Andrew D. Huberman"});
 Object.assign(I18N_EN,{"Körper & Zyklus":"Body & cycle"});
+Object.assign(I18N_EN,{"Verhältnis {0}":"Ratio {0}"});
 /* ---------------- Übersetzen: tr() für Texte, trDom() nach jedem Rendern ---------------- */
 function isEN(){return S&&S.cfg&&S.cfg.lang==="en";}
 function applyLang(){const L=isEN()?L_EN:L_DE;WD.splice(0,7,...L.WD);WDM.splice(0,7,...L.WDM);MON.splice(0,12,...L.MON);document.documentElement.lang=isEN()?"en":"de";}
@@ -2079,6 +2080,8 @@ function openSession(date,n){
   if(!S.sessions[id]){
     const i=info(date);
     S.sessions[id]={date,dayN:n,kind:d.type,title:d.title,week:i.week||0,phase:i.phase||"basis",start:null,ex:{},cardio:{},note:""};
+    /* 5.52: «Wie trainierst du am liebsten?» (Training › Programm) wirkte nicht – neue Einheiten starten jetzt mit diesem Ort */
+    const env=S.cfg.setup&&S.cfg.setup.env;if(env==="hotel"||env==="bw")S.sessions[id].mode=env;
   }
   S.active=id; go("log");
 }
