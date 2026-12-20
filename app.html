@@ -826,7 +826,7 @@ body.pip #pipt{font-size:10vh;opacity:.7}
 <script>
 (function(){
 "use strict";
-const APP_VERSION="5.56";
+const APP_VERSION="5.57.1";
 /* Netz: normal über fetch; schlägt das fehl, über den Browser-fetch der WebView (CORS-fähige Ziele) */
 function xfetch(u,o){return fetch(u,o).catch(e=>{if(window.CapacitorWebFetch&&window.CapacitorWebFetch!==fetch)return window.CapacitorWebFetch(u,o);throw e;});}
 /* ---------------- Grunddaten aus dem Buch ---------------- */
@@ -1034,6 +1034,7 @@ Object.assign(I18N_EN,{"Aus MyFitnessPal, Cronometer, Yazio … übernehmen (Hea
 Object.assign(I18N_EN,{"automatisch":"automatic"});
 Object.assign(I18N_EN,{"Schnitt der letzten {0} Tage: {1} kcal ({2} Tage erfasst)":"Average of the last {0} days: {1} kcal ({2} days logged)","Ziel {0} kcal":"Goal {0} kcal","Noch nichts erfasst. Füge auf Heute den Ring «Gegessen» hinzu (Startseite anpassen › Ringe) und trag ein, was du isst – oder hol es aus MyFitnessPal, Cronometer oder Yazio.":"Nothing logged yet. Add the “Eaten” ring on Today (Customise home › Rings) and log what you eat – or import it from MyFitnessPal, Cronometer or Yazio."});
 Object.assign(I18N_EN,{"Verbindung weg": "Connection lost", "Puls in der Statusleiste und als kleines Fenster über anderen Apps: braucht die neue App-Version (APK).": "Heart rate in the status bar and as a small window over other apps: needs the new app version (APK).", "Puls als kleines Fenster": "Heart rate as a small window", "Läuft die Aufzeichnung und du verlässt die App, bleibt der Puls in einem kleinen Fenster sichtbar – z. B. über einem Film. In der Statusleiste steht er immer.": "While recording, leaving the app keeps your heart rate visible in a small window – e.g. over a movie. It always shows in the status bar."});
+Object.assign(I18N_EN,{"erhöhen (+{0}–{1} %, S. {2})": "(+{0}–{1} %, p. {2})", "erhöhen (+{0}–{1} %)": "(+{0}–{1} %)"});
 /* ---------------- Übersetzen: tr() für Texte, trDom() nach jedem Rendern ---------------- */
 function isEN(){return S&&S.cfg&&S.cfg.lang==="en";}
 function applyLang(){const L=isEN()?L_EN:L_DE;WD.splice(0,7,...L.WD);WDM.splice(0,7,...L.WDM);MON.splice(0,12,...L.MON);document.documentElement.lang=isEN()?"en":"de";}
@@ -2646,7 +2647,7 @@ function liveTxt(){const b=HR.bpm,r=HR.rec,bd=b?HR_BANDS[hrBand(hrPct(b))]:null;
   const title=HR.st==="lost"?tr("Verbindung weg – verbinde neu…"):bd?"♥ "+b+" bpm · "+bd[2]+" "+tr(bd[3]):tr("warte auf Puls…");
   let body=tr("Puls-Aufzeichnung läuft");
   if(r){const sec=Math.round((Date.now()-r.t0)/1000),avg=r.ms?Math.round(r.sum/r.ms):0;body="● "+fmtSec(sec)+(avg?" · Ø "+avg+" · max "+r.max:"");}
-  return {title,body,chip:bd&&HR.st!=="lost"?bd[2]:""};}
+  return {title,body,chip:bd&&HR.st!=="lost"?bd[2]:"",color:bd&&HR.st!=="lost"?bd[4]:"#e5383b"};}
 function liveNote(force){const L=capP("BtLive");if(!L||!NAT.fgs)return;const now=Date.now();if(!force&&now-LIVE.t<2000)return;
   const t=liveTxt(),k=(HR.bpm||0)+"|"+t.title+"|"+t.body;if(!force&&k===LIVE.k)return;LIVE.t=now;LIVE.k=k;
   try{L.update(Object.assign({bpm:HR.st==="lost"?0:(HR.bpm||0)},t)).catch(()=>{});}catch(e){}}
