@@ -791,6 +791,16 @@ html.hascrumb #hdr{display:flex;align-items:center;gap:2px;text-transform:none;l
 .foodsum>div{background:var(--surface-2);border-radius:12px;padding:10px;text-align:center}
 .foodsum b{display:block;font-family:var(--f-display);font-size:1.5rem}
 .foodsum span{font-size:.8rem;color:var(--muted)}
+
+/* Bild-in-Bild: nur der Puls, gross */
+#pipv{display:none}
+body.pip{overflow:hidden}
+body.pip #pipv{display:flex;position:fixed;inset:0;z-index:10000;flex-direction:column;align-items:center;justify-content:center;gap:1vh;background:#07090c;color:#fff;--zc:#8d99a6;padding:0}
+body.pip #pipv .pipb{display:flex;align-items:baseline;gap:2vw}
+body.pip #pipn{font-size:min(56vh,34vw);line-height:.9;font-weight:800;color:var(--zc);font-variant-numeric:tabular-nums}
+body.pip #pipv small{font-size:12vh;opacity:.7}
+body.pip #pipz{font-size:12vh;font-weight:700;white-space:nowrap;max-width:96vw;overflow:hidden;text-overflow:ellipsis}
+body.pip #pipt{font-size:10vh;opacity:.7}
 </style>
 
 <header class="top"><div class="wrap">
@@ -811,11 +821,12 @@ html.hascrumb #hdr{display:flex;align-items:center;gap:2px;text-transform:none;l
 
 <nav class="tabs" aria-label="Bereiche"><div class="wrap" id="tabs"></div></nav>
 <div class="toast" id="toast" hidden></div>
+<div id="pipv" aria-live="polite"><div class="pipb"><b id="pipn" class="num">–</b><small>bpm</small></div><div id="pipz"></div><div id="pipt" class="num"></div></div>
 
 <script>
 (function(){
 "use strict";
-const APP_VERSION="5.55";
+const APP_VERSION="5.56";
 /* Netz: normal über fetch; schlägt das fehl, über den Browser-fetch der WebView (CORS-fähige Ziele) */
 function xfetch(u,o){return fetch(u,o).catch(e=>{if(window.CapacitorWebFetch&&window.CapacitorWebFetch!==fetch)return window.CapacitorWebFetch(u,o);throw e;});}
 /* ---------------- Grunddaten aus dem Buch ---------------- */
@@ -1022,6 +1033,7 @@ Object.assign(I18N_EN,{"Statt «{0}» – Gerät fehlt hier":"Instead of “{0}�
 Object.assign(I18N_EN,{"Aus MyFitnessPal, Cronometer, Yazio … übernehmen (Health Connect)":"Import from MyFitnessPal, Cronometer, Yazio … (Health Connect)","Bitte Körperfett {0}–{1} % eintragen":"Please enter body fat {0}–{1} %","Bitte kcal eintragen":"Please enter kcal","Erlaubt – Daten kommen beim nächsten Laden":"Allowed – data arrives with the next refresh","Ernährung aus Health Connect: braucht das nächste App-Update (APK)":"Nutrition from Health Connect: needs the next app update (APK)","Für dein Kalorienziel braucht die App dein Körperfett. Kennst du es ungefähr?":"For your calorie goal the app needs your body fat. Do you roughly know it?","Heute gegessen":"Eaten today","Mit Richtwert fürs Körperfett gerechnet – trag deinen Wert unter Profil › Körper & Gesundheit ein, dann wird es genauer.":"Calculated with a typical body fat value – enter yours under Profile › Body & health for more accuracy.","Protein g (optional)":"Protein in g (optional)","Weiss ich nicht – Richtwert nehmen":"I don’t know – use a typical value","Ziel festlegen":"Set goal","von {0} kcal":"of {0} kcal","von {0} g Protein":"of {0} g protein","Ziel: {0}–{1} kcal (Verbrauch ca. {2} minus {3}–{4}).":"Goal: {0}–{1} kcal (burn approx. {2} minus {3}–{4}).","Aus Health Connect: {0} kcal":"From Health Connect: {0} kcal","{0} g Protein":"{0} g protein","Gegessen":"Eaten","Hinzufügen":"Add"});
 Object.assign(I18N_EN,{"automatisch":"automatic"});
 Object.assign(I18N_EN,{"Schnitt der letzten {0} Tage: {1} kcal ({2} Tage erfasst)":"Average of the last {0} days: {1} kcal ({2} days logged)","Ziel {0} kcal":"Goal {0} kcal","Noch nichts erfasst. Füge auf Heute den Ring «Gegessen» hinzu (Startseite anpassen › Ringe) und trag ein, was du isst – oder hol es aus MyFitnessPal, Cronometer oder Yazio.":"Nothing logged yet. Add the “Eaten” ring on Today (Customise home › Rings) and log what you eat – or import it from MyFitnessPal, Cronometer or Yazio."});
+Object.assign(I18N_EN,{"Verbindung weg": "Connection lost", "Puls in der Statusleiste und als kleines Fenster über anderen Apps: braucht die neue App-Version (APK).": "Heart rate in the status bar and as a small window over other apps: needs the new app version (APK).", "Puls als kleines Fenster": "Heart rate as a small window", "Läuft die Aufzeichnung und du verlässt die App, bleibt der Puls in einem kleinen Fenster sichtbar – z. B. über einem Film. In der Statusleiste steht er immer.": "While recording, leaving the app keeps your heart rate visible in a small window – e.g. over a movie. It always shows in the status bar."});
 /* ---------------- Übersetzen: tr() für Texte, trDom() nach jedem Rendern ---------------- */
 function isEN(){return S&&S.cfg&&S.cfg.lang==="en";}
 function applyLang(){const L=isEN()?L_EN:L_DE;WD.splice(0,7,...L.WD);WDM.splice(0,7,...L.WDM);MON.splice(0,12,...L.MON);document.documentElement.lang=isEN()?"en":"de";}
@@ -2454,7 +2466,7 @@ function hrStatsNow(){const r=HR.rec,B=HR.buf,b=HR.bpm;
   if(r){const sec=Math.round((Date.now()-r.t0)/1000);return [[fmtSec(sec),"Dauer"],[r.ms?Math.round(r.sum/r.ms):"–","Ø bpm"],[r.max||"–","Max"],r.key==="z5"?[r.wms?Math.round(100*r.tin/r.wms)+"%":"–","Arbeit i. Ziel"]:[r.key&&r.ms?Math.round(100*r.tin/r.ms)+"%":"–","im Ziel"]];}
   if(HR.rcv){const left=Math.max(0,60-Math.round((Date.now()-HR.rcv.t0)/1000));return [["0:"+String(left).padStart(2,"0"),"Erholung"],[HR.rcv.b0,"Start"],[b||"–","jetzt"],[b?fHrr(HR.rcv.b0-b):"–","bisher"]];}
   const vs=B.map(x=>x[1]);return [[b?Math.round(hrPct(b)*100)+"%":"–","HFmax"],[vs.length?Math.round(vs.reduce((a,c)=>a+c,0)/vs.length):"–","Ø 10 Min"],[vs.length?Math.max(...vs):"–","Max 10 Min"],[vs.length?Math.min(...vs):"–","Min 10 Min"]];}
-function hrPaint(){const pill=$("hrpill");if(pill){pill.hidden=HR.st!=="on"&&HR.st!=="lost";pill.classList.toggle("lost",HR.st==="lost");const pv=$("hrpv");if(pv)pv.textContent=HR.bpm||"–";}
+function hrPaint(){liveNote();pipPaint();const pill=$("hrpill");if(pill){pill.hidden=HR.st!=="on"&&HR.st!=="lost";pill.classList.toggle("lost",HR.st==="lost");const pv=$("hrpv");if(pv)pv.textContent=HR.bpm||"–";}
   const b=HR.bpm,key=hrKey(),st=b?hrStatus(b,key):["",""],bi=b?hrBand(hrPct(b)):-1,bd=bi>=0?HR_BANDS[bi]:null;
   document.querySelectorAll(".hr-bpm").forEach(e=>e.textContent=b||"–");
   document.querySelectorAll(".hr-st").forEach(se=>{se.className="st hr-st "+st[0];se.textContent=HR.st==="lost"?"Verbindung weg – verbinde neu…":st[1];});
@@ -2534,7 +2546,7 @@ function vPuls(){const z=zones(),hf=Math.round(z.hf),key=hrKey(),t=todayStr(),d=
     h+=HR.rec?'<button class="hrm-btn stop" data-act="hrstop" type="button" aria-label="Aufzeichnung stoppen"><span>■</span>Stopp</button>':'<button class="hrm-btn" data-act="hrrec" type="button" aria-label="Aufzeichnung starten"><span>●</span>Start</button>';
     h+='<div class="row" style="justify-content:space-between"><span class="small hrm-sub">'+(HR.rec?(HR.rec.sid?'● Aufzeichnung':'● Freie Messung'):(hrTargetSid()?'Start = Puls für diese Einheit aufzeichnen':'Start = freie Messung'))+'</span><button class="btn sm hrm-ghost" data-act="hroff" type="button">Trennen</button></div>';}
   else h+='<div class="hrm-connect">'+hrConnectUI(true)+'</div>';
-  h+='</div>';
+  h+='</div>'+pipCard();
   if(on)h+='<div class="card stack" style="gap:6px"><div class="row between"><h3>Verlauf live</h3><span class="small muted">bis 10 Min</span></div><div id="hr-live">'+hrLiveSvg()+'</div></div>';
   h+='<div class="card stack" style="gap:4px"><div class="row between"><h3>Zonen</h3><span class="small muted">'+tr("Max-Puls")+' '+hf+(num(S.cfg.hfmax)?'':' ('+tr("geschätzt")+')')+'</span></div>'+
     HR_BANDS.map((b,i)=>'<div class="zrow" data-i="'+i+'" style="--zcol:'+b[4]+'"><span class="zl"><i class="zdot" style="background:'+b[4]+'"></i><b>'+b[2]+'</b> <span class="zn">'+b[3]+'</span></span><span class="num small">'+(i===0?'<'+Math.round(z.hf*b[1]):i===4?Math.round(z.hf*b[0])+'+':Math.round(z.hf*b[0])+'–'+(Math.round(z.hf*b[1])-1))+'</span>'+(HR.rec?'<span class="zbar"><i class="zf" style="background:'+b[4]+'"></i></span><span class="num small zt">0:00</span>':'<span class="small muted">'+(i===0?'<60':i===4?'90+':Math.round(b[0]*100)+'–'+Math.round(b[1]*100))+' %</span>')+'</div>').join("")+
@@ -2627,6 +2639,32 @@ async function raExactAsk(){const L=capP("LocalNotifications");if(!L||!L.changeE
 function raExactHtml(n){if(!n.rest)return '';if(NAT.exact===undefined){NAT.exact=null;raExactCheck().then(v=>{if(v)render();});return '';}
   if(NAT.exact!=="denied")return '';
   return '<div class="hint" style="margin:2px 0 6px">'+tr("Android darf das Pausen-Signal noch um bis zu einige Minuten verschieben. Für die genaue Sekunde «Wecker & Erinnerungen» erlauben.")+' <button class="btn sm" data-act="raexact" type="button">'+tr("Erlauben")+'</button></div>';}
+/* ---------------- Puls ausserhalb der App (Plugin «BtLive», neue APK): Zahl in der Statusleiste, Text in der Mitteilung,
+   Bild-in-Bild beim Verlassen der App während der Aufzeichnung ---------------- */
+const LIVE={t:0,k:"",pip:false};
+function liveTxt(){const b=HR.bpm,r=HR.rec,bd=b?HR_BANDS[hrBand(hrPct(b))]:null;
+  const title=HR.st==="lost"?tr("Verbindung weg – verbinde neu…"):bd?"♥ "+b+" bpm · "+bd[2]+" "+tr(bd[3]):tr("warte auf Puls…");
+  let body=tr("Puls-Aufzeichnung läuft");
+  if(r){const sec=Math.round((Date.now()-r.t0)/1000),avg=r.ms?Math.round(r.sum/r.ms):0;body="● "+fmtSec(sec)+(avg?" · Ø "+avg+" · max "+r.max:"");}
+  return {title,body,chip:bd&&HR.st!=="lost"?bd[2]:""};}
+function liveNote(force){const L=capP("BtLive");if(!L||!NAT.fgs)return;const now=Date.now();if(!force&&now-LIVE.t<2000)return;
+  const t=liveTxt(),k=(HR.bpm||0)+"|"+t.title+"|"+t.body;if(!force&&k===LIVE.k)return;LIVE.t=now;LIVE.k=k;
+  try{L.update(Object.assign({bpm:HR.st==="lost"?0:(HR.bpm||0)},t)).catch(()=>{});}catch(e){}}
+async function liveBegin(){const L=capP("BtLive");if(!L)return;LIVE.k="";try{await L.begin();}catch(e){}liveNote(true);pipSet(true);}
+async function liveEnd(){const L=capP("BtLive");if(!L)return;pipSet(false);try{await L.end();}catch(e){}}
+function pipOn(){return S.cfg.pip!==false;}
+function pipSet(on){const L=capP("BtLive");if(!L)return;try{L.setPip({auto:!!on&&pipOn()}).catch(()=>{});}catch(e){}}
+/* Kleines Fenster: nur Puls, Zone und Zeit – gross genug, um es über einem Film zu lesen */
+function pipPaint(){const v=$("pipv");if(!v||!LIVE.pip)return;const b=HR.bpm,r=HR.rec,bd=b?HR_BANDS[hrBand(hrPct(b))]:null;
+  v.style.setProperty("--zc",bd?bd[4]:"#8d99a6");$("pipn").textContent=HR.st==="lost"||!b?"–":b;
+  $("pipz").textContent=HR.st==="lost"?tr("Verbindung weg"):bd?bd[2]+" · "+tr(bd[3]):tr("warte auf Puls…");
+  $("pipt").textContent=r?"● "+fmtSec(Math.round((Date.now()-r.t0)/1000)):"";}
+function pipMode(on){LIVE.pip=!!on;document.body.classList.toggle("pip",LIVE.pip);pipPaint();}
+window.addEventListener("btpip",e=>pipMode(e&&e.on));
+setInterval(()=>{if(LIVE.pip)pipPaint();if(NAT.fgs&&HR.rec)liveNote();},1000);
+function pipCard(){if(!bleP())return"";
+  if(!capP("BtLive"))return '<div class="card"><p class="small muted" style="margin:0">'+tr("Puls in der Statusleiste und als kleines Fenster über anderen Apps: braucht die neue App-Version (APK).")+'</p></div>';
+  return '<div class="card list ilist"><label class="it irow swrow whrow"><span style="flex:1;min-width:0"><b style="display:block">'+tr("Puls als kleines Fenster")+'</b><span class="src" style="display:block">'+tr("Läuft die Aufzeichnung und du verlässt die App, bleibt der Puls in einem kleinen Fenster sichtbar – z. B. über einem Film. In der Statusleiste steht er immer.")+'</span></span><input type="checkbox" data-nset="pip"'+(pipOn()?' checked':'')+'><i class="sw"></i></label></div>';}
 /* ---------------- Wischkarten: Training (eine Übung pro Karte) ----------------
    Grosse Ziele (mind. 1 cm – Parhi, Karlson & Bederson 2006), Hauptaktion unten in der Daumenzone (Hoober 2013),
    Wischen immer mit sichtbarer Alternative: nächste Karte schaut hervor, Punkte zum Antippen (Gesten sind unsichtbar – NN/g).
@@ -4059,8 +4097,8 @@ function cueVib(kind){if(!cueOn("cueVib"))return;const H=capP("Haptics");try{if(
 function cueSay(txt){if(!cueOn("cueVoice")||!txt)return;const V=capP("TextToSpeech"),lang=isEN()?"en-US":"de-DE";
   try{if(V){V.speak({text:txt,lang,rate:1.05,queueStrategy:0}).catch(()=>{});}else if(window.speechSynthesis){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(txt);u.lang=lang;speechSynthesis.speak(u);}}catch(e){}}
 async function fgsStart(){const F=capP("ForegroundService");if(!F)return;try{if(!NAT.ch){await F.createNotificationChannel({id:"live",name:tr("Live-Puls"),importance:2});NAT.ch=1;}
-  await F.startForegroundService({id:4711,title:"Body Transform",body:tr("Puls-Aufzeichnung läuft"),smallIcon:"ic_stat_bt",serviceType:16,silent:true,notificationChannelId:"live"});NAT.fgs=1;}catch(e){}}
-async function fgsStop(){const F=capP("ForegroundService");if(!F||!NAT.fgs)return;try{await F.stopForegroundService();}catch(e){}NAT.fgs=0;}
+  await F.startForegroundService({id:4711,title:"Body Transform",body:tr("Puls-Aufzeichnung läuft"),smallIcon:"ic_stat_bt",serviceType:16,silent:true,notificationChannelId:"live"});NAT.fgs=1;liveBegin();}catch(e){}}
+async function fgsStop(){const F=capP("ForegroundService");if(!F||!NAT.fgs)return;NAT.fgs=0;await liveEnd();try{await F.stopForegroundService();}catch(e){}await liveEnd();}
 function natStatusBar(){const SB=capP("StatusBar");if(!SB)return;try{const light=document.documentElement.getAttribute("data-theme")==="light",bg=(getComputedStyle(document.documentElement).getPropertyValue("--bg")||"").trim()||(light?"#f4f5f7":"#07090c");
   SB.setStyle({style:light?"LIGHT":"DARK"}).catch(()=>{});if(/^#[0-9a-f]{3,8}$/i.test(bg))SB.setBackgroundColor({color:bg}).catch(()=>{});}catch(e){}}
 function notifCfg(){return Object.assign({on:0,time:"17:30",ci:true,train:true,phase:true,rest:true},S.cfg.notif||{});}
@@ -4084,6 +4122,7 @@ function sigCard(){const n=notifCfg(),hasN=!!capP("LocalNotifications");
     (hasN?sw("rest",n.rest,"Pausen-Signal bei gesperrtem Handy","Mitteilung mit Vibration, wenn die Pause vorbei ist – auch mit Handy in der Tasche")+raExactHtml(n):'')+
     sw("cueVib",cueOn("cueVib"),"Vibration","bei Intervall-Wechsel im Timer")+sw("cueVoice",cueOn("cueVoice"),"Sprachansage","«Los», «Pause», «Noch 3 Sekunden»")+'</div>';}
 document.addEventListener("change",async ev=>{const el=ev.target.closest&&ev.target.closest("[data-nset]");if(!el)return;const k=el.dataset.nset;
+  if(k==="pip"){S.cfg.pip=el.checked;save("config","main",0);pipSet(!!NAT.fgs);return;}
   if(k==="cueVib"||k==="cueVoice"){S.cfg[k]=el.checked;save("config","main",0);if(el.checked&&k==="cueVoice")cueSay(isEN()?"Voice cues on":"Sprachansage an");if(el.checked&&k==="cueVib")cueVib("work");return;}
   const n=notifCfg();if(k==="time")n.time=el.value||"17:30";else n[k]=el.checked;
   if(k==="rest"&&el.checked){const ok=await notifPerm();if(!ok)toast("Mitteilungen sind in Android ausgeschaltet – in den App-Einstellungen erlauben");}
