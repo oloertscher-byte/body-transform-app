@@ -657,6 +657,12 @@ html[data-nav="bottom"] .swcta{bottom:calc(96px + env(safe-area-inset-bottom,0px
 /* Start-Knopf grün, solange eine Einheit läuft */
 .fab.run .fabc{--runc:#1fb563;color:#fff;background:radial-gradient(circle at 32% 28%,#6ee7a0 0%,var(--runc) 45%,#12804a 100%);box-shadow:0 0 0 5px var(--surface),0 8px 20px rgba(31,181,99,.4);animation:fabpulse2 1.8s ease-out infinite}
 .fab.run .fabl{color:#1fb563}
+/* 5.59: pausierte Einheit – Knopf blinkt orange */
+.fab.run.pz .fabc{--runc:#f59e0b;color:#fff;background:radial-gradient(circle at 32% 28%,#fcd34d 0%,var(--runc) 45%,#b45309 100%);box-shadow:0 0 0 5px var(--surface),0 8px 20px rgba(245,158,11,.4);animation:fabpz 1.2s ease-in-out infinite}
+.fab.run.pz .fabl{color:#f59e0b}
+@keyframes fabpz{0%,100%{box-shadow:0 0 0 5px var(--surface),0 0 0 5px rgba(245,158,11,.6);opacity:1}50%{box-shadow:0 0 0 5px var(--surface),0 0 0 16px rgba(245,158,11,0);opacity:.55}}
+.fabsheet .fabpz{background:var(--pause);color:#1a1200;border-color:transparent}
+@media (prefers-reduced-motion:reduce){.fab.run.pz .fabc{animation:none}}
 @keyframes fabpulse2{0%{box-shadow:0 0 0 5px var(--surface),0 0 0 5px rgba(31,181,99,.55)}100%{box-shadow:0 0 0 5px var(--surface),0 0 0 20px rgba(31,181,99,0)}}
 .swend{display:flex;align-items:center;justify-content:center;gap:8px;color:var(--cardio);border-color:color-mix(in srgb,var(--cardio) 40%,transparent);background:color-mix(in srgb,var(--cardio) 8%,var(--surface));min-height:52px;font-weight:700}
 .swend i{width:10px;height:10px;border-radius:2px;background:currentColor;display:inline-block}
@@ -801,6 +807,7 @@ body.pip #pipn{font-size:min(56vh,34vw);line-height:.9;font-weight:800;color:var
 body.pip #pipv small{font-size:12vh;opacity:.7}
 body.pip #pipz{font-size:12vh;font-weight:700;white-space:nowrap;max-width:96vw;overflow:hidden;text-overflow:ellipsis}
 body.pip #pipt{font-size:10vh;opacity:.7}
+.hrrecchip{color:var(--cardio);border-color:color-mix(in srgb,var(--cardio) 40%,transparent);white-space:nowrap}
 </style>
 
 <header class="top"><div class="wrap">
@@ -826,7 +833,7 @@ body.pip #pipt{font-size:10vh;opacity:.7}
 <script>
 (function(){
 "use strict";
-const APP_VERSION="5.58";
+const APP_VERSION="5.59";
 /* Netz: normal über fetch; schlägt das fehl, über den Browser-fetch der WebView (CORS-fähige Ziele) */
 function xfetch(u,o){return fetch(u,o).catch(e=>{if(window.CapacitorWebFetch&&window.CapacitorWebFetch!==fetch)return window.CapacitorWebFetch(u,o);throw e;});}
 /* ---------------- Grunddaten aus dem Buch ---------------- */
@@ -1039,6 +1046,8 @@ Object.assign(I18N_EN,{"auf diesem Handy": "on this phone", "in deinem Google Dr
 Object.assign(I18N_EN,{"Neustart: Foto gelöscht": "Reset: photo deleted", "Neustart: alle Daten gelöscht": "Reset: all data deleted"});
 Object.assign(I18N_EN,{"Wirklich alles löschen": "Really delete everything"});
 Object.assign(I18N_EN,{"und": "and"});
+Object.assign(I18N_EN,{"Ø der letzten {0} Tage. Mit Health Connect trägt die App sie selbst ein.": "Average of the last {0} days. With Health Connect the app fills them in for you.", "Warum: Gewicht allein schwankt (Wasser, Salz). Mit Bauchumfang, Ruhepuls und Schlaf siehst du später zuverlässig, ob du Fett verlierst und fitter wirst.": "Why: weight alone fluctuates (water, salt). With waist, resting HR and sleep you can later see reliably whether you're losing fat and getting fitter.", "Zeile antippen = bearbeiten oder löschen. RHF = Ruhepuls · Knie = Schmerz 0–10 bei Belastung. ✎ = Notiz vorhanden.": "Tap a row = edit or delete. RHR = resting HR · Knee = pain 0–10 under load. ✎ = note added.", "Zeile antippen = bearbeiten oder löschen. RHF = Ruhepuls. ✎ = Notiz vorhanden.": "Tap a row = edit or delete. RHR = resting HR. ✎ = note added."});
+Object.assign(I18N_EN,{"Training pausiert": "Training paused", "Weiter geht’s": "Back to it", "Training läuft": "Training in progress", "{0} Min trainiert": "{0} min trained", "Puls wird weiter aufgezeichnet": "heart rate is still being recorded", "Fortsetzen": "Resume", "Pausieren": "Pause", "Zur Einheit": "Open session", "Pausiert": "Paused", "Aufzeichnung läuft": "Recording", "Aufzeichnung wieder starten": "Restart recording", "Endet automatisch mit «Beenden». Ø und max kommen in diese Einheit.": "Stops automatically with «Finish». Avg and max go into this session."});
 /* ---------------- Übersetzen: tr() für Texte, trDom() nach jedem Rendern ---------------- */
 function isEN(){return S&&S.cfg&&S.cfg.lang==="en";}
 function applyLang(){const L=isEN()?L_EN:L_DE;WD.splice(0,7,...L.WD);WDM.splice(0,7,...L.WDM);MON.splice(0,12,...L.MON);document.documentElement.lang=isEN()?"en":"de";}
@@ -1540,7 +1549,7 @@ function hubTiles(L){L=L.filter(Boolean);if(!L.length)return "";return '<div cla
 /* Training: Kacheln oben, darunter Plan (heute & Woche) */
 function vTraining(){return vHeute()+'<div class="eyebrow" style="margin-top:6px">'+tr("Mehr zum Training")+'</div>'+hubTiles([["plan","Wochenplan","Tage & Phasen"],["programm","Programm","Ziele, Start, Ruhetag"],["frei","Freies Training","Kraft, Cardio, Yoga …"],hasGoal("kraft")?["uebungen","Übungen","Ausführung"]:null,hasGoal("kraft")?["plaene","Pläne","Vorlagen & eigene"]:null,
     hasGoal("ausdauer")?["ausdauer","Ausdauer","Zonen & Verlauf"]:null,hasGoal("ausdauer")?["cooper","Lauftest","12 Min so weit wie möglich"]:null,hasGoal("kraft")?["kraft","Kraft","Regeln & Werkzeuge"]:null,kneeOn()?["knie","Reha","Knie"]:null]);}
-document.addEventListener("click",ev=>{const b=ev.target.closest&&ev.target.closest("[data-act]");if(!b)return;if(b.dataset.act==="fabgo"){ev.preventDefault();fabGo();}});
+document.addEventListener("click",ev=>{const b=ev.target.closest&&ev.target.closest("[data-act]");if(!b)return;if(b.dataset.act==="fabgo"){ev.preventDefault();if(b.classList.contains("fab"))fabTap();else fabGo();}});
 /* ---- Menü ☰, Unterseiten, Seitenwechsel ---- */
 const MEHR=["kdaten","konfig","plaene","check","kraft","ausdauer","knie","cooper","buecher","buch","bibel","qv","uebungen","sixpack","profil"];
 function initials(){const n=String(S.cfg.name||"").trim();if(!n)return "";const p=n.split(/\s+/);return (p[0][0]+(p[1]?p[1][0]:"")).toUpperCase();}
@@ -1568,10 +1577,29 @@ let NAVH=[],NAVBACK=0,backHint=0;
 function go(tab){if(!NAVBACK&&S.tab&&S.tab!==tab&&S.tab!=="setup"){NAVH.push(S.tab);if(NAVH.length>30)NAVH.shift();}NAVBACK=0;if(S.tab==="log"&&tab!=="log"&&S.active&&S.sessions[S.active]&&S.sessions[S.active].kind==="cardio")S.hrSid=S.active;if(tab==="log")S.hrSid=null;S.tab=tab;S.confirm=null;if(tab!=="log")S.active=null;try{localStorage.setItem(LS+"-tab",tab==="log"?"heute":tab);}catch(e){}render();window.scrollTo(0,0);}
 ICONS.buecher=ICONS.buch=ICONS.qv=ICONS.bibel;
 /* ---------------- Start-Knopf (Mitte), «Einheit starten?», laufende Einheit beenden oder abbrechen ---------------- */
+const FAB_PZ='<svg viewBox="0 0 24 24" aria-hidden="true" style="margin-left:0"><rect x="6.5" y="5" width="4" height="14" rx="1.2" fill="currentColor"/><rect x="13.5" y="5" width="4" height="14" rx="1.2" fill="currentColor"/></svg>';
 const FAB_ICON='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.6v12.8a1 1 0 0 0 1.5.9l10-6.4a1 1 0 0 0 0-1.7l-10-6.4A1 1 0 0 0 8 5.6z" fill="currentColor"/></svg>';
 /* Was der Start-Knopf öffnet: laufende Einheit → heutiges Training → nächstes Training (mit Rückfrage) */
 /* Läuft = gestartet, nicht beendet, Start in den letzten 12 h (auch eine nachgetragene Einheit mit anderem Datum) */
 function fabRunning(){const now=Date.now();return Object.keys(S.sessions).find(id=>{const s=S.sessions[id];return s&&s.start&&!s.end&&s.kind!=="mob"&&now-s.start<12*36e5;})||null;}
+/* 5.59: Pause der laufenden Einheit. s.pz = Beginn der Pause, s.pt = Summe früherer Pausen (ms). Puls-Aufzeichnung läuft weiter (Olivers Wunsch). */
+function sessMs(s){if(!s||!s.start)return 0;const end=s.end||Date.now();return Math.max(0,end-s.start-(s.pt||0)-(s.pz?Math.max(0,end-s.pz):0));}
+function sessPaused(s){return !!(s&&s.start&&!s.end&&s.pz);}
+function sessPause(id){const s=S.sessions[id];if(!s||!s.start||s.end||s.pz)return;s.pz=Date.now();save("sessions",id,0);toast(tr("Training pausiert"));render();}
+function sessResume(id){const s=S.sessions[id];if(!s||!s.pz)return;s.pt=(s.pt||0)+Math.max(0,Date.now()-s.pz);delete s.pz;save("sessions",id,0);toast(tr("Weiter geht’s"));render();}
+function sessEnd(s){if(!s)return;const now=Date.now();if(s.pz){s.pt=(s.pt||0)+Math.max(0,now-s.pz);delete s.pz;}if(!s.end)s.end=now;}
+/* Tipp auf den Start-Knopf, während eine Einheit läuft: Pausieren/Weiter · Zur Einheit · Beenden */
+function fabRunSheet(id){fabClose();const s=S.sessions[id];if(!s)return;const pz=sessPaused(s),m=Math.floor(sessMs(s)/60000);
+  const el=document.createElement("div");el.id="fabsheet";el.className="fabback";
+  el.innerHTML='<div class="fabsheet" role="dialog" aria-modal="true"><div class="eyebrow">'+esc(tr(s.title||"Einheit"))+'</div>'+
+    '<h2 style="margin:4px 0 2px">'+tr(pz?"Training pausiert":"Training läuft")+'</h2><p class="small muted" style="margin:0 0 14px">'+tr("{0} Min trainiert").replace("{0}",m)+(HR.rec&&HR.rec.sid===id?' · '+tr("Puls wird weiter aufgezeichnet"):'')+'</p>'+
+    (pz?'<button class="btn primary block" data-fr="go" type="button">▶ '+tr("Fortsetzen")+'</button>':'<button class="btn block fabpz" data-fr="pz" type="button">⏸ '+tr("Pausieren")+'</button>')+
+    '<button class="btn block" data-fr="open" type="button" style="margin-top:8px">'+tr("Zur Einheit")+'</button>'+
+    '<button class="btn ghost block" data-fr="end" type="button" style="margin-top:8px">■ '+tr("Beenden")+'</button></div>';
+  document.body.appendChild(el);if(isEN())trDom(el);
+  el.addEventListener("click",ev=>{const b=ev.target.closest("[data-fr]");if(ev.target===el){fabClose();return;}if(!b)return;const a=b.dataset.fr;fabClose();
+    if(a==="pz")sessPause(id);else if(a==="go")sessResume(id);else if(a==="open"){S.active=id;go("log");}else if(a==="end"){S.active=id;stopSheet();}});}
+function fabTap(){const run=fabRunning();if(run){fabRunSheet(run);return;}fabGo();}
 function fabNext(){const t=todayStr();
   const n=dayNFor(t),d=dayF(n),s=S.sessions[sessId(t,n)];
   if(d.type!=="rest"&&!(s&&s.end))return {date:t,n,today:true};
@@ -1592,8 +1620,8 @@ function fabSheet(nx){fabClose();const d=day(nx.n),wd=WDM[(parseD(nx.date).getDa
   document.body.appendChild(el);if(isEN())trDom(el);
   el.addEventListener("click",ev=>{const b=ev.target.closest("[data-fab]");if(ev.target===el||(b&&b.dataset.fab==="x")){fabClose();return;}if(b&&b.dataset.fab==="go"){fabClose();fabStart(todayStr(),nx.n);}if(b&&b.dataset.fab==="free"){fabClose();S.fz={};go("frei");}});}
 function fabClose(){const e=$("fabsheet");if(e)e.remove();}
-function fabHtml(){const run=!!fabRunning();
-  return '<button type="button" class="fab'+(run?' run':'')+'" data-act="fabgo" aria-label="'+tr(run?"Training fortsetzen":"Training starten")+'"><span class="fabc">'+FAB_ICON+'</span><span class="fabl">'+tr(run?"Läuft":"Start")+'</span></button>';}
+function fabHtml(){const id=fabRunning(),run=!!id,pz=run&&sessPaused(S.sessions[id]);
+  return '<button type="button" class="fab'+(run?' run':'')+(pz?' pz':'')+'" data-act="fabgo" aria-label="'+tr(pz?"Training pausiert":run?"Training läuft":"Training starten")+'"><span class="fabc">'+(pz?FAB_PZ:FAB_ICON)+'</span><span class="fabl">'+tr(pz?"Pausiert":run?"Läuft":"Start")+'</span></button>';}
 function sessSets(s){return Object.values((s&&s.ex)||{}).reduce((a,e)=>a+(e.sets||[]).filter(x=>num(x.r)!=null||num(x.w)!=null).length,0);}
 function hrCancel(){if(!HR.rec)return;HR.rec=null;try{HR.wl&&HR.wl.release();}catch(e){}HR.wl=null;fgsStop();natAwake(false);}
 function stopSheet(step){fabClose();const id=S.active,s=S.sessions[id];if(!s)return;const n=sessSets(s);
@@ -1610,7 +1638,7 @@ function stopSheet(step){fabClose();const id=S.active,s=S.sessions[id];if(!s)ret
   document.body.appendChild(el);if(isEN())trDom(el);
   el.addEventListener("click",ev=>{const b=ev.target.closest("[data-st]");if(ev.target===el||(b&&b.dataset.st==="x")){fabClose();return;}if(!b)return;const a=b.dataset.st;
     const kn=$("s-knee"),nt=$("s-note");if(kn){const v=num(kn.value);s.knee=v==null?null:Math.max(0,Math.min(10,v));}if(nt)s.note=nt.value;
-    if(a==="save"){fabClose();if(HR.rec&&HR.rec.sid===id)hrStop();if(!s.end)s.end=Date.now();save("sessions",id,0);toast(tr("Einheit gespeichert"));go("heute");}
+    if(a==="save"){fabClose();if(HR.rec&&HR.rec.sid===id)hrStop();sessEnd(s);save("sessions",id,0);toast(tr("Einheit gespeichert"));go("heute");}
     else if(a==="drop"){if(sessSets(s))stopSheet("drop");else{fabClose();sessDrop(id);}}
     else if(a==="dropok"){fabClose();sessDrop(id);}});}
 function sessDrop(id){if(HR.rec&&HR.rec.sid===id)hrCancel();delete S.sessions[id];save("sessions",id,0);toast(tr("Einheit abgebrochen – nichts gespeichert"));go("heute");}
@@ -2332,7 +2360,7 @@ let clockInt=null;
 function startClock(){
   clearInterval(clockInt);
   const el=$("sclock"); if(!el) return; const s=S.sessions[S.active]; if(!s||!s.start) return;
-  const tick=()=>{const end=s.end||Date.now();const sec=Math.max(0,Math.round((end-(s.start||end))/1000));el.textContent=Math.floor(sec/60)+":"+pad(sec%60)+(s.end?" ✓":"");el.style.color=sec>4800?"var(--cardio)":"";};
+  const tick=()=>{const sec=Math.round(sessMs(s)/1000),pz=sessPaused(s);el.textContent=(pz?"⏸ ":"")+Math.floor(sec/60)+":"+pad(sec%60)+(s.end?" ✓":"");el.style.color=pz?"var(--pause)":sec>4800?"var(--cardio)":"";};
   tick(); if(!s.end) clockInt=setInterval(tick,1000);
 }
 
@@ -2392,7 +2420,7 @@ async function hrConnect(mode,quiet){
     HR.dl=await B.addListener("disconnected|"+dev.id,()=>hrLost());
     await B.startNotifications({deviceId:dev.id,service:HR_SVC,characteristic:HR_CHR});
     HR.dev=dev;HR.st="on";HR.retry=0;try{localStorage.setItem(LS+"-hrdev",JSON.stringify(dev));}catch(e){}
-    if(!quiet)toast("⌚ "+dev.name+(isEN()?" connected":" verbunden"));render();return true;
+    if(!quiet)toast("⌚ "+dev.name+(isEN()?" connected":" verbunden"));if(!hrAuto())render();return true;
   }catch(e){
     if(quiet)return false;
     HR.st="off";HR.msg="";const m=String(e&&e.message||e);
@@ -2425,7 +2453,9 @@ function hrTargetSid(){if(S.active&&S.sessions[S.active]&&S.tab==="log")return S
   if(!S.sessions[id]){const i=info(t);S.sessions[id]={date:t,dayN:n,kind:d.type,title:d.title,week:i.week||0,phase:i.phase||"basis",start:null,ex:{},cardio:{},note:""};}return id;}
 function hrKey(){if(HR.rec)return HR.rec.key;const s=(S.active&&S.sessions[S.active])||(S.hrSid&&S.sessions[S.hrSid]);if(s&&s.kind==="cardio")return day(s.dayN).cardio||"z2";const d=dayF(dayNFor(todayStr()));return d.type==="cardio"?(d.cardio||"z2"):null;}
 const HR_KEYN={z2:"Zone 2 · locker",z34:"Zone 3/4 · zügig",z5:"Zone 5 · Intervalle"};
-function hrStart(){const sid=hrTargetSid();const key=sid&&S.sessions[sid].kind==="cardio"?(day(S.sessions[sid].dayN).cardio||"z2"):null;
+/* 5.59: Aufzeichnung hängt an der Einheit – läuft eine Einheit und die Uhr ist (oder wird) verbunden, startet sie von selbst; «Beenden» stoppt sie */
+function hrAuto(){if(HR.st!=="on"||HR.rec)return false;const run=fabRunning();if(!run)return false;hrStart(run);return true;}
+function hrStart(sidIn){const sid=sidIn||hrTargetSid();const key=sid&&S.sessions[sid].kind==="cardio"?(day(S.sessions[sid].dayN).cardio||"z2"):null;
   HR.rcv=null;HR.rec={sid,key,dayN:(S.sessions[sid]&&S.sessions[sid].dayN)||null,t0:Date.now(),sum:0,ms:0,max:0,tin:0,zs:[0,0,0,0,0],pts:[],lp:0};
   try{navigator.wakeLock&&navigator.wakeLock.request("screen").then(l=>HR.wl=l).catch(()=>{});}catch(e){}natAwake(true);fgsStart();
   toast(sid?tr("Aufzeichnung")+" → "+(key?HR_KEYN[key]:tr(S.sessions[sid].title||"Einheit"))+" "+fmtD(S.sessions[sid].date):"Freie Messung gestartet");render();}
@@ -2435,7 +2465,7 @@ function hrStop(){const r=HR.rec;HR.rec=null;try{HR.wl&&HR.wl.release();}catch(e
   const avg=Math.round(r.sum/r.ms),z={tin:Math.round(r.tin/1000),wsec:r.wms?Math.round(r.wms/1000):0,z:r.zs.map(x=>Math.round(x/1000)),pts:r.pts,sec:Math.round(r.ms/1000),zb:5};
   const s=r.sid&&S.sessions[r.sid];
   if(s&&s.kind!=="cardio"){s.hr={hr:String(avg),hrmax:String(r.max),hrz:z};save("sessions",r.sid,0);toast("Ø "+avg+" · max "+r.max+" in die Einheit übernommen");}
-  else if(s){const c=s.cardio=s.cardio||{};c.hr=String(avg);c.hrmax=String(r.max);if(!num(c.min))c.min=String(Math.round((Date.now()-r.t0)/60000));c.hrz=z;
+  else if(s){const c=s.cardio=s.cardio||{};c.hr=String(avg);c.hrmax=String(r.max);if(!num(c.min))c.min=String(Math.round((s.start?sessMs(s):Date.now()-r.t0)/60000));c.hrz=z;
     save("sessions",r.sid,0);toast("Ø "+avg+" · max "+r.max+" in die Einheit übernommen");}
   else{const L=hrFree();L.unshift({d:todayStr(),t0:r.t0,hr:avg,hrmax:r.max,...z});try{localStorage.setItem(LS+"-hrfree",JSON.stringify(L.slice(0,60)));}catch(e){}ghQueue();toast("Freie Messung gespeichert: Ø "+avg+" · max "+r.max);}
   HR.last={sid:r.sid||null,key:r.key,hr:avg,hrmax:r.max,z,date:todayStr()};
@@ -2507,21 +2537,27 @@ function hrConnectUI(dark){const sv=hrSaved();
     '<button class="btn primary block" data-act="hrcon" type="button"'+(HR.st==="conn"?' disabled':'')+'>'+(HR.st==="conn"?'verbinde…':sv?(isEN()?'⌚ Connect to '+esc(sv.name):'⌚ Mit '+esc(sv.name)+' verbinden'):'⌚ Uhr verbinden')+'</button>'+
     '<div class="row" style="justify-content:center">'+(sv?'<button class="btn sm ghost" data-act="hrpick" type="button">Andere Uhr</button>':'')+'<button class="btn sm ghost" data-act="hrall" type="button">Alle Geräte zeigen</button></div>'+
     hrModelHelp(dark);}
-function hrLive(page){
+function hrLive(page,s){
   if(!(HR.st==="on"||HR.st==="lost"))return '<div class="hrbox"><b class="small">⌚ Live-Puls von der Uhr</b>'+hrConnectUI(false)+'</div>';
   const sid=HR.rec?HR.rec.sid:null;
   return '<div class="hrbox"><div class="row between"><span class="small">⌚ '+esc(HR.dev?HR.dev.name:"Uhr")+(HR.st==="lost"?' · getrennt':' · verbunden')+'</span><button class="btn sm ghost" data-act="hroff" type="button">Trennen</button></div>'+
     '<div class="hrbig"><span class="bpm hr-bpm">–</span><span class="small">bpm</span><span class="st hr-st"></span></div><div class="small hr-pct"></div>'+
-    (HR.rec?'<div class="small num hr-rec"></div><button class="btn primary block" data-act="hrstop" type="button">■ Stopp – '+(sid?'Ø und max übernehmen':'Messung speichern')+'</button>'
+    (s?hrSessState(s):HR.rec?'<div class="small num hr-rec"></div><button class="btn primary block" data-act="hrstop" type="button">■ Stopp – '+(sid?'Ø und max übernehmen':'Messung speichern')+'</button>'
       :'<button class="btn primary block" data-act="hrrec" type="button">● Aufzeichnung starten</button>'+tip("Aufzeichnung","Startet auch automatisch mit dem Intervall-Timer. Bei Stopp landen Ø und max in dieser Einheit. Der Bildschirm bleibt während der Aufzeichnung an."))+'</div>';}
-function hrBox(key,s){return hrSummary(s.cardio||{},key)+hrLive(false)+'<button class="btn sm ghost" data-tab="puls" type="button" style="align-self:flex-start">♥ Herzfrequenz-Monitor öffnen →</button>';}
+function hrBox(key,s){return hrSummary(s.cardio||{},key)+hrLive(false,s)+'<button class="btn sm ghost" data-tab="puls" type="button" style="align-self:flex-start">♥ Herzfrequenz-Monitor öffnen →</button>';}
 /* Puls in Kraft-, Knie- und anderen Einheiten: kompakt; Ø/max landen in s.hr */
 function hrSessBox(s){const on=HR.st==="on"||HR.st==="lost",rec=HR.rec&&HR.rec.sid===S.active,sum=s.hr&&s.hr.hrz?hrSummary(s.hr,null):"";
   if(!bleP())return sum;
   if(!on)return sum+'<div class="card hrsess"><div class="row between" style="gap:8px;flex-wrap:nowrap"><span class="small"><b>♥ '+tr("Puls")+'</b> <span class="muted">· '+tr("Uhr nicht verbunden")+'</span></span><span class="row" style="gap:6px;flex-wrap:nowrap"><button class="btn sm" data-act="hrcon" type="button"'+(HR.st==="conn"?' disabled':'')+'>'+(HR.st==="conn"?tr("verbinde…"):tr("Verbinden"))+'</button><button class="btn sm ghost" data-tab="puls" type="button" aria-label="'+tr("Hilfe")+'">?</button></span></div>'+(HR.err?'<p class="small" style="color:var(--warn);margin:6px 0 0">'+esc(HR.err)+'</p>':'')+'</div>';
   return sum+'<div class="card hrsess on"><div class="row between" style="gap:8px;flex-wrap:nowrap"><div class="hrbig" style="margin:0"><span class="bpm hr-bpm">'+(HR.bpm||"–")+'</span><span class="small">bpm</span></div>'+
-    (rec?'<button class="btn sm primary" data-act="hrstop" type="button">■ '+tr("Stopp")+'</button>':'<button class="btn sm primary" data-act="hrrec" type="button">● '+tr("Aufzeichnen")+'</button>')+'</div>'+
-    (rec?'<div class="small num hr-rec"></div>':'<div class="small muted">'+(HR.rec?tr("Läuft gerade für eine andere Einheit."):tr("Startet automatisch mit «Training starten». Ø und max kommen in diese Einheit."))+'</div>')+'</div>';}
+    (rec?'<span class="chip hrrecchip">● '+tr("Aufzeichnung läuft")+'</span>':'')+'</div>'+hrSessState(s)+'</div>';}
+/* Zustand der Aufzeichnung in einer Einheit – ohne eigene Start/Stopp-Knöpfe (5.59) */
+function hrSessState(s){const id=Object.keys(S.sessions).find(k=>S.sessions[k]===s),rec=HR.rec&&HR.rec.sid===id;
+  if(rec)return '<div class="small num hr-rec"></div><div class="small muted">'+tr("Endet automatisch mit «Beenden». Ø und max kommen in diese Einheit.")+'</div>';
+  if(HR.rec)return '<div class="small muted">'+tr("Läuft gerade für eine andere Einheit.")+'</div>';
+  if(s.end)return '';
+  if(s.start&&HR.st==="on")return '<button class="btn sm primary" data-act="hrrec" type="button">● '+tr("Aufzeichnung wieder starten")+'</button>';
+  return '<div class="small muted">'+tr("Startet automatisch mit «Training starten». Ø und max kommen in diese Einheit.")+'</div>';}
 function hrHistory(){const rows=sessionsSorted().filter(s=>s.kind==="cardio"&&s.cardio&&s.cardio.hrz&&s.cardio.hrz.sec).map(s=>({s,date:s.date,key:day(s.dayN).cardio||"z2",c:s.cardio,z:s.cardio.hrz}))
     .concat(sessionsSorted().filter(s=>s.kind!=="cardio"&&s.hr&&s.hr.hrz&&s.hr.hrz.sec).map(s=>({s,date:s.date,key:null,c:s.hr,z:s.hr.hrz})));
   const fr=hrFree().map(f=>({date:f.d,key:null,c:{hr:f.hr,hrmax:f.hrmax},z:f}));
@@ -3525,7 +3561,7 @@ function exHistSheet(id){fabClose();S.exSheet=id;const e=findEx(id),H=lastFor(id
   document.body.appendChild(el);if(isEN())trDom(el);lineChart($("chartx"),exSeries(id,S.histMode||"rm"),"kg",(S.histMode||"rm")==="w1");
   el.addEventListener("click",ev=>{const b=ev.target.closest("[data-xs]");if(ev.target===el||b){S.exSheet=null;fabClose();}});}
 /* ---------------- Wochen-Check: Montags-Abfrage und Seite «Wochen-Check» ---------------- */
-const CI_SEG={kp:{l:"Knie-Schmerz bei Belastung",min:0,max:10,lo:"0 = kein",hi:"10 = max"},en:{l:"Energie & Erholung",min:1,max:5,lo:"1 = leer",hi:"5 = top"},diet:{l:"Ernährungsziel eingehalten (Tage)",min:0,max:7,lo:"0 Tage",hi:"alle 7"}};
+const CI_SEG={kp:{l:"Knie-Schmerz bei Belastung",min:0,max:10,lo:"0 = kein",hi:"10 = max"}};
 function ciList(){return Object.values(S.body).filter(b=>b&&b.date&&(b.ci||num(b.w)!=null)).sort((a,b)=>a.date<b.date?-1:1);}
 function ciWeekEntry(t){const ws=mondayOf(t),we=addDays(ws,6);return ciList().filter(b=>b.date>=ws&&b.date<=we).pop()||null;}
 function ciState(){try{return JSON.parse(localStorage.getItem(LS+"-ci")||"{}");}catch(e){return {};}}
@@ -3545,8 +3581,8 @@ function ciShow(o){o=o||{};ciClose();const t=o.date||todayStr(),cur=ciWeekEntry(
     (hcP()?'<div class="row" style="gap:8px;align-items:center"><span class="small" id="ci-hc" style="flex:1">'+(hcOn()?'':'')+'</span>'+(hcOn()?'<button class="btn sm ghost" type="button" data-ci="hc">⟳</button>':'<button class="btn sm ghost" type="button" data-ci="hc">⌚ Aus Health Connect holen</button>')+'</div>':'')+
     '<div class="grid2"><label class="f">Gewicht kg *<input id="ci-w" inputmode="decimal" placeholder="'+(num(last.w)!=null?fmtKg(num(last.w)):"z. B. 88")+'" value="'+esc(v("w"))+'"></label><label class="f">Bauchumfang cm<input id="ci-u" inputmode="decimal" placeholder="'+(num(last.u)!=null?fmtKg(num(last.u)):"z. B. 98")+'" value="'+esc(v("u"))+'"></label></div>'+
     '<div class="grid2"><label class="f">Ruhepuls bpm<input id="ci-rhr" inputmode="numeric" placeholder="'+(num(last.rhr)!=null?last.rhr:"Uhr, morgens")+'" value="'+esc(v("rhr"))+'"></label><label class="f">Schlaf Ø h/Nacht<input id="ci-sl" inputmode="decimal" placeholder="'+(num(last.sl)!=null?fmtKg(num(last.sl)):"z. B. 7,2")+'" value="'+esc(v("sl"))+'"></label></div>'+
-    tip("So messen","<b>Gewicht:</b> immer gleich – Montag früh, nach dem WC, vor Essen und Trinken, ohne Kleider.<br><b>Bauch:</b> Massband auf Nabelhöhe, waagrecht, entspannt ausatmen, nicht einziehen.<br><b>Ruhepuls & Schlaf:</b> Ø der letzten 7 Tage aus der Google-Health-App.<br>Warum: Gewicht allein schwankt (Wasser, Salz). Mit Bauch, Ruhepuls, Schlaf, Knie und Ernährung siehst du später zuverlässig, ob du Fett verlierst, fitter wirst und ob das Knie mitmacht. Auswahl nicht aus dem Buch.")+
-    (kneeOn()?seg("kp"):'')+seg("en")+seg("diet")+
+    tip("So messen","<b>Gewicht:</b> immer gleich – Montag früh, nach dem WC, vor Essen und Trinken, ohne Kleider.<br><b>Bauch:</b> Massband auf Nabelhöhe, waagrecht, entspannt ausatmen, nicht einziehen.<br><b>Ruhepuls & Schlaf:</b> Ø der letzten 7 Tage. Mit Health Connect trägt die App sie selbst ein.<br>Warum: Gewicht allein schwankt (Wasser, Salz). Mit Bauchumfang, Ruhepuls und Schlaf siehst du später zuverlässig, ob du Fett verlierst und fitter wirst.")+
+    (kneeOn()?seg("kp"):'')+
     '<label class="f">Notiz (Krank, Ferien, Stress …)<input id="ci-n" placeholder="optional" value="'+esc(cur.k||"")+'"></label>'+
     '<button class="btn primary block" type="button" data-ci="save" style="padding-block:13px">Speichern</button>'+
     '<div class="row" style="justify-content:center">'+(cur.date?'<button class="btn sm ghost" type="button" data-ci="later">Abbrechen</button><button class="btn sm danger" type="button" data-ci="del">Löschen</button>':'<button class="btn sm ghost" type="button" data-ci="later">Später</button>'+(o.date?'':'<button class="btn sm ghost" type="button" data-ci="skip">Diese Woche auslassen</button>'))+'</div></div>';
@@ -3573,9 +3609,9 @@ function ciCard(){const LA=ciList().slice().reverse(),L=LA.slice(0,Math.min(12,m
   let h='<div class="card stack" style="gap:8px"><div class="row between"><h3>Wochen-Checks</h3><button class="btn sm ghost" data-act="ciopen" type="button">+ Check</button></div>';
   if(!L.length)return h+'<p class="small muted">Noch kein Check. Jeden Montag kommt automatisch ein Fenster.</p></div>';
   const f=(x,d)=>num(x)!=null?(d?fmtKg(num(x)):String(x)):'–';
-  return h+'<div class="tbl"><table class="ctbl"><thead><tr><th>Datum</th><th class="num">kg</th><th class="num">Bauch</th><th class="num">RHF</th><th class="num">Schlaf</th>'+(kneeOn()?'<th class="num">Knie</th>':'')+'<th class="num">Energ.</th><th class="num">Ern.</th></tr></thead><tbody>'+
-    L.map(b=>'<tr data-act="ciedit" data-date="'+b.date+'" style="cursor:pointer"><td>'+fmtD(b.date)+(b.k?' <span title="'+esc(b.k)+'">✎</span>':'')+'</td><td class="num"><b>'+f(b.w,1)+'</b></td><td class="num">'+f(b.u,1)+'</td><td class="num">'+f(b.rhr)+'</td><td class="num">'+f(b.sl,1)+'</td>'+(kneeOn()?'<td class="num">'+f(b.kp)+'</td>':'')+'<td class="num">'+f(b.en)+'</td><td class="num">'+f(b.diet)+'</td></tr>').join("")+'</tbody></table></div>'+moreBtn("ci",Math.min(12,LA.length),6)+''+
-    tip("Spalten",kneeOn()?"Zeile antippen = bearbeiten oder löschen. RHF = Ruhepuls · Knie = Schmerz 0–10 bei Belastung · Energ. = Energie 1–5 · Ern. = Tage Ernährungsziel eingehalten (0–7). ✎ = Notiz vorhanden.":"Zeile antippen = bearbeiten oder löschen. RHF = Ruhepuls · Energ. = Energie 1–5 · Ern. = Tage Ernährungsziel eingehalten (0–7). ✎ = Notiz vorhanden.")+'</div>';}
+  return h+'<div class="tbl"><table class="ctbl"><thead><tr><th>Datum</th><th class="num">kg</th><th class="num">Bauch</th><th class="num">RHF</th><th class="num">Schlaf</th>'+(kneeOn()?'<th class="num">Knie</th>':'')+'</tr></thead><tbody>'+
+    L.map(b=>'<tr data-act="ciedit" data-date="'+b.date+'" style="cursor:pointer"><td>'+fmtD(b.date)+(b.k?' <span title="'+esc(b.k)+'">✎</span>':'')+'</td><td class="num"><b>'+f(b.w,1)+'</b></td><td class="num">'+f(b.u,1)+'</td><td class="num">'+f(b.rhr)+'</td><td class="num">'+f(b.sl,1)+'</td>'+(kneeOn()?'<td class="num">'+f(b.kp)+'</td>':'')+'</tr>').join("")+'</tbody></table></div>'+moreBtn("ci",Math.min(12,LA.length),6)+''+
+    tip("Spalten",kneeOn()?"Zeile antippen = bearbeiten oder löschen. RHF = Ruhepuls · Knie = Schmerz 0–10 bei Belastung. ✎ = Notiz vorhanden.":"Zeile antippen = bearbeiten oder löschen. RHF = Ruhepuls. ✎ = Notiz vorhanden.")+'</div>';}
 function ciSpark(vals,col){const v=vals.filter(x=>x!=null);if(v.length<2)return '<div class="cispk muted small">ab 2 Werten</div>';const lo=Math.min(...v),hi=Math.max(...v),r=hi-lo||1,W=120,H=34;
   const pts=vals.map((x,i)=>x==null?null:[(i/(vals.length-1))*W,H-3-((x-lo)/r)*(H-6)]).filter(Boolean);
   return '<svg class="cispk" viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="none" aria-hidden="true"><polyline fill="none" stroke="'+col+'" stroke-width="2" stroke-linejoin="round" vector-effect="non-scaling-stroke" points="'+pts.map(p=>p[0].toFixed(1)+","+p[1].toFixed(1)).join(" ")+'"/><circle cx="'+pts[pts.length-1][0].toFixed(1)+'" cy="'+pts[pts.length-1][1].toFixed(1)+'" r="3" fill="'+col+'"/></svg>';}
@@ -3587,7 +3623,7 @@ function vCheck(){const t=todayStr(),L=ciList().map(b=>{const v=vo2Uth(b.rhr);re
     '<button class="btn block" data-act="ciedit" data-date="'+addDays(mondayOf(t),-7)+'" type="button" style="margin-top:8px">↺ Früheren Check nachtragen</button></div>';
   const miss=ciMissing();if(miss.length)h+='<div class="card stack" style="gap:8px"><h3>Fehlende Wochen</h3><div class="chips" style="margin-top:0">'+miss.map(m=>'<button class="chip chipbtn" data-act="ciedit" data-date="'+m+'" type="button">Wo '+(info(m<S.cfg.startDate?S.cfg.startDate:m).week||1)+' · '+fmtD(m)+' +</button>').join("")+'</div></div>';
   if(!L.length)return h+'<div class="card"><p class="muted">Noch keine Werte. Trag den ersten Check ein – ab dem zweiten siehst du hier Trends.</p></div>';
-  const M=[["w","Gewicht","kg",1,"var(--accent)",-1],["u","Bauchumfang","cm",1,"var(--mob)",-1],["rhr","Ruhepuls","bpm",0,"var(--cardio)",-1],["sl","Schlaf","h",1,"#a78bfa",1],...(kneeOn()?[["kp","Knie-Schmerz","/10",0,"var(--pause)",-1]]:[]),["en","Energie","/5",0,"#4cc9f0",1],["diet","Ernährung","/7 T.",0,"#2ee59d",1],["vo2","VO₂max","ml/kg/min",1,"#ff8a5b",1],["fa","Fitness-Alter","J.",0,"#c084fc",-1]];
+  const M=[["w","Gewicht","kg",1,"var(--accent)",-1],["u","Bauchumfang","cm",1,"var(--mob)",-1],["rhr","Ruhepuls","bpm",0,"var(--cardio)",-1],["sl","Schlaf","h",1,"#a78bfa",1],...(kneeOn()?[["kp","Knie-Schmerz","/10",0,"var(--pause)",-1]]:[]),["vo2","VO₂max","ml/kg/min",1,"#ff8a5b",1],["fa","Fitness-Alter","J.",0,"#c084fc",-1]];
   const R=L.slice(-12);
   h+='<div class="cigrid">'+M.map(m=>{const k=m[0],vals=R.map(b=>num(b[k])),cur=[...L].reverse().find(b=>num(b[k])!=null),prev=cur?[...L].reverse().find(b=>b.date<cur.date&&num(b[k])!=null):null,f0=L.find(b=>num(b[k])!=null);
     const fmt=x=>m[3]?fmtKg(x):String(Math.round(x));const d=cur&&prev?num(cur[k])-num(prev[k]):null,dt=cur&&f0&&f0!==cur?num(cur[k])-num(f0[k]):null;
@@ -3762,8 +3798,10 @@ const DASH_W=[["rings","Ringe","block"],["form","Tagesform","tile"],["night","Na
   ["stand","Datenstand der Uhr","block"],["workout","Training heute","block"],["cycle","Zyklus","tile"],["cyclecard","Zyklus-Karte","block"]];
 /* Zyklus-Bausteine nur, wenn das Zyklus-Modul (Women's Health) aktiv ist */
 function dashAvail(id){if(id==="cooper")return hasGoal("ausdauer");return !/^cycle/.test(id)||whOn();}
-const DASH_DEF=["workout","week","form","sleep","weight","rings"];
-function dashIds(){const c=S.cfg.dash;return (Array.isArray(c)?c.filter(id=>DASH_W.some(w=>w[0]===id)):DASH_DEF.slice()).filter(dashAvail);}
+/* 5.59: Standard wie Olivers Startseite – Ringe, Kacheln, unten «Training heute». Ohne Health Connect nur, was ohne Uhr Werte hat. */
+const DASH_DEF=["rings","form","sleep","weight","rhr","hrv","vo2","workout"];
+const DASH_HC=["form","night","sleep","rhr","hrv","stand"];
+function dashIds(){const c=S.cfg.dash;return (Array.isArray(c)?c.filter(id=>DASH_W.some(w=>w[0]===id)):DASH_DEF.filter(id=>hcOn()||!DASH_HC.includes(id))).filter(dashAvail);}
 function dashOn(id){return dashIds().includes(id);}
 function dashKind(id){const w=DASH_W.find(x=>x[0]===id);return w?w[2]:"tile";}
 function dashLayout(o){const t=o.t;let h='',tiles=[];const flush=()=>{if(tiles.length)h+='<div class="dtiles">'+tiles.join("")+'</div>';tiles=[];};
@@ -3821,10 +3859,13 @@ const RING_M=[
   ["train","Einheiten · Woche","",0,"var(--ok)","Woche"],
   ["food","Gegessen","kcal",0,"#f97316","heute"],
   ["prot","Protein","g",0,"#38bdf8","heute"]];/* 5.55: Ziel = Kalorien-/Proteinziel (208-ernaehrung.js), Tipp öffnet Eingabe */
-const RING_DEF=[{m:"steps",g:10000},{m:"cmw",g:150},{m:"kcal",g:3000}];
+/* 5.59: Standard Schritte · Distanz · Protein · Gegessen; ohne Health Connect nur Protein · Gegessen (die übrigen Werte kommen von der Uhr) */
+const RING_DEF0=[{m:"steps",g:10000},{m:"dist",g:8},{m:"prot",g:0},{m:"food",g:0}];
+const RING_HC=["steps","floors","dist","kcal","akcal","cmt","cmw","sleep"];
+function ringDefs(){return RING_DEF0.filter(r=>hcOn()||!RING_HC.includes(r.m)).map(r=>Object.assign({},r));}
 const RING_MAX=4;
 function ringDef(m){return RING_M.find(x=>x[0]===m);}
-function ringList(){const c=S.cfg.rings;const L=Array.isArray(c)?c.filter(r=>r&&ringDef(r.m)):RING_DEF.map(r=>Object.assign({},r));return L.length?L.slice(0,RING_MAX):RING_DEF.map(r=>Object.assign({},r));}
+function ringList(){const c=S.cfg.rings;const L=Array.isArray(c)?c.filter(r=>r&&ringDef(r.m)):ringDefs();return L.length?L.slice(0,RING_MAX):ringDefs();}
 function ringGoal(m){const r=ringList().find(x=>x.m===m);const g=r?num(r.g):null;return g&&g>0?g:ringDef(m)[3];}
 function ringNeeds(m){return ringList().some(r=>r.m===m);}
 /* Wert aus den Health-Connect-Daten bzw. dem Plan */
@@ -5109,7 +5150,7 @@ document.addEventListener("click",ev=>{const mgb=ev.target.closest("#view .mseg 
   else if(a==="back"){go("heute");}
   else if(a==="wk"){const d=+b.dataset.d;S.weekShift=d===0?0:(S.weekShift||0)+d;render();}
   else if(a==="startsess"){const s=S.sessions[S.active];if(s&&!s.start){s.start=Date.now();save("sessions",S.active,0);}if(s&&HR.st==="on"&&!HR.rec){hrStart();return;}render();}
-  else if(a==="finish"){const s=S.sessions[S.active];if(HR.rec&&HR.rec.sid===S.active)hrStop();if(s){if(!s.end)s.end=Date.now();save("sessions",S.active,0);toast("Einheit gespeichert");}go("heute");}
+  else if(a==="finish"){const s=S.sessions[S.active];if(HR.rec&&HR.rec.sid===S.active)hrStop();if(s){sessEnd(s);save("sessions",S.active,0);toast("Einheit gespeichert");}go("heute");}
   else if(a==="askdel"){S.confirm="del-"+b.dataset.id;render();}
   else if(a==="cancel"){S.confirm=null;render();}
   else if(a==="delsess"){const id=b.dataset.id;delete S.sessions[id];save("sessions",id,0);S.confirm=null;toast("Einheit gelöscht");go("heute");}
@@ -5221,7 +5262,7 @@ async function shareFiles(files,title){const FS=capP("Filesystem"),SH=capP("Shar
 function csvCell(v){v=v==null?"":String(v);return /[";\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v;}
 async function doExportCsv(){const rows=[["Datum","Tag","Übung","Satz","Gewicht kg","Wdh","Notiz"]];
   Object.values(S.sessions).sort((a,b)=>a.date<b.date?-1:1).forEach(se=>{const d=day(se.dayN)||{};Object.entries(se.ex||{}).forEach(([id,e])=>{const nm=e.name||(findEx(id)||{}).name||id;(e.sets||[]).forEach((x,k)=>{if((x.w==null||x.w==="")&&(x.r==null||x.r===""))return;rows.push([se.date,d.title||"",nm,k+1,x.w,x.r,""]);});});});
-  const body=[["Datum","Gewicht kg","Bauch cm","Ruhepuls","Schlaf h","Knie 0-10","Energie 1-5","Ernährung Tage","Notiz"]];Object.values(S.body).sort((a,b)=>a.date<b.date?-1:1).forEach(b=>body.push([b.date,b.w,b.u,b.rhr,b.sl,b.kp,b.en,b.diet,b.note||b.k||""]));
+  const body=[["Datum","Gewicht kg","Bauch cm","Ruhepuls","Schlaf h","Knie 0-10","Notiz"]];Object.values(S.body).sort((a,b)=>a.date<b.date?-1:1).forEach(b=>body.push([b.date,b.w,b.u,b.rhr,b.sl,b.kp,b.note||b.k||""]));
   const csv=R=>"\ufeff"+R.map(r=>r.map(csvCell).join(";")).join("\n"),dt=todayStr();
   const ok=await shareFiles([{name:"body-transform-saetze-"+dt+".csv",data:csv(rows),type:"text/csv"},{name:"body-transform-koerper-"+dt+".csv",data:csv(body),type:"text/csv"}],"Body Transform Export");toast(ok?"Export bereit":"Export hier nicht möglich");}
 async function doExport(){
