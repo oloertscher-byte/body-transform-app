@@ -808,6 +808,14 @@ body.pip #pipv small{font-size:12vh;opacity:.7}
 body.pip #pipz{font-size:12vh;font-weight:700;white-space:nowrap;max-width:96vw;overflow:hidden;text-overflow:ellipsis}
 body.pip #pipt{font-size:10vh;opacity:.7}
 .hrrecchip{color:var(--cardio);border-color:color-mix(in srgb,var(--cardio) 40%,transparent);white-space:nowrap}
+/* 5.63: ✎ Startseite anpassen, grosse Zyklus-Karte */
+.dashpen{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--muted);font-size:1rem;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.whbig{display:flex;align-items:center;gap:14px;width:100%;text-align:left;color:inherit;font:inherit;border-left:4px solid var(--pc)}
+.whbr{position:relative;flex:none;width:104px;height:104px}.whbr svg{width:104px;height:104px}
+.whbd{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}.whbd b{font:700 1.7rem var(--f-display);line-height:1}.whbd span{font-size:.72rem;color:var(--muted)}
+.whbt{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}.whbt>b{font-size:1.05rem}
+.hhint{margin:2px 0 10px}.hhint summary{font-size:.85rem;color:var(--muted);cursor:pointer;list-style:none}.hhint summary::before{content:"ⓘ ";color:var(--tc)}.hhint p{margin:6px 0 0}
+
 </style>
 
 <header class="top"><div class="wrap">
@@ -833,7 +841,7 @@ body.pip #pipt{font-size:10vh;opacity:.7}
 <script>
 (function(){
 "use strict";
-const APP_VERSION="5.62";
+const APP_VERSION="5.63";
 /* Netz: normal über fetch; schlägt das fehl, über den Browser-fetch der WebView (CORS-fähige Ziele) */
 function xfetch(u,o){return fetch(u,o).catch(e=>{if(window.CapacitorWebFetch&&window.CapacitorWebFetch!==fetch)return window.CapacitorWebFetch(u,o);throw e;});}
 /* ---------------- Grunddaten aus dem Buch ---------------- */
@@ -1053,6 +1061,7 @@ Object.assign(I18N_EN,{"Arme laufen getrennt: Seiten einzeln drücken gleicht li
 Object.assign(I18N_EN,{"Ø {0} J.: {1}": "Avg age {0}: {1}", "VO₂max = (Meter − {0}) / {1}.": "VO₂max = (metres − {0}) / {1}."});
 Object.assign(I18N_EN,{"Beenden & speichern": "Finish & save", "Nicht speichern": "Don't save", "Zurück zum Training": "Back to training", "Einheit speichern": "Save session"});
 Object.assign(I18N_EN,{"Eigenes Training": "Your own workout", "Was du willst – mit Notiz": "Anything you like – with a note", "Egal was – Klettern, Tennis, Wandern … In der Einheit gibst du einen Titel und eine Notiz ein, was du gemacht hast.": "Anything at all – climbing, tennis, hiking … In the session you enter a title and a note about what you did.", "Titel": "Title", "z. B. Klettern, Tennis, Wandern": "e.g. climbing, tennis, hiking", "Was hast du gemacht?": "What did you do?", "z. B. {0} Std. Bouldern, {1} schwere Routen": "e.g. {0} h bouldering, {1} hard routes", "z. B. 2 Std. Bouldern, 3 schwere Routen": "e.g. 2 h bouldering, 3 hard routes", "Frei · Eigenes Training": "Free · your own workout"});
+Object.assign(I18N_EN,{"Uhr verbinden, live": "Connect watch, live", "Ausdauer & Lauftest": "Cardio & run test", "Zonen, Läufe": "Zones, runs", "Kraft & Rekorde": "Strength & records", "Sätze, Rechner": "Sets, calculator", "Woche {0} von {1}": "Week {0} of {1}", "Start in {0} Tagen": "Starts in {0} days", "Plan, Programm, Vorlagen": "Plan, programme, templates", "Ausserhalb des Plans": "Outside the plan", "Vorlagen & eigene Pläne": "Templates & own plans", "Lauftest (12 Min)": "Run test (12 min)", "Nächste Periode in ca. {0} Tagen": "Next period in about {0} days", "Gesundheit": "Health", "Startseite anpassen": "Customise home", "Programmstart": "Programme start", "Pausenwoche": "Break week"});
 /* ---------------- Übersetzen: tr() für Texte, trDom() nach jedem Rendern ---------------- */
 function isEN(){return S&&S.cfg&&S.cfg.lang==="en";}
 function applyLang(){const L=isEN()?L_EN:L_DE;WD.splice(0,7,...L.WD);WDM.splice(0,7,...L.WDM);MON.splice(0,12,...L.MON);document.documentElement.lang=isEN()?"en":"de";}
@@ -1533,9 +1542,9 @@ ICONS.buch='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-wi
    Oben rechts der Profil-Kreis (#menubtn → «mehr» = Profil-Seite mit Einstellungen, Konto, Buch).
    Jede andere Seite hängt an einem Bereich (HUB) und zeigt oben «← Bereich». Keine Unterreiter, kein ☰-Menü. */
 const BAR_FIX=["start","training","verlauf","gesund"];
-const BAR_LBL={start:"Heute",training:"Training",verlauf:"Fortschritt",gesund:"Körper",mehr:"Profil",zyklus:"Zyklus"};
+const BAR_LBL={start:"Heute",training:"Training",verlauf:"Fortschritt",gesund:"Gesundheit",mehr:"Profil",zyklus:"Zyklus"};
 const HUB={heute:"training",plan:"training",frei:"training",plaene:"training",uebungen:"training",kraft:"training",ausdauer:"training",cooper:"training",knie:"training",
-  programm:"training",planwiz:"training",check:"gesund",sixpack:"gesund",puls:"gesund",zyklus:"gesund",konfig:"mehr",profil:"mehr",kdaten:"mehr",buecher:"mehr",bibel:"buecher",buch:"buecher",qv:"buecher"};
+  programm:"training",planwiz:"training",check:"gesund",sixpack:"gesund",puls:"training",zyklus:"gesund",konfig:"mehr",profil:"mehr",kdaten:"mehr",buecher:"mehr",bibel:"buecher",buch:"buecher",qv:"buecher"};
 const BAR_OPTS=Object.entries(BAR_LBL);
 function barTabs(){return BAR_FIX.slice();}
 function barLabel(k){return BAR_LBL[k]||k;}
@@ -1552,8 +1561,9 @@ function backBtn(){return "";}
 /* Kacheln eines Bereichs (2 Spalten) */
 function hubTiles(L){L=L.filter(Boolean);if(!L.length)return "";return '<div class="mgrid hubgrid">'+L.map(x=>{const hs=x[0].indexOf("hs:")===0;return '<button type="button" class="mtile" '+(hs?'data-act="hsub" data-s="'+x[0].slice(3)+'"':'data-tab="'+x[0]+'"')+'><span class="mi">'+(ICONS[hs?"gesund":x[0]]||ICONS.heute||"")+'</span><b>'+tr(x[1])+'</b><span>'+tr(x[2])+'</span></button>';}).join("")+'</div>';}
 /* Training: Kacheln oben, darunter Plan (heute & Woche) */
-function vTraining(){return vHeute()+'<div class="eyebrow" style="margin-top:6px">'+tr("Mehr zum Training")+'</div>'+hubTiles([["plan","Wochenplan","Tage & Phasen"],["programm","Programm","Ziele, Start, Ruhetag"],["frei","Freies Training","Kraft, Cardio, Yoga …"],hasGoal("kraft")?["uebungen","Übungen","Ausführung"]:null,hasGoal("kraft")?["plaene","Pläne","Vorlagen & eigene"]:null,
-    hasGoal("ausdauer")?["ausdauer","Ausdauer","Zonen & Verlauf"]:null,hasGoal("ausdauer")?["cooper","Lauftest","12 Min so weit wie möglich"]:null,hasGoal("kraft")?["kraft","Kraft","Regeln & Werkzeuge"]:null,kneeOn()?["knie","Reha","Knie"]:null]);}
+/* 5.63: 6 Kacheln (Olivers Entwurf) – Programm & Pläne stecken im Wochenplan, Lauftest unter Ausdauer, Puls hier statt unter Gesundheit */
+function vTraining(){return vHeute()+'<div class="eyebrow" style="margin-top:6px">'+tr("Mehr zum Training")+'</div>'+hubTiles([["plan","Wochenplan","Plan, Programm, Vorlagen"],["frei","Freies Training","Ausserhalb des Plans"],["puls","Puls","Uhr verbinden, live"],
+    hasGoal("ausdauer")?["ausdauer","Ausdauer & Lauftest","Zonen, Läufe"]:null,hasGoal("kraft")?["kraft","Kraft & Rekorde","Sätze, Rechner"]:null,hasGoal("kraft")?["uebungen","Übungen","Ausführung"]:null,kneeOn()?["knie","Reha","Knie"]:null]);}
 document.addEventListener("click",ev=>{const b=ev.target.closest&&ev.target.closest("[data-act]");if(!b)return;if(b.dataset.act==="fabgo"){ev.preventDefault();if(b.classList.contains("fab"))fabTap();else fabGo();}});
 /* ---- Menü ☰, Unterseiten, Seitenwechsel ---- */
 const MEHR=["kdaten","konfig","plaene","check","kraft","ausdauer","knie","cooper","buecher","buch","bibel","qv","uebungen","sixpack","profil"];
@@ -1698,7 +1708,7 @@ function vAusdauer(){
   const meta={z2:["Lang & locker · Zone 2","60–70 % · Ziel "+Math.round(hf*.7)+" bpm","45–75 Min konstant. Sprechen muss gehen, nur durch die Nase atmen. Trainiert das Schlagvolumen des Herzens.","S. 277–280"],
     z34:["Zügig · Zone 3/4","75–85 % · Ziel "+Math.round(hf*.85)+" bpm",tr("5 Min einwärmen, dann 25–30 Min. Deutlich atmen, aber nicht keuchen.")+(kneeMode()?" "+tr("Zuerst 12 Min Knie-Lauf konstant, Rest auf SkiErg oder Rudergerät."):""),"S. 280–281"],
     z5:["Kurz · Intervalle","90–95 % · Ziel "+Math.round(hf*.95)+" bpm in der Arbeit","5–10 Min einwärmen, dann 30 s voll / 60 s locker, 6–12 Runden. SkiErg, Rudergerät oder Velo.","S. 281–283"]};
-  let h='<div class="card"><div class="eyebrow">3× pro Woche · ca. 2 Std.</div><h2 style="margin-top:2px">Ausdauer</h2><p class="small muted" style="margin-top:4px">HFmax <b class="num">'+hf+'</b> bpm'+(num(S.cfg.hfmax)?' (gemessen)':' (geschätzt – eigenen Wert unter Profil › Körper & Gesundheit eintragen)')+'. Der Puls in % bleibt gleich – besser wirst du durch mehr Tempo bei gleichem Puls und längere Dauer. <span class="pg">engl. S. 212–219</span></p></div>';
+  let h='<div class="card"><div class="eyebrow">3× pro Woche · ca. 2 Std.</div><h2 style="margin-top:2px">Ausdauer</h2><p class="small muted" style="margin-top:4px">HFmax <b class="num">'+hf+'</b> bpm'+(num(S.cfg.hfmax)?' (gemessen)':' (geschätzt – eigenen Wert unter Profil › Körper & Gesundheit eintragen)')+'. Der Puls in % bleibt gleich – besser wirst du durch mehr Tempo bei gleichem Puls und längere Dauer. <span class="pg">engl. S. 212–219</span></p><button class="btn block" data-tab="cooper" type="button" style="margin-top:10px">🏃 '+tr("Lauftest (12 Min)")+' ›</button></div>';
   S.plan.days.filter(d=>d.type==="cardio").sort((a,b)=>wdOfN(a.n)-wdOfN(b.n)).forEach(d=>{
     const k=d.cardio||"z2",m=meta[k],nd=nextDateFor(d.n),s=S.sessions[sessId(nd,d.n)];
     h+='<div class="card stack" style="gap:8px"><div class="row between" style="flex-wrap:nowrap;align-items:flex-start"><div style="min-width:0"><span class="typebadge t-cardio">'+WDM[wdOfN(d.n)]+' · '+m[0]+'</span><h3 style="margin-top:6px">'+esc(d.title)+'</h3></div>'+
@@ -1717,7 +1727,7 @@ function appBack(){if($("ci")){ciClose();return;}if(S.ob&&S.tab==="setup"){obBac
   if(!t){if(S.tab==="start"){if(!backHint){backHint=1;toast("Zurück ist gesperrt – App über Home verlassen");}return;}t=S.tab==="setup"?"mehr":S.tab==="log"?"training":HUB[S.tab]||"start";}
   NAVBACK=1;go(t);}
 try{const A=window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.App;if(A&&A.addListener)A.addListener("backButton",()=>appBack());}catch(e){}
-const PAGE_T={start:"Heute",training:"Training",gesund:"Körper",heute:"Plan",log:"Training",puls:"Puls",verlauf:"Fortschritt",mehr:"Profil",kdaten:"Körper & Gesundheit",plan:"Wochenplan",check:"Wochen-Check",kraft:"Kraft",ausdauer:"Ausdauer",knie:"Reha",cooper:"Ausdauer",buch:"Original",bibel:"Kurzfassung",qv:"Quellen",uebungen:"Übungen",sixpack:"Körperfett-Ziel",profil:"Konto & Daten",buecher:"Buch",planwiz:"Plan einrichten",programm:"Programm",zyklus:"Women’s Health",konfig:"Einstellungen",plaene:"Pläne",frei:"Freies Training"};
+const PAGE_T={start:"Heute",training:"Training",gesund:"Gesundheit",heute:"Plan",log:"Training",puls:"Puls",verlauf:"Fortschritt",mehr:"Profil",kdaten:"Körper & Gesundheit",plan:"Wochenplan",check:"Wochen-Check",kraft:"Kraft",ausdauer:"Ausdauer",knie:"Reha",cooper:"Ausdauer",buch:"Original",bibel:"Kurzfassung",qv:"Quellen",uebungen:"Übungen",sixpack:"Körperfett-Ziel",profil:"Konto & Daten",buecher:"Buch",planwiz:"Plan einrichten",programm:"Programm",zyklus:"Women’s Health",konfig:"Einstellungen",plaene:"Pläne",frei:"Freies Training"};
 function autoHead(tab){const i=info(todayStr()),hz=zones(),m=num(S.cfg.hfmax);
   const H={puls:["Max-Puls "+Math.round(hz.hf)+" · "+(m&&m>120?"gemessen":"geschätzt"),"Puls"],verlauf:["Seit "+fmtD(S.cfg.startDate),"Fortschritt"],plan:[i.before?"Start "+fmtD(S.cfg.startDate):(i.pause?"Pausenwoche":phaseName(i.phase))+" · Woche "+i.week,"Plan"]}[tab];
   return H?'<div class="dhead"><div class="eyebrow">'+H[0]+'</div></div>':'';}
@@ -1737,7 +1747,7 @@ function render(){
   document.documentElement.classList.toggle("hashead",!!v.querySelector(".dhead"));document.documentElement.classList.toggle("signon",!!v.querySelector(".signin"));
   const i=info(todayStr());
   const cr=crumb();document.documentElement.classList.toggle("hascrumb",!!cr);if(cr)document.documentElement.classList.remove("hashead");
-  if(cr)$("hdr").innerHTML=crumbHtml(cr);else $("hdr").textContent=S.tab==="gesund"&&whOn()?tr("Körper & Zyklus"):PAGE_T[S.tab]?tr(PAGE_T[S.tab]):S.tab==="setup"?(S.setupEdit?"Profil":"Einrichtung"):(i.before?"Start "+fmtD(S.cfg.startDate):"Woche "+i.week+" · "+phaseName(i.phase));
+  if(cr)$("hdr").innerHTML=crumbHtml(cr);else $("hdr").textContent=PAGE_T[S.tab]?tr(PAGE_T[S.tab]):S.tab==="setup"?(S.setupEdit?"Profil":"Einrichtung"):(i.before?"Start "+fmtD(S.cfg.startDate):"Woche "+i.week+" · "+phaseName(i.phase));
   if(S.tab==="log") swAfter();
   if(S.tab==="verlauf") drawCharts();
   if(S.tab==="cooper") drawCoopChart();
@@ -2057,9 +2067,9 @@ function dashList(t){
   let h='<div class="mlist">';
   /* Workout zeigt nur Trainings-Bezogenes; Herzfrequenz nur während Live-Puls (sonst Tab «Puls»), Gewicht & VO₂max liegen unter Gesundheit › Körper */
   if(on)h+=mrow("puls","var(--cardio)",ICONS.puls,on?"Puls live":"Herzfrequenz",on?'<span class="hr-pct"></span>':lh?'zuletzt '+fmtD(lh.date)+' · max '+esc(lh.c.hrmax):'Uhr verbinden',on?'<span class="hr-bpm">'+(HR.bpm||"–")+'</span>':lh?esc(lh.c.hr)+' Ø':'–');
-  if(hasGoal("ausdauer"))h+=mrow("cooper","var(--pause)",ICONS.cooper,"Lauftest (12 Min)",coop>=0?(coopGoal()?"Bestwert · Ziel "+coopGoal()+" m":"Bestwert"):"noch nicht gemacht",coop>=0?coop+' m':'–');
-  h+=ciRow(t);
-  return h+'</div>';}
+  /* 5.63: Lauftest und Wochen-Check nicht mehr hier (Lauftest unter Ausdauer, Wochen-Check unter Gesundheit) – nur der Live-Puls bleibt */
+  void coop;void t;
+  return on?h+'</div>':'';}
 function ciRow(t){const ce=ciWeekEntry(t),L=ciList(),lc=L[L.length-1];return '<button type="button" class="mrow" data-act="ciopen"><span class="mi" style="--c:var(--mob)">'+ICONS.verlauf+'</span><span class="mt"><b>Wochen-Check</b><span>'+(ce?'✓ diese Woche erledigt':'offen – jetzt eintragen')+'</span></span><b class="mv num">'+(lc&&num(lc.u)!=null?fmtKg(num(lc.u))+' cm':'')+'</b><span class="chev">›</span></button>';}
 /* Körper-Zeilen für Gesundheit › Körper: Sixpack-Ziel, Wochen-Check, VO₂max */
 function bodyRows(t){let c=null;try{c=spCalc();}catch(e){}let h='<div class="mlist">';
@@ -2073,30 +2083,30 @@ function kneeMini(t){const r=rehaCfg(),ty=rehaType(t),s=S.sessions["knee_"+t],le
     tip("So geht’s heute",RT_TXT[ty]+stageNext(t)+'<button class="btn sm ghost" data-tab="knie" type="button" style="align-self:flex-start">Knie-Seite →</button>')+'</div>';}
 function vHeute(){
   const t=todayStr(), i=info(t), bw=i.bw||12, w=weekStats(t), kt=countKnee(mondayOf(t)), kT=kneeTarget(); let h="";
-  h+='<div class="dhead"><div class="eyebrow">Plan · '+fmtD(t,true)+'</div><h2 class="xl">'+(i.before?'Start in '+i.daysTo+(i.daysTo===1?' Tag':' Tagen'):i.pause?'Pausenwoche':'Woche '+i.wib+' · '+phaseName(i.phase).replace("phase",""))+'</h2></div>';
-  h+='<div class="rings3">'+ringBig(w.plan?w.done/w.plan:0,"var(--accent)",w.done+'<small>/'+w.plan+'</small>',"","Training")+(kneeOn()?ringBig(kT?kt/kT:0,"var(--pause)",kt+'<small>/'+kT+'</small>',"","Knie"):(()=>{const mb=countMob(mondayOf(t));return ringBig(mb/3,"var(--pause)",mb+'<small>/3</small>',"","Mobilität");})())+ringBig(i.before?0:i.wib/bw,"var(--mob)",i.before?"0":String(Math.min(i.wib,bw)),"von "+bw,"Woche")+'</div>';
+  /* 5.63: aufgeräumt (Olivers Entwurf) – keine Ringe/Banner mehr; Woche, Phase und Hinweise stehen in der Heute-Karte */
+  void w;void kt;void kT;
+  const wk=i.pause?tr("Pausenwoche"):i.free?tr("Woche")+' '+i.week:tr("Woche {0} von {1}").replace("{0}",Math.min(i.wib,bw)).replace("{1}",bw)+' · '+tr(phaseName(i.phase).replace("phase","").trim());
   if(i.before){
-    h+='<div class="card today"><div class="eyebrow">Programmstart</div><h2 class="xl" style="margin-top:4px">'+fmtD(S.cfg.startDate,true)+'</h2></div>';
+    h+='<div class="card today"><div class="eyebrow">'+tr("Programmstart")+'</div><h2 class="xl" style="margin-top:4px">'+fmtD(S.cfg.startDate,true)+'</h2><p class="small muted">'+tr("Start in {0} Tagen").replace("{0}",i.daysTo)+'</p></div>';
   } else {
-    banners(i).forEach(b=>h+=bannerHtml(b));
+    const hints=banners(i).map(b=>'<details class="hhint"><summary>'+esc(tr(b[1]))+'</summary><p class="small muted">'+tr(b[2])+'</p></details>').join("");
     const d=dayF(i.cday), sid=sessId(t,d.n), s=S.sessions[sid], pz=i.pause&&d.type==="kraft";
     const col=pz||d.type==="rest"?"var(--muted)":d.type==="cardio"?"var(--cardio)":"var(--accent)";
     const chips=String(subFor(d,t)||"").split(" · ").filter(Boolean).slice(0,4);
     if(d.cardio==="z34"&&kneeMode()&&!i.pause){const c=coopBuild(t);chips.push('+ 12 Min Lauf'+(c.none?'':' · '+fmtKmh(c.next)+' km/h'));}
-    h+='<div class="card hero-today" style="--tc:'+col+'"><div class="row between"><span class="eyebrow" style="color:var(--tc)">Heute · '+(d.type==="kraft"?"Kraft":d.type==="cardio"?"Ausdauer":"Ruhetag")+'</span>'+(hasData(s)&&s.end?'<span class="okbadge">✓</span>':'')+'</div>'+
+    h+='<div class="card hero-today" style="--tc:'+col+'"><div class="row between"><span class="eyebrow" style="color:var(--tc)">'+tr("Heute")+' · '+tr(d.type==="kraft"?"Kraft":d.type==="cardio"?"Ausdauer":"Ruhetag")+' · '+wk+'</span>'+(hasData(s)&&s.end?'<span class="okbadge">✓</span>':'')+'</div>'+
       '<h2 class="xxl">'+esc(pz?"Pause":d.title)+'</h2>'+
       (d.type==="rest"||pz?'<p class="muted">'+(pz?'Pausenwoche – kein Krafttraining.':d.frei?'Frei – heute kannst du ein Freies Training machen (unten).':'Erholung. Schritte und Mobilität sind gut.')+'</p>':'<div class="chips">'+chips.map(x=>'<span class="chip">'+esc(x)+'</span>').join("")+'</div>'+
-      '<button class="btn primary block cta" data-act="open" data-date="'+t+'" data-n="'+d.n+'" type="button">'+(hasData(s)?(s.end?"Ansehen":"▶ Weiter"):"▶ Training starten")+'</button>')+'</div>';
+      hints+'<button class="btn primary block cta" data-act="open" data-date="'+t+'" data-n="'+d.n+'" type="button">'+(hasData(s)?(s.end?"Ansehen":"▶ Weiter"):"▶ Training starten")+'</button>')+(d.type==="rest"||pz?hints:'')+'</div>';
   }
-  if(!i.before)h+=frEntry(t);
-  h+=formMini(t);if(!modOn("dash"))h+=(modOn("night")?nightCard(t):"")+(modOn("tags")?tagCard(t):"")+(modOn("load")?loadCard(t):"");
+  if(!i.before)h+=frEntry(t,true);
+  /* 5.63: Tagesform und Zyklus stehen auf Heute und unter Gesundheit – hier nur, wenn die Übersicht (Modul dash) aus ist */
+  if(!modOn("dash"))h+=formMini(t)+(whOn()?whMini(t):"")+(modOn("night")?nightCard(t):"")+(modOn("load")?loadCard(t):"");
   if(kneeOn())h+=gapBanner(t);
   if(ghRelogin()||S.ghNoAccess)h+='<div class="card row" style="gap:10px;align-items:center;border:2px solid var(--pause)"><span style="font-size:1.3rem">🔑</span><span class="small" style="flex:1"><b>GitHub neu anmelden</b><br><span class="muted">Das Repo wird privat – einmal neu anmelden, damit die Sicherung weiterläuft.</span></span><button class="btn sm primary" data-act="ghrelogin" type="button">Anmelden</button></div>';
-  if(whOn())h+=whMini(t);
   h+='<div class="card" style="padding-bottom:10px"><div class="row between"><h3>Diese Woche</h3><button class="btn sm ghost" data-tab="plan" type="button">Plan ›</button></div><div style="margin-top:8px">'+weekStrip(t)+'</div></div>';
   if(kneeOn())h+=kneeMini(t);
   h+=dashList(t);
-  h+=mobCard(t);
   return h;
 }
 function weekCard(i,ws0,t){
@@ -2915,7 +2925,7 @@ function frLog(s,d){const o=FR_OPT[d.opt]||FR_OPT.yoga;
     '<label class="f">'+tr("Was hast du gemacht?")+'<textarea id="s-note" rows="4" placeholder="'+tr("z. B. 2 Std. Bouldern, 3 schwere Routen")+'">'+esc(s.note||"")+'</textarea></label>';
   if(d.opt==="mobb")h+=mobCard(s.date).replace('<details class="card"','<details class="card" open');
   return h;}
-function frEntry(t){const L=sessionsSorted().filter(s=>s.free&&s.date===t);
+function frEntry(t,only){const L=sessionsSorted().filter(s=>s.free&&s.date===t);if(only&&!L.length)return "";
   return '<div class="card stack" style="gap:8px"><div class="row between"><h3>'+tr("Freies Training")+'</h3><button class="btn sm primary" data-act="fz-open" type="button">＋ '+tr("Neu")+'</button></div>'+
     (L.length?L.map(s=>'<button class="btn block ghost" data-act="open" data-date="'+s.date+'" data-n="'+esc(s.dayN)+'" type="button" style="text-align:left">'+(s.end?'✓ ':'')+esc(tr(s.title))+'</button>').join(""):'<p class="small muted" style="margin:0">'+tr("Kraft, Cardio, Mobilität, Achtsamkeit oder Yoga – ausserhalb des Plans.")+'</p>')+'</div>';}
 document.addEventListener("click",ev=>{const b=ev.target.closest&&ev.target.closest("[data-act]");if(!b)return;const a=b.dataset.act;if(!a||a.slice(0,3)!=="fz-")return;const z=S.fz=S.fz||{};
@@ -2948,7 +2958,9 @@ function vPlan(){
   const t=todayStr(), i=info(t), wi=i.before?info(S.cfg.startDate):i;
   const tpl=planIsTpl();let h='<button type="button" class="card row" data-tab="plaene" style="gap:10px;align-items:center;width:100%;text-align:left;color:inherit;font:inherit;flex-wrap:nowrap"><span style="flex:1;min-width:0"><span class="eyebrow">Aktiver Plan · '+(tpl?'Vorlage (fest)':'eigener Plan')+'</span><br><b>'+esc(planName())+'</b><br><span class="small muted">'+(tpl?'Zum Ändern: Pläne → «Kopieren & anpassen»':(planPhases()?'mit Protocols-Phasen':'ohne Phasen'))+'</span></span><span class="btn sm">Pläne →</span></button>';
   h+='<div class="card"><div class="row between"><div><div class="eyebrow">'+(wi.free?'Woche '+wi.week+' · eigener Rhythmus':'Block '+wi.block+' · Woche '+wi.wib+' von '+wi.cyc)+'</div><h2 style="margin-top:2px">'+phaseName(wi.phase)+'</h2></div>'+(wi.phase!=="pause"?'<div class="small muted" style="text-align:right">Grundübungen <b class="num">'+rangeTxt("V",wi.phase)+'</b><br>Einzelübungen <b class="num">'+rangeTxt("I",wi.phase)+'</b></div>':'')+'</div>'+(wi.free?'':blockBar(wi))+'</div>';
-  h+=weekCard(wi,wi.weekStart,t)+goalsCard(t);
+  /* 5.63: Programm und Vorlagen/eigene Pläne hängen am Wochenplan (keine eigenen Kacheln mehr auf Training) */
+  h+='<div class="row" style="gap:8px;margin-bottom:12px"><button class="btn" style="flex:1" data-tab="programm" type="button">'+tr("Programm")+' ›</button><button class="btn" style="flex:1" data-tab="plaene" type="button">'+tr("Vorlagen & eigene Pläne")+' ›</button></div>';
+  h+=weekCard(wi,wi.weekStart,t)+mobCard(t)+goalsCard(t);
   if(!planPhases())h+='<div class="card"><h2>Ohne Phasen</h2><p class="small muted" style="margin-top:4px">Dieser Plan bleibt immer gleich: Grundübungen '+rangeTxt("V","basis")+', Einzelübungen '+rangeTxt("I","basis")+', keine Pausenwoche. Das Buch empfiehlt trotzdem, die Wiederholungsbereiche alle 4–8 Wochen zu wechseln und alle 12–16 Wochen eine Woche Pause (S. 227, 269).</p></div>';
   else if(hasGoal("kraft"))h+='<div class="card"><h2>Ablauf je Block</h2><p class="small muted" style="margin-top:4px">Buch: 3× Kraft + 3× Cardio pro 7 Tage (S. 224, 276). Wiederholungsbereiche alle 4–8 Wochen wechseln (S. 227), alle 12–16 Wochen eine Woche Pause (S. 269).</p>'+
     '<div class="tbl" style="margin-top:10px"><table><thead><tr><th>Wochen</th><th>Phase</th><th class="num">Grundübungen</th><th class="num">Einzelübungen</th></tr></thead><tbody>'+
@@ -3778,22 +3790,21 @@ function dashTileById(id,o){const t=o.t,D=o.D;
     return dashTile("koerper","var(--mob)","Gewicht",v==null?"–":fmtKg(v),v==null?"":"kg",dt?fmtD(dt):"noch kein Wert");}
   return dashTileExtra(id,o);}
 function vStart(){const o=dbBuild(),t=o.t;
-  /* 5.27: Begrüssung steht in der Kopfzeile neben dem Profil-Kreis; zuerst das Training von heute, dann die Kacheln, «Anpassen» ganz unten */
-  const h='<div class="dhead dsm"><div class="eyebrow">'+fmtD(t,true)+'</div><h2>'+greet()+'</h2></div>',
-    edit='<button type="button" class="btn sm ghost dashedit" data-act="x-dashedit">'+(S.dashEdit?'Fertig':'Startseite anpassen')+'</button>';
-  if(S.dashEdit)return h+edit+dashEditor();
-  const hero=dashOn("workout")?wkHero(t):'';
-  if(o.gate)return h+hero+o.gate+edit;
-  return h+o.ban+dashLayout(o)+edit;}
+  /* 5.63: «Startseite anpassen» als ✎ oben neben dem Datum (statt Knopf ganz unten); Zyklus-Karte steht im Standard der Startseite (DASH_DEF), wenn Women’s Health an ist */
+  const h='<div class="dhead dsm"><div class="row between" style="align-items:center"><div class="eyebrow">'+fmtD(t,true)+'</div>'+(S.dashEdit?'':'<button type="button" class="dashpen" data-act="x-dashedit" aria-label="'+tr("Startseite anpassen")+'">✎</button>')+'</div><h2>'+greet()+'</h2></div>';
+  if(S.dashEdit)return h+dashEditor();
+  const hero=dashOn("workout")?wkHero(t):'',cy=dashOn("cyclecard")?whMini(t):'';
+  if(o.gate)return h+cy+hero+o.gate;
+  return h+o.ban+dashLayout(o);}
 /* Körper (5.25): oben Erholung, darunter Kacheln statt Reiter – Schlaf, Aktivität, Körperwerte, Puls, Zyklus, Datenquellen öffnen eine eigene Ansicht mit «← Körper» */
 function vGesund(){const sub=HSUBS.some(x=>x[0]===S.hsub)?S.hsub:"erholung",o=dbBuild(),t=o.t;
   let h='';/* Unterseite: Weg zurück steht oben in der Kopfzeile (crumb) */
-  const more='<div class="eyebrow" style="margin-top:6px">'+tr("Mehr")+'</div>'+hubTiles(o.gate?[["check","Wochen-Check","Gewicht, Bauch & Co."],modOn("sixpack")?["sixpack","Körperfett-Ziel","Etappen & Körperfett"]:null,["puls","Puls","Live & Zonen"],null]:[["hs:schlaf","Schlaf","Dauer, Phasen, Rhythmus"],["hs:aktiv","Aktivität","Schritte, Puls, Einheiten"],["hs:koerper","Körperwerte","Gewicht, Fett, Belastung"],["check","Wochen-Check","Gewicht, Bauch & Co."],modOn("sixpack")?["sixpack","Körperfett-Ziel","Etappen & Körperfett"]:null,["puls","Puls","Live & Zonen"],null,["hs:quellen","Datenquellen","Uhr, Health Connect"]]);
-  if(sub==="erholung"&&whOn())h+=whMini(t);/* 5.51: Women’s Health an → Zyklus-Karte ganz oben auf Körper */
+  const more='<div class="eyebrow" style="margin-top:6px">'+tr("Mehr")+'</div>'+hubTiles(o.gate?[["check","Wochen-Check","Gewicht, Bauch & Co."],modOn("sixpack")?["sixpack","Körperfett-Ziel","Etappen & Körperfett"]:null,null]:[["hs:schlaf","Schlaf","Dauer, Phasen, Rhythmus"],["hs:aktiv","Aktivität","Schritte, Puls, Einheiten"],["hs:koerper","Körperwerte","Gewicht, Fett, Belastung"],["check","Wochen-Check","Gewicht, Bauch & Co."],modOn("sixpack")?["sixpack","Körperfett-Ziel","Etappen & Körperfett"]:null,null,["hs:quellen","Datenquellen","Uhr, Health Connect"]]);
+  if(sub==="erholung"&&whOn())h+=whBig(t);/* 5.63: Women’s Health an → grosse Zyklus-Karte ganz oben (vorher klein, 5.51) */
   if(o.gate)return h+o.gate+(sub==="erholung"?more:"");
   h+=o.ban;
   if(sub==="erholung")h+=o.top+o.erh+more;
-  else if(sub==="schlaf")h+=(o.sleep||dbCard("#a78bfa","☾","Schlaf",'<p class="small muted">Keine Schlafdaten in Health Connect.</p>'))+(modOn("tags")?tagCard(t):'');
+  else if(sub==="schlaf")h+=(o.sleep||dbCard("#a78bfa","☾","Schlaf",'<p class="small muted">Keine Schlafdaten in Health Connect.</p>'));
   else if(sub==="aktiv")h+=o.pulse+o.act+o.ex;
   else if(sub==="koerper")h+=o.weight+bodyRows(t)+(modOn("load")?loadCard(t):'');
   else h+=frCard(o.D);
@@ -3810,7 +3821,7 @@ const DASH_W=[["rings","Ringe","block"],["form","Tagesform","tile"],["night","Na
 /* Zyklus-Bausteine nur, wenn das Zyklus-Modul (Women's Health) aktiv ist */
 function dashAvail(id){if(id==="cooper")return hasGoal("ausdauer");return !/^cycle/.test(id)||whOn();}
 /* 5.59: Standard wie Olivers Startseite – Ringe, Kacheln, unten «Training heute». Ohne Health Connect nur, was ohne Uhr Werte hat. */
-const DASH_DEF=["rings","form","sleep","weight","rhr","hrv","vo2","workout"];
+const DASH_DEF=["cyclecard","rings","form","sleep","weight","rhr","hrv","vo2","workout"];
 const DASH_HC=["form","night","sleep","rhr","hrv","stand"];
 function dashIds(){const c=S.cfg.dash;return (Array.isArray(c)?c.filter(id=>DASH_W.some(w=>w[0]===id)):DASH_DEF.filter(id=>hcOn()||!DASH_HC.includes(id))).filter(dashAvail);}
 function dashOn(id){return dashIds().includes(id);}
@@ -3852,6 +3863,7 @@ function dashEditor(){const L=dashIds(),off=DASH_W.filter(w=>!L.includes(w[0])&&
     '<div class="row" style="gap:6px;margin-top:6px"><button type="button" class="btn sm primary" data-act="x-dashedit">Fertig</button><button type="button" class="btn sm ghost" data-act="x-dashreset">Standard</button></div></div>';}
 document.addEventListener("click",ev=>{const b=ev.target.closest&&ev.target.closest("[data-act]");if(!b)return;const a=b.dataset.act;
   if(a==="x-dashedit"){S.dashEdit=!S.dashEdit;render();window.scrollTo(0,0);}
+  else if(a==="x-dashgo"){S.dashEdit=true;go("start");window.scrollTo(0,0);}
   else if(a==="x-dashtog"){const L=dashIds(),id=b.dataset.id,i=L.indexOf(id);if(i>=0)L.splice(i,1);else{/* neue Kachel hinter die letzte Kachel, sonst ans Ende */let k=-1;L.forEach((x,j)=>{if(dashKind(x)==="tile")k=j;});if(dashKind(id)==="tile"&&k>=0)L.splice(k+1,0,id);else L.push(id);}S.cfg.dash=L;save("config","main",0);render();}
   else if(a==="x-dashmv"){const L=dashIds(),i=L.indexOf(b.dataset.id),j=i+(+b.dataset.d);if(i<0||j<0||j>=L.length)return;[L[i],L[j]]=[L[j],L[i]];S.cfg.dash=L;save("config","main",0);render();}
   else if(a==="x-dashreset"){delete S.cfg.dash;save("config","main",0);render();}});
@@ -4036,6 +4048,11 @@ const WH_TIPS={
 const WH_SRC=[["Colenso-Semple et al. 2023 – kein Einfluss der Zyklusphase auf Kraft und Muskelaufbau","https://pubmed.ncbi.nlm.nih.gov/37033884/"],["Alzueta et al. 2022 (Oura) – Ruhepuls und Hauttemperatur steigen in der Lutealphase, Schlaf bleibt stabil","https://pubmed.ncbi.nlm.nih.gov/35422659/"],["Goodale et al. 2019 – Temperatur +0,28–0,56 °C nach dem Eisprung, Puls und Atemfrequenz höher","https://pubmed.ncbi.nlm.nih.gov/30998226/"],["Stanford 2026 – Zyklus und Schlafmangel in Wearable-Daten","https://news.stanford.edu/stories/2026/09/menstrual-cycle-biometric-signals-wearable-device-sleep"]];
 function whMini(t){const I=cycInfo(t),C=cyc();if(!I)return '<button type="button" class="card whmini" data-tab="zyklus" style="--pc:#ff4d6d;width:100%;text-align:left;color:inherit;font:inherit"><span class="dot">🌸</span><span style="flex:1"><b>Zyklus</b><br><span class="small muted">Letzte Periode eintragen, dann rechnet die App die Phase.</span></span><span class="chev">›</span></button>';
   const P=WH_PH[I.ph],nx=dDiff(t,I.next);return '<button type="button" class="card whmini" data-tab="zyklus" style="--pc:'+P[1]+';width:100%;text-align:left;color:inherit;font:inherit"><span class="dot">'+I.day+'</span><span style="flex:1;min-width:0"><span class="eyebrow" style="color:var(--pc)">Zyklustag '+I.day+' · '+P[0]+'</span><br><b>'+WH_TIPS[I.ph][0]+'</b><br><span class="small muted">'+(nx>0?'Nächste Periode in ca. '+nx+(nx===1?' Tag':' Tagen'):I.ph==="mens"?'Periode läuft':'Periode erwartet')+'</span></span><span class="chev">›</span></button>';}
+/* 5.63: grosse Zyklus-Karte oben im Bereich Gesundheit (Olivers Wunsch: Zyklus prominenter) – Ring, Zyklustag, Phase, Tipp für heute */
+function whBig(t){const I=cycInfo(t);if(!I)return whMini(t);const P=WH_PH[I.ph],T=WH_TIPS[I.ph],nx=dDiff(t,I.next);
+  return '<button type="button" class="card whbig" data-tab="zyklus" style="--pc:'+P[1]+'"><span class="whbr">'+whRing(I)+'<span class="whbd"><b>'+I.day+'</b><span>'+tr("Tag")+'</span></span></span>'+
+    '<span class="whbt"><span class="eyebrow" style="color:var(--pc)">'+tr(P[0])+'</span><b>'+tr(T[0])+'</b><span class="small">'+tr(T[1][0])+'</span>'+
+    '<span class="small muted">'+(nx>0?tr("Nächste Periode in ca. {0} Tagen").replace("{0}",nx):I.ph==="mens"?tr("Periode läuft"):tr("Periode erwartet"))+'</span></span><span class="chev">›</span></button>';}
 function vZyklus(){const t=todayStr(),C=cyc(),I=cycInfo(t,C),hcP_=hcP();let h='<div class="dhead"><div class="eyebrow">Women’s Health · '+fmtD(t,true)+'</div><h2 class="xl">'+(I?WH_PH[I.ph][0]:'Dein Zyklus')+'</h2></div>';h+=hcHistBanner();
   if(!I){h+='<div class="card stack" style="gap:10px"><h3>Los geht’s</h3><p class="small">Trag den Start deiner letzten Periode ein – oder hol die Daten aus Health Connect (z. B. Oura, Google Health).</p>'+
       '<div class="grid2"><label class="f">Start<input type="date" id="cy-s" value="'+t+'"></label><label class="f">Ende (optional)<input type="date" id="cy-e"></label></div><button class="btn primary" data-act="cycadd" type="button">Eintragen</button>'+
@@ -5213,7 +5230,7 @@ document.addEventListener("click",ev=>{const mgb=ev.target.closest("#view .mseg 
   else if(a==="suedit"){S.setupEdit=true;go("setup");}
   /* 5.47: Programm unter Konto & Daten – Trainingsart und Ziele direkt ändern (vorher nur über «Daten bearbeiten») */
   else if(a==="setmain"){S.cfg.main=1;save("config","main",0);toast("Hauptprofil");render();}
-  else if(a==="pgoal"){const v=b.dataset.v,g=goals().slice(),i=g.indexOf(v);if(i>=0){if(v!=="wh"&&!g.filter(x=>x!==v&&x!=="wh").length){toast(tr("Mindestens Kraft oder Ausdauer"));return;}g.splice(i,1);}else g.push(v);S.cfg.goals=g;save("config","main",0);render();}
+  else if(a==="pgoal"){const v=b.dataset.v,g=goals().slice(),i=g.indexOf(v);if(i>=0){if(v!=="wh"&&!g.filter(x=>x!==v&&x!=="wh").length){toast(tr("Mindestens Kraft oder Ausdauer"));return;}g.splice(i,1);}else{g.push(v);if(v==="wh"&&Array.isArray(S.cfg.dash)&&!S.cfg.dash.includes("cyclecard"))S.cfg.dash=["cyclecard"].concat(S.cfg.dash);}S.cfg.goals=g;save("config","main",0);render();}
   else if(a==="penv"){S.cfg.setup=Object.assign({},S.cfg.setup||{},{env:b.dataset.v});save("config","main",0);render();}
   else if(a==="ciedit"){ciShow({date:b.dataset.date});}
   else if(a==="spadj"){const p=spCfg();p.adj=(p.adj||0)+(+b.dataset.d);S.cfg.sp=p;save("config","main",0);toast("Kalorien angepasst");render();}
@@ -5309,7 +5326,6 @@ const MODS=[
  ["form","Tagesform","Wie erholt du heute bist (0–100) – aus Schlaf, Puls und Training, mit Tipp fürs Training","Gesundheit"],
  ["night","Nacht-Check","Warnt, wenn Puls oder Atmung in der Nacht ungewöhnlich waren (z. B. bei beginnender Erkältung)","Gesundheit"],
  ["load","Belastung","Trainierst du gerade mehr oder weniger als sonst? (letzte Woche vs. letzter Monat)","Gesundheit"],
- ["tags","Tagebuch","Alkohol, Kaffee, Morgenlicht … und wie sich das auf deinen Schlaf auswirkt","Gesundheit"],
  ["ktools","Kraft-Werkzeuge","Rekorde, geschätzte Maximalkraft, welche Scheiben auf die Stange","Training"],
  ["vol","Sätze pro Muskelgruppe","Wie viele harte Sätze jeder Muskel pro Woche bekommt (Ziel 4–9)","Training"],
  ["vo2","VO₂max & Fitness-Alter","Wie fit dein Herz ist – geschätzt aus Ruhepuls und Lauftest","Training"],
@@ -5318,7 +5334,7 @@ const MODS=[
  ["swipe","Wischkarten","Training als Karten zum Wischen – grosse Knöpfe, Hauptknopf unten","App"],
  ["notif","Erinnerungen","Trainingstag, Wochen-Check, Phasenwechsel","App"]];
 const MOD_SPECIAL=["knee","wh","notif"];
-const MOD_WHY={"swipe": "Für die Bedienung mit einer Hand im Gym: jede Übung ist eine Karte, du wischst zur nächsten. Gewicht und Wiederholungen stellst du mit grossen ±-Knöpfen ein, die Werte vom letzten Mal sind schon eingetragen – ein Tipp auf «Satz fertig» speichert und startet die Pause. Aus = die bisherige Ansicht mit Eingabefeldern.", "dash": "Dein Überblick am Morgen: Schritte, Cardio-Minuten, Schlaf, Puls und Gewicht von Uhr und Waage an einem Ort. Sinnvoll, wenn du eine Uhr oder einen Ring trägst. Ohne Health Connect bringt es wenig – dann ausschalten, die Startseite zeigt dann vor allem dein Training.", "form": "Beantwortet die Frage «Soll ich heute voll gehen oder locker?». Fasst HRV, Ruhepuls, Schlaf und deine Trainingsbelastung in einer Zahl zusammen und sagt konkret, was du mit dem heutigen Training machst. Hilft, an schlechten Tagen nicht stur durchzuziehen und an guten Tagen nicht zu bremsen. Braucht eine Uhr mit HRV und Schlaf.", "night": "Frühwarnsystem: Steigt der Ruhepuls und sinkt die HRV gleichzeitig deutlich unter deinen eigenen Normalbereich, ist oft ein Infekt im Anflug, zu viel Alkohol oder Stress im Spiel – oft bevor du es merkst. Vergleicht immer mit deinen eigenen 30 Nächten, nicht mit anderen Menschen.", "load": "Zeigt, ob du diese Woche viel mehr trainierst als sonst. Zu schnelle Steigerungen gelten als häufige Ursache für Verletzungen und Überlastung. Nützlich nach Ferien, Krankheit oder wenn du motiviert extra Einheiten einbaust. Braucht 3 Wochen Log.", "tags": "Dein persönliches Experiment: Du tippst abends an, was war (Alkohol, spätes Koffein, Morgenlicht …), und die App zeigt nach ein paar Wochen, wie sich das bei DIR auf Schlaf und HRV auswirkt. Macht die Regeln aus dem Buch sichtbar und motiviert, sie einzuhalten.", "ktools": "Für Fortschritt im Krafttraining: zeigt Rekorde (auch während dem Training mit 🏆), schätzt dein Maximalgewicht (1RM) und rechnet aus, welche Scheiben du auf die Stange legen musst. Sinnvoll, wenn du mit freien Gewichten oder Maschinen mit Gewichtsangabe trainierst.", "vol": "Kontrolliert, ob jede Muskelgruppe genug – aber nicht zu viel – trainiert wird: laut Buch 4–9 Arbeitssätze pro Muskelgruppe und Einheit, mindestens 3 davon aus einer Grundübung. Hilft, Ungleichgewichte zu vermeiden (z. B. viel Brust, wenig Beine).", "vo2": "VO₂max ist einer der stärksten Marker für Ausdauer und Gesundheit im Alter. Die App schätzt ihn aus Ruhepuls, Cooper-Test oder Uhr, zeigt ein «Fitness-Alter» und ob du dich verbesserst. Sinnvoll, wenn Ausdauer ein Ziel ist.", "knee": "Reha-Programm für Knieprobleme (z. B. Patellasehne, Läuferknie): Stufen, Schmerz-Ampel, Tests und ein vorsichtiger Knie-Lauf. Nur einschalten, wenn du Knieprobleme hast – sonst stört es im Plan.", "wh": "Für Frauen mit Zyklus: Periode und Beschwerden eintragen, Phase sehen, Gesundheits-Check (Zykluslänge, starke Blutung, ausbleibende Periode) und Hinweise direkt im Training, wenn Beschwerden da sind. Basiert auf Studien, nicht auf dem Buch.", "notif": "Erinnert dich an Trainingstage (Uhrzeit wählbar), montags an den Wochen-Check und an Phasenwechsel im Plan (z. B. Pausenwoche). Sinnvoll, wenn du regelmässig dranbleiben willst."};
+const MOD_WHY={"swipe": "Für die Bedienung mit einer Hand im Gym: jede Übung ist eine Karte, du wischst zur nächsten. Gewicht und Wiederholungen stellst du mit grossen ±-Knöpfen ein, die Werte vom letzten Mal sind schon eingetragen – ein Tipp auf «Satz fertig» speichert und startet die Pause. Aus = die bisherige Ansicht mit Eingabefeldern.", "dash": "Dein Überblick am Morgen: Schritte, Cardio-Minuten, Schlaf, Puls und Gewicht von Uhr und Waage an einem Ort. Sinnvoll, wenn du eine Uhr oder einen Ring trägst. Ohne Health Connect bringt es wenig – dann ausschalten, die Startseite zeigt dann vor allem dein Training.", "form": "Beantwortet die Frage «Soll ich heute voll gehen oder locker?». Fasst HRV, Ruhepuls, Schlaf und deine Trainingsbelastung in einer Zahl zusammen und sagt konkret, was du mit dem heutigen Training machst. Hilft, an schlechten Tagen nicht stur durchzuziehen und an guten Tagen nicht zu bremsen. Braucht eine Uhr mit HRV und Schlaf.", "night": "Frühwarnsystem: Steigt der Ruhepuls und sinkt die HRV gleichzeitig deutlich unter deinen eigenen Normalbereich, ist oft ein Infekt im Anflug, zu viel Alkohol oder Stress im Spiel – oft bevor du es merkst. Vergleicht immer mit deinen eigenen 30 Nächten, nicht mit anderen Menschen.", "load": "Zeigt, ob du diese Woche viel mehr trainierst als sonst. Zu schnelle Steigerungen gelten als häufige Ursache für Verletzungen und Überlastung. Nützlich nach Ferien, Krankheit oder wenn du motiviert extra Einheiten einbaust. Braucht 3 Wochen Log.", "ktools": "Für Fortschritt im Krafttraining: zeigt Rekorde (auch während dem Training mit 🏆), schätzt dein Maximalgewicht (1RM) und rechnet aus, welche Scheiben du auf die Stange legen musst. Sinnvoll, wenn du mit freien Gewichten oder Maschinen mit Gewichtsangabe trainierst.", "vol": "Kontrolliert, ob jede Muskelgruppe genug – aber nicht zu viel – trainiert wird: laut Buch 4–9 Arbeitssätze pro Muskelgruppe und Einheit, mindestens 3 davon aus einer Grundübung. Hilft, Ungleichgewichte zu vermeiden (z. B. viel Brust, wenig Beine).", "vo2": "VO₂max ist einer der stärksten Marker für Ausdauer und Gesundheit im Alter. Die App schätzt ihn aus Ruhepuls, Cooper-Test oder Uhr, zeigt ein «Fitness-Alter» und ob du dich verbesserst. Sinnvoll, wenn Ausdauer ein Ziel ist.", "knee": "Reha-Programm für Knieprobleme (z. B. Patellasehne, Läuferknie): Stufen, Schmerz-Ampel, Tests und ein vorsichtiger Knie-Lauf. Nur einschalten, wenn du Knieprobleme hast – sonst stört es im Plan.", "wh": "Für Frauen mit Zyklus: Periode und Beschwerden eintragen, Phase sehen, Gesundheits-Check (Zykluslänge, starke Blutung, ausbleibende Periode) und Hinweise direkt im Training, wenn Beschwerden da sind. Basiert auf Studien, nicht auf dem Buch.", "notif": "Erinnert dich an Trainingstage (Uhrzeit wählbar), montags an den Wochen-Check und an Phasenwechsel im Plan (z. B. Pausenwoche). Sinnvoll, wenn du regelmässig dranbleiben willst."};
 
 /* Quellen-Kürzel nicht mehr in der Oberfläche (5.31, alles im Quellenverzeichnis) */
 const MOD_SRC={};const MOD_SRC_OLD={swipe:"Studien zur Bedienung",form:"eigene Formel + Buch",night:"eigene Regel",load:"Sportwissenschaft",tags:"Buch",ktools:"Buch + Rechner",vol:"Buch",vo2:"Studien",wh:"Studien",knee:"Physio-Protokolle"};
@@ -5326,7 +5342,7 @@ ICONS.konfig='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-
 function modOn(k){if(k==="knee")return kneeOn();if((k==="ktools"||k==="vol")&&!hasGoal("kraft"))return false;if(k==="wh")return hasGoal("wh");if(k==="notif")return !!notifCfg().on;const m=S.cfg.mods||{};return m[k]==null?true:!!m[k];}
 async function modSet(k,v){
   if(k==="knee"){S.cfg.kneeOff=!v;if(v&&!S.cfg.knee)S.cfg.knee={start:todayStr(),env:"band",stage:1};}
-  else if(k==="wh"){const g=goals().filter(x=>x!=="wh");if(v)g.push("wh");S.cfg.goals=g;}
+  else if(k==="wh"){const g=goals().filter(x=>x!=="wh");if(v)g.push("wh");S.cfg.goals=g;/* 5.63: Zyklus-Karte auch auf Heute – bei angepasster Startseite oben einfügen */if(v&&Array.isArray(S.cfg.dash)&&!S.cfg.dash.includes("cyclecard"))S.cfg.dash=["cyclecard"].concat(S.cfg.dash);}
   else if(k==="notif"){const n=notifCfg();n.on=v?1:0;if(v){const ok=await notifPerm();if(!ok){n.on=0;toast("Mitteilungen sind in Android ausgeschaltet – in den App-Einstellungen erlauben");}}S.cfg.notif=n;notifQueue();}
   else{S.cfg.mods=Object.assign({},S.cfg.mods||{});S.cfg.mods[k]=v?1:0;}
   save("config","main",0);render();}
@@ -5336,6 +5352,7 @@ function vKonfig(){let h='<p class="small muted keep" style="margin:0 2px">Wie e
   h+='<div class="card stack" style="gap:10px"><h3>'+tr("Sprache & Darstellung")+'</h3>'+
     '<div class="seg"><button type="button"'+(en?' data-act="lang"':' class="on"')+'>Deutsch</button><button type="button"'+(en?' class="on"':' data-act="lang"')+'>English</button></div>'+
     '<div class="seg"><button type="button"'+(lt?' class="on"':' data-act="theme"')+'>'+tr("Hell")+'</button><button type="button"'+(lt?' data-act="theme"':' class="on"')+'>'+tr("Dunkel")+'</button></div>'+
+    (modOn("dash")?'<button type="button" class="btn block" data-act="x-dashgo">✎ '+tr("Startseite anpassen")+'</button>':'')+
     '</div>';
   const grp={};MODS.filter(m=>m[0]!=="wh").forEach(m=>(grp[m[3]]=grp[m[3]]||[]).push(m));
   /* 5.49: Women’s Health nicht mehr hier – steht als Ziel unter Training › Programm */
@@ -5423,21 +5440,6 @@ function nightCard(t){const L=nightCalc(t);if(!L.length)return dbCard("var(--mob
   return dbCard(col,"☾","Nacht-Check",rows+(nb>=2?'<div class="banner pause" style="margin-top:6px"><b>Mehrere Werte ausserhalb deines Normalbereichs</b><span class="small">Häufige Gründe: Infekt im Anflug, Alkohol, spätes Essen, Stress oder wenig Schlaf. Heute locker trainieren und früh schlafen. Bleibt es mehrere Tage so oder fühlst du dich krank: ärztlich abklären.</span></div>':'')+
     (lut&&L.some(x=>x.st)?'<p class="small muted">🌸 Lutealphase: etwas höherer Puls und tiefere HRV sind normal.</p>':'')+
     tip("Wie gerechnet?","Normalbereich = dein Schnitt der letzten 30 Nächte ± 1,5 Standardabweichungen (mindestens ± 3 Schläge Ruhepuls, ± 12 % HRV, ± 0,8 Atemzüge, ± 1 % SpO₂). Auffällig = in die ungünstige Richtung (Puls/Atmung höher, HRV/SpO₂ tiefer). Eigene Regel, nicht aus dem Buch – das Buch sagt nur: höhere HRV ist besser (engl. S. 244). Kein Medizinprodukt."),'<span class="db-pill" style="--c:'+col+'">'+lab+'</span>');}
-
-/* ---------- Tagebuch ---------- */
-const TAGS=[["licht","☀️","Morgenlicht"],["alk","🍷","Alkohol"],["koff","☕","Koffein nach 14 Uhr"],["late","🍽️","Spät gegessen"],["stress","⚡","Stress"],["screen","📱","Handy im Bett"],["sick","🤒","Krank"]];
-function diaryGet(d){return (S.diary||{})[d]||null;}
-function tagFx(){const N=nightsGet(),D=S.diary||{},rows=[],av=a=>a.length?a.reduce((p,q)=>p+q,0)/a.length:null;
-  TAGS.forEach(x=>{const w={v:[],s:[]},wo={v:[],s:[]};Object.keys(N).forEach(nd=>{const e=D[addDays(nd,-1)];if(!e)return;const g=(e.tags||{})[x[0]]?w:wo,n=N[nd];if(n.v!=null)g.v.push(n.v);if(n.s!=null)g.s.push(n.s);});
-    const nW=Math.max(w.v.length,w.s.length),nO=Math.max(wo.v.length,wo.s.length);if(!nW)return;
-    if(nW<3||nO<3){rows.push('<div class="tfx"><b>'+x[1]+' '+x[2]+'</b><span class="small muted">noch zu wenig Tage: '+nW+' mit / '+nO+' ohne (je 3 nötig)</span></div>');return;}
-    const a1=av(w.v),a0=av(wo.v),s1=av(w.s),s0=av(wo.s),dv=a1!=null&&a0?(a1-a0)/a0*100:null,ds=s1!=null&&s0!=null?(s1-s0)*60:null,cl=v=>v>0?'var(--ok)':'var(--cardio)';
-    rows.push('<div class="tfx"><b>'+x[1]+' '+x[2]+'</b><span class="small">'+(dv!=null?'HRV <b style="color:'+cl(dv)+'">'+(dv>0?'+':'')+Math.round(dv)+' %</b>':'')+(ds!=null?(dv!=null?' · ':'')+'Schlaf <b style="color:'+cl(ds)+'">'+(ds>0?'+':'')+Math.round(ds)+' Min</b>':'')+'</span><span class="small muted">in der Nacht danach · '+nW+' Tage mit vs. '+nO+' ohne</span></div>');});
-  return rows.length?'<div class="eyebrow" style="margin-top:8px">Deine Auswertung</div>'+rows.join(""):'<p class="small muted" style="margin-top:6px">Nach ein paar Tagen siehst du hier, wie sich z. B. Alkohol auf deine HRV und deinen Schlaf auswirkt.</p>';}
-function tagCard(t){const e=diaryGet(t),on=k=>!!(e&&(e.tags||{})[k]);
-  return dbCard("#ffc145","✎","Tagebuch",'<p class="small muted">Was war heute? Wirkt meist auf die nächste Nacht.</p><div class="tagchips">'+TAGS.map(x=>'<button type="button" class="tagc'+(on(x[0])?' on':'')+'" data-act="x-tag" data-k="'+x[0]+'" data-d="'+t+'">'+x[1]+' '+x[2]+'</button>').join("")+
-    '<button type="button" class="tagc'+(e&&!Object.keys(e.tags||{}).length?' on':'')+'" data-act="x-tag" data-k="none" data-d="'+t+'">✓ Nichts davon</button></div>'+tagFx()+
-    tip("Was sagt das Buch?","Alkohol: nicht in den 8 Stunden vor dem Schlaf – er verkürzt Tief- und REM-Schlaf; 0–2 Drinks pro Woche gelten als ok, 0 ist besser (engl. S. 123–126). Koffein: wer schlecht schläft, 8–12 Stunden vor dem Schlaf keins mehr (engl. S. 119–120). Morgenlicht: der beste Weg zu mehr Energie am Tag (engl. S. 45–46). «Spät gegessen», «Stress», «Handy im Bett» sind eigene Marker. Die Auswertung ist deine eigene Statistik – ein Hinweis, kein Beweis."),e?'<span class="db-pill" style="--c:#ffc145">'+(Object.keys(e.tags||{}).length||'✓')+'</span>':'');}
 
 /* ---------- Kraft-Werkzeuge ---------- */
 function prHint(s,e){const cur=((s.ex&&s.ex[e.id]&&s.ex[e.id].sets)||[]).filter(x=>num(x.r)!=null&&num(x.w)&&num(x.r)<=10);if(!cur.length)return '';const c=Math.max(...cur.map(score));
@@ -5542,8 +5544,7 @@ WH_SRC.push(["McNulty et al. 2020 – Meta-Analyse (78 Studien): in den ersten Z
 
 /* ---------- Aktionen ---------- */
 document.addEventListener("click",ev=>{const b=ev.target.closest&&ev.target.closest("[data-act]");if(!b)return;const a=b.dataset.act;if(!a||a.slice(0,2)!=="x-")return;
-  if(a==="x-tag"){const d=b.dataset.d,k=b.dataset.k;S.diary=S.diary||{};const e=S.diary[d]||(S.diary[d]={date:d,tags:{}});if(k==="none")e.tags={};else{e.tags=Object.assign({},e.tags);if(e.tags[k])delete e.tags[k];else e.tags[k]=1;}save("diary",d,0);render();}
-  else if(a==="x-sym"){whSymToggle(b.dataset.d,b.dataset.k);const pi=$("whp-in"),s=S.sessions[S.active];if(pi&&s){pi.innerHTML=whPopInner(s);if(isEN())trDom(pi);}render();}
+  if(a==="x-sym"){whSymToggle(b.dataset.d,b.dataset.k);const pi=$("whp-in"),s=S.sessions[S.active];if(pi&&s){pi.innerHTML=whPopInner(s);if(isEN())trDom(pi);}render();}
   else if(a==="x-whpclose")whPopClose();
   else if(a==="x-whpopen")whPopShow(S.active);
   else if(a==="x-hchist")hcHistAsk();});
