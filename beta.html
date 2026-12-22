@@ -841,7 +841,7 @@ body.pip #pipt{font-size:10vh;opacity:.7}
 <script>
 (function(){
 "use strict";
-const APP_VERSION="5.63";
+const APP_VERSION="5.64";
 /* Netz: normal über fetch; schlägt das fehl, über den Browser-fetch der WebView (CORS-fähige Ziele) */
 function xfetch(u,o){return fetch(u,o).catch(e=>{if(window.CapacitorWebFetch&&window.CapacitorWebFetch!==fetch)return window.CapacitorWebFetch(u,o);throw e;});}
 /* ---------------- Grunddaten aus dem Buch ---------------- */
@@ -1062,6 +1062,7 @@ Object.assign(I18N_EN,{"Ø {0} J.: {1}": "Avg age {0}: {1}", "VO₂max = (Meter 
 Object.assign(I18N_EN,{"Beenden & speichern": "Finish & save", "Nicht speichern": "Don't save", "Zurück zum Training": "Back to training", "Einheit speichern": "Save session"});
 Object.assign(I18N_EN,{"Eigenes Training": "Your own workout", "Was du willst – mit Notiz": "Anything you like – with a note", "Egal was – Klettern, Tennis, Wandern … In der Einheit gibst du einen Titel und eine Notiz ein, was du gemacht hast.": "Anything at all – climbing, tennis, hiking … In the session you enter a title and a note about what you did.", "Titel": "Title", "z. B. Klettern, Tennis, Wandern": "e.g. climbing, tennis, hiking", "Was hast du gemacht?": "What did you do?", "z. B. {0} Std. Bouldern, {1} schwere Routen": "e.g. {0} h bouldering, {1} hard routes", "z. B. 2 Std. Bouldern, 3 schwere Routen": "e.g. 2 h bouldering, 3 hard routes", "Frei · Eigenes Training": "Free · your own workout"});
 Object.assign(I18N_EN,{"Uhr verbinden, live": "Connect watch, live", "Ausdauer & Lauftest": "Cardio & run test", "Zonen, Läufe": "Zones, runs", "Kraft & Rekorde": "Strength & records", "Sätze, Rechner": "Sets, calculator", "Woche {0} von {1}": "Week {0} of {1}", "Start in {0} Tagen": "Starts in {0} days", "Plan, Programm, Vorlagen": "Plan, programme, templates", "Ausserhalb des Plans": "Outside the plan", "Vorlagen & eigene Pläne": "Templates & own plans", "Lauftest (12 Min)": "Run test (12 min)", "Nächste Periode in ca. {0} Tagen": "Next period in about {0} days", "Gesundheit": "Health", "Startseite anpassen": "Customise home", "Programmstart": "Programme start", "Pausenwoche": "Break week"});
+Object.assign(I18N_EN,{"liefert deine Uhr nicht": "your watch doesn’t provide this", "Die Uhr-Daten sind älter als 30 Min. Die {0} schreibt nur ab und zu in Health Connect – kurz öffnen und nach unten ziehen, dann hier ↻ Aktualisieren.": "Watch data is more than 30 min old: {0} only writes to Health Connect now and then – open it briefly and pull down, then tap ↻ Refresh here.", "Warum weicht das von der {0} ab?": "Why does this differ from {0}?", "Die {0} zeigt die Werte direkt von der Uhr. In Health Connect landen sie in Blöcken, im Hintergrund meist mit etwas Verzögerung. Gibt es mehrere Quellen (z. B. Handy und Uhr), nimmt die App pro Tag die Quelle mit den meisten Schritten, damit nichts doppelt zählt.": "Values in {0} come straight from the watch. In Health Connect they arrive in blocks, usually with some delay in the background. If there are several sources (e.g. phone and watch), the app takes the source with the most steps each day so nothing is counted twice."});
 /* ---------------- Übersetzen: tr() für Texte, trDom() nach jedem Rendern ---------------- */
 function isEN(){return S&&S.cfg&&S.cfg.lang==="en";}
 function applyLang(){const L=isEN()?L_EN:L_DE;WD.splice(0,7,...L.WD);WDM.splice(0,7,...L.WDM);MON.splice(0,12,...L.MON);document.documentElement.lang=isEN()?"en":"de";}
@@ -1554,7 +1555,7 @@ function inMehr(t){return hubOf(t)==="mehr";}
    Gilt für alle Seiten in HUB und die Unterseiten von «Körper» (S.hsub). */
 function crumb(){const h=HUB[S.tab];
   if(h)return {back:'data-tab="'+h+'"',up:tr(BAR_LBL[h]||PAGE_T[h]||h),here:tr(PAGE_T[S.tab]||S.tab)};
-  if(S.tab==="gesund"&&S.hsub&&S.hsub!=="erholung"&&typeof HSUBS!=="undefined"){const x=HSUBS.find(z=>z[0]===S.hsub);if(x)return {back:'data-act="hsub" data-s="erholung"',up:tr("Körper"),here:tr(x[1])};}
+  if(S.tab==="gesund"&&S.hsub&&S.hsub!=="erholung"&&typeof HSUBS!=="undefined"){const x=HSUBS.find(z=>z[0]===S.hsub);if(x)return {back:'data-act="hsub" data-s="erholung"',up:tr(BAR_LBL.gesund),here:tr(x[1])};}
   return null;}
 function crumbHtml(c){return '<button type="button" class="crumbback" '+c.back+' aria-label="'+esc(tr("Zurück zu")+" "+c.up)+'"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><span class="crumbs"><button type="button" class="crumbup" '+c.back+'>'+esc(c.up)+'</button><span class="crumbsep" aria-hidden="true">›</span><span class="crumbhere">'+esc(c.here)+'</span></span>';}
 function backBtn(){return "";}
@@ -3700,14 +3701,19 @@ function frTime(iso){const d=new Date(iso),k=dKey(d),t=todayStr(),hhmm=d.toLocal
 function frLive(D){const F=D.fr||{};return ["Steps","HeartRateSeries","TotalCaloriesBurned"].map(k=>F[k]).filter(Boolean).sort((a,b)=>a.t<b.t?1:-1)[0]||null;}
 function frLine(D){const L=frLive(D);if(!L)return '';const age=(Date.now()-new Date(L.t))/6e4,col=age<=30?"var(--ok)":age<=120?"var(--pause)":"var(--cardio)";
   return '<button type="button" class="small frl" data-tab="gesund" data-hsub="quellen" style="color:'+col+'">'+tr("Uhr bis")+' '+frTime(L.t)+(srcName(L.o)?' · '+esc(srcName(L.o)):'')+' ›</button>';}
-function frCard(D){const F=(D&&D.fr)||{},now=Date.now(),L=frLive(D||{}),old=L&&(now-new Date(L.t))/6e4>30;
-  const rows=FR_TYPES.map(([k,l,live])=>{const f=F[k];if(!f)return '<tr><td>'+l+'</td><td class="muted">–</td><td class="muted">keine Daten</td></tr>';
+/* 5.64: Texte nennen die App, die wirklich liefert (nicht fest «Fitbit»); ohne erkannte Quelle «die App deiner Uhr» */
+function frWatch(D){const L=frLive(D||{}),o=L&&L.o;return o&&!/healthconnect\.phone|android\.health\.connect/.test(o)?srcName(o):"";}
+function frApp(D){const n=frWatch(D);return n?(isEN()?"the "+n+" app":n+"-App"):(isEN()?"your watch’s app":"App deiner Uhr");}
+/* Typ fehlt im Abruf, obwohl die Uhr anderes liefert → «Liefert deine Uhr nicht» statt «keine Daten» */
+function frNever(D,k){const F=(D&&D.fr)||{};return !F[k]&&!!frWatch(D);}
+function frCard(D){const F=(D&&D.fr)||{},now=Date.now(),L=frLive(D||{}),old=L&&(now-new Date(L.t))/6e4>30,app=frApp(D);
+  const rows=FR_TYPES.map(([k,l,live])=>{const f=F[k];if(!f)return '<tr><td>'+l+'</td><td class="muted">–</td><td class="muted">'+(frNever(D,k)?tr("liefert deine Uhr nicht"):"keine Daten")+'</td></tr>';
     const age=(now-new Date(f.t))/6e4,col=!live?"inherit":age<=30?"var(--ok)":age<=120?"var(--pause)":"var(--cardio)";
     return '<tr><td>'+l+'</td><td class="num" style="color:'+col+'">'+frTime(f.t)+'</td><td>'+esc(srcName(f.o)||"?")+'</td></tr>';}).join("");
   return dbCard("var(--muted)","⇄","Datenquellen",'<p class="small muted" style="margin:0">Letzter Eintrag in Health Connect je Datentyp und welche App ihn geschrieben hat. Die App liest nur, was dort liegt.</p>'+
     '<table class="frt"><tbody>'+rows+'</tbody></table>'+
-    (old?'<p class="small" style="margin:4px 0 0;color:var(--pause)">Die Uhr-Daten sind älter als 30 Min. Die Fitbit- bzw. Google-Health-App schreibt nur ab und zu in Health Connect – kurz öffnen und nach unten ziehen, dann hier ↻ Aktualisieren.</p>':'')+
-    tip("Warum weicht das von der Fitbit-App ab?","Die Fitbit-App zeigt die Werte direkt von der Uhr. In Health Connect landen sie in Blöcken, im Hintergrund meist mit etwas Verzögerung. Gibt es mehrere Quellen (z. B. Handy und Uhr), nimmt die App pro Tag die Quelle mit den meisten Schritten, damit nichts doppelt zählt."));}
+    (old?'<p class="small" style="margin:4px 0 0;color:var(--pause)">'+tr("Die Uhr-Daten sind älter als 30 Min. Die {0} schreibt nur ab und zu in Health Connect – kurz öffnen und nach unten ziehen, dann hier ↻ Aktualisieren.").replace("{0}",app)+'</p>':'')+
+    tip(tr("Warum weicht das von der {0} ab?").replace("{0}",app),tr("Die {0} zeigt die Werte direkt von der Uhr. In Health Connect landen sie in Blöcken, im Hintergrund meist mit etwas Verzögerung. Gibt es mehrere Quellen (z. B. Handy und Uhr), nimmt die App pro Tag die Quelle mit den meisten Schritten, damit nichts doppelt zählt.").replace("{0}",app)));}
 function avgObj(o,from,to){const v=Object.entries(o||{}).filter(([d])=>d>=from&&d<=to).map(x=>x[1]);return v.length?v.reduce((a,b)=>a+b,0)/v.length:null;}
 function lastObj(o){const k=Object.keys(o||{}).sort().pop();return k?[k,o[k]]:null;}
 function hm(ms){const m=Math.round(ms/6e4);return Math.floor(m/60)+" h "+String(m%60).padStart(2,"0");}
@@ -3772,7 +3778,7 @@ function wkHero(t){const i=info(t);if(i.before)return '<div class="card wkhero" 
    Dashboard: Ringe, vier Kacheln (Tagesform, Nacht-Check, Schlaf, Gewicht), heutiges Workout.
    Tippen auf eine Kachel öffnet «Gesundheit» im passenden Bereich (Erholung · Schlaf · Aktivität · Körper). */
 ICONS.gesund='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l2.5-6 5 12 2.5-6h4"/></svg>';
-const HSUBS=[["erholung","Erholung"],["schlaf","Schlaf"],["aktiv","Aktivität"],["koerper","Körper"],["quellen","Quellen"]];
+const HSUBS=[["erholung","Erholung"],["schlaf","Schlaf"],["aktiv","Aktivität"],["koerper","Körperwerte"],["quellen","Quellen"]];
 function dashTile(sub,col,label,val,unit,note){
   return '<button type="button" class="dtile" data-tab="gesund" data-hsub="'+sub+'" style="--c:'+col+'"><span class="dtl">'+label+'</span><b class="num">'+val+(unit?'<small>'+unit+'</small>':'')+'</b><span class="dtn">'+(note||'&nbsp;')+'</span></button>';}
 /* Kacheln nach Kennung (Reihenfolge/Auswahl: S.cfg.dash, siehe 206-dashboard-anpassen.js) */
@@ -3832,7 +3838,7 @@ function dashLayout(o){const t=o.t;let h='',tiles=[];const flush=()=>{if(tiles.l
   flush();return h;}
 function dashTileExtra(id,o){const t=o.t;
   if(id==="rhr"||id==="hrv"){if(!modOn("night"))return "";const x=nightCalc(t).find(y=>y.k===(id==="rhr"?"r":"v"));const lab=id==="rhr"?"Ruhepuls":"HRV";
-    if(!x||x.v==null)return dashTile("erholung","var(--muted)",lab,"–","","keine Daten");
+    if(!x||x.v==null)return dashTile("erholung","var(--muted)",lab,"–","",frNever(dbCache(),id==="rhr"?"RestingHeartRate":"HeartRateVariabilityRmssd")?"liefert deine Uhr nicht":"keine Daten");
     const col=x.bad?"var(--pause)":x.lo!=null?"var(--ok)":"var(--muted)";
     return dashTile("erholung",col,lab,Math.round(x.v),id==="rhr"?"bpm":"ms",x.lo!=null?Math.round(x.lo)+"–"+Math.round(x.hi)+" "+tr("normal"):tr("Normalbereich ab 7 Nächten"));}
   if(id==="waist"){const L=ciList().filter(b=>num(b.u)!=null),l=L[L.length-1],p=L[L.length-2];
