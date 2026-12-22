@@ -841,7 +841,7 @@ body.pip #pipt{font-size:10vh;opacity:.7}
 <script>
 (function(){
 "use strict";
-const APP_VERSION="5.64";
+const APP_VERSION="5.65";
 /* Netz: normal über fetch; schlägt das fehl, über den Browser-fetch der WebView (CORS-fähige Ziele) */
 function xfetch(u,o){return fetch(u,o).catch(e=>{if(window.CapacitorWebFetch&&window.CapacitorWebFetch!==fetch)return window.CapacitorWebFetch(u,o);throw e;});}
 /* ---------------- Grunddaten aus dem Buch ---------------- */
@@ -1285,7 +1285,8 @@ function cfgRepair(){const v=S.cfg&&S.cfg.cycleOffset;let ch=0;if(v===null||v===
 const GH={owner:"oloertscher-byte",repo:"body-transform",branch:"main",path:"data/state.json",clientId:"Ov23licMephrVTwoO3y2",scope:"repo"};
 function ghScopeOk(){try{return (localStorage.getItem(LS+"-ghscope")||"").split(/[ ,]+/).includes("repo");}catch(e){return false;}}
 function ghRelogin(){return !!ghTok()&&!ghScopeOk();}
-async function ghRepoInfo(){try{const r=await ghApi("");if(r.status===200){const j=await r.json();S.ghPriv=!!j.private;S.ghNoAccess=0;}else if(r.status===404||r.status===403){S.ghNoAccess=1;}}catch(e){}}
+/* 5.65: Admin-Recht aufs Repo hat nur der Besitzer (Oliver; Tester sind Mitarbeitende ohne Admin) → dieses Handy ist sein Haupthandy (cfg.main), auch nach Zurücksetzen oder Neuinstallation */
+async function ghRepoInfo(){try{const r=await ghApi("");if(r.status===200){const j=await r.json();S.ghPriv=!!j.private;S.ghNoAccess=0;if(S.ghPriv&&j.permissions&&j.permissions.admin===true&&S.cfg&&!S.cfg.main){S.cfg.main=1;save("config","main",0);}}else if(r.status===404||r.status===403){S.ghNoAccess=1;}}catch(e){}}
 /* Mehrere Personen (Familie): jede Person hat ihren eigenen Ordner im Repo: data/users/<name>/state.json + photos/. Früher lag Oliver in data/state.json – wird beim ersten Sync übernommen. */
 function profId(){try{return localStorage.getItem(LS+"-profile")||"";}catch(e){return "";}}
 function isMain(){const p=profId();return !p||p==="oliver"||!!(S.cfg&&S.cfg.main);}
@@ -4302,7 +4303,7 @@ async function ghWipeRemote(){if(!ghTok()||!profId())return;
 async function gdWipeRemote(){if(!ggOn())return;const f=await gdFind();if(f){const r=await gdApi(GD+"/"+f.id,{method:"DELETE"});if(!r.ok&&r.status!==404)throw {code:"Google Drive "+r.status};}}
 async function kvWipe(pre){const db=await kvDb();if(!db)return;await new Promise(res=>{try{const x=db.transaction("kv","readwrite"),q=x.objectStore("kv").openCursor();
   q.onsuccess=()=>{const c=q.result;if(c){if(String(c.key).indexOf(pre)===0)c.delete();c.continue();}};x.oncomplete=res;x.onerror=res;x.onabort=res;}catch(e){res();}});}
-async function resetAll(){if(S.rst==="run")return;S.rst="run";S.rstErr="";render();
+async function resetAll(){if(S.rst==="run")return;S.rst="run";S.rstErr="";render();const wasMain=isMain()&&!!profId();
   S.wipe=1;clearTimeout(ghTimer);for(let i=0;i<60&&(ghBusy||gdBusy);i++)await new Promise(r=>setTimeout(r,200));
   try{await gdWipeRemote();await ghWipeRemote();}
   catch(e){S.wipe=0;S.rst=0;S.rstErr=String((e&&e.code)||(e&&e.message)||e).slice(0,160);render();ghSync();return;}/* gleich wieder hochladen, falls ein Teil schon gelöscht war */
@@ -4312,6 +4313,8 @@ async function resetAll(){if(S.rst==="run")return;S.rst="run";S.rstErr="";render
   try{if(ggOn())await ggLogout();}catch(e){}
   const K=[];for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.indexOf(LS)===0&&!RESET_KEEP.includes(k))K.push(k);}
   K.forEach(k=>{try{localStorage.removeItem(k);}catch(e){}});try{sessionStorage.clear();}catch(e){}
+  /* 5.65: Olivers Handy bleibt nach dem Zurücksetzen Olivers Handy (Vorlage «Olivers Plan», GitHub-Pfad data/users/oliver) */
+  if(wasMain)try{localStorage.setItem(LS+"-mainkeep","1");}catch(e){}
   await kvWipe(LS);location.reload();}
 function resetCard(){if(S.mode!=="local"||pvOn())return "";
   const where=[tr("auf diesem Handy")].concat(ggOn()?[tr("in deinem Google Drive")]:[]).concat(ghTok()?[tr("auf GitHub")]:[]);
@@ -4336,6 +4339,8 @@ function obStart(){if(!S.ob){S.ob={step:"start",name:"",pre:{}};obSave();}}
 function obGo(st){S.ob.step=st;obSave();render();window.scrollTo(0,0);}
 /* Profil-ID: zufällig (nie «oliver»). Das Hauptprofil erkennt die App an cfg.main (kommt mit den Daten aus Google Drive). */
 function newProfId(){const a=new Uint8Array(4);try{crypto.getRandomValues(a);}catch(e){a.forEach((_,i)=>a[i]=Math.random()*256|0);}return "u-"+[...a].map(x=>x.toString(16).padStart(2,"0")).join("");}
+/* 5.65: Nach «Alles zurücksetzen» auf Olivers Handy (Merker -mainkeep) bekommt die neue Einrichtung wieder die Kennung «oliver» statt einer zufälligen */
+function obProfId(){let k="";try{k=localStorage.getItem(LS+"-mainkeep")||"";localStorage.removeItem(LS+"-mainkeep");}catch(e){}return k?"oliver":newProfId();}
 function obSkip(st){return (st==="name"&&S.ob.found)||(st==="hc"&&!hcP())||(st==="bt"&&!bleP())||(st==="notify"&&!capP("LocalNotifications"));}
 function obNext(){let i=OB_STEPS.indexOf(S.ob.step)+1;while(i<OB_STEPS.length-1&&obSkip(OB_STEPS[i]))i++;const st=OB_STEPS[i];
   if(["mods","ziel","plan","woche","form"].includes(st)&&S.ob.found){obFinishExisting();return;}obGo(st);}
@@ -4354,7 +4359,7 @@ async function obHc(){const ok=await hcConnect();if(!ok){render();return;}S.ob.h
   S.ob.pre=P;S.ob.hcOk=1;S.ob.hcBusy=0;obSave();render();}
 async function obBt(){try{await bleEnsure();S.ob.btOk=1;obSave();toast("Bluetooth erlaubt");}catch(e){toast("Bluetooth: "+(e&&e.message||e));}render();}
 async function obFinishExisting(){const keep={lang:S.cfg.lang,theme:S.cfg.theme,hc:S.cfg.hc,notif:S.ob.notif};
-  try{localStorage.setItem(LS+"-profile",newProfId());}catch(e){}S.cfg=Object.assign(clone(DEFAULT_CFG),{name:S.ob.name,setupDone:1,_t:0});S.sessions={};S.body={};S.tests={};S.photos={};S.diary={};S.tomb={};
+  try{localStorage.setItem(LS+"-profile",obProfId());}catch(e){}S.cfg=Object.assign(clone(DEFAULT_CFG),{name:S.ob.name,setupDone:1,_t:0});S.sessions={};S.body={};S.tests={};S.photos={};S.diary={};S.tomb={};
   obClear();go("start");toast(isEN()?"Loading your data from Google Drive…":"Lade deine Daten aus Google Drive…");await ghSync();
   if(keep.hc&&!S.cfg.hc){S.cfg.hc=1;save("config","main",0);}if(keep.notif){S.cfg.notif=Object.assign(notifCfg(),{on:1});save("config","main",0);notifQueue();}if(keep.theme&&!S.cfg.theme){S.cfg.theme=keep.theme;}render();}
 function vOnboard(){const st=S.ob.step;let h=obHead();
@@ -4445,7 +4450,7 @@ function suFinish(){const g=id=>($(id)||{}).value||"",name=g("su-name").trim(),a
   if(!name){toast("Bitte Vornamen eintragen");$("su-name").focus();return;}if(!age||age<10||age>99){toast("Bitte Alter eintragen");$("su-age").focus();return;}if(!w||w<30||w>250){toast("Bitte Gewicht eintragen");$("su-w").focus();return;}
   const ed=!!S.setupEdit;
   if(!ed){const lg=S.cfg.lang,th=S.cfg.theme,hc=S.cfg.hc;S.cfg=clone(DEFAULT_CFG);S.cfg.lang=lg;if(th)S.cfg.theme=th;if(hc)S.cfg.hc=hc;S.plan=Object.assign(clone(PROTO_PLAN),{active:"protocols",name:"Protocols pur",phases:true,slots:{}});S.sessions={};S.body={};S.tests={};S.photos={};S.diary={};S.tomb={};
-    const slug=S.ob?(S.ob.name=name,newProfId()):(slugify(name)||"person");try{localStorage.setItem(LS+"-profile",slug);localStorage.removeItem(LS+"-hrdev");}catch(e){}}
+    const slug=S.ob?(S.ob.name=name,obProfId()):(slugify(name)||"person");try{localStorage.setItem(LS+"-profile",slug);localStorage.removeItem(LS+"-hrdev");}catch(e){}}
   const c=S.cfg,seg=k=>{const b=document.querySelector('.seg[data-seg="'+k+'"] button.on');return b?b.dataset.v:null;};
   c.name=name;c.age=age;c.sex=seg("sex")||"m";const h=num(g("su-h"));if(h)c.height=h;else if(!ed)c.height="";c.weight=w;c.kfa=g("su-kfa").trim();c.act=+g("su-act")||1.55;c.hfmax=g("su-hf").trim();
   {const st=g("su-start"),mn=suStartMin(ed?c.startDate:"");c.startDate=st?(st<mn?mn:st):(ed&&c.startDate?c.startDate:nextMonday());}c.cycleOffset=+g("su-off");if(!ed)c.seqMode="";/* Wochenfolge und freie Tage nicht mehr in der Einrichtung (5.30) – verwirrend ohne Buchkenntnis; Einstellung unter Konto & Daten › Programm */c.setup=Object.assign({},c.setup||{},{env:seg("env")||"gym"});
