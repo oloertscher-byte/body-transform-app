@@ -1280,8 +1280,7 @@ async function lsLoad(){let a=null,b=null;
   const d=a&&b?((a._ts||0)>(b._ts||0)?a:b):(a||b);S.hadData=!!d;if(d)stateApply(d);
   if(a&&!b)lsSaveNow();/* bisherige Daten nur in localStorage → einmalig nach IndexedDB übernehmen */}
 let lsTimer=null;
-/* 5.66: höchstens 400 ms warten (vorher schob jede weitere Änderung das Speichern hinaus, z. B. das Tages-Archiv) */
-function lsSave(){if(lsTimer)return;lsTimer=setTimeout(lsSaveNow,400);}
+function lsSave(){clearTimeout(lsTimer);lsTimer=setTimeout(lsSaveNow,400);}
 function lsSaveNow(){clearTimeout(lsTimer);lsTimer=null;if(S.wipe)return Promise.resolve(true);let s;try{s=JSON.stringify({cfg:S.cfg,plan:S.plan,sessions:S.sessions,body:S.body,tests:S.tests,photos:S.photos,diary:S.diary||{},tomb:S.tomb||{},_ts:Date.now()});}catch(e){return Promise.resolve(false);}
   let ls=true;try{localStorage.setItem(LS,s);}catch(e){ls=false;try{localStorage.removeItem(LS);}catch(_){}}
   return kvPut(LS,s).then(ok=>{const bad=!ok&&!ls;if(bad&&!S.storeErr)toast(tr("Speichern fehlgeschlagen – Speicher des Handys voll?"));S.storeErr=bad?1:0;return !bad;});}
@@ -4022,7 +4021,9 @@ function arcSleep(n){if(!n||!n.ms||n.ms<2*36e5)return null;const st=n.st||{},m=x
 /* Werte eines Abrufs ins Archiv übernehmen – speichert nur Tage, die sich wirklich geändert haben */
 function arcPutAll(M){if(S.wipe||!M)return 0;S.diary=S.diary||{};let n=0;
   Object.entries(M).forEach(([d,v])=>{if(!/^\d{4}-\d\d-\d\d$/.test(d)||d>todayStr())return;const x={};Object.entries(v||{}).forEach(([k,y])=>{if(y!=null&&y!==""&&!(typeof y==="number"&&!isFinite(y)))x[k]=y;});if(!Object.keys(x).length)return;
-    const e=S.diary[d]||(S.diary[d]={date:d,tags:{}}),old=e.hc||{},nw=Object.assign({},old,x);if(JSON.stringify(nw)===JSON.stringify(old))return;e.hc=nw;save("diary",d,1500);n++;});return n;}
+    const e=S.diary[d]||(S.diary[d]={date:d,tags:{}}),old=e.hc||{},nw=Object.assign({},old,x);if(JSON.stringify(nw)===JSON.stringify(old))return;e.hc=nw;if(S.mode==="cloud")save("diary",d,1500);else stamp("diary",d);n++;});
+  /* lokal: ein gemeinsames Speichern, ohne ein schon geplantes hinauszuschieben */
+  if(n&&S.mode!=="cloud"){if(!lsTimer)lsSave();ghQueue();}return n;}
 function arcFromD(D){if(!D)return;const M={},p=(d,k,v)=>{(M[d]=M[d]||{})[k]=v;};
   Object.entries(D.sleep||{}).forEach(([d,n])=>{const s=arcSleep(n);if(s)p(d,"sl",s);});
   Object.entries(D.rhr||{}).forEach(([d,v])=>p(d,"r",Math.round(v)));Object.entries(D.hrv||{}).forEach(([d,v])=>p(d,"v",Math.round(v)));
