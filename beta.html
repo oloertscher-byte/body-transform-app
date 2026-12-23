@@ -829,6 +829,13 @@ body.pip #pipt{font-size:10vh;opacity:.7}
 .tgtr{display:flex;flex-direction:column;padding:6px 0;border-top:1px solid var(--line)}.tgtr:first-of-type{border-top:0}.tgtr span{font-size:.82rem;color:var(--muted)}
 .slbar{cursor:pointer}.db-leg i.dash{background:none;border-top:2px dashed var(--fg);height:0;border-radius:0}.tgh4{margin:10px 0 2px;font-size:.95rem}
 .pill.ok{color:var(--ok);border-color:var(--ok)}
+/* 5.67: Werte & Trends */
+.wvtabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px 0 4px;margin:0 -2px}.wvtabs::-webkit-scrollbar{display:none}
+.wvtabs button{flex:none;border:1px solid var(--line);background:transparent;color:var(--muted);font:inherit;font-size:.9rem;padding:7px 12px;border-radius:999px;cursor:pointer}
+.wvtabs button.on{background:var(--accent);border-color:var(--accent);color:#03140c;font-weight:600}
+.wvbig{font:700 2.4rem var(--f-display);line-height:1}.wvlab{fill:var(--accent);font-size:10px}.wvgoal{fill:var(--ok);font-size:10px}
+.tgmore{align-self:flex-end;margin-top:2px}.tgkv{border:0;background:transparent;color:inherit;font:inherit;text-align:left;padding:0;cursor:pointer;display:flex;flex-direction:column}
+button.tgm{font:inherit;color:inherit;text-align:left;cursor:pointer}
 </style>
 
 <header class="top"><div class="wrap">
@@ -854,7 +861,7 @@ body.pip #pipt{font-size:10vh;opacity:.7}
 <script>
 (function(){
 "use strict";
-const APP_VERSION="5.66";
+const APP_VERSION="5.67";
 /* Netz: normal über fetch; schlägt das fehl, über den Browser-fetch der WebView (CORS-fähige Ziele) */
 function xfetch(u,o){return fetch(u,o).catch(e=>{if(window.CapacitorWebFetch&&window.CapacitorWebFetch!==fetch)return window.CapacitorWebFetch(u,o);throw e;});}
 /* ---------------- Grunddaten aus dem Buch ---------------- */
@@ -1079,6 +1086,7 @@ Object.assign(I18N_EN,{"liefert deine Uhr nicht": "your watch doesn’t provide 
 Object.assign(I18N_EN,{"Kalender, alle Werte": "Calendar, all values", "Alle Tage ansehen": "View all days", "Für diese Nacht sind nur Stunden gespeichert, keine Phasen.": "Only hours are stored for this night, no stages.", "Puls über den Tag": "Heart rate over the day", "Tag davor": "Previous day", "Datum wählen": "Pick a date", "Tag danach": "Next day", "Für diesen Tag sind keine Daten gespeichert.": "No data stored for this day.", "Wischen = anderer Tag. Health Connect gibt Apps meist nur etwa 30 Tage zurück heraus – ab jetzt speichert die App jeden Tag selbst.": "Swipe = another day. Health Connect usually only gives apps about 30 days of history – from now on the app stores every day itself.", "Schlaf-Verlauf": "Sleep trend", "Noch keine Nächte gespeichert.": "No nights stored yet.", "Schlafdauer pro Nacht": "Sleep duration per night", "Einschlaf- und Aufwachzeit pro Nacht": "Bedtime and wake time per night", "Je kleiner die ± Minuten, desto regelmässiger schläfst du.": "The smaller the ± minutes, the more regular your sleep.", "Balken antippen = diesen Tag ansehen.": "Tap a bar = view that day.", "Tage": "Days", "unter 7 h": "under 7 h", "Training der Uhr": "Watch workout", "Nächte ≥ 7 h": "Nights ≥ 7 h", "Ziel 7 h": "Goal 7 h", "Einschlafen": "Bedtime", "Aufwachen": "Wake-up", "Schlafzeiten": "Sleep times", "Min": "min", "Leicht": "Light", "Tief": "Deep", "Protein": "Protein", "Mo": "Mon", "Di": "Tue", "Mi": "Wed", "Do": "Thu", "Fr": "Fri", "Sa": "Sat", "So": "Sun"});
 Object.assign(I18N_EN,{"Niedrig": "Low", "Niedrig + Gewicht": "Low + weight"});
 Object.assign(I18N_EN,{"Aktivität & Körper": "Activity & body", "Verläufe & Werkzeuge": "Trends & tools", "Dauer, Phasen, Schlafzeiten": "Duration, stages, sleep times", "Schritte, Gewicht, Belastung": "Steps, weight, load", "Tage durchblättern": "Browse days", "Schlaf-Verlauf": "Sleep trend"});
+Object.assign(I18N_EN,{"Werte & Trends": "Values & trends", "Gewicht, Schlaf, Puls …": "Weight, sleep, heart rate …", "Keine Werte in diesem Zeitraum.": "No values in this period.", "Noch keine Werte": "No values yet", "Zeitraum davor": "Previous period", "Zeitraum danach": "Next period", "pro Tag": "per day", "Punkt oder Balken antippen = diesen Tag ansehen.": "Tap a point or bar = view that day.", "VO₂max geschätzt aus Ruhepuls und Max-Puls (Uth et al. 2004).": "VO₂max estimated from resting and max heart rate (Uth et al. 2004).", "Höchster": "Highest", "Tiefster": "Lowest", "J": "Y"});
 /* ---------------- Übersetzen: tr() für Texte, trDom() nach jedem Rendern ---------------- */
 function isEN(){return S&&S.cfg&&S.cfg.lang==="en";}
 function applyLang(){const L=isEN()?L_EN:L_DE;WD.splice(0,7,...L.WD);WDM.splice(0,7,...L.WDM);MON.splice(0,12,...L.MON);document.documentElement.lang=isEN()?"en":"de";}
@@ -1561,7 +1569,7 @@ ICONS.buch='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-wi
    Jede andere Seite hängt an einem Bereich (HUB) und zeigt oben «← Bereich». Keine Unterreiter, kein ☰-Menü. */
 const BAR_FIX=["start","training","verlauf","gesund"];
 const BAR_LBL={start:"Heute",training:"Training",verlauf:"Fortschritt",gesund:"Gesundheit",mehr:"Profil",zyklus:"Zyklus"};
-const HUB={heute:"training",plan:"training",frei:"training",plaene:"plan",uebungen:"training",kraft:"training",ausdauer:"training",cooper:"ausdauer",knie:"training",
+const HUB={werte:"gesund",form:"start",nacht:"start",quellen:"profil",heute:"training",plan:"training",frei:"training",plaene:"plan",uebungen:"training",kraft:"training",ausdauer:"training",cooper:"ausdauer",knie:"training",
   programm:"plan",planwiz:"programm",check:"gesund",sixpack:"gesund",puls:"training",zyklus:"gesund",konfig:"mehr",profil:"mehr",kdaten:"mehr",buecher:"mehr",bibel:"buecher",buch:"buecher",qv:"buecher"};
 const BAR_OPTS=Object.entries(BAR_LBL);
 function barTabs(){return BAR_FIX.slice();}
@@ -1747,7 +1755,7 @@ function appBack(){if($("ci")){ciClose();return;}if(S.ob&&S.tab==="setup"){obBac
   const t=S.tab==="setup"?"mehr":S.tab==="log"?"training":HUB[S.tab]||"start";
   NAVBACK=1;go(t);}
 try{const A=window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.App;if(A&&A.addListener)A.addListener("backButton",()=>appBack());}catch(e){}
-const PAGE_T={start:"Heute",training:"Training",gesund:"Gesundheit",heute:"Plan",log:"Training",puls:"Puls",verlauf:"Fortschritt",mehr:"Profil",kdaten:"Körper & Gesundheit",plan:"Wochenplan",check:"Wochen-Check",kraft:"Kraft",ausdauer:"Ausdauer",knie:"Reha",cooper:"Ausdauer",buch:"Original",bibel:"Kurzfassung",qv:"Quellen",uebungen:"Übungen",sixpack:"Körperfett-Ziel",profil:"Konto & Daten",buecher:"Buch",planwiz:"Plan einrichten",programm:"Programm",zyklus:"Women’s Health",konfig:"Einstellungen",plaene:"Pläne",frei:"Freies Training"};
+const PAGE_T={werte:"Werte & Trends",form:"Tagesform",nacht:"Nacht-Check",quellen:"Datenquellen",start:"Heute",training:"Training",gesund:"Gesundheit",heute:"Plan",log:"Training",puls:"Puls",verlauf:"Fortschritt",mehr:"Profil",kdaten:"Körper & Gesundheit",plan:"Wochenplan",check:"Wochen-Check",kraft:"Kraft",ausdauer:"Ausdauer",knie:"Reha",cooper:"Ausdauer",buch:"Original",bibel:"Kurzfassung",qv:"Quellen",uebungen:"Übungen",sixpack:"Körperfett-Ziel",profil:"Konto & Daten",buecher:"Buch",planwiz:"Plan einrichten",programm:"Programm",zyklus:"Women’s Health",konfig:"Einstellungen",plaene:"Pläne",frei:"Freies Training"};
 function autoHead(tab){const i=info(todayStr()),hz=zones(),m=num(S.cfg.hfmax);
   const H={puls:["Max-Puls "+Math.round(hz.hf)+" · "+(m&&m>120?"gemessen":"geschätzt"),"Puls"],verlauf:["Seit "+fmtD(S.cfg.startDate),"Fortschritt"],plan:[i.before?"Start "+fmtD(S.cfg.startDate):(i.pause?"Pausenwoche":phaseName(i.phase))+" · Woche "+i.week,"Plan"]}[tab];
   return H?'<div class="dhead"><div class="eyebrow">'+H[0]+'</div></div>':'';}
@@ -1760,7 +1768,7 @@ function render(){
   if(S.tab==="start"&&!modOn("dash"))S.tab="heute";
   if(S.tab==="setup"&&!S.setupEdit&&profId()&&!S.ob)S.tab="start";
   document.documentElement.classList.toggle("insetup",S.tab==="setup"&&!S.setupEdit);
-  const views={start:vStart,gesund:vGesund,zyklus:vZyklus,konfig:vKonfig,plaene:vPlaene,setup:()=>S.ob&&!S.setupEdit&&S.ob.step!=="form"?vOnboard():vSetup(),check:vCheck,heute:vHeute,log:vLog,plan:vPlan,uebungen:vUebungen,knie:vKnie,kraft:vKraft,ausdauer:vAusdauer,puls:vPuls,cooper:vCooper,sixpack:vSixpack,verlauf:vVerlauf,bibel:vBibel,profil:vProfil,buecher:vBuecher,planwiz:vPlanWiz,programm:vProgramm,mehr:vMehr,buch:vBuch,frei:vFrei,qv:vQuellen,kdaten:vKoerperDaten,training:vTraining};
+  const views={werte:vWerte,form:()=>formCard(todayStr()),nacht:()=>nightCard(todayStr()),quellen:()=>{const o=dbBuild();return o.gate?o.gate:frCard(o.D)+o.stand;},start:vStart,gesund:vGesund,zyklus:vZyklus,konfig:vKonfig,plaene:vPlaene,setup:()=>S.ob&&!S.setupEdit&&S.ob.step!=="form"?vOnboard():vSetup(),check:vCheck,heute:vHeute,log:vLog,plan:vPlan,uebungen:vUebungen,knie:vKnie,kraft:vKraft,ausdauer:vAusdauer,puls:vPuls,cooper:vCooper,sixpack:vSixpack,verlauf:vVerlauf,bibel:vBibel,profil:vProfil,buecher:vBuecher,planwiz:vPlanWiz,programm:vProgramm,mehr:vMehr,buch:vBuch,frei:vFrei,qv:vQuellen,kdaten:vKoerperDaten,training:vTraining};
   v.innerHTML='<div class="stack">'+pvBanner()+(S.update&&S.tab!=="log"?'<div class="banner info"><b>Update '+esc(S.update)+(S.updateBeta?' (Beta)':'')+' bereit</b><span class="small">Neue App-Version geladen. Deine Daten bleiben.</span><button class="btn sm primary" data-act="appreload" type="button" style="align-self:flex-start">Jetzt neu starten</button></div>':'')+backBtn()+autoHead(S.tab)+subTabs(S.tab)+(views[S.tab]||vHeute)()+'</div>';
   /* Firmenstempel ganz unten auf jeder Seite */
   if(S.tab!=="setup")v.insertAdjacentHTML("beforeend",'<div class="stamp" translate="no">Little Globe Labs</div>');
@@ -3364,6 +3372,8 @@ function vVerlauf(){
       return '<div class="it"><div><b>'+fmtD(s.date,true)+'</b><div class="small muted">'+esc(s.kind==="mob"?"Mobilität":s.kind==="knee"?(s.ktype?"Knie-Reha · "+RT[s.ktype]:"Knie-Programm"):tr(day(s.dayN).title))+' · '+esc(tr(sum))+'</div></div>'+(openable?'<button class="btn sm" '+(s.kind==="knee"?'data-act="openknee"':'data-act="open" data-n="'+s.dayN+'"')+' data-date="'+s.date+'" type="button">Öffnen</button>':'')+'</div>';
     }).join("")+'</div>'+moreBtn("vs",Math.min(80,all.length),5);
   h+='</div>';
+  /* 5.67: Belastung gehört zum Training (vorher unter Gesundheit) */
+  if(modOn("load"))h+='<div class="eyebrow pgsec">'+tr("Belastung")+'</div>'+loadCard(todayStr());
   return h;
 }
 function lineChart(el,pts,unit,labels){
@@ -3711,6 +3721,8 @@ async function dbLoad(loud){if(S.dbLoading)return;const P=hcP();if(!P){toast("Br
     n.ms+=tot-awake;if(r.startTime<n.s)n.s=r.startTime;if(r.endTime>n.e)n.e=r.endTime;});
   Object.values(byO).forEach(n=>{const c=nights[n.k];if(!c||n.ms>c.ms)nights[n.k]=n;});D.sleep=nights;
   let ws=[];try{ws=await hcRead("Weight",new Date(now.getTime()-90*864e5),now);hcFresh(D,"Weight",ws);D.wErr="";}catch(e){D.wErr=String(e&&e.message||e).slice(0,80);}D.w=ws.map(r=>{const g=r.weight||{};return [dKey(new Date(r.time)),Math.round((g.unit==="kilogram"?g.value:g.value/1000)*10)/10];}).sort();
+  /* 5.67: Körperfett für Werte & Trends */
+  try{const bf=await hcRead("BodyFat",new Date(now.getTime()-90*864e5),now);D.kf=bf.map(r=>[dKey(new Date(r.time)),Math.round(+(r.percentage||{}).value*10)/10]).filter(x=>x[1]>2&&x[1]<70).sort();}catch(e){D.kf=[];}
   const ex=await rd("ExerciseSession",d14);D.exAll=ex.map(r=>({t:r.title||"",type:r.exerciseType,s:r.startTime,e:r.endTime})).sort((a,b)=>a.s<b.s?1:-1);D.ex=D.exAll.slice(0,5);
   try{localStorage.setItem(LS+"-hcdash-"+(profId()||"x"),JSON.stringify(D));}catch(e){}S.dbLoading=0;try{nightsPut(D);}catch(e){}try{arcFromD(D);}catch(e){}setTimeout(()=>arcBackfill(),3000);if(S.tab==="start"||S.tab==="verlauf"||S.tab==="heute")render();if(loud)toast("Aktualisiert");}
 /* Datenstand: wann hat welche App zuletzt Werte in Health Connect geschrieben (pro Datentyp) */
@@ -3719,7 +3731,7 @@ function hcFresh(D,ty,R){let b=null;(R||[]).forEach(r=>{const smp=r.samples||[],
 function frTime(iso){const d=new Date(iso),k=dKey(d),t=todayStr(),hhmm=d.toLocaleTimeString(isEN()?"en-GB":"de-CH",{hour:"2-digit",minute:"2-digit"});return k===t?hhmm:k===addDays(t,-1)?tr("gestern")+" "+hhmm:fmtD(k)+" "+hhmm;}
 function frLive(D){const F=D.fr||{};return ["Steps","HeartRateSeries","TotalCaloriesBurned"].map(k=>F[k]).filter(Boolean).sort((a,b)=>a.t<b.t?1:-1)[0]||null;}
 function frLine(D){const L=frLive(D);if(!L)return '';const age=(Date.now()-new Date(L.t))/6e4,col=age<=30?"var(--ok)":age<=120?"var(--pause)":"var(--cardio)";
-  return '<button type="button" class="small frl" data-tab="gesund" data-hsub="quellen" style="color:'+col+'">'+tr("Uhr bis")+' '+frTime(L.t)+(srcName(L.o)?' · '+esc(srcName(L.o)):'')+' ›</button>';}
+  return '<button type="button" class="small frl" data-tab="quellen" style="color:'+col+'">'+tr("Uhr bis")+' '+frTime(L.t)+(srcName(L.o)?' · '+esc(srcName(L.o)):'')+' ›</button>';}
 /* 5.64: Texte nennen die App, die wirklich liefert (nicht fest «Fitbit»); ohne erkannte Quelle «die App deiner Uhr» */
 function frWatch(D){const L=frLive(D||{}),o=L&&L.o;return o&&!/healthconnect\.phone|android\.health\.connect/.test(o)?srcName(o):"";}
 function frApp(D){const n=frWatch(D);return n?(isEN()?"the "+n+" app":n+"-App"):(isEN()?"your watch’s app":"App deiner Uhr");}
@@ -3797,15 +3809,17 @@ function wkHero(t){const i=info(t);if(i.before)return '<div class="card wkhero" 
    Dashboard: Ringe, vier Kacheln (Tagesform, Nacht-Check, Schlaf, Gewicht), heutiges Workout.
    Tippen auf eine Kachel öffnet «Gesundheit» im passenden Bereich (Erholung · Schlaf · Aktivität · Körper). */
 ICONS.gesund='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l2.5-6 5 12 2.5-6h4"/></svg>';
-const HSUBS=[["erholung","Gesundheit"],["schlaf","Schlaf-Verlauf"],["koerper","Aktivität & Körper"],["quellen","Quellen"]];
+const HSUBS=[["erholung","Gesundheit"]];/* 5.67: keine Unterseiten mehr */
+/* 5.67: Ziel der Kachel – Schlaf/Gewicht/Ruhepuls/HRV → Werte & Trends, Tagesform/Nacht-Check → eigene Seite, sonst Gesundheit (heute) */
+const DT_GO={schlaf:'data-act="wv" data-m="sl"',koerper:'data-act="wv" data-m="w"',"w:r":'data-act="wv" data-m="r"',"w:v":'data-act="wv" data-m="v"',form:'data-tab="form"',nacht:'data-tab="nacht"'};
 function dashTile(sub,col,label,val,unit,note){
-  return '<button type="button" class="dtile" data-tab="gesund" data-hsub="'+sub+'" style="--c:'+col+'"><span class="dtl">'+label+'</span><b class="num">'+val+(unit?'<small>'+unit+'</small>':'')+'</b><span class="dtn">'+(note||'&nbsp;')+'</span></button>';}
+  return '<button type="button" class="dtile" '+(DT_GO[sub]||'data-act="tg-open"')+' style="--c:'+col+'"><span class="dtl">'+label+'</span><b class="num">'+val+(unit?'<small>'+unit+'</small>':'')+'</b><span class="dtn">'+(note||'&nbsp;')+'</span></button>';}
 /* Kacheln nach Kennung (Reihenfolge/Auswahl: S.cfg.dash, siehe 206-dashboard-anpassen.js) */
 function dashTileById(id,o){const t=o.t,D=o.D;
-  if(id==="form"){if(!modOn("form"))return "";const F=formCalc(t);if(F.score==null)return dashTile("erholung","var(--muted)","Tagesform","–","","noch zu wenig Daten");
-    const R=formRec(F.score,t);return dashTile("erholung",R.col,"Tagesform",F.score,"/100",R.r[0]);}
+  if(id==="form"){if(!modOn("form"))return "";const F=formCalc(t);if(F.score==null)return dashTile("form","var(--muted)","Tagesform","–","","noch zu wenig Daten");
+    const R=formRec(F.score,t);return dashTile("form",R.col,"Tagesform",F.score,"/100",R.r[0]);}
   if(id==="night"){if(!modOn("night"))return "";const L=nightCalc(t),nb=L.filter(x=>x.bad).length,ready=L.some(x=>x.lo!=null);
-    return dashTile("erholung",!L.length||!ready?"var(--muted)":nb>=2?"var(--cardio)":nb===1?"var(--pause)":"var(--ok)","Nacht-Check",!L.length?"–":!ready?"…":nb?"⚠":"✓","",!L.length?"keine Nachtwerte":!ready?"Normalbereich ab 7 Nächten":nb>=2?"Auffällig":nb===1?"1 Wert auffällig":"Alles im Rahmen");}
+    return dashTile("nacht",!L.length||!ready?"var(--muted)":nb>=2?"var(--cardio)":nb===1?"var(--pause)":"var(--ok)","Nacht-Check",!L.length?"–":!ready?"…":nb?"⚠":"✓","",!L.length?"keine Nachtwerte":!ready?"Normalbereich ab 7 Nächten":nb>=2?"Auffällig":nb===1?"1 Wert auffällig":"Alles im Rahmen");}
   if(id==="sleep"){const n=o.sl,ok=n&&n.ms>=7*36e5,mid=n&&n.ms>=6*36e5,old=n&&n.k<todayStr();
     /* Schlaf gehört zum Aufwach-Tag. Fehlt die letzte Nacht (Uhr noch nicht synchronisiert), klar als alt markieren statt wie heute anzeigen */
     if(old)return dashTile("schlaf","var(--muted)","Schlaf","–","",tr("letzte Nacht fehlt"));
@@ -3821,20 +3835,14 @@ function vStart(){const o=dbBuild(),t=o.t;
   const hero=dashOn("workout")?wkHero(t):'',cy=dashOn("cyclecard")?whMini(t):'';
   if(o.gate)return h+cy+hero+o.gate;
   return h+o.ban+dashLayout(o);}
-/* 5.66 (Olivers Entscheid): Hauptseite Gesundheit = Tagesansicht (Datum ‹ ›, Wischen, Wochenstreifen, alle Werte des Tages),
-   unten Kacheln für Verläufe und Werkzeuge. Unterseiten: Schlaf-Verlauf, Aktivität & Körper (Verlauf), Datenquellen. */
-function vGesund(){if(S.hsub==="aktiv")S.hsub="koerper";const sub=HSUBS.some(x=>x[0]===S.hsub)?S.hsub:"erholung",o=dbBuild(),t=o.t;
-  let h='';/* Unterseite: Weg zurück steht oben in der Kopfzeile (crumb) */
-  const more='<div class="eyebrow" style="margin-top:6px">'+tr("Verläufe & Werkzeuge")+'</div>'+hubTiles([o.gate?null:["hs:schlaf","Schlaf-Verlauf","Dauer, Phasen, Schlafzeiten"],o.gate?null:["hs:koerper","Aktivität & Körper","Schritte, Gewicht, Belastung"],["check","Wochen-Check","Gewicht, Bauch & Co."],modOn("sixpack")?["sixpack","Körperfett-Ziel","Etappen & Körperfett"]:null,o.gate?null:["hs:quellen","Datenquellen","Uhr, Health Connect"]]);
-  if(sub==="erholung"){if(whOn())h+=whBig(t);/* 5.63: Women’s Health an → grosse Zyklus-Karte ganz oben */
-    const d=tgDay();h+=(o.gate?'':o.ban)+tgHead()+tgBody(d===t&&!o.gate?o.top+(o.erh||''):'');if(o.gate&&d===t)h+=o.gate;
-    return h+more+(o.gate?'':o.stand);}
-  if(o.gate)return h+o.gate;
-  h+=o.ban;
-  if(sub==="schlaf")h+=(o.sleep||'')+sleepTrend();
-  else if(sub==="koerper")h+=o.act+o.weight+bodyRows(t)+(modOn("load")?loadCard(t):'');
-  else h+=frCard(o.D);
-  return h+o.stand;}
+/* 5.66/5.67 (Olivers Entscheid «übersichtlich, einfach, nicht zu viel»): Gesundheit = der Tag (Datum ‹ ›, Wischen, Wochenstreifen, Werte des Tages,
+   Wert antippen → Werte & Trends). Unten nur 3 Kacheln: Werte & Trends · Wochen-Check · Körperfett-Ziel.
+   Tagesform und Nacht-Check sind eigene Seiten unter Heute, Datenquellen unter Profil › Konto & Daten, Belastung im Fortschritt. */
+function vGesund(){S.hsub="erholung";const o=dbBuild(),t=o.t;let h='';
+  if(whOn())h+=whBig(t);/* 5.63: Women’s Health an → grosse Zyklus-Karte ganz oben */
+  const d=tgDay();h+=(o.gate?'':o.ban)+tgHead()+tgBody('');if(o.gate&&d===t)h+=o.gate;
+  h+='<div class="eyebrow" style="margin-top:6px">'+tr("Verläufe & Werkzeuge")+'</div>'+hubTiles([["werte","Werte & Trends","Gewicht, Schlaf, Puls …"],["check","Wochen-Check","Gewicht, Bauch & Co."],modOn("sixpack")?["sixpack","Körperfett-Ziel","Etappen & Körperfett"]:null]);
+  return h+(o.gate?'':o.stand);}
 document.addEventListener("click",ev=>{const b=ev.target.closest&&ev.target.closest('[data-tab="gesund"][data-hsub]');if(b)S.hsub=b.dataset.hsub;},true);
 document.addEventListener("click",ev=>{const b=ev.target.closest&&ev.target.closest('[data-act="hsub"]');if(b){S.hsub=b.dataset.s;render();window.scrollTo(0,0);}});
 function modCardsTop(t){return (modOn("form")?formCard(t):'')+(modOn("night")?nightCard(t):'');}
@@ -3858,9 +3866,9 @@ function dashLayout(o){const t=o.t;let h='',tiles=[];const flush=()=>{if(tiles.l
   flush();return h;}
 function dashTileExtra(id,o){const t=o.t;
   if(id==="rhr"||id==="hrv"){if(!modOn("night"))return "";const x=nightCalc(t).find(y=>y.k===(id==="rhr"?"r":"v"));const lab=id==="rhr"?"Ruhepuls":"HRV";
-    if(!x||x.v==null)return dashTile("erholung","var(--muted)",lab,"–","",frNever(dbCache(),id==="rhr"?"RestingHeartRate":"HeartRateVariabilityRmssd")?"liefert deine Uhr nicht":"keine Daten");
+    if(!x||x.v==null)return dashTile(id==="rhr"?"w:r":"w:v","var(--muted)",lab,"–","",frNever(dbCache(),id==="rhr"?"RestingHeartRate":"HeartRateVariabilityRmssd")?"liefert deine Uhr nicht":"keine Daten");
     const col=x.bad?"var(--pause)":x.lo!=null?"var(--ok)":"var(--muted)";
-    return dashTile("erholung",col,lab,Math.round(x.v),id==="rhr"?"bpm":"ms",x.lo!=null?Math.round(x.lo)+"–"+Math.round(x.hi)+" "+tr("normal"):tr("Normalbereich ab 7 Nächten"));}
+    return dashTile(id==="rhr"?"w:r":"w:v",col,lab,Math.round(x.v),id==="rhr"?"bpm":"ms",x.lo!=null?Math.round(x.lo)+"–"+Math.round(x.hi)+" "+tr("normal"):tr("Normalbereich ab 7 Nächten"));}
   if(id==="waist"){const L=ciList().filter(b=>num(b.u)!=null),l=L[L.length-1],p=L[L.length-2];
     if(!l)return dashTile("koerper","var(--muted)","Bauchumfang","–","","Wochen-Check");
     const d=p?num(l.u)-num(p.u):null;return dashTile("koerper","var(--mob)","Bauchumfang",fmtKg(num(l.u)),"cm",d==null?fmtD(l.date):(d>0?"+":"")+fmtKg(Math.round(d*10)/10)+" cm");}
@@ -4030,7 +4038,7 @@ function arcFromD(D){if(!D)return;const M={},p=(d,k,v)=>{(M[d]=M[d]||{})[k]=v;};
   Object.entries(D.rr||{}).forEach(([d,v])=>p(d,"rr",Math.round(v*10)/10));Object.entries(D.o2||{}).forEach(([d,v])=>p(d,"o2",Math.round(v*10)/10));
   Object.entries(D.steps||{}).forEach(([d,v])=>{if(v>0)p(d,"st",Math.round(v));});Object.entries(D.distD||{}).forEach(([d,v])=>{if(v>0)p(d,"km",Math.round(v*100)/100);});
   Object.entries(D.cm||{}).forEach(([d,c])=>{if(c&&(c.z2||c.z34||c.z5))p(d,"z",c);});Object.entries(D.hrd||{}).forEach(([d,h])=>p(d,"hr",h));
-  (D.w||[]).forEach(([d,kg])=>{if(kg>20)p(d,"w",kg);});
+  (D.w||[]).forEach(([d,kg])=>{if(kg>20)p(d,"w",kg);});(D.kf||[]).forEach(([d,v])=>p(d,"kf",v));
   const ex={};(D.exAll||D.ex||[]).forEach(x=>{const d=dKey(new Date(x.s));(ex[d]=ex[d]||[]).push({t:x.t||"",ty:x.type,s:x.s,e:x.e});});Object.entries(ex).forEach(([d,a])=>p(d,"ex",a.slice(0,6)));
   return arcPutAll(M);}
 /* Ältere Tage nachholen (beim ersten Mal, danach alle 7 Tage gegen Lücken) (Schritte, Distanz, Puls der letzten 30 Tage); Schlaf/Ruhepuls/HRV kommen schon aus dem normalen Abruf (35 Tage) */
@@ -4056,21 +4064,23 @@ function tgSleep(d){const a=arcDay(d),s=a.sl,N=nightsGet()[d];
   const tot=TG_PH.reduce((x,p)=>x+(s[p[0]]||0),0)||1,ok=s.m>=420;
   return dbCard("#a78bfa","☾",tr("Schlaf"),'<div class="db-big">'+hm(s.m*6e4)+'<small>'+tr("Nacht auf")+' '+fmtD(d,true)+'</small></div><div class="small muted">'+tgTime(s.s)+' – '+tgTime(s.e)+(s.o?' · '+esc(s.o):'')+'</div>'+
     (s.d+s.r+s.l>0?'<div class="db-stage">'+TG_PH.map(p=>'<span style="width:'+((s[p[0]]||0)/tot*100)+'%;background:'+p[2]+'"></span>').join("")+'</div><div class="db-leg">'+TG_PH.map(p=>'<span><i style="background:'+p[2]+'"></i>'+tr(p[1])+' '+hm((s[p[0]]||0)*6e4)+'</span>').join("")+'</div>':''),
-    '<span class="pill'+(ok?' ok':'')+'">'+(ok?'≥ 7 h':tr("unter 7 h"))+'</span>');}
+    '<span class="pill'+(ok?' ok':'')+'">'+(ok?'≥ 7 h':tr("unter 7 h"))+'</span>')+tgMore("sl");}
+/* 5.67: Sprung zu Werte & Trends */
+function tgMore(m){return '<button type="button" class="btn ghost sm tgmore" data-act="wv" data-m="'+m+'">'+tr("Verlauf")+' ›</button>';}
 function tgCurve(c){if(!c||!c.some(v=>v>0))return '';const vs=c.filter(v=>v>0),lo=Math.min(...vs)-5,hi=Math.max(...vs)+5,W=300,H=60,x=i=>Math.round(i/95*W*10)/10,y=v=>Math.round((H-(v-lo)/(hi-lo||1)*H)*10)/10;
   let segs=[],cur=[];c.forEach((v,i)=>{if(v>0)cur.push(x(i)+","+y(v));else if(cur.length){segs.push(cur);cur=[];}});if(cur.length)segs.push(cur);
   return '<svg class="tgcurve" viewBox="0 -2 '+W+' '+(H+16)+'" role="img" aria-label="'+tr("Puls über den Tag")+'">'+segs.map(sg=>sg.length>1?'<polyline fill="none" stroke="var(--cardio)" stroke-width="1.6" points="'+sg.join(" ")+'"/>':'<circle cx="'+sg[0].split(",")[0]+'" cy="'+sg[0].split(",")[1]+'" r="1.6" fill="var(--cardio)"/>').join("")+
     [0,6,12,18,24].map(hh=>'<text x="'+Math.min(W-12,Math.max(0,hh/24*W-6))+'" y="'+(H+13)+'" class="tgax">'+String(hh).padStart(2,"0")+'</text>').join("")+'</svg>';}
 function tgPulse(d){const a=arcDay(d),h=a.hr,z=a.z,kv=[];
-  if(a.r!=null)kv.push([a.r,tr("Ruhepuls")]);if(a.v!=null)kv.push([a.v+' ms',"HRV"]);if(h)kv.push([h.mn+'–'+h.mx,tr("min–max")]);if(h)kv.push([h.av,"Ø"]);if(a.rr!=null)kv.push([String(a.rr).replace(".",isEN()?".":","),tr("Atmung")]);if(a.o2!=null)kv.push([a.o2+' %',"SpO₂"]);
+  if(a.r!=null)kv.push([a.r,tr("Ruhepuls"),"r"]);if(a.v!=null)kv.push([a.v+' ms',"HRV","v"]);if(h)kv.push([h.mn+'–'+h.mx,tr("min–max")]);if(h)kv.push([h.av,"Ø"]);if(a.rr!=null)kv.push([String(a.rr).replace(".",isEN()?".":","),tr("Atmung")]);if(a.o2!=null)kv.push([a.o2+' %',"SpO₂"]);
   if(!kv.length)return dbCard("var(--cardio)","♡",tr("Puls"),'<p class="small muted" style="margin:0">'+tr("keine Daten")+'</p>');
-  return dbCard("var(--cardio)","♡",tr("Puls"),(h?tgCurve(h.c):'')+'<div class="db-kv">'+kv.map(x=>'<div><b>'+x[0]+'</b><span>'+x[1]+'</span></div>').join("")+'</div>'+
+  return dbCard("var(--cardio)","♡",tr("Puls"),(h?tgCurve(h.c):'')+'<div class="db-kv">'+kv.map(x=>x[2]?'<button type="button" class="tgkv" data-act="wv" data-m="'+x[2]+'"><b>'+x[0]+' ›</b><span>'+x[1]+'</span></button>':'<div><b>'+x[0]+'</b><span>'+x[1]+'</span></div>').join("")+'</div>'+
     (z?'<p class="small muted" style="margin:0">'+tr("Zonen")+': Z2 '+z.z2+' '+tr("Min")+' · Z3–4 '+z.z34+' '+tr("Min")+' · Z5 '+z.z5+' '+tr("Min")+'</p>':''));}
 function tgAct(d){const a=arcDay(d),e=(S.diary||{})[d]||{},f=Array.isArray(e.food)?e.food:[],b=(S.body||{})[d]||{},kg=a.w!=null?a.w:num(b.w),T=[];
-  if(a.st!=null)T.push([tr("Schritte"),a.st.toLocaleString("de-CH")]);if(a.km!=null)T.push([tr("Distanz"),String(Math.round(a.km*10)/10).replace(".",isEN()?".":",")+' km']);
-  if(kg)T.push([tr("Gewicht"),String(Math.round(kg*10)/10).replace(".",isEN()?".":",")+' kg']);
+  if(a.st!=null)T.push([tr("Schritte"),a.st.toLocaleString("de-CH"),"st"]);if(a.km!=null)T.push([tr("Distanz"),String(Math.round(a.km*10)/10).replace(".",isEN()?".":",")+' km']);
+  if(kg)T.push([tr("Gewicht"),String(Math.round(kg*10)/10).replace(".",isEN()?".":",")+' kg',"w"]);
   if(f.length){T.push([tr("Protein"),f.reduce((x,y)=>x+(+y.p||0),0)+' g']);T.push([tr("Gegessen"),f.reduce((x,y)=>x+(+y.k||0),0)+' kcal']);}
-  if(!T.length)return '';return '<div class="tggrid">'+T.map(x=>'<div class="tgm"><span>'+x[0]+'</span><b>'+x[1]+'</b></div>').join("")+'</div>';}
+  if(!T.length)return '';return '<div class="tggrid">'+T.map(x=>x[2]?'<button type="button" class="tgm" data-act="wv" data-m="'+x[2]+'"><span>'+x[0]+' ›</span><b>'+x[1]+'</b></button>':'<div class="tgm"><span>'+x[0]+'</span><b>'+x[1]+'</b></div>').join("")+'</div>';}
 function tgTrain(d){const a=arcDay(d),L=[];
   Object.values(S.sessions||{}).filter(s=>s&&s.date===d).forEach(s=>{const ms=sessMs(s),hr=(s.hr&&s.hr.hr)||(s.cardio&&s.cardio.hr)||"";L.push('<div class="tgtr"><b>'+esc(s.title||tr("Einheit"))+'</b><span>'+(ms?Math.round(ms/6e4)+' '+tr("Min"):'')+(hr?' · Ø '+esc(String(hr))+' bpm':'')+'</span></div>');});
   (a.ex||[]).forEach(x=>{const m=Math.round((new Date(x.e)-new Date(x.s))/6e4);L.push('<div class="tgtr"><b>'+esc(x.t||tr("Training der Uhr"))+'</b><span>'+tgTime(x.s)+(m>0?' · '+m+' '+tr("Min"):'')+' · '+tr("Uhr")+'</span></div>');});
@@ -4088,37 +4098,31 @@ function tgBody(extra){const d=tgDay();let h='<div class="tgswipe stack" style="
 function tgGo(d){const t=todayStr();if(!d)return;if(d>t)d=t;S.tgD=d;S.hsub="erholung";if(S.tab!=="gesund")go("gesund");else{render();}}
 document.addEventListener("click",ev=>{const b=ev.target.closest&&ev.target.closest("[data-act]");if(!b)return;const a=b.dataset.act;
   if(a==="tg-nav"){tgGo(addDays(tgDay(),+b.dataset.n));}
-  else if(a==="tg-day"||a==="tg-open"){tgGo(b.dataset.d||todayStr());window.scrollTo(0,0);}
-  else if(a==="slr"){S.slr=+b.dataset.v||30;render();}});
+  else if(a==="tg-day"||a==="tg-open"){tgGo(b.dataset.d||todayStr());window.scrollTo(0,0);}});
 document.addEventListener("change",ev=>{if(ev.target&&ev.target.id==="tg-date"&&ev.target.value)tgGo(ev.target.value);});
 {let tx=null,ty=null;document.addEventListener("touchstart",ev=>{const w=ev.target.closest&&ev.target.closest(".tgswipe");if(!w){tx=null;return;}tx=ev.touches[0].clientX;ty=ev.touches[0].clientY;},{passive:true});
  document.addEventListener("touchend",ev=>{if(tx==null)return;const c=ev.changedTouches[0],dx=c.clientX-tx,dy=c.clientY-ty;tx=null;if(Math.abs(dx)>70&&Math.abs(dx)>Math.abs(dy)*1.5){const d=addDays(tgDay(),dx<0?1:-1);if(d<=todayStr())tgGo(d);}},{passive:true});}
-/* ---------- Schlaf-Grafik (Gesundheit › Schlaf): Balken pro Nacht mit Phasen, Ø- und 7-h-Linie, dazu Einschlaf-/Aufwachzeiten ---------- */
-function slNights(n){const t=todayStr(),N=nightsGet(),out=[];for(let i=n-1;i>=0;i--){const d=addDays(t,-i),s=arcDay(d).sl;out.push(s?Object.assign({k:d},s):N[d]&&N[d].s?{k:d,m:Math.round(N[d].s*60)}:{k:d});}return out;}
+/* ---------- Schlaf-Grafik (seit 5.67 im Reiter «Schlaf» von Werte & Trends): Balken pro Nacht mit Phasen, Ø- und 7-h-Linie, dazu Einschlaf-/Aufwachzeiten ---------- */
 function slMin(iso){const x=new Date(iso);let m=x.getHours()*60+x.getMinutes()-18*60;if(m<0)m+=1440;return m;}/* Minuten ab 18:00 */
-function sleepTrend(){const n=[7,30,90].includes(S.slr)?S.slr:30,L=slNights(n),have=L.filter(x=>x.m);
-  const seg='<div class="seg sm" style="margin:0">'+[7,30,90].map(v=>'<button type="button" data-act="slr" data-v="'+v+'"'+(v===n?' class="on"':'')+'>'+v+' '+tr("Tage")+'</button>').join("")+'</div>';
-  if(!have.length)return dbCard("#a78bfa","☾",tr("Schlaf-Verlauf"),seg+'<p class="small muted" style="margin:0">'+tr("Noch keine Nächte gespeichert.")+'</p>');
+function slChart(L){const n=L.length,have=L.filter(x=>x.m);if(!have.length)return '<p class="small muted" style="margin:8px 0">'+tr("Keine Werte in diesem Zeitraum.")+'</p>';
   const W=320,H=150,pad=22,bw=(W-pad)/n,maxM=Math.max(600,...have.map(x=>x.m)),y=m=>Math.round((H-m/maxM*H)*10)/10,avg=have.reduce((a,x)=>a+x.m,0)/have.length,ok=have.filter(x=>x.m>=420).length;
-  let g='';L.forEach((x,i)=>{const x0=pad+i*bw,w=Math.max(1,bw-(n>30?1:2));let bar='';
+  let g='';L.forEach((x,i)=>{const x0=pad+i*bw,w=Math.max(.6,bw-(n>30?.6:2));let bar='';
     if(x.m){if(x.d+x.r+x.l>0){let acc=0;[["d","#3b82f6"],["r","#a78bfa"],["l","#4cc9f0"]].forEach(([k,c])=>{const v=x[k]||0;if(!v)return;const sc=x.m/(x.d+x.r+x.l);bar+='<rect x="'+x0.toFixed(1)+'" y="'+y(acc+v*sc)+'" width="'+w.toFixed(1)+'" height="'+(y(acc)-y(acc+v*sc)).toFixed(1)+'" fill="'+c+'"/>';acc+=v*sc;});}
       else bar='<rect x="'+x0.toFixed(1)+'" y="'+y(x.m)+'" width="'+w.toFixed(1)+'" height="'+(H-y(x.m)).toFixed(1)+'" fill="#8792a0"/>';}
     g+='<g data-act="tg-open" data-d="'+x.k+'" class="slbar"><rect x="'+x0.toFixed(1)+'" y="0" width="'+bw.toFixed(1)+'" height="'+H+'" fill="transparent"/>'+bar+'</g>';});
-  const lab=[0,Math.floor((n-1)/2),n-1].map(i=>'<text x="'+Math.min(W-30,pad+i*bw)+'" y="'+(H+13)+'" class="tgax">'+fmtD(L[i].k)+'</text>').join("");
+  const lab=(n<=7?[...Array(n).keys()]:[0,Math.floor((n-1)/2),n-1]).map(i=>'<text x="'+Math.min(W-30,pad+i*bw+(n<=7?bw/2-8:0)).toFixed(1)+'" y="'+(H+13)+'" class="tgax">'+(n<=7?tr(WD[parseD(L[i].k).getDay()]):fmtD(L[i].k))+'</text>').join("");
   const yl=[4,6,8,10].filter(hh=>hh*60<=maxM).map(hh=>'<text x="0" y="'+(y(hh*60)+4)+'" class="tgax">'+hh+'h</text><line x1="'+pad+'" x2="'+W+'" y1="'+y(hh*60)+'" y2="'+y(hh*60)+'" stroke="var(--line)" stroke-width=".5"/>').join("");
-  const chart='<svg class="slchart" viewBox="0 -4 '+W+' '+(H+18)+'" role="img" aria-label="'+tr("Schlafdauer pro Nacht")+'">'+yl+g+
-    '<line x1="'+pad+'" x2="'+W+'" y1="'+y(420)+'" y2="'+y(420)+'" stroke="var(--ok)" stroke-width="1.2"/><line x1="'+pad+'" x2="'+W+'" y1="'+y(avg)+'" y2="'+y(avg)+'" stroke="var(--fg)" stroke-width="1" stroke-dasharray="4 3"/>'+lab+'</svg>';
-  const leg='<div class="db-leg"><span><i style="background:#3b82f6"></i>'+tr("Tief")+'</span><span><i style="background:#a78bfa"></i>REM</span><span><i style="background:#4cc9f0"></i>'+tr("Leicht")+'</span><span><i style="background:var(--ok)"></i>'+tr("Ziel 7 h")+'</span><span><i class="dash"></i>Ø</span></div>';
-  const top='<div class="small muted">Ø '+hm(avg*6e4)+' · '+tr("Nächte ≥ 7 h")+': '+ok+' / '+have.length+'</div>';
-  /* Schlafzeiten: Balken von Einschlafen bis Aufwachen auf einer Zeitachse 18:00–14:00 */
-  const tm=L.filter(x=>x.s&&x.e);let tz='';
-  if(tm.length>1){const TH=110,yy=m=>Math.round(m/1200*TH*10)/10,st=tm.map(x=>slMin(x.s)),en=tm.map(x=>slMin(x.e)),mean=a=>a.reduce((p,q)=>p+q,0)/a.length,sd=a=>{const m=mean(a);return Math.sqrt(a.reduce((p,q)=>p+(q-m)*(q-m),0)/a.length);};
-    const fmt=m=>{const v=Math.round(m+18*60)%1440;return String(Math.floor(v/60)).padStart(2,"0")+":"+String(v%60).padStart(2,"0");};
-    let bars='';L.forEach((x,i)=>{if(!x.s||!x.e)return;const a=slMin(x.s),b=slMin(x.e),x0=pad+i*bw,w=Math.max(1,bw-(n>30?1:2));if(b<=a)return;bars+='<g data-act="tg-open" data-d="'+x.k+'" class="slbar"><rect x="'+x0.toFixed(1)+'" y="'+yy(a)+'" width="'+w.toFixed(1)+'" height="'+(yy(b)-yy(a)).toFixed(1)+'" rx="1" fill="#a78bfa"/></g>';});
-    const gl=[[240,"22:00"],[360,"00:00"],[480,"02:00"],[600,"04:00"],[720,"06:00"],[840,"08:00"],[960,"10:00"]].map(([m,l])=>'<line x1="'+pad+'" x2="'+W+'" y1="'+yy(m)+'" y2="'+yy(m)+'" stroke="var(--line)" stroke-width=".5"/><text x="0" y="'+(yy(m)+3)+'" class="tgax">'+l.slice(0,2)+'</text>').join("");
-    tz='<h4 class="tgh4">'+tr("Schlafzeiten")+'</h4><div class="small muted">'+tr("Einschlafen")+' Ø '+fmt(mean(st))+' (± '+Math.round(sd(st))+' '+tr("Min")+') · '+tr("Aufwachen")+' Ø '+fmt(mean(en))+' (± '+Math.round(sd(en))+' '+tr("Min")+')</div>'+
-      '<svg class="slchart" viewBox="0 '+(yy(200))+' '+W+' '+(yy(1000)-yy(200))+'" role="img" aria-label="'+tr("Einschlaf- und Aufwachzeit pro Nacht")+'">'+gl+bars+'</svg><p class="small muted" style="margin:0">'+tr("Je kleiner die ± Minuten, desto regelmässiger schläfst du.")+'</p>';}
-  return dbCard("#a78bfa","☾",tr("Schlaf-Verlauf"),seg+top+chart+leg+tz+'<p class="small muted" style="margin:0">'+tr("Balken antippen = diesen Tag ansehen.")+'</p>');}
+  return '<div class="small muted">Ø '+hm(avg*6e4)+' · '+tr("Nächte ≥ 7 h")+': '+ok+' / '+have.length+'</div><svg class="slchart" viewBox="0 -4 '+W+' '+(H+18)+'" role="img" aria-label="'+tr("Schlafdauer pro Nacht")+'">'+yl+g+
+    '<line x1="'+pad+'" x2="'+W+'" y1="'+y(420)+'" y2="'+y(420)+'" stroke="var(--ok)" stroke-width="1.2"/><line x1="'+pad+'" x2="'+W+'" y1="'+y(avg)+'" y2="'+y(avg)+'" stroke="var(--fg)" stroke-width="1" stroke-dasharray="4 3"/>'+lab+'</svg>'+
+    '<div class="db-leg"><span><i style="background:#3b82f6"></i>'+tr("Tief")+'</span><span><i style="background:#a78bfa"></i>REM</span><span><i style="background:#4cc9f0"></i>'+tr("Leicht")+'</span><span><i style="background:var(--ok)"></i>'+tr("Ziel 7 h")+'</span><span><i class="dash"></i>Ø</span></div>';}
+/* Schlafzeiten: Balken von Einschlafen bis Aufwachen auf einer Zeitachse 18:00–14:00 */
+function slTimes(L){const n=L.length,tm=L.filter(x=>x.s&&x.e);if(tm.length<2)return '';
+  const W=320,pad=22,bw=(W-pad)/n,TH=110,yy=m=>Math.round(m/1200*TH*10)/10,st=tm.map(x=>slMin(x.s)),en=tm.map(x=>slMin(x.e)),mean=a=>a.reduce((p,q)=>p+q,0)/a.length,sd=a=>{const m=mean(a);return Math.sqrt(a.reduce((p,q)=>p+(q-m)*(q-m),0)/a.length);};
+  const fmt=m=>{const v=Math.round(m+18*60)%1440;return String(Math.floor(v/60)).padStart(2,"0")+":"+String(v%60).padStart(2,"0");};
+  let bars='';L.forEach((x,i)=>{if(!x.s||!x.e)return;const a=slMin(x.s),b=slMin(x.e),x0=pad+i*bw,w=Math.max(.6,bw-(n>30?.6:2));if(b<=a)return;bars+='<g data-act="tg-open" data-d="'+x.k+'" class="slbar"><rect x="'+x0.toFixed(1)+'" y="'+yy(a)+'" width="'+w.toFixed(1)+'" height="'+(yy(b)-yy(a)).toFixed(1)+'" rx="1" fill="#a78bfa"/></g>';});
+  const gl=[[240,"22"],[360,"00"],[480,"02"],[600,"04"],[720,"06"],[840,"08"],[960,"10"]].map(([m,l])=>'<line x1="'+pad+'" x2="'+W+'" y1="'+yy(m)+'" y2="'+yy(m)+'" stroke="var(--line)" stroke-width=".5"/><text x="0" y="'+(yy(m)+3)+'" class="tgax">'+l+'</text>').join("");
+  return '<h4 class="tgh4">'+tr("Schlafzeiten")+'</h4><div class="small muted">'+tr("Einschlafen")+' Ø '+fmt(mean(st))+' (± '+Math.round(sd(st))+' '+tr("Min")+') · '+tr("Aufwachen")+' Ø '+fmt(mean(en))+' (± '+Math.round(sd(en))+' '+tr("Min")+')</div>'+
+    '<svg class="slchart" viewBox="0 '+(yy(200))+' '+W+' '+(yy(1000)-yy(200))+'" role="img" aria-label="'+tr("Einschlaf- und Aufwachzeit pro Nacht")+'">'+gl+bars+'</svg><p class="small muted" style="margin:0">'+tr("Je kleiner die ± Minuten, desto regelmässiger schläfst du.")+'</p>';}
 /* ---------------- Women's Health: Zyklus (nur lokal gespeichert) ---------------- */
 function whOn(){return hasGoal("wh");}
 function cycKey(){return LS+"-cyc-"+(profId()||"x");}
@@ -4233,6 +4237,61 @@ async function whSync(loud){const P=hcP();if(!P){toast("Braucht die neue APK");r
   if(!nr){try{const by={};(await hcRead("HeartRateSeries",new Date(end.getTime()-60*864e5),end)).forEach(r=>(r.samples||[]).forEach(x=>{const d=dKey(new Date(x.time));(by[d]=by[d]||[]).push(+x.beatsPerMinute);}));Object.entries(by).forEach(([d,a])=>{if(a.length>=20){a.sort((x,y)=>x-y);put(d,"r",a[Math.floor(a.length*.05)]);}});}catch(e){}}
   C.at=new Date().toISOString();cycSave(C);S.whSyncing=0;render();if(loud)toast("Health Connect: "+(np?np+" Perioden neu · ":"")+(nt?"Temperatur ✓ · ":"")+Object.keys(D).length+" Tage mit Werten");}
 
+/* ---------- 5.67: Werte & Trends (Gesundheit › Werte & Trends) – nach Olivers Screenshots seiner Waagen-App ----------
+   Reiter oben, aktueller Wert mit Datum, Zeitraum W / M / 3M / J / Alle mit ‹ ›, Linie mit Punkten (Zahl an jedem Punkt, solange es wenige sind),
+   Ziellinie wo es eine gibt, darunter 4 Zahlen. Schlaf: Balken mit Phasen + Schlafzeiten (wie vorher Schlaf-Verlauf). Keine farbige Skala (keine Quelle im Buch). */
+const WV_M=[["w","Gewicht","kg",1],["kf","Körperfett","%",1],["sl","Schlaf","h",1],["r","Ruhepuls","bpm",0],["v","HRV","ms",0],["st","Schritte","",0],["vo","VO₂max","",1]];
+const WV_P=[["W",7],["M",30],["3M",90],["J",365],["A",0]];
+function wvDef(m){return WV_M.find(x=>x[0]===m)||WV_M[0];}
+/* alle Werte einer Grösse, je Tag einer: [[datum,wert],…] aufsteigend */
+function wvSeries(m){const out={},D=S.diary||{},N=nightsGet(),put=(d,v)=>{if(v!=null&&isFinite(v)&&out[d]==null)out[d]=v;};
+  Object.keys(D).forEach(d=>{const a=(D[d]||{}).hc||{};
+    if(m==="w")put(d,a.w);else if(m==="kf")put(d,a.kf);else if(m==="sl")put(d,a.sl&&a.sl.m?Math.round(a.sl.m/6)/10:null);else if(m==="r")put(d,a.r);else if(m==="v")put(d,a.v);else if(m==="st")put(d,a.st);
+    else if(m==="vo")put(d,a.r?vo2Uth(a.r):null);});
+  if(m==="w")Object.values(S.body||{}).forEach(b=>{if(b&&b.date)put(b.date,num(b.w));});
+  if(m==="kf")Object.values(S.body||{}).forEach(b=>{if(b&&b.date)put(b.date,num(b.kfa));});
+  if(m==="sl"||m==="r"||m==="v"||m==="vo")Object.entries(N).forEach(([d,n])=>{if(m==="sl")put(d,n.s?Math.round(n.s*10)/10:null);else if(m==="r")put(d,num(n.r));else if(m==="v")put(d,num(n.v));else put(d,n.r?vo2Uth(n.r):null);});
+  if(m==="vo")ciList().forEach(b=>put(b.date,vo2Uth(b.rhr)));
+  return Object.entries(out).filter(([d,v])=>d<=todayStr()&&v>0).sort((a,b)=>a[0]<b[0]?-1:1);}
+function wvGoal(m){if(m==="sl")return 7;if(m==="st")return ringGoal("steps");if(modOn("sixpack")){try{if(m==="w")return spCalc().goalW;if(m==="kf")return spCfg().goal;}catch(e){}}return null;}
+function wvFmt(m,v,sign,prec){if(v==null||!isFinite(v))return "–";const dec=wvDef(m)[3],s=sign&&v>0?"+":"";
+  if(prec)return s+String(Math.round(v*100)/100).replace(".",isEN()?".":",");/* Veränderung pro Tag: 2 Stellen */
+  if(m==="sl")return s+(sign?(Math.round(v*60))+" "+tr("Min"):hm(v*36e5));if(m==="st")return s+Math.round(v).toLocaleString("de-CH");
+  return s+(dec?fmtKg(Math.round(v*10)/10):String(Math.round(v)));}
+function wvWin(all){const p=WV_P.find(x=>x[0]===S.wp)||WV_P[0],t=todayStr();
+  if(!p[1]){const s=all.length?all[0][0]:t;return {s,e:t,n:Math.max(1,dDiff(s,t)+1),all:true};}
+  const off=Math.max(0,S.wo||0),e=addDays(t,-off*p[1]),s=addDays(e,-(p[1]-1));return {s,e,n:p[1],all:false};}
+function wvRange(W){const f=d=>parseD(d).toLocaleDateString(isEN()?"en-GB":"de-CH",{day:"numeric",month:"short"});return W.s===W.e?f(W.s):f(W.s)+" – "+f(W.e);}
+function wvLine(m,P,W,goal){if(!P.length)return '<p class="small muted" style="margin:8px 0">'+tr("Keine Werte in diesem Zeitraum.")+'</p>';
+  const Wd=320,H=170,pl=4,pr=40,vs=P.map(x=>x[1]);let lo=Math.min(...vs),hi=Math.max(...vs);const sp=Math.max(hi-lo,(m==="st"?500:m==="w"?1:m==="sl"?.5:2));
+  lo-=sp*.15;hi+=sp*.15;let gIn=goal!=null&&goal>=lo-sp*.6&&goal<=hi+sp*.6;if(gIn){lo=Math.min(lo,goal-sp*.1);hi=Math.max(hi,goal+sp*.1);}
+  const x=d=>pl+(W.n<=1?.5:dDiff(W.s,d)/(W.n-1))*(Wd-pl-pr),y=v=>8+(1-(v-lo)/(hi-lo))*(H-16),dec=wvDef(m)[3];
+  const grid=[0,1,2,3].map(i=>{const v=lo+(hi-lo)*(i+.5)/4;return '<line x1="'+pl+'" x2="'+(Wd-pr)+'" y1="'+y(v).toFixed(1)+'" y2="'+y(v).toFixed(1)+'" stroke="var(--line)" stroke-width=".5"/><text x="'+(Wd-pr+4)+'" y="'+(y(v)+3).toFixed(1)+'" class="tgax">'+(m==="st"?(v>=1000?Math.round(v/100)/10+"k":Math.round(v)):dec?fmtKg(Math.round(v*10)/10):Math.round(v))+'</text>';}).join("");
+  const gy=goal==null?null:gIn?y(goal):H-6,gl=goal==null?'':'<line x1="'+pl+'" x2="'+(Wd-pr)+'" y1="'+gy.toFixed(1)+'" y2="'+gy.toFixed(1)+'" stroke="var(--ok)" stroke-width="1.2" stroke-dasharray="5 4"/><text x="'+(pl+2)+'" y="'+(gy-4).toFixed(1)+'" class="tgax wvgoal">⚑ '+wvFmt(m,goal)+(gIn?'':' ↓')+'</text>';
+  const pts=P.map(([d,v])=>x(d).toFixed(1)+","+y(v).toFixed(1)).join(" "),many=P.length>16;
+  const dots=P.map(([d,v],i)=>'<g data-act="tg-open" data-d="'+d+'" class="slbar">'+(many?'':'<circle cx="'+x(d).toFixed(1)+'" cy="'+y(v).toFixed(1)+'" r="3.2" fill="var(--bg)" stroke="var(--accent)" stroke-width="1.8"/>')+'<rect x="'+(x(d)-6).toFixed(1)+'" y="0" width="12" height="'+H+'" fill="transparent"/>'+(many&&i!==P.length-1&&v!==Math.max(...vs)&&v!==Math.min(...vs)?'':'<text x="'+Math.min(Wd-pr-20,Math.max(0,x(d)-12)).toFixed(1)+'" y="'+(y(v)-7).toFixed(1)+'" class="tgax wvlab">'+(m==="sl"?fmtKg(v):m==="st"?(v>=1000?Math.round(v/100)/10+"k":v):dec?fmtKg(v):v)+'</text>')+'</g>').join("");
+  const ax=(W.n<=7?[...Array(W.n)].map((_,i)=>addDays(W.s,i)):[W.s,addDays(W.s,Math.floor((W.n-1)/2)),W.e]).map(d=>'<text x="'+Math.min(Wd-pr-22,Math.max(0,x(d)-(W.n<=7?8:14))).toFixed(1)+'" y="'+(H+12)+'" class="tgax">'+(W.n<=7?tr(WD[parseD(d).getDay()]):fmtD(d))+'</text>').join("");
+  return '<svg class="slchart wvchart" viewBox="0 -2 '+Wd+' '+(H+16)+'" role="img" aria-label="'+tr(wvDef(m)[1])+' '+wvRange(W)+'">'+grid+gl+(P.length>1?'<polyline fill="none" stroke="var(--accent)" stroke-width="2" stroke-linejoin="round" points="'+pts+'"/>':'')+dots+ax+'</svg>';}
+function vWerte(){if(!WV_M.some(x=>x[0]===S.wm))S.wm="w";if(!WV_P.some(x=>x[0]===S.wp))S.wp="W";const m=S.wm,def=wvDef(m),all=wvSeries(m),W=wvWin(all),P=all.filter(x=>x[0]>=W.s&&x[0]<=W.e),goal=wvGoal(m),last=all[all.length-1];
+  let h='<div class="wvtabs" role="tablist">'+WV_M.map(x=>'<button type="button" role="tab" data-act="wv" data-m="'+x[0]+'" aria-selected="'+(x[0]===m)+'"'+(x[0]===m?' class="on"':'')+'>'+tr(x[1])+'</button>').join("")+'</div>';
+  h+='<div class="card stack" style="gap:10px"><div><span class="wvbig num">'+(last?wvFmt(m,last[1]):'–')+'</span>'+(last&&def[2]&&m!=="sl"?' <span class="muted">'+def[2]+'</span>':'')+'<div class="small muted">'+(last?fmtD(last[0],true):tr("Noch keine Werte"))+(goal!=null?' · '+tr("Ziel")+' '+wvFmt(m,goal)+(def[2]&&m!=="sl"?' '+def[2]:''):'')+'</div></div>';
+  h+='<div class="seg" style="margin:0">'+WV_P.map(p=>'<button type="button" data-act="wvp" data-p="'+p[0]+'"'+(p[0]===S.wp?' class="on"':'')+'>'+tr(p[0]==="J"?"J":p[0]==="A"?"Alle":p[0])+'</button>').join("")+'</div>';
+  const older=all.length&&all[0][0]<W.s;
+  h+='<div class="row between" style="align-items:center;flex-wrap:nowrap"><button type="button" class="btn ghost sm" data-act="wvo" data-n="1" aria-label="'+tr("Zeitraum davor")+'"'+(W.all||!older?' disabled':'')+'>‹</button><b>'+wvRange(W)+'</b><button type="button" class="btn ghost sm" data-act="wvo" data-n="-1" aria-label="'+tr("Zeitraum danach")+'"'+(W.all||!(S.wo>0)?' disabled':'')+'>›</button></div>';
+  if(m==="sl"){const L=[];for(let i=0;i<W.n;i++){const d=addDays(W.s,i),s=arcDay(d).sl,n=nightsGet()[d];L.push(s?Object.assign({k:d},s):n&&n.s?{k:d,m:Math.round(n.s*60)}:{k:d});}h+=slChart(L)+slTimes(L);}
+  else h+=wvLine(m,P,W,goal);
+  /* 4 Zahlen: Gewicht/Körperfett/VO₂max = Veränderung pro Tag, sonst Schnitt */
+  if(P.length){const vs=P.map(x=>x[1]),f=P[0],l=P[P.length-1],days=Math.max(1,dDiff(f[0],l[0])),chg=["w","kf","vo"].includes(m),avg=vs.reduce((a,b)=>a+b,0)/vs.length;
+    const K=[[chg?tr("pro Tag"):"Ø",chg?wvFmt(m,(l[1]-f[1])/days,1,1):wvFmt(m,avg)],[tr("Trend"),wvFmt(m,l[1]-f[1],1)],[tr("Höchster"),wvFmt(m,Math.max(...vs))],[tr("Tiefster"),wvFmt(m,Math.min(...vs))]];
+    h+='<div class="tggrid">'+K.map(k=>'<div class="tgm"><span>'+k[0]+'</span><b>'+k[1]+(def[2]&&m!=="sl"&&m!=="st"?' <small class="muted">'+def[2]+'</small>':'')+'</b></div>').join("")+'</div>';}
+  h+='<p class="small muted" style="margin:0">'+tr("Punkt oder Balken antippen = diesen Tag ansehen.")+'</p></div>';
+  if(m==="vo")h+='<p class="small muted">'+tr("VO₂max geschätzt aus Ruhepuls und Max-Puls (Uth et al. 2004).")+'</p>';
+  return h;}
+function wvGo(m){S.wm=m||S.wm||"w";S.wo=0;if(S.tab!=="werte")go("werte");else render();}
+document.addEventListener("click",ev=>{const b=ev.target.closest&&ev.target.closest("[data-act]");if(!b)return;const a=b.dataset.act;
+  if(a==="wv"){S.wm=b.dataset.m;S.wo=0;wvGo(S.wm);}
+  else if(a==="wvp"){S.wp=b.dataset.p;S.wo=0;render();}
+  else if(a==="wvo"){S.wo=Math.max(0,(S.wo||0)+(+b.dataset.n||0));render();}});
 /* ---------------- Health Connect (Android): Ruhepuls, Schlaf, Gewicht für den Wochen-Check ---------------- */
 const HC_READ=["RestingHeartRate","SleepSession","Weight","HeartRateSeries","Steps","TotalCaloriesBurned","ActiveCaloriesBurned","Distance","HeartRateVariabilityRmssd","ExerciseSession","OxygenSaturation","RespiratoryRate","Height","BodyFat"];
 function hcP(){const c=window.Capacitor;return c&&c.Plugins&&c.Plugins.HealthConnect||null;}
@@ -4290,6 +4349,7 @@ function hcCard(){const P=hcP(),on=hcOn();
   return '<div class="card stack" style="gap:8px"><div class="row between"><h3>Health Connect</h3><span class="pill">'+(on?'✓ verbunden':P?'nicht verbunden':'nicht verfügbar')+'</span></div>'+
     (P?'<p class="small">Liest Schritte, Puls, HRV, Schlaf und Gewicht aus Health Connect (Fitbit/Google Health, Oura, Withings …) – für das Dashboard und zum Vorausfüllen des Wochen-Checks. Gratis.</p>'+
       '<div class="row"><button class="btn sm primary" data-act="hcconnect" type="button">'+(on?'Berechtigungen prüfen':'Verbinden')+'</button><button class="btn sm" data-act="hctest" type="button"'+(S.hcTesting?' disabled':'')+'>'+(S.hcTesting?'teste…':'🔍 Test: welche Daten kommen an?')+'</button><button class="btn sm ghost" data-act="hcsettings" type="button">Health-Connect-Einstellungen</button></div>'+
+      (on?'<button type="button" class="btn sm ghost" data-tab="quellen">'+tr("Datenquellen")+' ›</button>':'')+/* 5.67: Datenquellen hier statt unter Gesundheit */
       hcTestTable()+tip("Einrichten","1. In der Google-Health-App (bzw. Oura, Garmin …) das Teilen mit Health Connect einschalten.<br>2. Hier «Verbinden» und Ruhepuls, Schlaf, Gewicht und Herzfrequenz erlauben.<br>3. Im Wochen-Check werden die Felder dann automatisch ausgefüllt (Schnitt der letzten 7 Tage). Fehlt der Ruhepuls, schätzt die App ihn aus den tiefsten Pulswerten jedes Tages.<br>Garmin schreibt nicht alle Werte in Health Connect – das hängt von Garmin ab.")
       :'<p class="small muted">'+tr("Braucht eine neuere Version der App.")+'</p>')+'</div>';}
 
