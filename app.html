@@ -816,6 +816,19 @@ body.pip #pipt{font-size:10vh;opacity:.7}
 .whbt{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}.whbt>b{font-size:1.05rem}
 .hhint{margin:2px 0 10px}.hhint summary{font-size:.85rem;color:var(--muted);cursor:pointer;list-style:none}.hhint summary::before{content:"ⓘ ";color:var(--tc)}.hhint p{margin:6px 0 0}
 
+/* 5.66: Tagesansicht «Tage» und Schlaf-Grafik */
+.tghead{gap:10px;display:flex;flex-direction:column}.tgdate{font-size:1.05rem;display:block}
+.tgpick{position:relative;display:inline-block;cursor:pointer}.tgpick input{position:absolute;inset:0;opacity:0;width:100%;cursor:pointer}
+.tgweek{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.tgweek button{border:0;background:transparent;color:var(--muted);font:inherit;font-size:.72rem;display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 0;border-radius:10px;cursor:pointer;position:relative}
+.tgweek button b{font-size:.95rem;color:var(--fg);width:28px;height:28px;line-height:28px;border-radius:50%}
+.tgweek button.on b{background:var(--accent);color:#03140c}.tgweek button.has::after{content:"";width:4px;height:4px;border-radius:50%;background:var(--accent);position:absolute;bottom:0}
+.tgweek button:disabled{opacity:.35;cursor:default}
+.tgcurve,.slchart{width:100%;height:auto;display:block}.tgax{font-size:9px;fill:var(--muted)}
+.tggrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.tgm{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:10px 12px;display:flex;flex-direction:column;gap:2px}.tgm span{font-size:.78rem;color:var(--muted)}.tgm b{font-size:1.15rem}
+.tgtr{display:flex;flex-direction:column;padding:6px 0;border-top:1px solid var(--line)}.tgtr:first-of-type{border-top:0}.tgtr span{font-size:.82rem;color:var(--muted)}
+.slbar{cursor:pointer}.db-leg i.dash{background:none;border-top:2px dashed var(--fg);height:0;border-radius:0}.tgh4{margin:10px 0 2px;font-size:.95rem}
+.pill.ok{color:var(--ok);border-color:var(--ok)}
 </style>
 
 <header class="top"><div class="wrap">
@@ -841,7 +854,7 @@ body.pip #pipt{font-size:10vh;opacity:.7}
 <script>
 (function(){
 "use strict";
-const APP_VERSION="5.65";
+const APP_VERSION="5.66";
 /* Netz: normal über fetch; schlägt das fehl, über den Browser-fetch der WebView (CORS-fähige Ziele) */
 function xfetch(u,o){return fetch(u,o).catch(e=>{if(window.CapacitorWebFetch&&window.CapacitorWebFetch!==fetch)return window.CapacitorWebFetch(u,o);throw e;});}
 /* ---------------- Grunddaten aus dem Buch ---------------- */
@@ -1063,6 +1076,9 @@ Object.assign(I18N_EN,{"Beenden & speichern": "Finish & save", "Nicht speichern"
 Object.assign(I18N_EN,{"Eigenes Training": "Your own workout", "Was du willst – mit Notiz": "Anything you like – with a note", "Egal was – Klettern, Tennis, Wandern … In der Einheit gibst du einen Titel und eine Notiz ein, was du gemacht hast.": "Anything at all – climbing, tennis, hiking … In the session you enter a title and a note about what you did.", "Titel": "Title", "z. B. Klettern, Tennis, Wandern": "e.g. climbing, tennis, hiking", "Was hast du gemacht?": "What did you do?", "z. B. {0} Std. Bouldern, {1} schwere Routen": "e.g. {0} h bouldering, {1} hard routes", "z. B. 2 Std. Bouldern, 3 schwere Routen": "e.g. 2 h bouldering, 3 hard routes", "Frei · Eigenes Training": "Free · your own workout"});
 Object.assign(I18N_EN,{"Uhr verbinden, live": "Connect watch, live", "Ausdauer & Lauftest": "Cardio & run test", "Zonen, Läufe": "Zones, runs", "Kraft & Rekorde": "Strength & records", "Sätze, Rechner": "Sets, calculator", "Woche {0} von {1}": "Week {0} of {1}", "Start in {0} Tagen": "Starts in {0} days", "Plan, Programm, Vorlagen": "Plan, programme, templates", "Ausserhalb des Plans": "Outside the plan", "Vorlagen & eigene Pläne": "Templates & own plans", "Lauftest (12 Min)": "Run test (12 min)", "Nächste Periode in ca. {0} Tagen": "Next period in about {0} days", "Gesundheit": "Health", "Startseite anpassen": "Customise home", "Programmstart": "Programme start", "Pausenwoche": "Break week"});
 Object.assign(I18N_EN,{"liefert deine Uhr nicht": "your watch doesn’t provide this", "Die Uhr-Daten sind älter als 30 Min. Die {0} schreibt nur ab und zu in Health Connect – kurz öffnen und nach unten ziehen, dann hier ↻ Aktualisieren.": "Watch data is more than 30 min old: {0} only writes to Health Connect now and then – open it briefly and pull down, then tap ↻ Refresh here.", "Warum weicht das von der {0} ab?": "Why does this differ from {0}?", "Die {0} zeigt die Werte direkt von der Uhr. In Health Connect landen sie in Blöcken, im Hintergrund meist mit etwas Verzögerung. Gibt es mehrere Quellen (z. B. Handy und Uhr), nimmt die App pro Tag die Quelle mit den meisten Schritten, damit nichts doppelt zählt.": "Values in {0} come straight from the watch. In Health Connect they arrive in blocks, usually with some delay in the background. If there are several sources (e.g. phone and watch), the app takes the source with the most steps each day so nothing is counted twice."});
+Object.assign(I18N_EN,{"Kalender, alle Werte": "Calendar, all values", "Alle Tage ansehen": "View all days", "Für diese Nacht sind nur Stunden gespeichert, keine Phasen.": "Only hours are stored for this night, no stages.", "Puls über den Tag": "Heart rate over the day", "Tag davor": "Previous day", "Datum wählen": "Pick a date", "Tag danach": "Next day", "Für diesen Tag sind keine Daten gespeichert.": "No data stored for this day.", "Wischen = anderer Tag. Health Connect gibt Apps meist nur etwa 30 Tage zurück heraus – ab jetzt speichert die App jeden Tag selbst.": "Swipe = another day. Health Connect usually only gives apps about 30 days of history – from now on the app stores every day itself.", "Schlaf-Verlauf": "Sleep trend", "Noch keine Nächte gespeichert.": "No nights stored yet.", "Schlafdauer pro Nacht": "Sleep duration per night", "Einschlaf- und Aufwachzeit pro Nacht": "Bedtime and wake time per night", "Je kleiner die ± Minuten, desto regelmässiger schläfst du.": "The smaller the ± minutes, the more regular your sleep.", "Balken antippen = diesen Tag ansehen.": "Tap a bar = view that day.", "Tage": "Days", "unter 7 h": "under 7 h", "Training der Uhr": "Watch workout", "Nächte ≥ 7 h": "Nights ≥ 7 h", "Ziel 7 h": "Goal 7 h", "Einschlafen": "Bedtime", "Aufwachen": "Wake-up", "Schlafzeiten": "Sleep times", "Min": "min", "Leicht": "Light", "Tief": "Deep", "Protein": "Protein", "Mo": "Mon", "Di": "Tue", "Mi": "Wed", "Do": "Thu", "Fr": "Fri", "Sa": "Sat", "So": "Sun"});
+Object.assign(I18N_EN,{"Niedrig": "Low", "Niedrig + Gewicht": "Low + weight"});
+Object.assign(I18N_EN,{"Aktivität & Körper": "Activity & body", "Verläufe & Werkzeuge": "Trends & tools", "Dauer, Phasen, Schlafzeiten": "Duration, stages, sleep times", "Schritte, Gewicht, Belastung": "Steps, weight, load", "Tage durchblättern": "Browse days", "Schlaf-Verlauf": "Sleep trend"});
 /* ---------------- Übersetzen: tr() für Texte, trDom() nach jedem Rendern ---------------- */
 function isEN(){return S&&S.cfg&&S.cfg.lang==="en";}
 function applyLang(){const L=isEN()?L_EN:L_DE;WD.splice(0,7,...L.WD);WDM.splice(0,7,...L.WDM);MON.splice(0,12,...L.MON);document.documentElement.lang=isEN()?"en":"de";}
@@ -1545,8 +1561,8 @@ ICONS.buch='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-wi
    Jede andere Seite hängt an einem Bereich (HUB) und zeigt oben «← Bereich». Keine Unterreiter, kein ☰-Menü. */
 const BAR_FIX=["start","training","verlauf","gesund"];
 const BAR_LBL={start:"Heute",training:"Training",verlauf:"Fortschritt",gesund:"Gesundheit",mehr:"Profil",zyklus:"Zyklus"};
-const HUB={heute:"training",plan:"training",frei:"training",plaene:"training",uebungen:"training",kraft:"training",ausdauer:"training",cooper:"training",knie:"training",
-  programm:"training",planwiz:"training",check:"gesund",sixpack:"gesund",puls:"training",zyklus:"gesund",konfig:"mehr",profil:"mehr",kdaten:"mehr",buecher:"mehr",bibel:"buecher",buch:"buecher",qv:"buecher"};
+const HUB={heute:"training",plan:"training",frei:"training",plaene:"plan",uebungen:"training",kraft:"training",ausdauer:"training",cooper:"ausdauer",knie:"training",
+  programm:"plan",planwiz:"programm",check:"gesund",sixpack:"gesund",puls:"training",zyklus:"gesund",konfig:"mehr",profil:"mehr",kdaten:"mehr",buecher:"mehr",bibel:"buecher",buch:"buecher",qv:"buecher"};
 const BAR_OPTS=Object.entries(BAR_LBL);
 function barTabs(){return BAR_FIX.slice();}
 function barLabel(k){return BAR_LBL[k]||k;}
@@ -1725,8 +1741,10 @@ function vAusdauer(){
 /* ---------------- Render: Seite zeichnen, Seitentitel, Zurück-Taste, Design ---------------- */
 function appBack(){if($("ci")){ciClose();return;}if(S.ob&&S.tab==="setup"){obBack();return;}if(S.confirm){S.confirm=null;render();return;}
   if(S.tab==="setup"&&!S.setupEdit)return;if(S.tab==="setup"&&S.setupEdit){S.setupEdit=false;}
-  let t=NAVH.pop();while(t&&t===S.tab)t=NAVH.pop();
-  if(!t){if(S.tab==="start"){if(!backHint){backHint=1;toast("Zurück ist gesperrt – App über Home verlassen");}return;}t=S.tab==="setup"?"mehr":S.tab==="log"?"training":HUB[S.tab]||"start";}
+  /* 5.66 (Olivers Wunsch): Zurück geht eine Ebene hinauf – Unterseite → übergeordnete Seite → Hauptseite des Bereichs (Heute, Training, Fortschritt, Gesundheit, Profil), nie quer in einen anderen Bereich */
+  if(S.tab==="gesund"&&S.hsub&&S.hsub!=="erholung"){S.hsub="erholung";render();window.scrollTo(0,0);return;}
+  if(["start","training","verlauf","gesund","mehr"].includes(S.tab)){if(!backHint){backHint=1;toast("Zurück ist gesperrt – App über Home verlassen");}return;}
+  const t=S.tab==="setup"?"mehr":S.tab==="log"?"training":HUB[S.tab]||"start";
   NAVBACK=1;go(t);}
 try{const A=window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.App;if(A&&A.addListener)A.addListener("backButton",()=>appBack());}catch(e){}
 const PAGE_T={start:"Heute",training:"Training",gesund:"Gesundheit",heute:"Plan",log:"Training",puls:"Puls",verlauf:"Fortschritt",mehr:"Profil",kdaten:"Körper & Gesundheit",plan:"Wochenplan",check:"Wochen-Check",kraft:"Kraft",ausdauer:"Ausdauer",knie:"Reha",cooper:"Ausdauer",buch:"Original",bibel:"Kurzfassung",qv:"Quellen",uebungen:"Übungen",sixpack:"Körperfett-Ziel",profil:"Konto & Daten",buecher:"Buch",planwiz:"Plan einrichten",programm:"Programm",zyklus:"Women’s Health",konfig:"Einstellungen",plaene:"Pläne",frei:"Freies Training"};
@@ -1892,7 +1910,7 @@ const REHA_SUPP=["k_walk","k_bridge","k_tib","k_bal"];
 /* Zusatz in jeder Knie-Einheit (ausser Sport-Tag): Step-down + Knie strecken gegen Band – vom Trainer, NICHT Teil der Studie */
 const REHA_ADD=["k_step","k_tke"];
 /* Varianten je Zusatz-Übung: eigene Übung = eigener Verlauf; Wahl merkt sich Einheit + Profil */
-const XVARS={k_step:{lab:"Step-down",vars:[["k_step_t0","Tief"],["k_step_tw","Tief + Gewicht"],["k_step_h0","Hoch"],["k_step","Hoch + Gewicht"]]},
+const XVARS={k_step:{lab:"Step-down",vars:[["k_step_t0","Niedrig"],["k_step_tw","Niedrig + Gewicht"],["k_step_h0","Hoch"],["k_step","Hoch + Gewicht"]]},
   k_tke:{lab:"TKE-Variante",vars:[["k_tke","Stand"],["k_tke_f","Bein vorne"],["k_tke_t","Bein hinten"],["k_tke_sl","Einbeinig"]]}};
 function xVar(s,g){const L=XVARS[g].vars,k=g==="k_tke"?"tkeVar":g+"Var",v=(s&&(s.xvar||{})[g])||(s&&g==="k_tke"&&s.tkeVar)||((S.cfg.knee||{}).xvar||{})[g]||((S.cfg.knee||{})[k]);return L.some(x=>x[0]===v)?v:g;}
 function rehaCfg(){const k=S.cfg.knee||{};return {stage:Math.min(5,Math.max(1,+k.stage||1)),start:k.start||S.cfg.startDate||todayStr(),env:k.env==="gym"?"gym":"band"};}
@@ -3670,7 +3688,7 @@ function sumByDay(R,valFn,days){const out={};days.forEach(d=>out[d]=0);const byD
 async function dbLoad(loud){if(S.dbLoading)return;const P=hcP();if(!P){toast("Braucht die Android-App");return;}if(!S.cfg.hc){const ok=await hcConnect();if(!ok)return;}
   S.dbLoading=1;if(S.tab==="start")render();const now=new Date(),t=todayStr(),days=[...Array(7)].map((_,i)=>addDays(t,i-6)),d0=new Date(parseD(days[0]).getTime()),D={day:t,at:Date.now()};D.err=0;D.fr={};const rd=async(ty,from)=>{try{const R=await hcRead(ty,from,now);hcFresh(D,ty,R);return R;}catch(e){D.err++;return [];}};
   const st=await rd("Steps",d0);D.steps=sumByDay(st,r=>+r.count||0,days);
-  const di=await rd("Distance",parseD(t));D.dist=sumByDay(di,r=>+(r.distance||{}).value||0,[t])[t]/1000;
+  const di=await rd("Distance",d0),dd=sumByDay(di,r=>+(r.distance||{}).value||0,days);D.distD={};days.forEach(d=>D.distD[d]=(dd[d]||0)/1000);D.dist=D.distD[t];
   const kc=await rd("TotalCaloriesBurned",parseD(t));D.kcal=Math.round(sumByDay(kc,r=>+(r.energy||{}).value||0,[t])[t]);
   /* nur lesen, wenn ein Ring es braucht (Etagen: eigene Berechtigung, Fehler zählt nicht als «ohne Zugriff») */
   if(ringNeeds("akcal")){const ak=await rd("ActiveCaloriesBurned",parseD(t));D.akcal=sumByDay(ak,r=>+(r.energy||{}).value||0,[t])[t];}
@@ -3678,7 +3696,7 @@ async function dbLoad(loud){if(S.dbLoading)return;const P=hcP();if(!P){toast("Br
   if(ringNeeds("food")||ringNeeds("prot")){try{const nu=await hcRead("Nutrition",parseD(t),now);D.nut={k:nu.reduce((a,r)=>a+(+((r.energy||{}).value)||0),0),p:nu.reduce((a,r)=>a+(+((r.protein||{}).value)||0),0)};D.nutDay=t;}catch(e){D.nutErr=1;}}
   if(ringNeeds("floors")){try{const fl=await hcRead("FloorsClimbed",parseD(t),now);hcFresh(D,"FloorsClimbed",fl);D.floors=sumByDay(fl,r=>+r.floors||0,[t])[t];}catch(e){D.floorsErr=1;}}
   const hz=zones(),hf=hz.hf,cm={},hrT=[];days.forEach(d=>cm[d]={z2:0,z34:0,z5:0});
-  const hr=await rd("HeartRateSeries",d0);const mins={};hr.forEach(r=>(r.samples||[]).forEach(x=>{const tm=new Date(x.time),k=Math.floor(tm.getTime()/6e4);(mins[k]=mins[k]||[]).push(+x.beatsPerMinute);}));
+  const hr=await rd("HeartRateSeries",d0);D.hrd=hrDaySum(hr,days);const mins={};hr.forEach(r=>(r.samples||[]).forEach(x=>{const tm=new Date(x.time),k=Math.floor(tm.getTime()/6e4);(mins[k]=mins[k]||[]).push(+x.beatsPerMinute);}));
   Object.entries(mins).forEach(([k,a])=>{const v=a.reduce((x,y)=>x+y,0)/a.length,f=v/hf,d=dKey(new Date(k*6e4));if(cm[d]){if(f>=.9)cm[d].z5++;else if(f>=.7)cm[d].z34++;else if(f>=.6)cm[d].z2++;}if(d===t)hrT.push([+k,Math.round(v)]);});
   D.cm=cm;hrT.sort((a,b)=>a[0]-b[0]);const step=Math.max(1,Math.ceil(hrT.length/240));D.hr=hrT.filter((x,i)=>i%step===0||i===hrT.length-1);
   const d14=new Date(now.getTime()-35*864e5),rhr={},hrv={},rr={};
@@ -3693,8 +3711,8 @@ async function dbLoad(loud){if(S.dbLoading)return;const P=hcP();if(!P){toast("Br
     n.ms+=tot-awake;if(r.startTime<n.s)n.s=r.startTime;if(r.endTime>n.e)n.e=r.endTime;});
   Object.values(byO).forEach(n=>{const c=nights[n.k];if(!c||n.ms>c.ms)nights[n.k]=n;});D.sleep=nights;
   let ws=[];try{ws=await hcRead("Weight",new Date(now.getTime()-90*864e5),now);hcFresh(D,"Weight",ws);D.wErr="";}catch(e){D.wErr=String(e&&e.message||e).slice(0,80);}D.w=ws.map(r=>{const g=r.weight||{};return [dKey(new Date(r.time)),Math.round((g.unit==="kilogram"?g.value:g.value/1000)*10)/10];}).sort();
-  const ex=await rd("ExerciseSession",d14);D.ex=ex.map(r=>({t:r.title||"",type:r.exerciseType,s:r.startTime,e:r.endTime})).sort((a,b)=>a.s<b.s?1:-1).slice(0,5);
-  try{localStorage.setItem(LS+"-hcdash-"+(profId()||"x"),JSON.stringify(D));}catch(e){}S.dbLoading=0;try{nightsPut(D);}catch(e){}if(S.tab==="start"||S.tab==="verlauf"||S.tab==="heute")render();if(loud)toast("Aktualisiert");}
+  const ex=await rd("ExerciseSession",d14);D.exAll=ex.map(r=>({t:r.title||"",type:r.exerciseType,s:r.startTime,e:r.endTime})).sort((a,b)=>a.s<b.s?1:-1);D.ex=D.exAll.slice(0,5);
+  try{localStorage.setItem(LS+"-hcdash-"+(profId()||"x"),JSON.stringify(D));}catch(e){}S.dbLoading=0;try{nightsPut(D);}catch(e){}try{arcFromD(D);}catch(e){}setTimeout(()=>arcBackfill(),3000);if(S.tab==="start"||S.tab==="verlauf"||S.tab==="heute")render();if(loud)toast("Aktualisiert");}
 /* Datenstand: wann hat welche App zuletzt Werte in Health Connect geschrieben (pro Datentyp) */
 const FR_TYPES=[["Steps","Schritte",1],["TotalCaloriesBurned","Kalorien",1],["Distance","Distanz",1],["HeartRateSeries","Puls",1],["SleepSession","Schlaf",0],["RestingHeartRate","Ruhepuls",0],["HeartRateVariabilityRmssd","HRV",0],["OxygenSaturation","SpO₂",0],["RespiratoryRate","Atmung",0],["Weight","Gewicht",0],["ExerciseSession","Trainings",0]];
 function hcFresh(D,ty,R){let b=null;(R||[]).forEach(r=>{const smp=r.samples||[],t=smp.length?smp[smp.length-1].time:(r.endTime||r.time);if(t&&(!b||t>b.t))b={t,o:hcOrigin(r)};});if(b)D.fr[ty]=b;}
@@ -3779,7 +3797,7 @@ function wkHero(t){const i=info(t);if(i.before)return '<div class="card wkhero" 
    Dashboard: Ringe, vier Kacheln (Tagesform, Nacht-Check, Schlaf, Gewicht), heutiges Workout.
    Tippen auf eine Kachel öffnet «Gesundheit» im passenden Bereich (Erholung · Schlaf · Aktivität · Körper). */
 ICONS.gesund='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l2.5-6 5 12 2.5-6h4"/></svg>';
-const HSUBS=[["erholung","Erholung"],["schlaf","Schlaf"],["aktiv","Aktivität"],["koerper","Körperwerte"],["quellen","Quellen"]];
+const HSUBS=[["erholung","Gesundheit"],["schlaf","Schlaf-Verlauf"],["koerper","Aktivität & Körper"],["quellen","Quellen"]];
 function dashTile(sub,col,label,val,unit,note){
   return '<button type="button" class="dtile" data-tab="gesund" data-hsub="'+sub+'" style="--c:'+col+'"><span class="dtl">'+label+'</span><b class="num">'+val+(unit?'<small>'+unit+'</small>':'')+'</b><span class="dtn">'+(note||'&nbsp;')+'</span></button>';}
 /* Kacheln nach Kennung (Reihenfolge/Auswahl: S.cfg.dash, siehe 206-dashboard-anpassen.js) */
@@ -3803,17 +3821,18 @@ function vStart(){const o=dbBuild(),t=o.t;
   const hero=dashOn("workout")?wkHero(t):'',cy=dashOn("cyclecard")?whMini(t):'';
   if(o.gate)return h+cy+hero+o.gate;
   return h+o.ban+dashLayout(o);}
-/* Körper (5.25): oben Erholung, darunter Kacheln statt Reiter – Schlaf, Aktivität, Körperwerte, Puls, Zyklus, Datenquellen öffnen eine eigene Ansicht mit «← Körper» */
-function vGesund(){const sub=HSUBS.some(x=>x[0]===S.hsub)?S.hsub:"erholung",o=dbBuild(),t=o.t;
+/* 5.66 (Olivers Entscheid): Hauptseite Gesundheit = Tagesansicht (Datum ‹ ›, Wischen, Wochenstreifen, alle Werte des Tages),
+   unten Kacheln für Verläufe und Werkzeuge. Unterseiten: Schlaf-Verlauf, Aktivität & Körper (Verlauf), Datenquellen. */
+function vGesund(){if(S.hsub==="aktiv")S.hsub="koerper";const sub=HSUBS.some(x=>x[0]===S.hsub)?S.hsub:"erholung",o=dbBuild(),t=o.t;
   let h='';/* Unterseite: Weg zurück steht oben in der Kopfzeile (crumb) */
-  const more='<div class="eyebrow" style="margin-top:6px">'+tr("Mehr")+'</div>'+hubTiles(o.gate?[["check","Wochen-Check","Gewicht, Bauch & Co."],modOn("sixpack")?["sixpack","Körperfett-Ziel","Etappen & Körperfett"]:null,null]:[["hs:schlaf","Schlaf","Dauer, Phasen, Rhythmus"],["hs:aktiv","Aktivität","Schritte, Puls, Einheiten"],["hs:koerper","Körperwerte","Gewicht, Fett, Belastung"],["check","Wochen-Check","Gewicht, Bauch & Co."],modOn("sixpack")?["sixpack","Körperfett-Ziel","Etappen & Körperfett"]:null,null,["hs:quellen","Datenquellen","Uhr, Health Connect"]]);
-  if(sub==="erholung"&&whOn())h+=whBig(t);/* 5.63: Women’s Health an → grosse Zyklus-Karte ganz oben (vorher klein, 5.51) */
-  if(o.gate)return h+o.gate+(sub==="erholung"?more:"");
+  const more='<div class="eyebrow" style="margin-top:6px">'+tr("Verläufe & Werkzeuge")+'</div>'+hubTiles([o.gate?null:["hs:schlaf","Schlaf-Verlauf","Dauer, Phasen, Schlafzeiten"],o.gate?null:["hs:koerper","Aktivität & Körper","Schritte, Gewicht, Belastung"],["check","Wochen-Check","Gewicht, Bauch & Co."],modOn("sixpack")?["sixpack","Körperfett-Ziel","Etappen & Körperfett"]:null,o.gate?null:["hs:quellen","Datenquellen","Uhr, Health Connect"]]);
+  if(sub==="erholung"){if(whOn())h+=whBig(t);/* 5.63: Women’s Health an → grosse Zyklus-Karte ganz oben */
+    const d=tgDay();h+=(o.gate?'':o.ban)+tgHead()+tgBody(d===t&&!o.gate?o.top+(o.erh||''):'');if(o.gate&&d===t)h+=o.gate;
+    return h+more+(o.gate?'':o.stand);}
+  if(o.gate)return h+o.gate;
   h+=o.ban;
-  if(sub==="erholung")h+=o.top+o.erh+more;
-  else if(sub==="schlaf")h+=(o.sleep||dbCard("#a78bfa","☾","Schlaf",'<p class="small muted">Keine Schlafdaten in Health Connect.</p>'));
-  else if(sub==="aktiv")h+=o.pulse+o.act+o.ex;
-  else if(sub==="koerper")h+=o.weight+bodyRows(t)+(modOn("load")?loadCard(t):'');
+  if(sub==="schlaf")h+=(o.sleep||'')+sleepTrend();
+  else if(sub==="koerper")h+=o.act+o.weight+bodyRows(t)+(modOn("load")?loadCard(t):'');
   else h+=frCard(o.D);
   return h+o.stand;}
 document.addEventListener("click",ev=>{const b=ev.target.closest&&ev.target.closest('[data-tab="gesund"][data-hsub]');if(b)S.hsub=b.dataset.hsub;},true);
@@ -3985,6 +4004,121 @@ document.addEventListener("click",ev=>{const b=ev.target.closest&&ev.target.clos
   else if(a==="foodkfa"){const k=num(($("food-kfa")||{}).value);if(!(k>=3&&k<=60)){toast(tr("Bitte Körperfett 3–60 % eintragen"));return;}S.cfg.kfa=String(k);delete S.cfg.kfaGuess;save("config","main",0);render();}
   else if(a==="foodguess"){S.cfg.kfaGuess=1;save("config","main",0);render();}
   else if(a==="foodperm"){foodPerm();}});
+/* ---------- 5.66: Tages-Archiv – Health-Connect-Werte pro Tag in S.diary[datum].hc (synchronisiert mit Drive/GitHub) ----------
+   Olivers Wunsch: nicht nur «heute» bzw. «letzte Nacht» sehen, sondern durch die Tage blättern und Trends erkennen.
+   Health Connect gibt Apps meist nur ca. 30 Tage zurück heraus – darum behält die App eine kleine Zusammenfassung pro Tag:
+   sl = Schlaf der Nacht AUF diesen Tag {m: Minuten, d/r/l/w: Tief/REM/Leicht/Wach in Min, s/e: Beginn/Ende ISO, o: Quelle}
+   r = Ruhepuls, v = HRV, rr = Atmung, o2 = SpO₂, st = Schritte, km = Distanz, w = Gewicht,
+   hr = {mn,av,mx,c:[96 Werte je 15 Min, 0 = keine Daten]}, z = Zonen-Minuten {z2,z34,z5}, ex = Trainings der Uhr [{t,ty,s,e}] */
+function hrDaySum(R,days){const mins={};(R||[]).forEach(r=>(r.samples||[]).forEach(x=>{const k=Math.floor(new Date(x.time).getTime()/6e4);(mins[k]=mins[k]||[]).push(+x.beatsPerMinute);}));
+  const out={};Object.entries(mins).forEach(([k,a])=>{const v=a.reduce((x,y)=>x+y,0)/a.length,dt=new Date(k*6e4),d=dKey(dt);if(days&&!days.includes(d))return;
+    const o=out[d]=out[d]||{n:0,sum:0,mn:999,mx:0,b:{}};o.n++;o.sum+=v;if(v<o.mn)o.mn=v;if(v>o.mx)o.mx=v;const bi=Math.floor((dt.getHours()*60+dt.getMinutes())/15);(o.b[bi]=o.b[bi]||[]).push(v);});
+  const res={};Object.entries(out).forEach(([d,o])=>{if(o.n<5)return;const c=[...Array(96)].map((_,i)=>{const a=o.b[i];return a?Math.round(a.reduce((x,y)=>x+y,0)/a.length):0;});
+    res[d]={mn:Math.round(o.mn),av:Math.round(o.sum/o.n),mx:Math.round(o.mx),c};});return res;}
+function zoneDays(R,days){const hf=zones().hf,cm={};const mins={};(R||[]).forEach(r=>(r.samples||[]).forEach(x=>{const k=Math.floor(new Date(x.time).getTime()/6e4);(mins[k]=mins[k]||[]).push(+x.beatsPerMinute);}));
+  Object.entries(mins).forEach(([k,a])=>{const d=dKey(new Date(k*6e4));if(days&&!days.includes(d))return;const f=a.reduce((x,y)=>x+y,0)/a.length/hf,c=cm[d]=cm[d]||{z2:0,z34:0,z5:0};if(f>=.9)c.z5++;else if(f>=.7)c.z34++;else if(f>=.6)c.z2++;});return cm;}
+function arcSleep(n){if(!n||!n.ms||n.ms<2*36e5)return null;const st=n.st||{},m=x=>Math.round((x||0)/6e4);return {m:m(n.ms),d:m(st[5]),r:m(st[6]),l:m(st[4]),w:m(st[1]),s:n.s,e:n.e,o:n.o?srcName(n.o):""};}
+/* Werte eines Abrufs ins Archiv übernehmen – speichert nur Tage, die sich wirklich geändert haben */
+function arcPutAll(M){if(S.wipe||!M)return 0;S.diary=S.diary||{};let n=0;
+  Object.entries(M).forEach(([d,v])=>{if(!/^\d{4}-\d\d-\d\d$/.test(d)||d>todayStr())return;const x={};Object.entries(v||{}).forEach(([k,y])=>{if(y!=null&&y!==""&&!(typeof y==="number"&&!isFinite(y)))x[k]=y;});if(!Object.keys(x).length)return;
+    const e=S.diary[d]||(S.diary[d]={date:d,tags:{}}),old=e.hc||{},nw=Object.assign({},old,x);if(JSON.stringify(nw)===JSON.stringify(old))return;e.hc=nw;if(S.mode==="cloud")save("diary",d,1500);else stamp("diary",d);n++;});
+  /* lokal: ein gemeinsames Speichern, ohne ein schon geplantes hinauszuschieben */
+  if(n&&S.mode!=="cloud"){if(!lsTimer)lsSave();ghQueue();}return n;}
+function arcFromD(D){if(!D)return;const M={},p=(d,k,v)=>{(M[d]=M[d]||{})[k]=v;};
+  Object.entries(D.sleep||{}).forEach(([d,n])=>{const s=arcSleep(n);if(s)p(d,"sl",s);});
+  Object.entries(D.rhr||{}).forEach(([d,v])=>p(d,"r",Math.round(v)));Object.entries(D.hrv||{}).forEach(([d,v])=>p(d,"v",Math.round(v)));
+  Object.entries(D.rr||{}).forEach(([d,v])=>p(d,"rr",Math.round(v*10)/10));Object.entries(D.o2||{}).forEach(([d,v])=>p(d,"o2",Math.round(v*10)/10));
+  Object.entries(D.steps||{}).forEach(([d,v])=>{if(v>0)p(d,"st",Math.round(v));});Object.entries(D.distD||{}).forEach(([d,v])=>{if(v>0)p(d,"km",Math.round(v*100)/100);});
+  Object.entries(D.cm||{}).forEach(([d,c])=>{if(c&&(c.z2||c.z34||c.z5))p(d,"z",c);});Object.entries(D.hrd||{}).forEach(([d,h])=>p(d,"hr",h));
+  (D.w||[]).forEach(([d,kg])=>{if(kg>20)p(d,"w",kg);});
+  const ex={};(D.exAll||D.ex||[]).forEach(x=>{const d=dKey(new Date(x.s));(ex[d]=ex[d]||[]).push({t:x.t||"",ty:x.type,s:x.s,e:x.e});});Object.entries(ex).forEach(([d,a])=>p(d,"ex",a.slice(0,6)));
+  return arcPutAll(M);}
+/* Ältere Tage nachholen (beim ersten Mal, danach alle 7 Tage gegen Lücken) (Schritte, Distanz, Puls der letzten 30 Tage); Schlaf/Ruhepuls/HRV kommen schon aus dem normalen Abruf (35 Tage) */
+async function arcBackfill(){if(!hcOn()||S.arcFill)return;try{const f=localStorage.getItem(LS+"-arcfill");if(f&&addDays(f,7)>todayStr())return;}catch(e){}S.arcFill=1;
+  try{const now=new Date(),t=todayStr(),days=[...Array(30)].map((_,i)=>addDays(t,i-29)),from=parseD(days[0]),M={},p=(d,k,v)=>{(M[d]=M[d]||{})[k]=v;};
+    const rd=async ty=>{try{return await hcRead(ty,from,now);}catch(e){return [];}};
+    const st=sumByDay(await rd("Steps"),r=>+r.count||0,days);Object.entries(st).forEach(([d,v])=>{if(v>0)p(d,"st",Math.round(v));});
+    const di=sumByDay(await rd("Distance"),r=>+(r.distance||{}).value||0,days);Object.entries(di).forEach(([d,v])=>{if(v>0)p(d,"km",Math.round(v/10)/100);});
+    const hr=await rd("HeartRateSeries");Object.entries(hrDaySum(hr,days)).forEach(([d,h])=>p(d,"hr",h));Object.entries(zoneDays(hr,days)).forEach(([d,c])=>{if(c.z2||c.z34||c.z5)p(d,"z",c);});
+    /* Tage, die schon im Archiv sind, behalten ihre Werte; nachgeholt wird nur, was fehlt */
+    Object.keys(M).forEach(d=>{const h=((S.diary||{})[d]||{}).hc||{};Object.keys(M[d]).forEach(k=>{if(h[k]!=null&&d!==t)delete M[d][k];});});
+    arcPutAll(M);try{localStorage.setItem(LS+"-arcfill",todayStr());}catch(e){}
+  }catch(e){}S.arcFill=0;if(S.tab==="gesund")render();}
+function arcDay(d){return ((S.diary||{})[d]||{}).hc||{};}
+/* ---------- Tagesansicht «Tage» (Gesundheit › Tage): durch die Tage blättern, alle Werte eines Tages ---------- */
+const TG_PH=[["d","Tief","#3b82f6"],["r","REM","#a78bfa"],["l","Leicht","#4cc9f0"],["w","Wach","#ff8a5b"]];
+function tgDay(){const t=todayStr();let d=S.tgD||t;if(d>t)d=t;return d;}
+function tgHas(d){const a=arcDay(d),e=(S.diary||{})[d]||{};return !!(Object.keys(a).length||(Array.isArray(e.food)&&e.food.length)||Object.values(S.sessions||{}).some(s=>s&&s.date===d));}
+function tgTime(iso){return iso?new Date(iso).toLocaleTimeString(isEN()?"en-GB":"de-CH",{hour:"2-digit",minute:"2-digit"}):"";}
+function tgSleep(d){const a=arcDay(d),s=a.sl,N=nightsGet()[d];
+  if(!s&&!(N&&N.s))return dbCard("#a78bfa","☾",tr("Schlaf"),'<p class="small muted" style="margin:0">'+tr("keine Daten")+'</p>');
+  if(!s)return dbCard("#a78bfa","☾",tr("Schlaf"),'<div class="db-big">'+hm(N.s*36e5)+'<small>'+tr("Nacht auf")+' '+fmtD(d,true)+'</small></div><p class="small muted" style="margin:0">'+tr("Für diese Nacht sind nur Stunden gespeichert, keine Phasen.")+'</p>');
+  const tot=TG_PH.reduce((x,p)=>x+(s[p[0]]||0),0)||1,ok=s.m>=420;
+  return dbCard("#a78bfa","☾",tr("Schlaf"),'<div class="db-big">'+hm(s.m*6e4)+'<small>'+tr("Nacht auf")+' '+fmtD(d,true)+'</small></div><div class="small muted">'+tgTime(s.s)+' – '+tgTime(s.e)+(s.o?' · '+esc(s.o):'')+'</div>'+
+    (s.d+s.r+s.l>0?'<div class="db-stage">'+TG_PH.map(p=>'<span style="width:'+((s[p[0]]||0)/tot*100)+'%;background:'+p[2]+'"></span>').join("")+'</div><div class="db-leg">'+TG_PH.map(p=>'<span><i style="background:'+p[2]+'"></i>'+tr(p[1])+' '+hm((s[p[0]]||0)*6e4)+'</span>').join("")+'</div>':''),
+    '<span class="pill'+(ok?' ok':'')+'">'+(ok?'≥ 7 h':tr("unter 7 h"))+'</span>');}
+function tgCurve(c){if(!c||!c.some(v=>v>0))return '';const vs=c.filter(v=>v>0),lo=Math.min(...vs)-5,hi=Math.max(...vs)+5,W=300,H=60,x=i=>Math.round(i/95*W*10)/10,y=v=>Math.round((H-(v-lo)/(hi-lo||1)*H)*10)/10;
+  let segs=[],cur=[];c.forEach((v,i)=>{if(v>0)cur.push(x(i)+","+y(v));else if(cur.length){segs.push(cur);cur=[];}});if(cur.length)segs.push(cur);
+  return '<svg class="tgcurve" viewBox="0 -2 '+W+' '+(H+16)+'" role="img" aria-label="'+tr("Puls über den Tag")+'">'+segs.map(sg=>sg.length>1?'<polyline fill="none" stroke="var(--cardio)" stroke-width="1.6" points="'+sg.join(" ")+'"/>':'<circle cx="'+sg[0].split(",")[0]+'" cy="'+sg[0].split(",")[1]+'" r="1.6" fill="var(--cardio)"/>').join("")+
+    [0,6,12,18,24].map(hh=>'<text x="'+Math.min(W-12,Math.max(0,hh/24*W-6))+'" y="'+(H+13)+'" class="tgax">'+String(hh).padStart(2,"0")+'</text>').join("")+'</svg>';}
+function tgPulse(d){const a=arcDay(d),h=a.hr,z=a.z,kv=[];
+  if(a.r!=null)kv.push([a.r,tr("Ruhepuls")]);if(a.v!=null)kv.push([a.v+' ms',"HRV"]);if(h)kv.push([h.mn+'–'+h.mx,tr("min–max")]);if(h)kv.push([h.av,"Ø"]);if(a.rr!=null)kv.push([String(a.rr).replace(".",isEN()?".":","),tr("Atmung")]);if(a.o2!=null)kv.push([a.o2+' %',"SpO₂"]);
+  if(!kv.length)return dbCard("var(--cardio)","♡",tr("Puls"),'<p class="small muted" style="margin:0">'+tr("keine Daten")+'</p>');
+  return dbCard("var(--cardio)","♡",tr("Puls"),(h?tgCurve(h.c):'')+'<div class="db-kv">'+kv.map(x=>'<div><b>'+x[0]+'</b><span>'+x[1]+'</span></div>').join("")+'</div>'+
+    (z?'<p class="small muted" style="margin:0">'+tr("Zonen")+': Z2 '+z.z2+' '+tr("Min")+' · Z3–4 '+z.z34+' '+tr("Min")+' · Z5 '+z.z5+' '+tr("Min")+'</p>':''));}
+function tgAct(d){const a=arcDay(d),e=(S.diary||{})[d]||{},f=Array.isArray(e.food)?e.food:[],b=(S.body||{})[d]||{},kg=a.w!=null?a.w:num(b.w),T=[];
+  if(a.st!=null)T.push([tr("Schritte"),a.st.toLocaleString("de-CH")]);if(a.km!=null)T.push([tr("Distanz"),String(Math.round(a.km*10)/10).replace(".",isEN()?".":",")+' km']);
+  if(kg)T.push([tr("Gewicht"),String(Math.round(kg*10)/10).replace(".",isEN()?".":",")+' kg']);
+  if(f.length){T.push([tr("Protein"),f.reduce((x,y)=>x+(+y.p||0),0)+' g']);T.push([tr("Gegessen"),f.reduce((x,y)=>x+(+y.k||0),0)+' kcal']);}
+  if(!T.length)return '';return '<div class="tggrid">'+T.map(x=>'<div class="tgm"><span>'+x[0]+'</span><b>'+x[1]+'</b></div>').join("")+'</div>';}
+function tgTrain(d){const a=arcDay(d),L=[];
+  Object.values(S.sessions||{}).filter(s=>s&&s.date===d).forEach(s=>{const ms=sessMs(s),hr=(s.hr&&s.hr.hr)||(s.cardio&&s.cardio.hr)||"";L.push('<div class="tgtr"><b>'+esc(s.title||tr("Einheit"))+'</b><span>'+(ms?Math.round(ms/6e4)+' '+tr("Min"):'')+(hr?' · Ø '+esc(String(hr))+' bpm':'')+'</span></div>');});
+  (a.ex||[]).forEach(x=>{const m=Math.round((new Date(x.e)-new Date(x.s))/6e4);L.push('<div class="tgtr"><b>'+esc(x.t||tr("Training der Uhr"))+'</b><span>'+tgTime(x.s)+(m>0?' · '+m+' '+tr("Min"):'')+' · '+tr("Uhr")+'</span></div>');});
+  return L.length?dbCard("var(--accent)","▲",tr("Training"),L.join("")):'';}
+/* 5.66: Gesundheit-Hauptseite = Tagesansicht (Olivers Entscheid) – Kopf mit Datum, ‹ ›, Wochenstreifen */
+function tgHead(){const t=todayStr(),d=tgDay(),dt=parseD(d),ws=addDays(d,-((dt.getDay()+6)%7));
+  return '<div class="card tghead"><div class="row between" style="align-items:center;flex-wrap:nowrap"><button type="button" class="btn ghost sm" data-act="tg-nav" data-n="-1" aria-label="'+tr("Tag davor")+'">‹</button>'+
+    '<div style="text-align:center;min-width:0"><b class="tgdate">'+(d===t?tr("Heute")+' · ':'')+fmtD(d,true)+'</b><label class="small muted tgpick">📅 '+tr("Datum wählen")+'<input type="date" id="tg-date" value="'+d+'" max="'+t+'"></label></div>'+
+    '<button type="button" class="btn ghost sm" data-act="tg-nav" data-n="1" aria-label="'+tr("Tag danach")+'"'+(d>=t?' disabled':'')+'>›</button></div>'+
+    '<div class="tgweek">'+[...Array(7)].map((_,i)=>{const x=addDays(ws,i),fut=x>t;return '<button type="button" class="'+(x===d?'on':'')+(tgHas(x)?' has':'')+'" data-act="tg-day" data-d="'+x+'"'+(fut?' disabled':'')+'><span>'+tr(WD[parseD(x).getDay()])+'</span><b>'+parseD(x).getDate()+'</b></button>';}).join("")+'</div></div>';}
+/* Werte des gewählten Tags; extra = nur heute (Tagesform, Erholung aus dem Live-Abruf) */
+function tgBody(extra){const d=tgDay();let h='<div class="tgswipe stack" style="gap:12px">'+(extra||'')+tgSleep(d)+tgPulse(d)+tgAct(d)+tgTrain(d)+'</div>';
+  if(!tgHas(d))h+='<p class="small muted" style="text-align:center;margin:0">'+tr("Für diesen Tag sind keine Daten gespeichert.")+'</p>';
+  return h+tip("Tage durchblättern",tr("Wischen = anderer Tag. Health Connect gibt Apps meist nur etwa 30 Tage zurück heraus – ab jetzt speichert die App jeden Tag selbst."));}
+function tgGo(d){const t=todayStr();if(!d)return;if(d>t)d=t;S.tgD=d;S.hsub="erholung";if(S.tab!=="gesund")go("gesund");else{render();}}
+document.addEventListener("click",ev=>{const b=ev.target.closest&&ev.target.closest("[data-act]");if(!b)return;const a=b.dataset.act;
+  if(a==="tg-nav"){tgGo(addDays(tgDay(),+b.dataset.n));}
+  else if(a==="tg-day"||a==="tg-open"){tgGo(b.dataset.d||todayStr());window.scrollTo(0,0);}
+  else if(a==="slr"){S.slr=+b.dataset.v||30;render();}});
+document.addEventListener("change",ev=>{if(ev.target&&ev.target.id==="tg-date"&&ev.target.value)tgGo(ev.target.value);});
+{let tx=null,ty=null;document.addEventListener("touchstart",ev=>{const w=ev.target.closest&&ev.target.closest(".tgswipe");if(!w){tx=null;return;}tx=ev.touches[0].clientX;ty=ev.touches[0].clientY;},{passive:true});
+ document.addEventListener("touchend",ev=>{if(tx==null)return;const c=ev.changedTouches[0],dx=c.clientX-tx,dy=c.clientY-ty;tx=null;if(Math.abs(dx)>70&&Math.abs(dx)>Math.abs(dy)*1.5){const d=addDays(tgDay(),dx<0?1:-1);if(d<=todayStr())tgGo(d);}},{passive:true});}
+/* ---------- Schlaf-Grafik (Gesundheit › Schlaf): Balken pro Nacht mit Phasen, Ø- und 7-h-Linie, dazu Einschlaf-/Aufwachzeiten ---------- */
+function slNights(n){const t=todayStr(),N=nightsGet(),out=[];for(let i=n-1;i>=0;i--){const d=addDays(t,-i),s=arcDay(d).sl;out.push(s?Object.assign({k:d},s):N[d]&&N[d].s?{k:d,m:Math.round(N[d].s*60)}:{k:d});}return out;}
+function slMin(iso){const x=new Date(iso);let m=x.getHours()*60+x.getMinutes()-18*60;if(m<0)m+=1440;return m;}/* Minuten ab 18:00 */
+function sleepTrend(){const n=[7,30,90].includes(S.slr)?S.slr:30,L=slNights(n),have=L.filter(x=>x.m);
+  const seg='<div class="seg sm" style="margin:0">'+[7,30,90].map(v=>'<button type="button" data-act="slr" data-v="'+v+'"'+(v===n?' class="on"':'')+'>'+v+' '+tr("Tage")+'</button>').join("")+'</div>';
+  if(!have.length)return dbCard("#a78bfa","☾",tr("Schlaf-Verlauf"),seg+'<p class="small muted" style="margin:0">'+tr("Noch keine Nächte gespeichert.")+'</p>');
+  const W=320,H=150,pad=22,bw=(W-pad)/n,maxM=Math.max(600,...have.map(x=>x.m)),y=m=>Math.round((H-m/maxM*H)*10)/10,avg=have.reduce((a,x)=>a+x.m,0)/have.length,ok=have.filter(x=>x.m>=420).length;
+  let g='';L.forEach((x,i)=>{const x0=pad+i*bw,w=Math.max(1,bw-(n>30?1:2));let bar='';
+    if(x.m){if(x.d+x.r+x.l>0){let acc=0;[["d","#3b82f6"],["r","#a78bfa"],["l","#4cc9f0"]].forEach(([k,c])=>{const v=x[k]||0;if(!v)return;const sc=x.m/(x.d+x.r+x.l);bar+='<rect x="'+x0.toFixed(1)+'" y="'+y(acc+v*sc)+'" width="'+w.toFixed(1)+'" height="'+(y(acc)-y(acc+v*sc)).toFixed(1)+'" fill="'+c+'"/>';acc+=v*sc;});}
+      else bar='<rect x="'+x0.toFixed(1)+'" y="'+y(x.m)+'" width="'+w.toFixed(1)+'" height="'+(H-y(x.m)).toFixed(1)+'" fill="#8792a0"/>';}
+    g+='<g data-act="tg-open" data-d="'+x.k+'" class="slbar"><rect x="'+x0.toFixed(1)+'" y="0" width="'+bw.toFixed(1)+'" height="'+H+'" fill="transparent"/>'+bar+'</g>';});
+  const lab=[0,Math.floor((n-1)/2),n-1].map(i=>'<text x="'+Math.min(W-30,pad+i*bw)+'" y="'+(H+13)+'" class="tgax">'+fmtD(L[i].k)+'</text>').join("");
+  const yl=[4,6,8,10].filter(hh=>hh*60<=maxM).map(hh=>'<text x="0" y="'+(y(hh*60)+4)+'" class="tgax">'+hh+'h</text><line x1="'+pad+'" x2="'+W+'" y1="'+y(hh*60)+'" y2="'+y(hh*60)+'" stroke="var(--line)" stroke-width=".5"/>').join("");
+  const chart='<svg class="slchart" viewBox="0 -4 '+W+' '+(H+18)+'" role="img" aria-label="'+tr("Schlafdauer pro Nacht")+'">'+yl+g+
+    '<line x1="'+pad+'" x2="'+W+'" y1="'+y(420)+'" y2="'+y(420)+'" stroke="var(--ok)" stroke-width="1.2"/><line x1="'+pad+'" x2="'+W+'" y1="'+y(avg)+'" y2="'+y(avg)+'" stroke="var(--fg)" stroke-width="1" stroke-dasharray="4 3"/>'+lab+'</svg>';
+  const leg='<div class="db-leg"><span><i style="background:#3b82f6"></i>'+tr("Tief")+'</span><span><i style="background:#a78bfa"></i>REM</span><span><i style="background:#4cc9f0"></i>'+tr("Leicht")+'</span><span><i style="background:var(--ok)"></i>'+tr("Ziel 7 h")+'</span><span><i class="dash"></i>Ø</span></div>';
+  const top='<div class="small muted">Ø '+hm(avg*6e4)+' · '+tr("Nächte ≥ 7 h")+': '+ok+' / '+have.length+'</div>';
+  /* Schlafzeiten: Balken von Einschlafen bis Aufwachen auf einer Zeitachse 18:00–14:00 */
+  const tm=L.filter(x=>x.s&&x.e);let tz='';
+  if(tm.length>1){const TH=110,yy=m=>Math.round(m/1200*TH*10)/10,st=tm.map(x=>slMin(x.s)),en=tm.map(x=>slMin(x.e)),mean=a=>a.reduce((p,q)=>p+q,0)/a.length,sd=a=>{const m=mean(a);return Math.sqrt(a.reduce((p,q)=>p+(q-m)*(q-m),0)/a.length);};
+    const fmt=m=>{const v=Math.round(m+18*60)%1440;return String(Math.floor(v/60)).padStart(2,"0")+":"+String(v%60).padStart(2,"0");};
+    let bars='';L.forEach((x,i)=>{if(!x.s||!x.e)return;const a=slMin(x.s),b=slMin(x.e),x0=pad+i*bw,w=Math.max(1,bw-(n>30?1:2));if(b<=a)return;bars+='<g data-act="tg-open" data-d="'+x.k+'" class="slbar"><rect x="'+x0.toFixed(1)+'" y="'+yy(a)+'" width="'+w.toFixed(1)+'" height="'+(yy(b)-yy(a)).toFixed(1)+'" rx="1" fill="#a78bfa"/></g>';});
+    const gl=[[240,"22:00"],[360,"00:00"],[480,"02:00"],[600,"04:00"],[720,"06:00"],[840,"08:00"],[960,"10:00"]].map(([m,l])=>'<line x1="'+pad+'" x2="'+W+'" y1="'+yy(m)+'" y2="'+yy(m)+'" stroke="var(--line)" stroke-width=".5"/><text x="0" y="'+(yy(m)+3)+'" class="tgax">'+l.slice(0,2)+'</text>').join("");
+    tz='<h4 class="tgh4">'+tr("Schlafzeiten")+'</h4><div class="small muted">'+tr("Einschlafen")+' Ø '+fmt(mean(st))+' (± '+Math.round(sd(st))+' '+tr("Min")+') · '+tr("Aufwachen")+' Ø '+fmt(mean(en))+' (± '+Math.round(sd(en))+' '+tr("Min")+')</div>'+
+      '<svg class="slchart" viewBox="0 '+(yy(200))+' '+W+' '+(yy(1000)-yy(200))+'" role="img" aria-label="'+tr("Einschlaf- und Aufwachzeit pro Nacht")+'">'+gl+bars+'</svg><p class="small muted" style="margin:0">'+tr("Je kleiner die ± Minuten, desto regelmässiger schläfst du.")+'</p>';}
+  return dbCard("#a78bfa","☾",tr("Schlaf-Verlauf"),seg+top+chart+leg+tz+'<p class="small muted" style="margin:0">'+tr("Balken antippen = diesen Tag ansehen.")+'</p>');}
 /* ---------------- Women's Health: Zyklus (nur lokal gespeichert) ---------------- */
 function whOn(){return hasGoal("wh");}
 function cycKey(){return LS+"-cyc-"+(profId()||"x");}
