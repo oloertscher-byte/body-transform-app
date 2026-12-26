@@ -866,7 +866,7 @@ button.tgm{font:inherit;color:inherit;text-align:left;cursor:pointer}
 <script>
 (function(){
 "use strict";
-const APP_VERSION="5.69";
+const APP_VERSION="5.70";
 /* Netz: normal über fetch; schlägt das fehl, über den Browser-fetch der WebView (CORS-fähige Ziele) */
 function xfetch(u,o){return fetch(u,o).catch(e=>{if(window.CapacitorWebFetch&&window.CapacitorWebFetch!==fetch)return window.CapacitorWebFetch(u,o);throw e;});}
 /* ---------------- Grunddaten aus dem Buch ---------------- */
@@ -1096,6 +1096,7 @@ Object.assign(I18N_EN,{"nicht eingeplant": "not scheduled", "Woche & Pläne": "W
 Object.assign(I18N_EN,{"Es gibt noch eine alte, mit PIN verschlüsselte Sicherung. PIN eingeben, um sie zu übernehmen.": "There is still an old, PIN-encrypted backup. Enter the PIN to take it over.", "❌ = Health Connect hat keine Daten (die Quell-App teilt diesen Wert nicht oder das Teilen ist aus). ⚠️ = Fehler/keine Berechtigung.": "❌ = Health Connect has no data (the source app doesn’t share this value or sharing is off). ⚠️ = error/no permission.", "Das Ergebnis liegt auch auf GitHub – Claude kann es lesen.": "The result is also on GitHub – Claude can read it."});
 Object.assign(I18N_EN,{"Rumpf {0}–{1} Wdh., Unterarme {2}–{3} Wdh. in jeder Phase (S. {4}). Reihenfolge Basis → Kraft ist meine Strukturierung der Buch-Optionen; Längen unter Pläne › Plan bearbeiten.": "Core {0}–{1} reps, forearms {2}–{3} reps in every phase (p. {4}). The order base → strength is my structuring of the book's options; lengths under Plans › Edit plan."});
 Object.assign(I18N_EN,{"zuletzt {0}": "last {0}"});
+Object.assign(I18N_EN,{"Hauttemperatur (Nacht)": "Skin temperature (night)", "Hauttemp. (Nacht)": "Skin temp. (night)"});
 /* ---------------- Übersetzen: tr() für Texte, trDom() nach jedem Rendern ---------------- */
 function isEN(){return S&&S.cfg&&S.cfg.lang==="en";}
 function applyLang(){const L=isEN()?L_EN:L_DE;WD.splice(0,7,...L.WD);WDM.splice(0,7,...L.WDM);MON.splice(0,12,...L.MON);document.documentElement.lang=isEN()?"en":"de";}
@@ -4248,9 +4249,9 @@ function whChart(C,I){const n=Math.max(I.len,I.day),W=320,H=120,px=d=>8+(d-1)/(n
   const ser=(k,col)=>{const pts=[];for(let d=1;d<=I.day;d++){const x=C.d[addDays(I.L,d-1)];if(x&&x[k]!=null)pts.push([d,x[k]]);}if(pts.length<2)return {svg:'',n:pts.length};
     const lo=Math.min(...pts.map(p=>p[1])),hi=Math.max(...pts.map(p=>p[1])),sp=(hi-lo)||1,py=v=>H-14-(v-lo)/sp*(H-34);
     return {n:pts.length,svg:'<polyline fill="none" stroke="'+col+'" stroke-width="2.5" stroke-linejoin="round" points="'+pts.map(p=>px(p[0]).toFixed(1)+','+py(p[1]).toFixed(1)).join(" ")+'"/>'+pts.map(p=>'<circle cx="'+px(p[0]).toFixed(1)+'" cy="'+py(p[1]).toFixed(1)+'" r="2.4" fill="'+col+'"/>').join("")};};
-  const a=ser("r","var(--cardio)"),b=ser("t","#ffc145"),c=ser("v","var(--mob)");if(!a.n&&!b.n&&!c.n)return '';
+  const a=ser("r","var(--cardio)"),bt=ser("t","#ffc145"),bk=ser("k","#ffc145"),skin=bt.n<2&&bk.n>1,b=skin?bk:bt,c=ser("v","var(--mob)");if(!a.n&&!b.n&&!c.n)return '';
   return '<div class="card whchart stack" style="gap:6px"><div class="row between"><h3>Dieser Zyklus</h3><span class="small muted">Tag 1–'+n+'</span></div><svg viewBox="0 0 '+W+' '+H+'">'+bands+'<line x1="'+px(I.day)+'" x2="'+px(I.day)+'" y1="0" y2="'+H+'" stroke="var(--fg)" stroke-dasharray="3 3" opacity=".5"/>'+a.svg+c.svg+b.svg+'</svg>'+
-    '<div class="whlegend">'+(a.n>1?'<span><i style="background:var(--cardio)"></i>Ruhepuls</span>':'')+(c.n>1?'<span><i style="background:var(--mob)"></i>HRV</span>':'')+(b.n>1?'<span><i style="background:#ffc145"></i>Temperatur</span>':'')+'</div><p class="small muted">Jede Linie ist auf ihren eigenen Bereich skaliert – es zählt der Verlauf.</p></div>';}
+    '<div class="whlegend">'+(a.n>1?'<span><i style="background:var(--cardio)"></i>Ruhepuls</span>':'')+(c.n>1?'<span><i style="background:var(--mob)"></i>HRV</span>':'')+(b.n>1?'<span><i style="background:#ffc145"></i>'+(skin?'Hauttemperatur (Nacht)':'Temperatur')+'</span>':'')+'</div><p class="small muted">Jede Linie ist auf ihren eigenen Bereich skaliert – es zählt der Verlauf.</p></div>';}
 const WH_TIPS={
   mens:["Nach Gefühl trainieren",["Training ist normal möglich – Studien finden in den ersten Tagen höchstens einen sehr kleinen Leistungsunterschied.","Bei Krämpfen oder Müdigkeit: Intensität runter – Zone 2 oder Mobilität statt HIIT.","Ruhepuls und Temperatur sind jetzt eher tief – das ist dein Basiswert.","Sehr starke Blutung oder dauernd müde? Eisenwert ärztlich prüfen lassen."]],
   foll:["Gute Tage für harte Einheiten",["Viele fühlen sich jetzt fit – passt gut für HIIT, schwere Sätze oder einen Test (Cooper, Klimmzüge).","Kein Muss: Zyklus-basiertes Training ist laut Übersichtsarbeiten nicht nachweislich besser als normales Training.","Deine Werte sind jetzt am ruhigsten – guter Zeitpunkt für Vergleiche."]],
@@ -4277,11 +4278,11 @@ function vZyklus(){const t=todayStr(),C=cyc(),I=cycInfo(t,C),hcP_=hcP();let h='<
     '<div class="row" style="margin-top:12px;gap:8px">'+(I.open?'<button class="btn primary" data-act="cycend" type="button" style="flex:1">✓ Periode heute vorbei</button>':'<button class="btn'+(I.ph==="late"||I.ph==="over"||I.ph==="mens"?' primary':'')+'" data-act="cycstart" type="button" style="flex:1">🩸 Periode heute gestartet</button>')+'</div></div>';
   if(!cycHormonal(C))h+='<div class="card whtip stack" style="--pc:'+P[1]+';gap:4px"><span class="eyebrow" style="color:var(--pc)">Tipp für heute</span><h3>'+T[0]+'</h3><ul class="small">'+T[1].map(x=>'<li>'+x+'</li>').join("")+'</ul><p class="small muted" style="margin-top:4px">Nicht aus dem Buch – Protocols behandelt den Zyklus nicht. Quellen unten.</p></div>';
   h+=whSymCard(t)+whCheck(C,I);
-  {const v3=k=>whAvg(C,addDays(t,-2),t,k),r=v3("r"),v=v3("v"),tp=v3("t"),sl=whAvg(C,addDays(t,-6),t,"s"),br=whBase(C,I,"r"),bv=whBase(C,I,"v"),bt=whBase(C,I,"t");
+  {const v3=k=>whAvg(C,addDays(t,-2),t,k),r=v3("r"),v=v3("v"),tp=v3("t"),kp=v3("k"),bk=whBase(C,I,"k"),sl=whAvg(C,addDays(t,-6),t,"s"),br=whBase(C,I,"r"),bv=whBase(C,I,"v"),bt=whBase(C,I,"t");
    const any=Object.keys(C.d).length;
    h+='<div class="card stack" style="gap:10px"><div class="row between"><h3>Deine Werte</h3>'+(hcP_?'<button class="btn sm ghost" data-act="whsync" type="button"'+(S.whSyncing?' disabled':'')+'>'+(S.whSyncing?'lädt…':'⌚ Aktualisieren')+'</button>':'')+'</div>'+
      (any?'<div class="whtiles">'+whTile("Ruhepuls","var(--cardio)",r==null?null:Math.round(r),"bpm",r!=null&&br!=null?r-br:null,"bpm")+whTile("HRV","var(--mob)",v==null?null:Math.round(v),"ms",v!=null&&bv!=null?v-bv:null,"ms")+
-       whTile("Temperatur","#ffc145",tp==null?null:fmtKg(Math.round(tp*100)/100),"°C",tp!=null&&bt!=null?tp-bt:null,"°C",1)+whTile("Schlaf","var(--accent)",sl==null?null:fmtKg(Math.round(sl*10)/10),"h Ø 7 T.",null,"")+'</div>'+
+       (tp==null&&kp!=null?whTile("Hauttemp. (Nacht)","#ffc145",(kp>0?"+":"")+fmtKg(Math.round(kp*100)/100),"°C",bk!=null?kp-bk:null,"°C",1):whTile("Temperatur","#ffc145",tp==null?null:fmtKg(Math.round(tp*100)/100),"°C",tp!=null&&bt!=null?tp-bt:null,"°C",1))+whTile("Schlaf","var(--accent)",sl==null?null:fmtKg(Math.round(sl*10)/10),"h Ø 7 T.",null,"")+'</div>'+
        '<p class="small muted">Schnitt der letzten 3 Tage. '+(I.ph==="lut"||I.ph==="late"?'Höherer Puls / tiefere HRV sind in dieser Phase normal.':'Vergleich mit deinen Werten aus der Follikelphase.')+(C.at?' Stand '+fmtD(C.at.slice(0,10)):'')+'</p>'
       :'<p class="small muted">'+(hcP_?'Noch keine Daten. «Aktualisieren» liest Ruhepuls, HRV, Temperatur und Schlaf aus Health Connect.':'Ruhepuls, HRV und Temperatur kommen über Health Connect in der Android-App.')+'</p>')+'</div>';}
   h+=whChart(C,I)+whPattern(C,I);
@@ -4299,6 +4300,8 @@ async function whSync(loud){const P=hcP();if(!P){toast("Braucht die neue APK");r
   try{const days=[...new Set((await hcRead("MenstruationFlow",start,end)).map(r=>dKey(new Date(r.time))))].sort();let cur=null;days.forEach(d=>{if(cur&&dDiff(cur.e,d)<=2)cur.e=d;else{cur={s:d,e:d};hp.push(cur);}});}catch(e){}
   hp.forEach(q=>{const ex=C.periods.find(p=>Math.abs(dDiff(p.s,q.s))<=3);if(ex){if(!ex.e||ex.src==="hc")ex.e=q.e;}else{C.periods.push({s:q.s,e:q.e,src:"hc"});np++;}});
   for(const ty of ["BasalBodyTemperature","BodyTemperature"]){try{(await hcRead(ty,start,end)).forEach(r=>{const v=+(r.temperature||{}).value,d=dKey(new Date(r.time));if(v>34&&v<39){if(ty==="BodyTemperature"&&D[d]&&D[d].tb)return;if(D[d]&&D[d].t!=null&&D[d].t<=v)return;put(d,"t",v);if(ty==="BasalBodyTemperature")put(d,"tb",1);nt++;}});}catch(e){}}
+  try{const by={};(await hcRead("SkinTemperature",start,end)).forEach(r=>{const v=skinDelta(r);if(v==null)return;const d=dKey(new Date(r.endTime));(by[d]=by[d]||[]).push(v);});
+    Object.entries(by).forEach(([d,a])=>{put(d,"k",Math.round(a.reduce((x,y)=>x+y,0)/a.length*100)/100);nt++;});}catch(e){}/* 5.70: Hauttemperatur (Nacht) – Fitbit/Pixel liefern keine Basaltemperatur */
   try{const by={};(await hcRead("RestingHeartRate",start,end)).forEach(r=>{const v=+r.beatsPerMinute,d=dKey(new Date(r.time));if(v>25&&v<130)((by[d]=by[d]||{})[hcOrigin(r)]=v);});const P=pickSrc(by,v=>v);Object.entries(P.v).forEach(([d,v])=>{put(d,"r",v);nr++;});}catch(e){}
   try{const by={};(await hcRead("HeartRateVariabilityRmssd",start,end)).forEach(r=>{const v=+r.heartRateVariabilityMillis,d=dKey(new Date(r.time));if(v>0&&v<300)((by[d]=by[d]||{})[hcOrigin(r)]=(by[d][hcOrigin(r)]||[])).push(v);});const P=pickSrc(by,a=>a.reduce((x,y)=>x+y,0)/a.length);Object.entries(P.v).forEach(([d,v])=>put(d,"v",v));}catch(e){}
   try{const by={};(await hcRead("SleepSession",start,end)).forEach(r=>{const st=new Date(r.startTime),en=new Date(r.endTime);let ms=en-st;(r.stages||[]).forEach(g=>{if([1,3,7].includes(+g.stage))ms-=new Date(g.endTime)-new Date(g.startTime);});const d=dKey(en),o=((r.metadata||{}).dataOrigin)||"?";by[d]=by[d]||{};by[d][o]=(by[d][o]||0)+ms;});Object.entries(by).forEach(([d,O])=>{const ms=Math.max(...Object.values(O));if(ms>2*36e5)put(d,"s",ms/36e5);});}catch(e){}
@@ -4385,13 +4388,13 @@ async function hcFillCi(){const box=$("ci-hc");if(!box||!hcOn())return;box.textC
   if(r.sl!=null){fill("ci-sl",r.sl);parts.push((isEN()?"sleep Ø ":"Schlaf Ø ")+fmtKg(r.sl)+" h · "+r.slN+(isEN()?" nights":" Nächte"));}
   if(r.w!=null){fill("ci-w",r.w);parts.push((isEN()?"weight ":"Gewicht ")+fmtKg(r.w)+" kg");}
   box.innerHTML=parts.length?'⌚ '+(isEN()?"From Health Connect: ":"Aus Health Connect: ")+esc(parts.join(" · ")):esc(isEN()?"Health Connect: no data for this week":"Health Connect: keine Daten für diese Woche");}
-const HC_WH=["MenstruationPeriod","MenstruationFlow","BasalBodyTemperature","BodyTemperature"];
-function hcTypes(){return whOn()?HC_READ.concat(HC_WH):HC_READ;}
+const HC_WH=["MenstruationPeriod","MenstruationFlow","BasalBodyTemperature","BodyTemperature","SkinTemperature"];
+function hcTypes(){return whOn()?HC_READ.concat(HC_WH):isMain()?HC_READ.concat(["SkinTemperature"]):HC_READ;}/* 5.70: Hauttemperatur für den Zyklus; auf Olivers Handy auch ohne Zyklus, damit der Test sie zeigt */
 /* 5.69 (Olivers Wunsch): beim Verbinden auch «Ernährung» (Cronometer, MyFitnessPal, Yazio …) mitfragen, damit niemand im Ring «Gegessen» hängen bleibt.
-   Alte APK ohne READ_NUTRITION: schlägt die Anfrage fehl, nochmals ohne Ernährung fragen. */
+   Alte APK ohne READ_NUTRITION / READ_SKIN_TEMPERATURE: schlägt die Anfrage fehl, nochmals ohne diese beiden fragen. */
 async function hcAsk(){const P=hcP();try{return await P.requestHealthPermissions({read:hcTypes().concat(["Nutrition"]),write:[],history:true});}
-  catch(e){return await P.requestHealthPermissions({read:hcTypes(),write:[],history:true});}}
-const HC_TEST_WH=[["MenstruationPeriod","Periode"],["MenstruationFlow","Blutung (Tage)"],["BasalBodyTemperature","Basaltemperatur"],["BodyTemperature","Körpertemperatur"]];
+  catch(e){return await P.requestHealthPermissions({read:hcTypes().filter(t=>t!=="SkinTemperature"),write:[],history:true});}}/* 5.70: Hauttemperatur braucht APK v1.41 */
+const HC_TEST_WH=[["MenstruationPeriod","Periode"],["MenstruationFlow","Blutung (Tage)"],["BasalBodyTemperature","Basaltemperatur"],["BodyTemperature","Körpertemperatur"],["SkinTemperature","Hauttemperatur (Nacht)"]];
 const HC_TEST=[["Steps","Schritte"],["TotalCaloriesBurned","Kalorien gesamt"],["ActiveCaloriesBurned","Aktive Kalorien"],["Distance","Distanz"],["HeartRateSeries","Herzfrequenz"],["RestingHeartRate","Ruhepuls"],["HeartRateVariabilityRmssd","HRV"],["SleepSession","Schlaf"],["Weight","Gewicht"],["ExerciseSession","Workouts"],["OxygenSaturation","Sauerstoff (SpO₂)"],["RespiratoryRate","Atemfrequenz"],["Nutrition","Ernährung"]];
 function hcLast(t,R){if(!R.length)return "";const L=R.slice().sort((a,b)=>String(a.time||a.endTime)<String(b.time||b.endTime)?1:-1)[0],d=fmtD(dKey(new Date(L.time||L.endTime)));
   if(t==="Steps"){const td=dKey(new Date());return R.filter(r=>dKey(new Date(r.endTime))===td).reduce((a,r)=>a+(+r.count||0),0)+" heute";}
@@ -4401,6 +4404,7 @@ function hcLast(t,R){if(!R.length)return "";const L=R.slice().sort((a,b)=>String
   if(t==="RestingHeartRate")return L.beatsPerMinute+" bpm · "+d;
   if(t==="HeartRateVariabilityRmssd")return Math.round(L.heartRateVariabilityMillis)+" ms · "+d;
   if(t==="SleepSession"){const ms=new Date(L.endTime)-new Date(L.startTime);return Math.floor(ms/36e5)+" h "+Math.round(ms%36e5/6e4)+" min · "+d+((L.stages||[]).length?" · Phasen":"");}
+  if(t==="SkinTemperature"){const v=skinDelta(L);return v==null?d:(v>0?"+":"")+fmtKg(Math.round(v*100)/100)+" °C · "+d;}
   if(t==="Nutrition"){const td=dKey(new Date()),T=R.filter(r=>dKey(new Date(r.startTime))===td);return T.length?Math.round(T.reduce((a,r)=>a+(+(r.energy||{}).value||0),0))+" kcal heute":"zuletzt "+d;}
   if(t==="Weight"){const g=L.weight||{};return fmtKg(g.unit==="kilogram"?g.value:g.value/1000)+" kg · "+d;}
   if(t==="ExerciseSession")return (L.title||"Workout")+" · "+d;
@@ -4408,10 +4412,12 @@ function hcLast(t,R){if(!R.length)return "";const L=R.slice().sort((a,b)=>String
   if(t==="OxygenSaturation")return Math.round((L.percentage||{}).value)+" % · "+d;
   if(t==="RespiratoryRate")return fmtKg(L.rate)+"/min · "+d;
   return d;}
+/* 5.70: Hauttemperatur-Eintrag (eine Nacht) → mittlere Abweichung vom Basiswert in °C (Fitbit/Pixel: deltas) */
+function skinDelta(r){const a=(r&&r.deltas||[]).map(x=>+x.delta).filter(v=>isFinite(v)&&Math.abs(v)<5);return a.length?a.reduce((x,y)=>x+y,0)/a.length:null;}
 async function hcTest(){const P=hcP();if(!P){toast("Braucht die neue APK");return;}
   try{await hcAsk();}catch(e){}
   S.hcTesting=1;render();const end=new Date(),start=new Date(end.getTime()-7*864e5),rows=[];
-  for(const [t,l] of HC_TEST.concat(whOn()?HC_TEST_WH:[])){try{const wh=HC_WH.includes(t),R=await hcRead(t,wh?new Date(end.getTime()-60*864e5):t==="Weight"?new Date(end.getTime()-90*864e5):start,end);const or=[...new Set(R.map(r=>(r.metadata||{}).dataOrigin).filter(Boolean))];rows.push({t,n:R.length,last:wh?"":hcLast(t,R),src:or.map(srcName).filter(Boolean).join(", ")});}
+  for(const [t,l] of HC_TEST.concat(whOn()?HC_TEST_WH:isMain()?HC_TEST_WH.filter(x=>x[0]==="SkinTemperature"):[])){try{const wh=HC_WH.includes(t)&&t!=="SkinTemperature",R=await hcRead(t,wh?new Date(end.getTime()-60*864e5):t==="Weight"?new Date(end.getTime()-90*864e5):start,end);const or=[...new Set(R.map(r=>(r.metadata||{}).dataOrigin).filter(Boolean))];rows.push({t,n:R.length,last:wh?"":hcLast(t,R),src:or.map(srcName).filter(Boolean).join(", ")});}
     catch(e){rows.push({t,n:-1,last:"",src:String(e&&e.message||e).slice(0,80)});}}
   S.hcTesting=0;S.cfg.hcTest={date:new Date().toISOString(),rows};save("config","main",0);render();toast("Test fertig – Ergebnis gespeichert");}
 function hcTestTable(){const T=S.cfg.hcTest;if(!T)return "";const lab=Object.fromEntries(HC_TEST.concat(HC_TEST_WH));
