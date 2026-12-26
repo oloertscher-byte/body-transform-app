@@ -836,6 +836,11 @@ body.pip #pipt{font-size:10vh;opacity:.7}
 .wvbig{font:700 2.4rem var(--f-display);line-height:1}.wvlab{fill:var(--accent);font-size:10px}.wvgoal{fill:var(--ok);font-size:10px}
 .tgmore{align-self:flex-end;margin-top:2px}.tgkv{border:0;background:transparent;color:inherit;font:inherit;text-align:left;padding:0;cursor:pointer;display:flex;flex-direction:column}
 button.tgm{font:inherit;color:inherit;text-align:left;cursor:pointer}
+/* 5.68: Pläne & Plan bearbeiten */
+.plopen{flex:1;min-width:0;border:0;background:transparent;color:inherit;font:inherit;text-align:left;padding:0;cursor:pointer}
+.plcard.on{border:2px solid var(--accent)}.plmore{font-size:1.2rem;line-height:1;padding:4px 10px}
+.pedwk{display:flex;align-items:center;gap:10px}.pedwd{width:34px;font-weight:600;color:var(--muted)}.pedwk select{flex:1}
+.pedday{display:flex;align-items:center;gap:8px;width:100%;border:0;background:transparent;color:inherit;font:inherit;text-align:left;padding:0;cursor:pointer;flex-wrap:wrap}.pedday b{flex:1;min-width:0}.pedday .chev{margin-left:auto;color:var(--muted)}
 </style>
 
 <header class="top"><div class="wrap">
@@ -861,7 +866,7 @@ button.tgm{font:inherit;color:inherit;text-align:left;cursor:pointer}
 <script>
 (function(){
 "use strict";
-const APP_VERSION="5.67";
+const APP_VERSION="5.68";
 /* Netz: normal über fetch; schlägt das fehl, über den Browser-fetch der WebView (CORS-fähige Ziele) */
 function xfetch(u,o){return fetch(u,o).catch(e=>{if(window.CapacitorWebFetch&&window.CapacitorWebFetch!==fetch)return window.CapacitorWebFetch(u,o);throw e;});}
 /* ---------------- Grunddaten aus dem Buch ---------------- */
@@ -1087,6 +1092,9 @@ Object.assign(I18N_EN,{"Kalender, alle Werte": "Calendar, all values", "Alle Tag
 Object.assign(I18N_EN,{"Niedrig": "Low", "Niedrig + Gewicht": "Low + weight"});
 Object.assign(I18N_EN,{"Aktivität & Körper": "Activity & body", "Verläufe & Werkzeuge": "Trends & tools", "Dauer, Phasen, Schlafzeiten": "Duration, stages, sleep times", "Schritte, Gewicht, Belastung": "Steps, weight, load", "Tage durchblättern": "Browse days", "Schlaf-Verlauf": "Sleep trend"});
 Object.assign(I18N_EN,{"Werte & Trends": "Values & trends", "Gewicht, Schlaf, Puls …": "Weight, sleep, heart rate …", "Keine Werte in diesem Zeitraum.": "No values in this period.", "Noch keine Werte": "No values yet", "Zeitraum davor": "Previous period", "Zeitraum danach": "Next period", "pro Tag": "per day", "Punkt oder Balken antippen = diesen Tag ansehen.": "Tap a point or bar = view that day.", "VO₂max geschätzt aus Ruhepuls und Max-Puls (Uth et al. 2004).": "VO₂max estimated from resting and max heart rate (Uth et al. 2004).", "Höchster": "Highest", "Tiefster": "Lowest", "J": "Y"});
+Object.assign(I18N_EN,{"nicht eingeplant": "not scheduled", "Woche & Pläne": "Week & plans", "Vorlage – zum Ändern unter Pläne kopieren": "Template – copy it under Plans to change it", "Vorlagen sind fest. Unter Pläne bei einer Vorlage ⋯ › «Kopieren» tippen – die Kopie kannst du hier bearbeiten.": "Templates are fixed. Under Plans, tap ⋯ › “Copy” on a template – you can edit the copy here.", "Buch: 3× Kraft und 3× Ausdauer pro Woche (S. 224, 276).": "Book: 3× strength and 3× cardio per week (p. 224, 276).", "Name des Tags": "Name of the day", "Phasen aus Protocols?": "Phases from Protocols?", "Basis → Kraft → alle 12–16 Wochen eine Pausenwoche (S. 227, 254, 269).": "Base → strength → a break week every 12–16 weeks (p. 227, 254, 269).", "Mit Phasen": "With phases", "Immer gleich": "Always the same", "Ziele & Trainingsart": "Goals & training style", "Eigene Übung": "Own exercise", "Vorlage – zum Ändern über ⋯ kopieren.": "Template – copy it via ⋯ to change it.", "löschen? Deine Logs bleiben erhalten.": "delete? Your logs are kept.", "Mit Protocols-Phasen": "With Protocols phases", "Kopie von": "Copy of", "Noch kein eigener Plan. Bei einer Vorlage ⋯ › «Kopieren» tippen.": "No own plan yet. Tap ⋯ › “Copy” on a template.", "Vorlagen bleiben immer unverändert. Deine Logs bleiben bei jedem Wechsel erhalten – sie hängen an der Übung, nicht am Plan.": "Templates never change. Your logs are kept whenever you switch – they belong to the exercise, not the plan.", "Alle 3 Plätze sind belegt – welcher soll ersetzt werden?": "All 3 slots are taken – which one should be replaced?", "wird ersetzt.": "will be replaced.", "Name eingeben": "Enter a name", "z. B. Smith-Kniebeuge": "e.g. Smith machine squat", "Grundübung = mehrere Gelenke (z. B. Kniebeuge), Einzelübung = ein Gelenk (z. B. Bizeps-Curls). Danach richten sich die Wiederholungen.": "Compound = several joints (e.g. squat), isolation = one joint (e.g. biceps curls). The rep ranges depend on this.", "Eigenes Gerät, z. B. Smith-Maschine": "Own equipment, e.g. Smith machine", "Name des Geräts eingeben": "Enter the equipment name", "Gibt es schon": "Already exists", "{0} Trainingstage · {1} Ruhetage": "{0} training days · {1} rest days", "Plan bearbeiten": "Edit plan", "Ziele & Start": "Goals & start", "Kopieren": "Copy", "Platz": "Slot", "Aktiver Plan": "Active plan", "Wochen bis zur Pausenwoche (10–16)": "Weeks until the break week (10–16)"});
+Object.assign(I18N_EN,{"Es gibt noch eine alte, mit PIN verschlüsselte Sicherung. PIN eingeben, um sie zu übernehmen.": "There is still an old, PIN-encrypted backup. Enter the PIN to take it over.", "❌ = Health Connect hat keine Daten (die Quell-App teilt diesen Wert nicht oder das Teilen ist aus). ⚠️ = Fehler/keine Berechtigung.": "❌ = Health Connect has no data (the source app doesn’t share this value or sharing is off). ⚠️ = error/no permission.", "Das Ergebnis liegt auch auf GitHub – Claude kann es lesen.": "The result is also on GitHub – Claude can read it."});
+Object.assign(I18N_EN,{"Rumpf {0}–{1} Wdh., Unterarme {2}–{3} Wdh. in jeder Phase (S. {4}). Reihenfolge Basis → Kraft ist meine Strukturierung der Buch-Optionen; Längen unter Pläne › Plan bearbeiten.": "Core {0}–{1} reps, forearms {2}–{3} reps in every phase (p. {4}). The order base → strength is my structuring of the book's options; lengths under Plans › Edit plan."});
 /* ---------------- Übersetzen: tr() für Texte, trDom() nach jedem Rendern ---------------- */
 function isEN(){return S&&S.cfg&&S.cfg.lang==="en";}
 function applyLang(){const L=isEN()?L_EN:L_DE;WD.splice(0,7,...L.WD);WDM.splice(0,7,...L.WDM);MON.splice(0,12,...L.MON);document.documentElement.lang=isEN()?"en":"de";}
@@ -1137,8 +1145,11 @@ function mondayOf(s){const d=parseD(s);return addDays(s,-((d.getDay()+6)%7));}
 const SEQ_SCHOOL=[1,2,3,4,6,5,7]; // HIIT (6) vor Cardio zügig (5) – kürzerer Tag unter der Woche, Abweichung vom Buch
 function seqN(pos){const c=seqList();if(c)return c[pos];return S.cfg.seqMode==="buch"?pos+1:SEQ_SCHOOL[pos];}
 function posOfN(n){for(let p=0;p<7;p++)if(seqN(p)===n)return p;return n-1;}
-function dayNFor(date){if(S.plan&&S.plan.wk)return ((parseD(date).getDay()+6)%7)+1;/* 5.53: eigener Wochenplan Mo=1…So=7 */return seqN((((parseD(date).getDay()+6)%7)+(+S.cfg.cycleOffset||0))%7);}
-function wdOfN(n){if(S.plan&&S.plan.wk)return (((+n||1)-1)%7+7)%7;return ((posOfN(n)-(+S.cfg.cycleOffset||0))%7+7)%7;}
+/* 5.68: eigene Wochenzuordnung (Plan bearbeiten › Woche): S.plan.wmap = [Tag-n für Mo…So], Ruhetage zeigen auf einen Ruhe-Tag */
+function wmapOn(){const M=S.plan&&S.plan.wmap;return Array.isArray(M)&&M.length===7&&M.every(n=>S.plan.days.some(d=>d.n===n));}
+function wdLab(n){if(wmapOn()){const L=[];S.plan.wmap.forEach((x,i)=>{if(x===n)L.push(tr(WDM[i]));});return L.length?L.join("/"):tr("nicht eingeplant");}return tr(WDM[wdOfN(n)]||"");}
+function dayNFor(date){if(wmapOn())return S.plan.wmap[(parseD(date).getDay()+6)%7];if(S.plan&&S.plan.wk)return ((parseD(date).getDay()+6)%7)+1;/* 5.53: eigener Wochenplan Mo=1…So=7 */return seqN((((parseD(date).getDay()+6)%7)+(+S.cfg.cycleOffset||0))%7);}
+function wdOfN(n){if(wmapOn()){const i=S.plan.wmap.indexOf(n);return i<0?9:i;}if(S.plan&&S.plan.wk)return (((+n||1)-1)%7+7)%7;return ((posOfN(n)-(+S.cfg.cycleOffset||0))%7+7)%7;}
 function day(n){if(typeof n==="string"&&n.slice(0,2)==="F:"){const s=S.sessions[n.slice(2)];return (s&&s.free)||{n,type:"frei",title:"Freies Training",ex:[]};}return S.plan.days.find(d=>d.n===n)||DEFAULT_PLAN.days[n-1];}
 /* Fokus aus der Einrichtung («Was willst du machen?»): abgewählte Kraft- oder Cardio-Tage werden im Plan zum Ruhetag
    oder zu einem freien Tag (S.cfg.offDays). Gilt nur für die Planung – gespeicherte Einheiten behalten ihren Tag (day()). */
@@ -1405,7 +1416,8 @@ async function ghLogin(){
 }
 function ghCard(){
   if(S.mode==="cloud")return "";
-  const tok=ghTok();if(!tok&&!S.gh.code&&!devOn())return "";let h='<div class="card stack" style="gap:8px"><h3>GitHub-Sync</h3>';
+  /* 5.68 (Olivers Wunsch): GitHub in der App nur noch im Entwicklermodus sichtbar – Daten auf GitHub bleiben als Kopie */
+  const tok=ghTok();if(!devOn())return "";let h='<div class="card stack" style="gap:8px"><h3>GitHub-Sync</h3>';
   if(tok&&(ghRelogin()||S.ghNoAccess)){h+='<p class="small"><b>Bitte neu anmelden.</b> Das Repo wird privat – dafür braucht die App eine neue Freigabe. Deine Daten bleiben erhalten.</p><button class="btn primary" data-act="ghrelogin" type="button">Neu mit GitHub anmelden</button>';}
   if(tok){h+='<p class="small">Verbunden – speichert automatisch in <span class="num">'+GH.owner+'/'+GH.repo+'/'+ghPath()+'</span>.'+(isMain()?' Claude kann die Daten dort lesen.':'')+(ggOn()?' Hauptspeicher ist Google Drive – GitHub ist die Kopie zum Auswerten.':'')+'</p>'+
     '<p class="small muted">'+(S.gh.state==="err"?'<span style="color:var(--cardio)">Fehler: '+esc(S.gh.msg)+'</span>':S.gh.state==="sync"?'synchronisiere…':S.gh.last?'Zuletzt synchronisiert: '+new Date(S.gh.last).toLocaleString("de-CH"):'')+'</p>'+
@@ -1502,7 +1514,7 @@ function maybeRender(){
 /* Sync läuft still im Hintergrund – oben erscheint nur bei einem Fehler ein roter Hinweis (tippen → Profil & Sync) */
 let syncErr=false;
 function setSync(){const el=$("sync"),t=$("synctxt");if(!el)return;
-  const ghOn=S.mode==="local"&&ghTok(),gO=S.mode==="local"&&ggOn(),err=!!((ghOn&&S.gh.state==="err")||(gO&&(S.gg.state==="err"||S.gg.state==="relogin")));
+  const ghOn=S.mode==="local"&&ghTok()&&devOn(),gO=S.mode==="local"&&ggOn(),err=!!((ghOn&&S.gh.state==="err")||(gO&&(S.gg.state==="err"||S.gg.state==="relogin")));
   el.hidden=!err;t.textContent=err?tr("Sync-Fehler"):"";
   if(err&&!syncErr)toast(gO?"Google-Sync fehlgeschlagen – unter Profil › Konto & Daten prüfen":"GitHub-Sync fehlgeschlagen – unter Profil › Konto & Daten prüfen");
   syncErr=err;}
@@ -1534,7 +1546,7 @@ async function appUpdateCheck(){S.updErr=null;
     const PUB="https://raw.githubusercontent.com/oloertscher-byte/body-transform-app/main/";
     if((!r||!r.ok)&&betaOn()){try{r=await xfetch(PUB+"beta.html?_="+Date.now());}catch(e){r=null;}}
     if(!r||!r.ok){try{r=await xfetch(PUB+"app.html?_="+Date.now());}catch(e){r=null;}}
-    if(!r||!r.ok){S.updErr=ghFail===401||ghFail===403?"GitHub-Anmeldung abgelaufen – unter Profil › Konto & Daten neu mit GitHub anmelden":ghFail?"GitHub nicht erreichbar ("+(ghFail>0?ghFail:"kein Netz")+")":ghTok()?"Update-Quelle nicht erreichbar":"Kein Update-Zugang ohne GitHub – öffentliches Update-Repo fehlt noch";return;}
+    if(!r||!r.ok){S.updErr=devOn()&&(ghFail===401||ghFail===403)?"GitHub-Anmeldung abgelaufen":devOn()&&ghFail?"GitHub nicht erreichbar ("+(ghFail>0?ghFail:"kein Netz")+")":"Update-Quelle nicht erreichbar";return;}
     const t=await r.text();const m=t.match(/const APP_VERSION="([^"]+)"/);
     if(!m||verCmp(m[1],APP_VERSION)<=0||t.length<50000||S.update===m[1])return;if(betaOn())S.updateBeta=1;
     if(!await updSave(t))return;
@@ -1569,8 +1581,8 @@ ICONS.buch='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-wi
    Jede andere Seite hängt an einem Bereich (HUB) und zeigt oben «← Bereich». Keine Unterreiter, kein ☰-Menü. */
 const BAR_FIX=["start","training","verlauf","gesund"];
 const BAR_LBL={start:"Heute",training:"Training",verlauf:"Fortschritt",gesund:"Gesundheit",mehr:"Profil",zyklus:"Zyklus"};
-const HUB={werte:"gesund",form:"start",nacht:"start",quellen:"profil",heute:"training",plan:"training",frei:"training",plaene:"plan",uebungen:"training",kraft:"training",ausdauer:"training",cooper:"ausdauer",knie:"training",
-  programm:"plan",planwiz:"programm",check:"gesund",sixpack:"gesund",puls:"training",zyklus:"gesund",konfig:"mehr",profil:"mehr",kdaten:"mehr",buecher:"mehr",bibel:"buecher",buch:"buecher",qv:"buecher"};
+const HUB={planed:"plaene",orte:"plaene",werte:"gesund",form:"start",nacht:"start",quellen:"profil",heute:"training",plan:"training",frei:"training",plaene:"plan",uebungen:"training",kraft:"training",ausdauer:"training",cooper:"ausdauer",knie:"training",
+  programm:"plaene",planwiz:"programm",check:"gesund",sixpack:"gesund",puls:"training",zyklus:"gesund",konfig:"mehr",profil:"mehr",kdaten:"mehr",buecher:"mehr",bibel:"buecher",buch:"buecher",qv:"buecher"};
 const BAR_OPTS=Object.entries(BAR_LBL);
 function barTabs(){return BAR_FIX.slice();}
 function barLabel(k){return BAR_LBL[k]||k;}
@@ -1588,14 +1600,14 @@ function backBtn(){return "";}
 function hubTiles(L){L=L.filter(Boolean);if(!L.length)return "";return '<div class="mgrid hubgrid">'+L.map(x=>{const hs=x[0].indexOf("hs:")===0;return '<button type="button" class="mtile" '+(hs?'data-act="hsub" data-s="'+x[0].slice(3)+'"':'data-tab="'+x[0]+'"')+'><span class="mi">'+(ICONS[hs?"gesund":x[0]]||ICONS.heute||"")+'</span><b>'+tr(x[1])+'</b><span>'+tr(x[2])+'</span></button>';}).join("")+'</div>';}
 /* Training: Kacheln oben, darunter Plan (heute & Woche) */
 /* 5.63: 6 Kacheln (Olivers Entwurf) – Programm & Pläne stecken im Wochenplan, Lauftest unter Ausdauer, Puls hier statt unter Gesundheit */
-function vTraining(){return vHeute()+'<div class="eyebrow" style="margin-top:6px">'+tr("Mehr zum Training")+'</div>'+hubTiles([["plan","Wochenplan","Plan, Programm, Vorlagen"],["frei","Freies Training","Ausserhalb des Plans"],["puls","Puls","Uhr verbinden, live"],
+function vTraining(){return vHeute()+'<div class="eyebrow" style="margin-top:6px">'+tr("Mehr zum Training")+'</div>'+hubTiles([["plan","Wochenplan","Woche & Pläne"],["frei","Freies Training","Ausserhalb des Plans"],["puls","Puls","Uhr verbinden, live"],
     hasGoal("ausdauer")?["ausdauer","Ausdauer & Lauftest","Zonen, Läufe"]:null,hasGoal("kraft")?["kraft","Kraft & Rekorde","Sätze, Rechner"]:null,hasGoal("kraft")?["uebungen","Übungen","Ausführung"]:null,kneeOn()?["knie","Reha","Knie"]:null]);}
 document.addEventListener("click",ev=>{const b=ev.target.closest&&ev.target.closest("[data-act]");if(!b)return;if(b.dataset.act==="fabgo"){ev.preventDefault();if(b.classList.contains("fab"))fabTap();else fabGo();}});
 /* ---- Menü ☰, Unterseiten, Seitenwechsel ---- */
 const MEHR=["kdaten","konfig","plaene","check","kraft","ausdauer","knie","cooper","buecher","buch","bibel","qv","uebungen","sixpack","profil"];
 function initials(){const n=String(S.cfg.name||"").trim();if(!n)return "";const p=n.split(/\s+/);return (p[0][0]+(p[1]?p[1][0]:"")).toUpperCase();}
 function vMehr(){const row=(t,ic,l,sub)=>'<button type="button" class="it irow" data-tab="'+t+'"><span class="mi">'+(ICONS[ic]||"")+'</span><span style="flex:1;min-width:0"><b style="display:block">'+tr(l)+'</b><span class="src" style="display:block">'+sub+'</span></span><span class="muted">›</span></button>';
-  let h='<div class="card row" style="gap:14px;align-items:center"><div class="avatar lg">'+(esc(initials())||ICONS.profil||"")+'</div><div style="min-width:0"><h2 style="margin:0">'+esc(S.cfg.name||tr("Profil"))+'</h2><span class="small muted">'+(ggOn()?"Google Drive":ghTok()?"GitHub":tr("nur auf diesem Handy"))+'</span></div></div>';
+  let h='<div class="card row" style="gap:14px;align-items:center"><div class="avatar lg">'+(esc(initials())||ICONS.profil||"")+'</div><div style="min-width:0"><h2 style="margin:0">'+esc(S.cfg.name||tr("Profil"))+'</h2><span class="small muted">'+(ggOn()?"Google Drive":ghTok()&&devOn()?"GitHub":tr("nur auf diesem Handy"))+'</span></div></div>';
   h+='<div class="card list ilist">'+row("kdaten","gesund","Körper & Gesundheit",tr("Gewicht, Körperfett, Ernährung, Max-Puls"))+row("profil","profil","Konto & Daten",tr("Google, Health Connect, Erinnerungen, Sicherung"))+row("konfig","konfig","Einstellungen",tr("Funktionen, Sprache, Design"))+'</div>';
   /* 5.50: Women’s Health als eigener Menüpunkt mit Schalter (Olivers Wunsch) – an = Bereich Körper heisst «Körper & Zyklus» mit Zyklus-Karte oben (5.51) */
   h+='<div class="card list ilist"><label class="it irow swrow whrow"><span class="mi">'+(ICONS.zyklus||"")+'</span><span style="flex:1;min-width:0"><b style="display:block">Women’s Health</b><span class="src" style="display:block">'+tr("Zyklus, Beschwerden & Hinweise im Training")+'</span></span><input type="checkbox" data-mod="wh"'+(whOn()?' checked':'')+'><i class="sw"></i></label></div>';
@@ -1716,7 +1728,7 @@ function vKraft(){
   S.plan.days.filter(d=>d.type==="kraft").sort((a,b)=>wdOfN(a.n)-wdOfN(b.n)).forEach(d=>{
     const nd=nextDateFor(d.n),s=S.sessions[sessId(nd,d.n)],mv=(S.kView||{})[d.n]||(s&&s.mode)||"gym";
     const list=varEx(d,mv);
-    h+='<div class="card stack" style="gap:10px"><div class="row between" style="flex-wrap:nowrap;align-items:flex-start"><div style="min-width:0"><span class="typebadge t-kraft">'+WDM[wdOfN(d.n)]+' · Tag '+d.n+'</span><h3 style="margin-top:6px">'+esc(d.title)+'</h3><p class="small muted">'+esc(d.sub||"")+'</p></div>'+
+    h+='<div class="card stack" style="gap:10px"><div class="row between" style="flex-wrap:nowrap;align-items:flex-start"><div style="min-width:0"><span class="typebadge t-kraft">'+wdLab(d.n)+' · Tag '+d.n+'</span><h3 style="margin-top:6px">'+esc(d.title)+'</h3><p class="small muted">'+esc(d.sub||"")+'</p></div>'+
       '<button class="btn sm primary" data-act="open" data-date="'+nd+'" data-n="'+d.n+'" type="button" style="flex:none">'+openLbl(nd,s)+'</button></div>'+
       '<div class="row" style="gap:6px">'+PLACE_IDS.map(x=>'<button class="btn sm'+(mv===x?' primary':' ghost')+'" data-act="kview" data-n="'+d.n+'" data-m="'+x+'" type="button">'+esc(placeName(x))+'</button>').join("")+'</div>'+
       (mv==="gym"&&kneeOn()&&KNEE_PLAN[d.n]?'<p class="small"><span class="typebadge t-knee">+ Knie</span> '+esc(KNEE_PLAN[d.n].title)+' · '+KNEE_PLAN[d.n].min+'</p>':'')+
@@ -1737,7 +1749,7 @@ function vAusdauer(){
   let h='<div class="card"><div class="eyebrow">3× pro Woche · ca. 2 Std.</div><h2 style="margin-top:2px">Ausdauer</h2><p class="small muted" style="margin-top:4px">HFmax <b class="num">'+hf+'</b> bpm'+(num(S.cfg.hfmax)?' (gemessen)':' (geschätzt – eigenen Wert unter Profil › Körper & Gesundheit eintragen)')+'. Der Puls in % bleibt gleich – besser wirst du durch mehr Tempo bei gleichem Puls und längere Dauer. <span class="pg">engl. S. 212–219</span></p><button class="btn block" data-tab="cooper" type="button" style="margin-top:10px">🏃 '+tr("Lauftest (12 Min)")+' ›</button></div>';
   S.plan.days.filter(d=>d.type==="cardio").sort((a,b)=>wdOfN(a.n)-wdOfN(b.n)).forEach(d=>{
     const k=d.cardio||"z2",m=meta[k],nd=nextDateFor(d.n),s=S.sessions[sessId(nd,d.n)];
-    h+='<div class="card stack" style="gap:8px"><div class="row between" style="flex-wrap:nowrap;align-items:flex-start"><div style="min-width:0"><span class="typebadge t-cardio">'+WDM[wdOfN(d.n)]+' · '+m[0]+'</span><h3 style="margin-top:6px">'+esc(d.title)+'</h3></div>'+
+    h+='<div class="card stack" style="gap:8px"><div class="row between" style="flex-wrap:nowrap;align-items:flex-start"><div style="min-width:0"><span class="typebadge t-cardio">'+wdLab(d.n)+' · '+m[0]+'</span><h3 style="margin-top:6px">'+esc(d.title)+'</h3></div>'+
       '<button class="btn sm primary" data-act="open" data-date="'+nd+'" data-n="'+d.n+'" type="button" style="flex:none">'+openLbl(nd,s)+'</button></div>'+
       (cardioCustom(d)?'<p class="small"><b>Dein Plan:</b> '+esc(cardioLine(d))+'</p>':'')+
       '<p class="small"><b>'+m[1]+'</b></p><p class="small">'+esc(m[2])+' <span class="pg">'+m[3]+'</span></p>'+cardioHint(k,{date:addDays(t,1)})+
@@ -1755,7 +1767,7 @@ function appBack(){if($("ci")){ciClose();return;}if(S.ob&&S.tab==="setup"){obBac
   const t=S.tab==="setup"?"mehr":S.tab==="log"?"training":HUB[S.tab]||"start";
   NAVBACK=1;go(t);}
 try{const A=window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.App;if(A&&A.addListener)A.addListener("backButton",()=>appBack());}catch(e){}
-const PAGE_T={werte:"Werte & Trends",form:"Tagesform",nacht:"Nacht-Check",quellen:"Datenquellen",start:"Heute",training:"Training",gesund:"Gesundheit",heute:"Plan",log:"Training",puls:"Puls",verlauf:"Fortschritt",mehr:"Profil",kdaten:"Körper & Gesundheit",plan:"Wochenplan",check:"Wochen-Check",kraft:"Kraft",ausdauer:"Ausdauer",knie:"Reha",cooper:"Ausdauer",buch:"Original",bibel:"Kurzfassung",qv:"Quellen",uebungen:"Übungen",sixpack:"Körperfett-Ziel",profil:"Konto & Daten",buecher:"Buch",planwiz:"Plan einrichten",programm:"Programm",zyklus:"Women’s Health",konfig:"Einstellungen",plaene:"Pläne",frei:"Freies Training"};
+const PAGE_T={planed:"Plan bearbeiten",orte:"Orte & Geräte",werte:"Werte & Trends",form:"Tagesform",nacht:"Nacht-Check",quellen:"Datenquellen",start:"Heute",training:"Training",gesund:"Gesundheit",heute:"Plan",log:"Training",puls:"Puls",verlauf:"Fortschritt",mehr:"Profil",kdaten:"Körper & Gesundheit",plan:"Wochenplan",check:"Wochen-Check",kraft:"Kraft",ausdauer:"Ausdauer",knie:"Reha",cooper:"Ausdauer",buch:"Original",bibel:"Kurzfassung",qv:"Quellen",uebungen:"Übungen",sixpack:"Körperfett-Ziel",profil:"Konto & Daten",buecher:"Buch",planwiz:"Plan einrichten",programm:"Programm",zyklus:"Women’s Health",konfig:"Einstellungen",plaene:"Pläne",frei:"Freies Training"};
 function autoHead(tab){const i=info(todayStr()),hz=zones(),m=num(S.cfg.hfmax);
   const H={puls:["Max-Puls "+Math.round(hz.hf)+" · "+(m&&m>120?"gemessen":"geschätzt"),"Puls"],verlauf:["Seit "+fmtD(S.cfg.startDate),"Fortschritt"],plan:[i.before?"Start "+fmtD(S.cfg.startDate):(i.pause?"Pausenwoche":phaseName(i.phase))+" · Woche "+i.week,"Plan"]}[tab];
   return H?'<div class="dhead"><div class="eyebrow">'+H[0]+'</div></div>':'';}
@@ -1768,7 +1780,7 @@ function render(){
   if(S.tab==="start"&&!modOn("dash"))S.tab="heute";
   if(S.tab==="setup"&&!S.setupEdit&&profId()&&!S.ob)S.tab="start";
   document.documentElement.classList.toggle("insetup",S.tab==="setup"&&!S.setupEdit);
-  const views={werte:vWerte,form:()=>formCard(todayStr()),nacht:()=>nightCard(todayStr()),quellen:()=>{const o=dbBuild();return o.gate?o.gate:frCard(o.D)+o.stand;},start:vStart,gesund:vGesund,zyklus:vZyklus,konfig:vKonfig,plaene:vPlaene,setup:()=>S.ob&&!S.setupEdit&&S.ob.step!=="form"?vOnboard():vSetup(),check:vCheck,heute:vHeute,log:vLog,plan:vPlan,uebungen:vUebungen,knie:vKnie,kraft:vKraft,ausdauer:vAusdauer,puls:vPuls,cooper:vCooper,sixpack:vSixpack,verlauf:vVerlauf,bibel:vBibel,profil:vProfil,buecher:vBuecher,planwiz:vPlanWiz,programm:vProgramm,mehr:vMehr,buch:vBuch,frei:vFrei,qv:vQuellen,kdaten:vKoerperDaten,training:vTraining};
+  const views={planed:vPlanEd,orte:()=>placesCard(),werte:vWerte,form:()=>formCard(todayStr()),nacht:()=>nightCard(todayStr()),quellen:()=>{const o=dbBuild();return o.gate?o.gate:frCard(o.D)+o.stand;},start:vStart,gesund:vGesund,zyklus:vZyklus,konfig:vKonfig,plaene:vPlaene,setup:()=>S.ob&&!S.setupEdit&&S.ob.step!=="form"?vOnboard():vSetup(),check:vCheck,heute:vHeute,log:vLog,plan:vPlan,uebungen:vUebungen,knie:vKnie,kraft:vKraft,ausdauer:vAusdauer,puls:vPuls,cooper:vCooper,sixpack:vSixpack,verlauf:vVerlauf,bibel:vBibel,profil:vProfil,buecher:vBuecher,planwiz:vPlanWiz,programm:vProgramm,mehr:vMehr,buch:vBuch,frei:vFrei,qv:vQuellen,kdaten:vKoerperDaten,training:vTraining};
   v.innerHTML='<div class="stack">'+pvBanner()+(S.update&&S.tab!=="log"?'<div class="banner info"><b>Update '+esc(S.update)+(S.updateBeta?' (Beta)':'')+' bereit</b><span class="small">Neue App-Version geladen. Deine Daten bleiben.</span><button class="btn sm primary" data-act="appreload" type="button" style="align-self:flex-start">Jetzt neu starten</button></div>':'')+backBtn()+autoHead(S.tab)+subTabs(S.tab)+(views[S.tab]||vHeute)()+'</div>';
   /* Firmenstempel ganz unten auf jeder Seite */
   if(S.tab!=="setup")v.insertAdjacentHTML("beforeend",'<div class="stamp" translate="no">Little Globe Labs</div>');
@@ -2131,7 +2143,7 @@ function vHeute(){
   /* 5.63: Tagesform und Zyklus stehen auf Heute und unter Gesundheit – hier nur, wenn die Übersicht (Modul dash) aus ist */
   if(!modOn("dash"))h+=formMini(t)+(whOn()?whMini(t):"")+(modOn("night")?nightCard(t):"")+(modOn("load")?loadCard(t):"");
   if(kneeOn())h+=gapBanner(t);
-  if(ghRelogin()||S.ghNoAccess)h+='<div class="card row" style="gap:10px;align-items:center;border:2px solid var(--pause)"><span style="font-size:1.3rem">🔑</span><span class="small" style="flex:1"><b>GitHub neu anmelden</b><br><span class="muted">Das Repo wird privat – einmal neu anmelden, damit die Sicherung weiterläuft.</span></span><button class="btn sm primary" data-act="ghrelogin" type="button">Anmelden</button></div>';
+  if(devOn()&&(ghRelogin()||S.ghNoAccess))h+='<div class="card row" style="gap:10px;align-items:center;border:2px solid var(--pause)"><span style="font-size:1.3rem">🔑</span><span class="small" style="flex:1"><b>GitHub neu anmelden</b><br><span class="muted">Das Repo wird privat – einmal neu anmelden, damit die Sicherung weiterläuft.</span></span><button class="btn sm primary" data-act="ghrelogin" type="button">Anmelden</button></div>';
   h+='<div class="card" style="padding-bottom:10px"><div class="row between"><h3>Diese Woche</h3><button class="btn sm ghost" data-tab="plan" type="button">Plan ›</button></div><div style="margin-top:8px">'+weekStrip(t)+'</div></div>';
   if(kneeOn())h+=kneeMini(t);
   h+=dashList(t);
@@ -2984,10 +2996,8 @@ document.addEventListener("change",ev=>{const t=ev.target;if(!t)return;
 /* ---------------- WOCHENPLAN ---------------- */
 function vPlan(){
   const t=todayStr(), i=info(t), wi=i.before?info(S.cfg.startDate):i;
-  const tpl=planIsTpl();let h='<button type="button" class="card row" data-tab="plaene" style="gap:10px;align-items:center;width:100%;text-align:left;color:inherit;font:inherit;flex-wrap:nowrap"><span style="flex:1;min-width:0"><span class="eyebrow">Aktiver Plan · '+(tpl?'Vorlage (fest)':'eigener Plan')+'</span><br><b>'+esc(planName())+'</b><br><span class="small muted">'+(tpl?'Zum Ändern: Pläne → «Kopieren & anpassen»':(planPhases()?'mit Protocols-Phasen':'ohne Phasen'))+'</span></span><span class="btn sm">Pläne →</span></button>';
+  const tpl=planIsTpl();let h='<button type="button" class="card row" data-tab="plaene" style="gap:10px;align-items:center;width:100%;text-align:left;color:inherit;font:inherit;flex-wrap:nowrap"><span style="flex:1;min-width:0"><span class="eyebrow">Aktiver Plan · '+(tpl?'Vorlage (fest)':'eigener Plan')+'</span><br><b>'+esc(planName())+'</b><br><span class="small muted">'+(tpl?tr('Vorlage – zum Ändern unter Pläne kopieren'):(planPhases()?'mit Protocols-Phasen':'ohne Phasen'))+'</span></span><span class="btn sm">'+tr('Pläne')+' ›</span></button>';/* 5.68: Wochenplan zeigt nur an – bearbeitet wird unter Pläne (Olivers Wunsch) */
   h+='<div class="card"><div class="row between"><div><div class="eyebrow">'+(wi.free?'Woche '+wi.week+' · eigener Rhythmus':'Block '+wi.block+' · Woche '+wi.wib+' von '+wi.cyc)+'</div><h2 style="margin-top:2px">'+phaseName(wi.phase)+'</h2></div>'+(wi.phase!=="pause"?'<div class="small muted" style="text-align:right">Grundübungen <b class="num">'+rangeTxt("V",wi.phase)+'</b><br>Einzelübungen <b class="num">'+rangeTxt("I",wi.phase)+'</b></div>':'')+'</div>'+(wi.free?'':blockBar(wi))+'</div>';
-  /* 5.63: Programm und Vorlagen/eigene Pläne hängen am Wochenplan (keine eigenen Kacheln mehr auf Training) */
-  h+='<div class="row" style="gap:8px;margin-bottom:12px"><button class="btn" style="flex:1" data-tab="programm" type="button">'+tr("Programm")+' ›</button><button class="btn" style="flex:1" data-tab="plaene" type="button">'+tr("Vorlagen & eigene Pläne")+' ›</button></div>';
   h+=weekCard(wi,wi.weekStart,t)+mobCard(t)+goalsCard(t);
   if(!planPhases())h+='<div class="card"><h2>Ohne Phasen</h2><p class="small muted" style="margin-top:4px">Dieser Plan bleibt immer gleich: Grundübungen '+rangeTxt("V","basis")+', Einzelübungen '+rangeTxt("I","basis")+', keine Pausenwoche. Das Buch empfiehlt trotzdem, die Wiederholungsbereiche alle 4–8 Wochen zu wechseln und alle 12–16 Wochen eine Woche Pause (S. 227, 269).</p></div>';
   else if(hasGoal("kraft"))h+='<div class="card"><h2>Ablauf je Block</h2><p class="small muted" style="margin-top:4px">Buch: 3× Kraft + 3× Cardio pro 7 Tage (S. 224, 276). Wiederholungsbereiche alle 4–8 Wochen wechseln (S. 227), alle 12–16 Wochen eine Woche Pause (S. 269).</p>'+
@@ -2995,34 +3005,19 @@ function vPlan(){
     '<tr><td class="num">1–'+i.pw+'</td><td>Basis</td><td class="num">6–10</td><td class="num">8–15</td></tr>'+
     '<tr><td class="num">'+(i.pw+1)+'–'+i.bw+'</td><td>Kraft</td><td class="num">3–5</td><td class="num">6–10</td></tr>'+
     '<tr><td class="num">'+(i.bw+1)+'</td><td>Pause</td><td colspan="2">kein Krafttraining</td></tr></tbody></table></div>'+
-    '<p class="small muted" style="margin-top:8px">Rumpf 10–30 Wdh., Unterarme 12–30 Wdh. in jeder Phase (S. 272). Reihenfolge Basis → Kraft ist meine Strukturierung der Buch-Optionen; Längen unter Profil anpassbar.</p></div>';
-  h+=swapCard();
+    '<p class="small muted" style="margin-top:8px">Rumpf 10–30 Wdh., Unterarme 12–30 Wdh. in jeder Phase (S. 272). Reihenfolge Basis → Kraft ist meine Strukturierung der Buch-Optionen; Längen unter Pläne › Plan bearbeiten.</p></div>';
   S.plan.days.slice().sort((a,b)=>wdOfN(a.n)-wdOfN(b.n)).forEach(d=>{
-    if(focusOff(d)){const f=dayF(d.n);h+='<div class="card row" style="gap:10px;opacity:.75"><span class="typebadge t-rest">'+WDM[wdOfN(d.n)]+' · Tag '+d.n+'</span><span class="small" style="flex:1"><b>'+tr(f.title)+'</b> · <span class="muted">'+tr(d.type==="kraft"?"Kraft abgewählt":"Ausdauer abgewählt")+'</span></span></div>';return;}
-    const editing=S.editDay===d.n;
+    if(focusOff(d)){const f=dayF(d.n);h+='<div class="card row" style="gap:10px;opacity:.75"><span class="typebadge t-rest">'+wdLab(d.n)+' · Tag '+d.n+'</span><span class="small" style="flex:1"><b>'+tr(f.title)+'</b> · <span class="muted">'+tr(d.type==="kraft"?"Kraft abgewählt":"Ausdauer abgewählt")+'</span></span></div>';return;}
     const kp=kneeOn()?KNEE_PLAN[d.n]:null, kh=kp?'<div style="margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)"><span class="typebadge t-knee">Knie · '+kp.min+'</span> <span class="small muted">'+esc(kp.title)+'</span><div class="list" style="margin-top:4px">'+kneeItems(d.n).map(e=>'<div class="it"><div><b>'+esc(e.name)+'</b><div class="src">'+e.nsets+'× '+esc(e.reps)+' · '+esc(e.src)+'</div></div><div style="display:flex;flex-direction:column;gap:4px;align-items:flex-end">'+(e.nr?'<span class="gnr">'+esc(e.nr)+'</span>':'')+'<span class="kind">Knie</span></div></div>').join("")+'</div></div>':'';
-    h+='<div class="card"><div class="row between"><div><span class="typebadge t-'+d.type+'">'+WDM[wdOfN(d.n)]+' · Tag '+d.n+'</span><h3 style="margin-top:6px">'+esc(d.title)+'</h3><p class="small muted">'+esc(d.type==="cardio"?subFor(d,todayStr()):(d.sub||""))+' · <span class="pg">'+esc(d.src||"")+'</span></p></div>'+
-      ((d.type==="kraft"||d.type==="cardio")&&!tpl?'<button class="btn sm" data-act="editday" data-n="'+d.n+'" type="button">'+(editing?"Fertig":"Bearbeiten")+'</button>':'')+'</div>';
+    h+='<div class="card"><div class="row between"><div><span class="typebadge t-'+d.type+'">'+wdLab(d.n)+' · Tag '+d.n+'</span><h3 style="margin-top:6px">'+esc(d.title)+'</h3><p class="small muted">'+esc(d.type==="cardio"?subFor(d,todayStr()):(d.sub||""))+' · <span class="pg">'+esc(d.src||"")+'</span></p></div>'+'</div>';
     if(kh&&kp.before) h+=kh;
-    if(editing&&d.type==="cardio") h+=cardioEdit(d);
-    if(d.ex||(editing&&d.type==="kraft")){
-      if(!editing){
+    if(d.ex){
+      {
         h+='<div class="list" style="margin-top:8px">'+d.ex.map(e=>'<div class="it"><div><b>'+esc(e.name)+'</b>'+(e.opt?' <span class="small muted">(optional)</span>':'')+'<div class="src">'+(MUSCLES[e.id]?esc(MUSCLES[e.id][0]):esc(e.group))+' · '+esc(e.src)+'</div>'+((S.cfg.setup||{})[e.id]?'<div class="src">Einstellung: '+esc(S.cfg.setup[e.id])+'</div>':'')+'</div><div style="display:flex;flex-direction:column;gap:4px;align-items:flex-end">'+(e.nr?'<span class="gnr">'+esc(e.nr)+'</span>':'')+'<span class="kind">'+KINDS[e.kind]+'</span></div></div>').join("")+'</div>';
         const groups={}; d.ex.filter(e=>!e.opt).forEach(e=>groups[e.group]=(groups[e.group]||0)+(SETS[e.kind]||2));
         h+='<div class="pchks">'+planCheck(d.ex)+'</div><p class="small muted">Buch: 2–3 Übungen und 4–9 Arbeitssätze pro Muskelgruppe, mind. 1 Grundübung (engl. S. 183, 188).</p>';
         if(varEx(d,"hotel").length) h+='<details style="margin-top:8px"><summary class="small"><b>Hotel-Variante</b> · Band/Kurzhanteln · in der Einheit auf „Hotel“ tippen</summary><div class="list">'+varEx(d,"hotel").map(e=>'<div class="it"><div><b>'+esc(e.name)+'</b><div class="src">'+esc(e.group)+' · '+esc(e.alt||"")+'</div></div><span class="kind">'+KINDS[e.kind]+'</span></div>').join("")+'</div></details>';
         if(varEx(d,"bw").length) h+='<details style="margin-top:6px"><summary class="small"><b>Körpergewicht-Variante</b> · ohne Geräte</summary><div class="list">'+varEx(d,"bw").map(e=>'<div class="it"><div><b>'+esc(e.name)+'</b><div class="src">'+esc(e.group)+' · '+esc(e.alt||"")+'</div></div><span class="kind">'+KINDS[e.kind]+'</span></div>').join("")+'</div></details>';
-      } else {
-        const ev=S.editVar||"ex",L=varEx(d,ev),dv=' data-v="'+ev+'"';
-        h+='<div class="seg" style="margin:8px 0">'+[["ex"],["hotel"],["bw"]].map(x=>'<button type="button" data-act="x-editvar" data-v="'+x[0]+'"'+(ev===x[0]?' class="on"':'')+'>'+esc(placeName(x[0]))+'</button>').join("")+'</div>';
-        h+=L.map((e,k)=>'<div class="edit-ex"><input data-pe="name" data-n="'+d.n+'" data-k="'+k+'"'+dv+' value="'+esc(e.name)+'" aria-label="Übungsname">'+
-          '<div class="row"><input data-pe="group" data-n="'+d.n+'" data-k="'+k+'"'+dv+' value="'+esc(e.group)+'" aria-label="Muskelgruppe" style="flex:1"><input data-pe="nr" data-n="'+d.n+'" data-k="'+k+'"'+dv+' value="'+esc(e.nr||"")+'" placeholder="GYM80-Nr." aria-label="GYM80-Gerätenummer" style="width:96px;flex:none">'+
-          '<select data-pe="kind" data-n="'+d.n+'" data-k="'+k+'"'+dv+' aria-label="Art">'+Object.entries(KINDS).map(([kk,l])=>'<option value="'+kk+'"'+(e.kind===kk?" selected":"")+'>'+l+'</option>').join("")+'</select></div>'+
-          '<div class="row">'+eqSelect(e,d.n,k,ev)+(eqOk(e,ev)?'':'<span class="small" style="color:var(--pause)">⚠ '+tr('fehlt in')+' «'+esc(placeName(ev))+'»</span>')+'</div>'+
-          '<div class="row" style="flex-wrap:wrap"><label class="check" style="padding:0;flex:1"><input type="checkbox" data-pe="opt" data-n="'+d.n+'" data-k="'+k+'"'+dv+''+(e.opt?" checked":"")+'><span class="small">optional</span></label>'+
-          '<button class="btn sm" data-act="mv" data-n="'+d.n+'" data-k="'+k+'"'+dv+' data-dir="-1" type="button" aria-label="nach oben">↑</button><button class="btn sm" data-act="mv" data-n="'+d.n+'" data-k="'+k+'"'+dv+' data-dir="1" type="button" aria-label="nach unten">↓</button><button class="btn sm danger" data-act="rmex" data-n="'+d.n+'" data-k="'+k+'"'+dv+' type="button">Entfernen</button></div></div>').join("")+
-          '<div class="row" style="margin-top:10px"><button class="btn sm primary" data-act="x-pickopen" data-n="'+d.n+'" data-v="'+ev+'" type="button">+ Übung</button></div>'+(S.pick&&S.pick.n===d.n?pickerHtml(d.n,ev):'')+'<div class="pchks">'+planCheck(L)+'</div>'+
-          '<p class="small muted" style="margin-top:6px">Buch: pro Muskelgruppe mind. 1 Grund- + 1 Einzelübung, 2–3 Übungen (S. 243). Bisherige Logs bleiben an der Übung hängen, auch wenn du sie umbenennst.</p>';
       }
     }
     if(kh&&!kp.before) h+=kh;
@@ -3030,10 +3025,58 @@ function vPlan(){
     h+='</div>';
   });
   if(kneeOn())h+='<div class="card flat small muted">Knie-Reha (Patellasehne) hat eine eigene Seite: <button class="btn sm" data-tab="knie" type="button">Knie →</button></div>';
-  h+='<button class="btn ghost block" data-tab="plaene" type="button">Pläne: Vorlagen & eigene Pläne</button>';
   return h;
 }
 
+/* 5.68: Übungen eines Krafttags bearbeiten – nur noch auf der Seite «Plan bearbeiten» (Pläne › aktiver Plan) */
+function dayExEdit(d){let h='';
+  const ev=S.editVar||"ex",L=varEx(d,ev),dv=' data-v="'+ev+'"';
+  h+='<div class="seg" style="margin:8px 0">'+[["ex"],["hotel"],["bw"]].map(x=>'<button type="button" data-act="x-editvar" data-v="'+x[0]+'"'+(ev===x[0]?' class="on"':'')+'>'+esc(placeName(x[0]))+'</button>').join("")+'</div>';
+  h+=L.map((e,k)=>'<div class="edit-ex"><input data-pe="name" data-n="'+d.n+'" data-k="'+k+'"'+dv+' value="'+esc(e.name)+'" aria-label="Übungsname">'+
+          '<div class="row"><input data-pe="group" data-n="'+d.n+'" data-k="'+k+'"'+dv+' value="'+esc(e.group)+'" aria-label="Muskelgruppe" style="flex:1"><input data-pe="nr" data-n="'+d.n+'" data-k="'+k+'"'+dv+' value="'+esc(e.nr||"")+'" placeholder="GYM80-Nr." aria-label="GYM80-Gerätenummer" style="width:96px;flex:none">'+
+          '<select data-pe="kind" data-n="'+d.n+'" data-k="'+k+'"'+dv+' aria-label="Art">'+Object.entries(KINDS).map(([kk,l])=>'<option value="'+kk+'"'+(e.kind===kk?" selected":"")+'>'+l+'</option>').join("")+'</select></div>'+
+          '<div class="row">'+eqSelect(e,d.n,k,ev)+(eqOk(e,ev)?'':'<span class="small" style="color:var(--pause)">⚠ '+tr('fehlt in')+' «'+esc(placeName(ev))+'»</span>')+'</div>'+
+          '<div class="row" style="flex-wrap:wrap"><label class="check" style="padding:0;flex:1"><input type="checkbox" data-pe="opt" data-n="'+d.n+'" data-k="'+k+'"'+dv+''+(e.opt?" checked":"")+'><span class="small">optional</span></label>'+
+          '<button class="btn sm" data-act="mv" data-n="'+d.n+'" data-k="'+k+'"'+dv+' data-dir="-1" type="button" aria-label="nach oben">↑</button><button class="btn sm" data-act="mv" data-n="'+d.n+'" data-k="'+k+'"'+dv+' data-dir="1" type="button" aria-label="nach unten">↓</button><button class="btn sm danger" data-act="rmex" data-n="'+d.n+'" data-k="'+k+'"'+dv+' type="button">Entfernen</button></div></div>').join("")+
+          '<div class="row" style="margin-top:10px"><button class="btn sm primary" data-act="x-pickopen" data-n="'+d.n+'" data-v="'+ev+'" type="button">+ Übung</button></div>'+(S.pick&&S.pick.n===d.n?pickerHtml(d.n,ev):'')+'<div class="pchks">'+planCheck(L)+'</div>'+
+          '<p class="small muted" style="margin-top:6px">Buch: pro Muskelgruppe mind. 1 Grund- + 1 Einzelübung, 2–3 Übungen (S. 243). Bisherige Logs bleiben an der Übung hängen, auch wenn du sie umbenennst.</p>';
+  return h;}
+/* ---------- 5.68: «Plan bearbeiten» (Pläne › aktiver eigener Plan antippen) – alles zum Plan an einem Ort (Olivers Wunsch) ----------
+   Woche: jedem Wochentag einen Tag des Plans oder «Ruhetag» zuordnen (S.plan.wmap). Tage: Übungen bzw. Ausdauer bearbeiten.
+   Einstellungen: Startdatum, Phasen. Geräte: Orte & Geräte. Vorlagen sind fest – nur eigene Pläne (Platz 1–3) lassen sich bearbeiten. */
+function planEditable(){planEnsure();return !!(S.plan&&S.plan.active&&!planIsTpl()&&(S.plan.slots||{})[S.plan.active]);}
+function planWmap(){if(wmapOn())return S.plan.wmap.slice();const ws=mondayOf(todayStr());return [0,1,2,3,4,5,6].map(i=>dayNFor(addDays(ws,i)));}
+function restN(create){let r=S.plan.days.find(d=>d.type==="rest");if(!r&&create){const n=Math.max(0,...S.plan.days.map(d=>+d.n||0))+1;r={n,type:"rest",title:"Ruhetag",sub:"Erholung",src:""};S.plan.days.push(r);}return r?r.n:null;}
+function pedTypeL(d){return d.type==="kraft"?tr("Kraft"):d.type==="cardio"?tr("Ausdauer"):tr("Ruhetag");}
+function vPlanEd(){if(!planEditable())return '<div class="card stack" style="gap:8px"><p style="margin:0">'+tr("Vorlagen sind fest. Unter Pläne bei einer Vorlage ⋯ › «Kopieren» tippen – die Kopie kannst du hier bearbeiten.")+'</p><button class="btn primary" data-tab="plaene" type="button">'+tr("Pläne")+' ›</button></div>';
+  const P=S.plan,M=planWmap(),work=P.days.filter(d=>d.type!=="rest").sort((a,b)=>a.n-b.n),nT=M.filter(n=>{const d=P.days.find(x=>x.n===n);return d&&d.type!=="rest";}).length;
+  let h='<div class="card row" style="gap:10px;align-items:center"><span style="flex:1;min-width:0"><span class="eyebrow">'+tr("Aktiver Plan")+'</span><br><b>'+esc(planName())+'</b></span><span class="db-pill" style="--c:var(--accent)">'+tr("aktiv")+'</span></div>';
+  /* Woche */
+  h+='<div class="eyebrow pgsec">'+tr("Woche")+'</div><div class="card stack" style="gap:6px">'+M.map((n,i)=>{const d=P.days.find(x=>x.n===n)||{},rest=d.type==="rest";
+    return '<label class="pedwk"><span class="pedwd">'+tr(WDM[i])+'</span><select data-wm="'+i+'" aria-label="'+tr(WDM[i])+'">'+work.map(x=>'<option value="'+x.n+'"'+(x.n===n?' selected':'')+'>'+esc(tr(x.title))+' · '+pedTypeL(x)+'</option>').join("")+'<option value="rest"'+(rest?' selected':'')+'>'+tr("Ruhetag")+'</option></select></label>';}).join("")+
+    '<p class="small muted" style="margin:4px 0 0">'+tr("{0} Trainingstage · {1} Ruhetage").replace("{0}",nT).replace("{1}",7-nT)+'. '+tr("Buch: 3× Kraft und 3× Ausdauer pro Woche (S. 224, 276).")+'</p></div>';
+  /* Tage */
+  h+='<div class="eyebrow pgsec">'+tr("Tage")+'</div>';
+  work.slice().sort((a,b)=>wdOfN(a.n)-wdOfN(b.n)).forEach(d=>{const open=S.editDay===d.n,cnt=(d.ex||[]).length;
+    h+='<div class="card stack" style="gap:8px"><button type="button" class="pedday" data-act="ped-day" data-n="'+d.n+'" aria-expanded="'+open+'"><span class="typebadge t-'+d.type+'">'+esc(wdLab(d.n))+'</span><b>'+esc(tr(d.title))+'</b><span class="small muted">'+(d.type==="kraft"?tr("{0} Übungen").replace("{0}",cnt):esc(d.sub||""))+'</span><span class="chev">'+(open?'▾':'›')+'</span></button>';
+    if(open){h+='<label class="f">'+tr("Name des Tags")+'<input data-pd="title" data-n="'+d.n+'" value="'+esc(d.title)+'" maxlength="40"></label>';h+=d.type==="cardio"?cardioEdit(d):dayExEdit(d);}
+    h+='</div>';});
+  /* Einstellungen */
+  const ph=planPhases();
+  h+='<div class="eyebrow pgsec">'+tr("Einstellungen")+'</div><div class="card stack" style="gap:10px"><label class="f">'+tr("Startdatum")+'<input type="date" data-cfg="startDate" min="'+suStartMin(S.cfg.startDate)+'" value="'+esc(S.cfg.startDate)+'"></label>'+
+    '<div class="small"><b>'+tr("Phasen aus Protocols?")+'</b> <span class="muted">'+tr("Basis → Kraft → alle 12–16 Wochen eine Pausenwoche (S. 227, 254, 269).")+'</span></div>'+
+    '<div class="seg"><button type="button" data-act="ped-ph" data-v="1"'+(ph?' class="on"':'')+'>'+tr("Mit Phasen")+'</button><button type="button" data-act="ped-ph" data-v="0"'+(!ph?' class="on"':'')+'>'+tr("Immer gleich")+'</button></div>'+
+    (ph?'<div class="grid2"><label class="f">'+tr("Wochen bis zur Pausenwoche (10–16)")+'<input inputmode="numeric" data-cfg="blockWeeks" value="'+esc(S.cfg.blockWeeks)+'"></label><label class="f">'+tr("Wochen Grundlagenphase")+'<input inputmode="numeric" data-cfg="phaseWeeks" value="'+esc(S.cfg.phaseWeeks)+'"></label></div>':'')+
+    '<button class="btn" data-tab="programm" type="button">'+tr("Ziele & Trainingsart")+' ›</button></div>';
+  /* Geräte */
+  h+='<div class="eyebrow pgsec">'+tr("Geräte")+'</div><button class="btn block" data-tab="orte" type="button">'+tr("Orte & Geräte")+' ›</button>';
+  return h;}
+document.addEventListener("change",ev=>{const t=ev.target;if(!t||!t.dataset)return;
+  if(t.dataset.wm!=null&&planEditable()){const i=+t.dataset.wm,M=planWmap();M[i]=t.value==="rest"?restN(true):+t.value;S.plan.wmap=M;save("config","plan",0);render();}
+  else if(t.dataset.pd==="title"&&planEditable()){const d=S.plan.days.find(x=>x.n===+t.dataset.n);if(d&&t.value.trim()){d.title=t.value.trim();save("config","plan",0);}}});
+document.addEventListener("click",ev=>{const b=ev.target.closest&&ev.target.closest("[data-act]");if(!b)return;const a=b.dataset.act;
+  if(a==="ped-day"){const n=+b.dataset.n;S.pick=null;S.editVar="ex";S.editDay=S.editDay===n?null:n;render();}
+  else if(a==="ped-ph"&&planEditable()){S.plan.phases=b.dataset.v==="1";save("config","plan",0);render();}});
 /* ---------------- Pläne: feste Vorlagen + eigene Plätze ---------------- */
 /* S.plan ist der aktive Plan (days = Arbeitskopie). S.plan.active = "oliver" | "protocols" | "s1".."s3".
    Vorlagen sind fest (nicht änderbar). Eigene Pläne liegen in S.plan.slots[sid] und werden beim Speichern mitgeführt. */
@@ -3098,13 +3141,13 @@ function planPhases(){return !S.plan||S.plan.phases!==false;}
 function planSrcDays(src){if(PLAN_TPL[src])return clone(PLAN_TPL[src].plan().days);const s=(S.plan.slots||{})[src];return s?clone(s.days):null;}
 function planUse(src){planEnsure();const days=planSrcDays(src);if(!days)return;const P=S.plan;
   if(P.active&&!PLAN_TPL[P.active]&&P.slots[P.active])P.slots[P.active].days=clone(P.days);
-  P.days=days;P.active=src;P.name=PLAN_TPL[src]?PLAN_TPL[src].name:P.slots[src].name;P.phases=PLAN_TPL[src]?true:P.slots[src].phases!==false;P.wk=!PLAN_TPL[src]&&!!P.slots[src].wk;
+  P.days=days;P.active=src;P.wmap=PLAN_TPL[src]?null:(P.slots[src].wmap||null);P.name=PLAN_TPL[src]?PLAN_TPL[src].name:P.slots[src].name;P.phases=PLAN_TPL[src]?true:P.slots[src].phases!==false;P.wk=!PLAN_TPL[src]&&!!P.slots[src].wk;
   S.editDay=null;save("config","plan",0);toast("Aktiver Plan: "+P.name);render();}
 function planCopy(from,to,name,phases){planEnsure();const days=planSrcDays(from);if(!days)return;const P=S.plan;P.slots=P.slots||{};
   if(P.active&&!PLAN_TPL[P.active]&&P.slots[P.active])P.slots[P.active].days=clone(P.days);
-  const wk=!PLAN_TPL[from]&&!!(P.slots[from]&&P.slots[from].wk);P.slots[to]={name:name||"Eigener Plan",phases:!!phases,wk,from,days,at:todayStr()};P.days=clone(days);P.active=to;P.name=P.slots[to].name;P.phases=!!phases;P.wk=wk;
-  S.planCopy=null;S.editDay=null;save("config","plan",0);toast("Kopiert – jetzt anpassen");go("plan");}
-function planSyncSlot(){const P=S.plan;if(!P||!P.active||PLAN_TPL[P.active]||!P.slots||!P.slots[P.active])return;const s=P.slots[P.active];s.days=clone(P.days);s.phases=P.phases!==false;s.name=P.name||s.name;}
+  const wk=!PLAN_TPL[from]&&!!(P.slots[from]&&P.slots[from].wk),wmap=!PLAN_TPL[from]&&P.slots[from]&&P.slots[from].wmap?P.slots[from].wmap.slice():null;P.slots[to]={name:name||"Eigener Plan",phases:!!phases,wk,wmap,from,days,at:todayStr()};P.days=clone(days);P.active=to;P.name=P.slots[to].name;P.phases=!!phases;P.wk=wk;P.wmap=wmap;
+  S.planCopy=null;S.planMenu=null;S.editDay=null;save("config","plan",0);toast(tr("Kopiert – jetzt anpassen"));go("planed");}
+function planSyncSlot(){const P=S.plan;if(!P||!P.active||PLAN_TPL[P.active]||!P.slots||!P.slots[P.active])return;const s=P.slots[P.active];s.days=clone(P.days);s.phases=P.phases!==false;s.name=P.name||s.name;s.wmap=Array.isArray(P.wmap)?P.wmap.slice():null;}
 /* Varianten je Ort: Gym (ex), Hotel, Körpergewicht – eigene Pläne dürfen eigene Listen haben */
 function varEx(d,mode){if(!d)return [];if(mode==="hotel")return d.hotel||HOTEL[d.n]||[];if(mode==="bw")return d.bw||BW[d.n]||[];return d.ex||[];}
 function varArr(d,v){if(v==="hotel"){if(!d.hotel)d.hotel=clone(HOTEL[d.n]||[]);return d.hotel;}if(v==="bw"){if(!d.bw)d.bw=clone(BW[d.n]||[]);return d.bw;}if(!d.ex)d.ex=[];return d.ex;}
@@ -3125,50 +3168,69 @@ function pickerHtml(n,v){const all=exCatalog(),cat=S.pickAll?all:all.filter(e=>e
   const gs=Object.keys(by).sort((a,b)=>{const ia=GROUP_ORDER.indexOf(a),ib=GROUP_ORDER.indexOf(b);return (ia<0?99:ia)-(ib<0?99:ib)||a.localeCompare(b);});
   return '<div class="picker"><div class="row between"><b>Übung hinzufügen</b><button class="btn sm ghost" data-act="x-pickclose" type="button">✕</button></div><input id="pick-q" placeholder="Suchen, z. B. Rudern" value="'+esc(S.pickQ||"")+'" autocomplete="off">'+
     '<div class="row small" style="gap:6px;align-items:center"><span class="muted" style="flex:1">'+(S.pickAll?tr('Alle Übungen'):tr('Nur machbar in')+' «'+esc(placeName(v))+'»'+(hid?' · '+tr(hid+' ausgeblendet'):''))+'</span><button class="btn sm ghost" data-act="x-pickall" type="button">'+(S.pickAll?'Nur passende':'Alle zeigen')+'</button><button class="btn sm ghost" data-act="x-orte" type="button">Geräte</button></div>'+
-    '<button class="btn sm primary" data-act="x-pickcustom" data-n="'+n+'" data-v="'+v+'" type="button" style="align-self:flex-start">+ Eigene Übung erfassen</button>'+
+    (S.pickNew?cxForm(n,v):'<button class="btn sm primary" data-act="x-pickcustom" data-n="'+n+'" data-v="'+v+'" type="button" style="align-self:flex-start">+ '+tr("Eigene Übung")+'</button>')+
     gs.map(g=>'<div class="eyebrow" style="margin-top:6px">'+esc(g)+'</div><div class="pickl">'+by[g].map(e=>'<button type="button" class="pickit" data-act="x-pick" data-id="'+esc(e.id)+'" data-n="'+n+'" data-v="'+v+'"><b>'+esc(e.name)+'</b><span>'+KINDS[e.kind]+(libFor(e.id)?' · mit Zeichnung':'')+(eqOk(e,v)?'':' · ⚠ '+tr('Gerät fehlt'))+'</span></button>').join("")+'</div>').join("")+'</div>';}
-function vPlaene(){planEnsure();const P=S.plan,a=P.active,sl=P.slots||{};
-  let h='<div class="dhead"><div class="eyebrow">Vorlagen & eigene Pläne</div></div>';
-  const card=(id,name,desc,badge,isTpl)=>{const on=a===id;return '<div class="card stack" style="gap:8px'+(on?';border:2px solid var(--accent)':'')+'"><div class="row between" style="flex-wrap:nowrap;align-items:flex-start"><div style="min-width:0"><span class="typebadge '+(isTpl?'t-cardio':'t-kraft')+'">'+badge+'</span><h3 style="margin-top:6px">'+esc(name)+'</h3><div class="small muted">'+desc+'</div></div>'+(on?'<span class="db-pill" style="--c:var(--accent);flex:none">aktiv</span>':'')+'</div>'+
-    '<div class="row" style="gap:6px">'+(on?'':'<button class="btn sm primary" data-act="x-planuse" data-p="'+id+'" type="button">Verwenden</button>')+'<button class="btn sm" data-act="x-plancopy" data-p="'+id+'" type="button">Kopieren & anpassen</button>'+
-    (isTpl?'':'<button class="btn sm ghost" data-act="x-planren" data-p="'+id+'" type="button">Umbenennen</button><button class="btn sm ghost danger" data-act="x-plandel" data-p="'+id+'" type="button">Löschen</button>')+'</div>'+
-    (S.planRen===id?'<div class="row" style="gap:6px"><input id="pl-ren" value="'+esc(name)+'" style="flex:1"><button class="btn sm primary" data-act="x-planrensave" data-p="'+id+'" type="button">OK</button></div>':'')+
-    (S.planDel===id?'<div class="confirm"><span>«'+esc(name)+'» löschen? Deine Logs bleiben erhalten.</span><button class="btn sm danger" data-act="x-plandelok" data-p="'+id+'" type="button">Löschen</button><button class="btn sm" data-act="x-plandelno" type="button">Abbrechen</button></div>':'')+
-    (S.planCopy&&S.planCopy.from===id?copyForm(id,name):'')+'</div>';};
-  h+='<div class="eyebrow" style="margin:4px 2px 0">Vorlagen · fest</div>';
+/* 5.68 (Olivers Wunsch): Pläne = Auswahl. Pro Plan «Verwenden» + ⋯ (Kopieren, Umbenennen, Löschen); den aktiven eigenen Plan antippen → Plan bearbeiten */
+function vPlaene(){planEnsure();const P=S.plan,a=P.active,sl=P.slots||{};let h='';
+  const card=(id,name,desc,badge,isTpl)=>{const on=a===id,menu=S.planMenu===id;
+    let c='<div class="card stack plcard'+(on?' on':'')+'" style="gap:8px"><div class="row between" style="flex-wrap:nowrap;align-items:flex-start;gap:8px">'+
+      (on&&!isTpl?'<button type="button" class="plopen" data-tab="planed">':'<div class="plopen">')+'<span class="typebadge '+(isTpl?'t-cardio':'t-kraft')+'">'+badge+'</span><h3 style="margin-top:6px">'+esc(name)+'</h3><div class="small muted">'+desc+'</div>'+(on&&!isTpl?'<span class="btn sm primary" style="margin-top:8px;display:inline-block">✎ '+tr("Plan bearbeiten")+' ›</span>':'')+(on&&!isTpl?'</button>':'</div>')+
+      '<div class="row" style="gap:6px;flex:none;align-items:center">'+(on?'<span class="db-pill" style="--c:var(--accent)">'+tr("aktiv")+'</span>':'<button class="btn sm primary" data-act="x-planuse" data-p="'+id+'" type="button">'+tr("Verwenden")+'</button>')+
+      '<button class="btn sm ghost plmore" data-act="x-plmenu" data-p="'+id+'" type="button" aria-label="'+tr("Mehr")+'" aria-expanded="'+menu+'">⋯</button></div></div>';
+    if(menu)c+='<div class="row plmenu" style="gap:6px;flex-wrap:wrap"><button class="btn sm" data-act="x-plancopy" data-p="'+id+'" type="button">'+tr("Kopieren")+'</button>'+(isTpl?'':'<button class="btn sm" data-act="x-planren" data-p="'+id+'" type="button">'+tr("Umbenennen")+'</button><button class="btn sm danger" data-act="x-plandel" data-p="'+id+'" type="button">'+tr("Löschen")+'</button>')+'</div>';
+    if(on&&isTpl)c+='<p class="small muted" style="margin:0">'+tr("Vorlage – zum Ändern über ⋯ kopieren.")+'</p>';
+    c+=(S.planRen===id?'<div class="row" style="gap:6px"><input id="pl-ren" value="'+esc(name)+'" style="flex:1"><button class="btn sm primary" data-act="x-planrensave" data-p="'+id+'" type="button">OK</button></div>':'')+
+      (S.planDel===id?'<div class="confirm"><span>«'+esc(name)+'» '+tr("löschen? Deine Logs bleiben erhalten.")+'</span><button class="btn sm danger" data-act="x-plandelok" data-p="'+id+'" type="button">'+tr("Löschen")+'</button><button class="btn sm" data-act="x-plandelno" type="button">'+tr("Abbrechen")+'</button></div>':'')+
+      (S.planCopy&&S.planCopy.from===id?copyForm(id,name):'');
+    return c+'</div>';};
+  h+='<div class="eyebrow" style="margin:4px 2px 0">'+tr("Eigene Pläne")+'</div>';
+  let nOwn=0;SLOTS.forEach((id,i)=>{const s=sl[id];if(!s)return;nOwn++;h+=card(id,s.name,(s.phases!==false?tr("Mit Protocols-Phasen"):tr("Ohne Phasen – immer gleich"))+' · '+tr("Kopie von")+' '+esc(PLAN_TPL[s.from]?PLAN_TPL[s.from].name:((sl[s.from]||{}).name||tr('eigenem Plan'))),tr("Platz")+' '+(i+1),false);});
+  if(!nOwn)h+='<p class="small muted" style="margin:0 2px">'+tr("Noch kein eigener Plan. Bei einer Vorlage ⋯ › «Kopieren» tippen.")+'</p>';
+  h+='<div class="eyebrow" style="margin:10px 2px 0">'+tr("Vorlagen · fest")+'</div>';
   /* «Olivers Plan» ist persönlich (seine Geräte, seine Ziele) – nur im Hauptprofil sichtbar */
-  Object.entries(PLAN_TPL).filter(([id])=>id!=="oliver"||isMain()||S.plan.active==="oliver").forEach(([id,T])=>h+=card(id,T.name,T.desc,"Vorlage",true));
-  h+='<div class="eyebrow" style="margin:10px 2px 0">Eigene Pläne</div>';
-  SLOTS.forEach((id,i)=>{const s=sl[id];if(s)h+=card(id,s.name,(s.phases!==false?'Folgt den Protocols-Phasen (Basis → Kraft → Pausenwoche)':'Ohne Phasen – immer gleich')+' · Kopie von '+esc(PLAN_TPL[s.from]?PLAN_TPL[s.from].name:((sl[s.from]||{}).name||'eigenem Plan')),"Platz "+(i+1),false);
-    else h+='<div class="card row" style="gap:10px;align-items:center;opacity:.8"><span class="small" style="flex:1"><b>Platz '+(i+1)+' – leer</b><br><span class="muted">Bei einer Vorlage «Kopieren & anpassen» tippen.</span></span></div>';});
-  h+=placesCard();
-  return h+'<p class="small muted">Vorlagen bleiben immer unverändert. Zum Ändern eine Kopie in einen eigenen Platz machen. Deine Logs bleiben bei jedem Wechsel erhalten – sie hängen an der Übung, nicht am Plan.</p>';}
-function copyForm(from,name){const sl=S.plan.slots||{},free=SLOTS.find(x=>!sl[x])||"s1",to=S.planCopy.to||free,ph=S.planCopy.ph;
-  return '<div class="cpform stack" style="gap:8px"><b>Kopie von «'+esc(name)+'»</b><div class="seg" data-seg="cpslot">'+SLOTS.map((x,i)=>'<button type="button" data-act="x-cpslot" data-s="'+x+'"'+(x===to?' class="on"':'')+'>Platz '+(i+1)+(sl[x]?' ⚠':'')+'</button>').join("")+'</div>'+
-    (sl[to]?'<p class="small" style="color:var(--pause)">Platz belegt: «'+esc(sl[to].name)+'» wird ersetzt.</p>':'')+
-    '<label class="f">Name<input id="cp-name" value="'+esc(S.planCopy.name!=null?S.planCopy.name:("Mein "+name))+'"></label>'+
-    '<b class="small">Soll der Plan den Phasen aus Protocols folgen?</b><div class="small muted" style="margin:0">Basis (Grundübungen 6–10 Wdh.) → Kraft (3–5 Wdh.) → alle 12–16 Wochen eine Pausenwoche (S. 227, 254, 269). Ohne Phasen bleiben die Wiederholungsbereiche immer gleich, keine Pausenwoche.</div>'+
-    '<div class="stack" style="gap:6px"><button class="btn'+(ph===true?' primary':'')+'" data-act="x-cpph" data-v="1" type="button">Ja – mit Phasen und Pausenwoche</button><button class="btn'+(ph===false?' primary':'')+'" data-act="x-cpph" data-v="0" type="button">Nein – immer gleich</button></div>'+
-    '<div class="row" style="gap:6px"><button class="btn primary" data-act="x-cpok" type="button"'+(ph==null?' disabled':'')+'>Kopie erstellen</button><button class="btn ghost" data-act="x-cpno" type="button">Abbrechen</button></div></div>';}
+  Object.entries(PLAN_TPL).filter(([id])=>id!=="oliver"||isMain()||S.plan.active==="oliver").forEach(([id,T])=>h+=card(id,T.name,T.desc,tr("Vorlage"),true));
+  h+='<div class="row" style="gap:8px;margin-top:6px"><button class="btn" style="flex:1" data-tab="orte" type="button">'+tr("Orte & Geräte")+' ›</button><button class="btn" style="flex:1" data-tab="programm" type="button">'+tr("Ziele & Start")+' ›</button></div>';
+  return h+'<p class="small muted">'+tr("Vorlagen bleiben immer unverändert. Deine Logs bleiben bei jedem Wechsel erhalten – sie hängen an der Übung, nicht am Plan.")+'</p>';}
+function cpDefName(name){const b=/^Mein /.test(name)?name:"Mein "+name,sl=S.plan.slots||{},used=SLOTS.map(x=>sl[x]&&sl[x].name).filter(Boolean);if(!used.includes(b))return b;for(let k=2;k<9;k++)if(!used.includes(b+" "+k))return b+" "+k;return b;}
+function cpDefPh(from){return PLAN_TPL[from]?true:((S.plan.slots||{})[from]||{}).phases!==false;}
+function copyForm(from,name){const sl=S.plan.slots||{},free=SLOTS.find(x=>!sl[x]),to=S.planCopy.to||free||null,ph=S.planCopy.ph!=null?S.planCopy.ph:cpDefPh(from);
+  return '<div class="cpform stack" style="gap:8px"><b>'+tr("Kopie von")+' «'+esc(name)+'»</b>'+
+    (free?'':'<div class="small" style="color:var(--pause)">'+tr("Alle 3 Plätze sind belegt – welcher soll ersetzt werden?")+'</div><div class="seg" data-seg="cpslot">'+SLOTS.map((x,i)=>'<button type="button" data-act="x-cpslot" data-s="'+x+'"'+(x===to?' class="on"':'')+'>'+tr("Platz")+' '+(i+1)+'</button>').join("")+'</div>'+(to?'<p class="small" style="color:var(--pause);margin:0">«'+esc(sl[to].name)+'» '+tr("wird ersetzt.")+'</p>':''))+
+    '<label class="f">'+tr("Name")+'<input id="cp-name" value="'+esc(S.planCopy.name!=null?S.planCopy.name:cpDefName(name))+'"></label>'+
+    '<div class="small"><b>'+tr("Phasen aus Protocols?")+'</b> <span class="muted">'+tr("Basis → Kraft → alle 12–16 Wochen eine Pausenwoche (S. 227, 254, 269).")+'</span></div>'+
+    '<div class="seg"><button type="button" data-act="x-cpph" data-v="1"'+(ph?' class="on"':'')+'>'+tr("Mit Phasen")+'</button><button type="button" data-act="x-cpph" data-v="0"'+(!ph?' class="on"':'')+'>'+tr("Immer gleich")+'</button></div>'+
+    '<div class="row" style="gap:6px"><button class="btn primary" data-act="x-cpok" type="button"'+(to?'':' disabled')+'>'+tr("Kopie erstellen")+'</button><button class="btn ghost" data-act="x-cpno" type="button">'+tr("Abbrechen")+'</button></div></div>';}
 document.addEventListener("input",ev=>{const t=ev.target;if(t&&t.id==="pick-q"){S.pickQ=t.value;const p=t.closest(".picker");if(p&&S.pick){const pos=t.selectionStart;p.outerHTML=pickerHtml(S.pick.n,S.pick.v);const q=$("pick-q");if(q){q.focus();try{q.setSelectionRange(pos,pos);}catch(e){}}}}
   if(t&&t.id==="cp-name"&&S.planCopy)S.planCopy.name=t.value;});
 document.addEventListener("click",ev=>{const b=ev.target.closest&&ev.target.closest("[data-act]");if(!b)return;const a=b.dataset.act;if(!a||a.slice(0,2)!=="x-")return;
   if(a==="x-planuse")planUse(b.dataset.p);
+  else if(a==="x-plmenu"){S.planMenu=S.planMenu===b.dataset.p?null:b.dataset.p;S.planCopy=S.planRen=S.planDel=null;render();}
   else if(a==="x-plancopy"){S.planCopy={from:b.dataset.p,to:null,ph:null,name:null};S.planRen=S.planDel=null;render();}
   else if(a==="x-cpslot"){S.planCopy.to=b.dataset.s;render();}
   else if(a==="x-cpph"){S.planCopy.ph=b.dataset.v==="1";render();}
   else if(a==="x-cpno"){S.planCopy=null;render();}
-  else if(a==="x-cpok"){const sl=S.plan.slots||{},to=S.planCopy.to||SLOTS.find(x=>!sl[x])||"s1",nm=(($("cp-name")||{}).value||"").trim();planCopy(S.planCopy.from,to,nm||"Eigener Plan",S.planCopy.ph!==false);}
+  else if(a==="x-cpok"){const sl=S.plan.slots||{},to=S.planCopy.to||SLOTS.find(x=>!sl[x]),nm=(($("cp-name")||{}).value||"").trim();if(!to)return;planCopy(S.planCopy.from,to,nm||"Eigener Plan",S.planCopy.ph!=null?S.planCopy.ph:cpDefPh(S.planCopy.from));}
   else if(a==="x-planren"){S.planRen=b.dataset.p;S.planDel=S.planCopy=null;render();}
   else if(a==="x-planrensave"){const id=b.dataset.p,v=(($("pl-ren")||{}).value||"").trim();if(v&&S.plan.slots[id]){S.plan.slots[id].name=v;if(S.plan.active===id)S.plan.name=v;save("config","plan",0);}S.planRen=null;render();}
   else if(a==="x-plandel"){S.planDel=b.dataset.p;S.planRen=S.planCopy=null;render();}
   else if(a==="x-plandelno"){S.planDel=null;render();}
   else if(a==="x-plandelok"){const id=b.dataset.p;if(S.plan.active===id){S.plan.slots[id]=null;delete S.plan.slots[id];planUse("protocols");}else{delete S.plan.slots[id];save("config","plan",0);}S.planDel=null;render();}
   else if(a==="x-editvar"){S.editVar=b.dataset.v;S.pick=null;render();}
-  else if(a==="x-pickopen"){S.pick={n:+b.dataset.n,v:b.dataset.v};S.pickQ="";S.pickAll=false;render();const p=document.querySelector(".picker");if(p)p.scrollIntoView({block:"start"});}
+  else if(a==="x-pickopen"){S.pick={n:+b.dataset.n,v:b.dataset.v};S.pickQ="";S.pickAll=false;S.pickNew=false;render();const p=document.querySelector(".picker");if(p)p.scrollIntoView({block:"start"});}
   else if(a==="x-pickclose"){S.pick=null;render();}
   else if(a==="x-pick"){const d=day(+b.dataset.n),L=varArr(d,b.dataset.v),e=exCatalog().find(x=>x.id===b.dataset.id);if(!e)return;if(L.some(x=>x.id===e.id)){toast("Schon im Plan");return;}const c=clone(e);c.opt=false;L.push(c);save("config","plan");toast("+ "+tr(e.name));render();}
-  else if(a==="x-pickcustom"){const d=day(+b.dataset.n),L=varArr(d,b.dataset.v);L.push(PE("u"+Date.now().toString(36),"Neue Übung","Muskelgruppe","I","eigene Übung"));S.pick=null;save("config","plan");render();}});
+  else if(a==="x-pickcustom"){S.pickNew=true;render();const f=$("cx-name");if(f)f.focus();}
+  else if(a==="x-cxno"){S.pickNew=false;render();}
+  else if(a==="x-cxadd"){const nm=(($("cx-name")||{}).value||"").trim(),err=$("cx-err");if(!nm){if(err)err.textContent=tr("Name eingeben");return;}
+    const d=day(+b.dataset.n),L=varArr(d,b.dataset.v),e=PE("u"+Date.now().toString(36),nm,($("cx-group")||{}).value||"Bauch",($("cx-kind")||{}).value||"I","eigene Übung");e.eq=($("cx-eq")||{}).value||"none";
+    L.push(e);S.pickNew=false;S.pick=null;save("config","plan");toast("+ "+nm);render();}});
+/* 5.68: eigene Übung mit Name, Muskelgruppe, Art (Buch: Grund- und Einzelübungen haben andere Wiederholungsbereiche) und Gerät */
+function cxForm(n,v){return '<div class="cpform stack" style="gap:8px"><b>'+tr("Eigene Übung")+'</b><label class="f">'+tr("Name")+'<input id="cx-name" maxlength="48" placeholder="'+tr("z. B. Smith-Kniebeuge")+'" aria-describedby="cx-err"></label><span id="cx-err" class="small" style="color:var(--cardio)" aria-live="polite"></span>'+
+  '<div class="grid2"><label class="f">'+tr("Muskelgruppe")+'<select id="cx-group">'+GROUP_ORDER.map(g=>'<option value="'+esc(g)+'">'+esc(tr(g))+'</option>').join("")+'</select></label>'+
+  '<label class="f">'+tr("Art")+'<select id="cx-kind">'+Object.entries(KINDS).filter(([k])=>k!=="K").map(([k,l])=>'<option value="'+k+'"'+(k==="I"?' selected':'')+'>'+esc(tr(l))+'</option>').join("")+'</select></label></div>'+
+  '<label class="f">'+tr("Gerät")+'<select id="cx-eq"><option value="none">'+tr("ohne Gerät")+'</option>'+eqAll().map(([id])=>'<option value="'+id+'">'+esc(eqN(id))+'</option>').join("")+'</select></label>'+
+  '<div class="row" style="gap:6px"><button class="btn sm primary" data-act="x-cxadd" data-n="'+n+'" data-v="'+v+'" type="button">'+tr("Hinzufügen")+'</button><button class="btn sm ghost" data-act="x-cxno" type="button">'+tr("Abbrechen")+'</button></div>'+
+  '<p class="small muted" style="margin:0">'+tr("Grundübung = mehrere Gelenke (z. B. Kniebeuge), Einzelübung = ein Gelenk (z. B. Bizeps-Curls). Danach richten sich die Wiederholungen.")+'</p></div>';}
 /* ---------- Beta-Kanal: neue Versionen zuerst nur auf Test-Handys ---------- */
 function betaOn(){try{return localStorage.getItem(LS+"-beta")==="1";}catch(e){return false;}}
 function betaCard(){if(!ghTok()&&!isMain()&&!devOn())return '';const on=betaOn();
@@ -3188,6 +3250,8 @@ const EQUIP=[["lh","Langhantel & Rack"],["kh","Kurzhanteln"],["bank","Hantelbank
   ["band","Widerstandsband"],["kb","Kettlebell"],["schlinge","Schlingentrainer"],["beinpresse","Beinpresse / Hackenschmidt"],["beinmasch","Beinstrecker & Beinbeuger"],["wade","Wadenmaschine"],
   ["hueft","Abduktoren-Maschine"],["ghd","GHD / Rückenstrecker-Bank"],["obmasch","Oberkörper-Maschinen"],["tbar","T-Bar / Rudermaschine"],["bosu","Halbball (BOSU)"]];
 const EQ_NAME=Object.fromEntries(EQUIP);
+/* 5.68: eigene Geräte (S.cfg.eqx = [[id,name],…]) – kommen zu EQUIP dazu */
+function eqAll(){return EQUIP.concat(Array.isArray(S.cfg&&S.cfg.eqx)?S.cfg.eqx.filter(x=>x&&x[0]&&x[1]):[]);}
 /* Bedarf je Übung: Liste von Gruppen, «a|b» = eines davon reicht. Leer = ohne Gerät (Boden, Wand, Stuhl, Stufe). */
 const EQ_NEED={legpress:["beinpresse"],lunge:["kh|lh"],legext:["beinmasch"],legcurl:["beinmasch"],ghr:["ghd"],abd:["hueft"],calfdonkey:["wade"],bench:["obmasch"],fly:["obmasch"],
   pullup:["stange|latzug"],row:["tbar"],pullover:["kabel"],hang1:["stange"],neckflex:["kh|lh"],neckext:["kh|lh"],ohp:["obmasch"],lateral:["obmasch"],revfly:["kabel"],chinup:["stange"],
@@ -3203,7 +3267,7 @@ function placesCfg(){const d={gym:{name:"Gym",eq:EQUIP.map(x=>x[0])},hotel:{name
   const o={};PLACE_IDS.forEach(k=>{o[k]=Object.assign({},d[k],p[k]||{});if(!Array.isArray(o[k].eq))o[k].eq=d[k].eq.slice();});return o;}
 function placeOf(v){return v==="hotel"?"hotel":v==="bw"?"bw":"gym";}
 function placeName(v){return tr(placesCfg()[placeOf(v)].name);}
-function eqN(x){return tr(EQ_NAME[x]||x);}
+function eqN(x){if(EQ_NAME[x])return tr(EQ_NAME[x]);const c=eqAll().find(e=>e[0]===x);return c?c[1]:x;}
 function eqNeed(e){if(!e)return [];if(e.eq!=null&&e.eq!=="")return e.eq==="none"?[]:String(e.eq).split(",").filter(Boolean);return EQ_BY_NAME[e.name]||EQ_NEED[e.id]||[];}
 /* fehlende Geräte (Namen) für Übung e am Ort v – leer = machbar */
 function eqMissing(e,v){const have=placesCfg()[placeOf(v)].eq;return eqNeed(e).filter(g=>!g.split("|").some(x=>have.includes(x))).map(g=>g.split("|").map(eqN).join(" "+tr("oder")+" "));}
@@ -3211,21 +3275,24 @@ function eqOk(e,v){return !eqMissing(e,v).length;}
 function eqLabel(e){const n=eqNeed(e);return n.length?n.map(g=>g.split("|").map(eqN).join("/")).join(" + "):tr("ohne Gerät");}
 function eqSelect(e,n,k,v){const cur=e.eq==null?"":String(e.eq);
   return '<select data-pe="eq" data-n="'+n+'" data-k="'+k+'" data-v="'+v+'" aria-label="Gerät"><option value=""'+(cur===""?" selected":"")+'>'+tr("Gerät: automatisch")+' ('+esc(eqLabel(Object.assign({},e,{eq:""})))+')</option><option value="none"'+(cur==="none"?" selected":"")+'>'+tr("Gerät: keins")+'</option>'+
-    EQUIP.map(([id])=>'<option value="'+id+'"'+(cur===id?" selected":"")+'>'+tr("Gerät")+': '+esc(eqN(id))+'</option>').join("")+'</select>';}
+    eqAll().map(([id])=>'<option value="'+id+'"'+(cur===id?" selected":"")+'>'+tr("Gerät")+': '+esc(eqN(id))+'</option>').join("")+'</select>';}
 function placesCard(){const P=placesCfg(),cur=PLACE_IDS.includes(S.placeEd)?S.placeEd:"gym",p=P[cur],nAll=exCatalog().length,nOk=exCatalog().filter(e=>eqOk(e,cur)).length;
   return '<div class="card stack" id="orte" style="gap:8px"><h3>Orte & Geräte</h3><p class="small muted" style="margin:0">Pro Ort ankreuzen, was es dort gibt. «+ Übung» zeigt dann nur passende Übungen, und in der Einheit steht ein Hinweis, wenn ein Gerät fehlt.</p>'+
     '<div class="seg">'+PLACE_IDS.map(k=>'<button type="button" data-act="x-placeed" data-p="'+k+'"'+(k===cur?' class="on"':'')+'>'+esc(P[k].name)+'</button>').join("")+'</div>'+
     '<label class="f">Name des Orts<input id="pl-name" data-place="'+cur+'" value="'+esc(tr(p.name))+'" maxlength="24"></label>'+
-    '<div class="tagchips">'+EQUIP.map(([id])=>'<button type="button" class="tagc'+(p.eq.includes(id)?' on':'')+'" data-act="x-eqtog" data-p="'+cur+'" data-e="'+id+'">'+esc(eqN(id))+'</button>').join("")+'</div>'+
+    '<div class="tagchips">'+eqAll().map(([id])=>'<button type="button" class="tagc'+(p.eq.includes(id)?' on':'')+'" data-act="x-eqtog" data-p="'+cur+'" data-e="'+id+'">'+esc(eqN(id))+'</button>').join("")+'</div>'+
+    '<div class="row" style="gap:6px"><input id="eq-new" placeholder="'+tr("Eigenes Gerät, z. B. Smith-Maschine")+'" maxlength="32" style="flex:1"><button class="btn sm primary" data-act="x-eqadd" data-p="'+cur+'" type="button">+ '+tr("Gerät")+'</button></div>'+
     '<div class="row" style="gap:6px"><button class="btn sm ghost" data-act="x-eqall" data-p="'+cur+'" type="button">Alle</button><button class="btn sm ghost" data-act="x-eqnone" data-p="'+cur+'" type="button">Keine</button><span class="small muted" style="margin-left:auto">'+nOk+' von '+nAll+' Übungen machbar</span></div></div>';}
 function placesSet(k,o){S.cfg.places=placesCfg();Object.assign(S.cfg.places[k],o);save("config","main",0);}
 document.addEventListener("click",ev=>{const b=ev.target.closest&&ev.target.closest("[data-act]");if(!b)return;const a=b.dataset.act;
   if(a==="x-placeed"){S.placeEd=b.dataset.p;render();}
   else if(a==="x-eqtog"){const k=b.dataset.p,id=b.dataset.e,eq=placesCfg()[k].eq.slice(),i=eq.indexOf(id);if(i<0)eq.push(id);else eq.splice(i,1);placesSet(k,{eq});render();}
-  else if(a==="x-eqall"){placesSet(b.dataset.p,{eq:EQUIP.map(x=>x[0])});render();}
+  else if(a==="x-eqall"){placesSet(b.dataset.p,{eq:eqAll().map(x=>x[0])});render();}
+  else if(a==="x-eqadd"){const v=(($("eq-new")||{}).value||"").trim();if(!v){toast(tr("Name des Geräts eingeben"));return;}if(eqAll().some(x=>eqN(x[0]).toLowerCase()===v.toLowerCase())){toast(tr("Gibt es schon"));return;}
+    const id="x"+Date.now().toString(36);S.cfg.eqx=(Array.isArray(S.cfg.eqx)?S.cfg.eqx:[]).concat([[id,v]]);const k=b.dataset.p,eq=placesCfg()[k].eq.slice();eq.push(id);placesSet(k,{eq});toast("+ "+v);render();}
   else if(a==="x-eqnone"){placesSet(b.dataset.p,{eq:[]});render();}
   else if(a==="x-pickall"){S.pickAll=!S.pickAll;render();}
-  else if(a==="x-orte"){S.placeEd=placeOf(S.pick?S.pick.v:"gym");S.pick=null;go("plaene");setTimeout(()=>{const o=$("orte");if(o)o.scrollIntoView({block:"start"});},60);}});
+  else if(a==="x-orte"){S.placeEd=placeOf(S.pick?S.pick.v:"gym");S.pick=null;go("orte");}});
 document.addEventListener("change",ev=>{const t=ev.target;if(t&&t.id==="pl-name"&&t.dataset.place){const v=t.value.trim();if(v){placesSet(t.dataset.place,{name:v});const b=document.querySelector('[data-act="x-placeed"][data-p="'+t.dataset.place+'"]');if(b)b.textContent=v;}}});
 /* ---------------- Geräte-Ersatz (5.54, Olivers Wunsch vom 20.12.2026) ----------------
    Nicht jedes Gym hat dieselben Geräte. Statt Maschinen bilden wir Gerätegruppen ab (EQUIP, «Orte & Geräte»).
@@ -3811,7 +3878,7 @@ function wkHero(t){const i=info(t);if(i.before)return '<div class="card wkhero" 
 ICONS.gesund='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l2.5-6 5 12 2.5-6h4"/></svg>';
 const HSUBS=[["erholung","Gesundheit"]];/* 5.67: keine Unterseiten mehr */
 /* 5.67: Ziel der Kachel – Schlaf/Gewicht/Ruhepuls/HRV → Werte & Trends, Tagesform/Nacht-Check → eigene Seite, sonst Gesundheit (heute) */
-const DT_GO={schlaf:'data-act="wv" data-m="sl"',koerper:'data-act="wv" data-m="w"',"w:r":'data-act="wv" data-m="r"',"w:v":'data-act="wv" data-m="v"',form:'data-tab="form"',nacht:'data-tab="nacht"'};
+const DT_GO={schlaf:'data-act="wv" data-m="sl"',koerper:'data-act="wv" data-m="w"',"w:r":'data-act="wv" data-m="r"',"w:v":'data-act="wv" data-m="v"',"w:vo":'data-act="wv" data-m="vo"',"t:check":'data-tab="check"',"t:verlauf":'data-tab="verlauf"',/* 5.68: VO₂max, Bauchumfang, Belastung öffneten fälschlich Gewicht */form:'data-tab="form"',nacht:'data-tab="nacht"'};
 function dashTile(sub,col,label,val,unit,note){
   return '<button type="button" class="dtile" '+(DT_GO[sub]||'data-act="tg-open"')+' style="--c:'+col+'"><span class="dtl">'+label+'</span><b class="num">'+val+(unit?'<small>'+unit+'</small>':'')+'</b><span class="dtn">'+(note||'&nbsp;')+'</span></button>';}
 /* Kacheln nach Kennung (Reihenfolge/Auswahl: S.cfg.dash, siehe 206-dashboard-anpassen.js) */
@@ -3870,13 +3937,13 @@ function dashTileExtra(id,o){const t=o.t;
     const col=x.bad?"var(--pause)":x.lo!=null?"var(--ok)":"var(--muted)";
     return dashTile(id==="rhr"?"w:r":"w:v",col,lab,Math.round(x.v),id==="rhr"?"bpm":"ms",x.lo!=null?Math.round(x.lo)+"–"+Math.round(x.hi)+" "+tr("normal"):tr("Normalbereich ab 7 Nächten"));}
   if(id==="waist"){const L=ciList().filter(b=>num(b.u)!=null),l=L[L.length-1],p=L[L.length-2];
-    if(!l)return dashTile("koerper","var(--muted)","Bauchumfang","–","","Wochen-Check");
-    const d=p?num(l.u)-num(p.u):null;return dashTile("koerper","var(--mob)","Bauchumfang",fmtKg(num(l.u)),"cm",d==null?fmtD(l.date):(d>0?"+":"")+fmtKg(Math.round(d*10)/10)+" cm");}
-  if(id==="vo2"){if(!modOn("vo2"))return "";const v=vo2Now();if(!v)return dashTile("koerper","var(--muted)","VO₂max","–","","Ruhepuls eintragen");
-    const r=vo2Rate(v.v);return dashTile("koerper",r.col,"VO₂max",fmtKg(v.v),"",tr("Fitness-Alter")+" "+v.fa);}
-  if(id==="load"){if(!modOn("load"))return "";const A=loadAcwr(t);if(!A)return dashTile("koerper","var(--muted)","Belastung","–","","ab 3 Wochen Log");
+    if(!l)return dashTile("t:check","var(--muted)","Bauchumfang","–","","Wochen-Check");
+    const d=p?num(l.u)-num(p.u):null;return dashTile("t:check","var(--mob)","Bauchumfang",fmtKg(num(l.u)),"cm",d==null?fmtD(l.date):(d>0?"+":"")+fmtKg(Math.round(d*10)/10)+" cm");}
+  if(id==="vo2"){if(!modOn("vo2"))return "";const v=vo2Now();if(!v)return dashTile("w:vo","var(--muted)","VO₂max","–","","Ruhepuls eintragen");
+    const r=vo2Rate(v.v);return dashTile("w:vo",r.col,"VO₂max",fmtKg(v.v),"",tr("Fitness-Alter")+" "+v.fa);}
+  if(id==="load"){if(!modOn("load"))return "";const A=loadAcwr(t);if(!A)return dashTile("t:verlauf","var(--muted)","Belastung","–","","ab 3 Wochen Log");
     const r=A.r,col=r<.8?"var(--mob)":r<=1.3?"var(--ok)":r<=1.5?"var(--pause)":"var(--cardio)";
-    return dashTile("koerper",col,"Belastung",fmtKg(Math.round(r*100)/100),"×",r<.8?"Unter Gewohnheit":r<=1.3?"Im grünen Bereich":r<=1.5?"Erhöht":"Sprung");}
+    return dashTile("t:verlauf",col,"Belastung",fmtKg(Math.round(r*100)/100),"×",r<.8?"Unter Gewohnheit":r<=1.3?"Im grünen Bereich":r<=1.5?"Erhöht":"Sprung");}
   if(id==="week"){const mo=mondayOf(t);let pl=0,dn=0;for(let i=0;i<7;i++){const dt=addDays(mo,i),n=dayNFor(dt),d=dayF(n);if(d.type==="rest")continue;pl++;if(hasData(S.sessions[sessId(dt,n)]))dn++;}
     return '<button type="button" class="dtile" data-tab="verlauf" style="--c:'+(dn>=pl?"var(--ok)":"var(--accent)")+'"><span class="dtl">'+tr("Diese Woche")+'</span><b class="num">'+dn+'<small>/'+pl+'</small></b><span class="dtn">'+tr("Einheiten erledigt")+'</span></button>';}
   if(id==="cycle"){const I=cycInfo(t);if(!I)return '<button type="button" class="dtile" data-tab="zyklus" style="--c:var(--muted)"><span class="dtl">'+tr("Zyklus")+'</span><b class="num">–</b><span class="dtn">'+tr("Periode eintragen")+'</span></button>';
@@ -4149,8 +4216,8 @@ async function cycUnlock(pin){const o=cycEncGet();if(!o)return false;try{const k
   localStorage.setItem(LS+"-cyck-"+(profId()||"x"),JSON.stringify({salt:o.salt,k:b64u(await crypto.subtle.exportKey("raw",key))}));S.cycLocked=0;cycSave(cycMerge(cyc(),R));return true;}catch(e){return false;}}
 function cycLockState(){const k=cycKeyRaw(),o=cycEncGet();if(k&&o&&o.salt!==k.salt)return "locked";if(k)return "on";if(o)return "locked";return "off";}
 function cycBackupCard(){const gh=!!ghTok();
-  if(cycLockState()==="locked"&&!S.ghPriv)return '<div class="card stack" style="gap:8px;border:2px solid var(--pause)"><h3>🔐 Alte Sicherung entsperren</h3><p class="small">Auf GitHub liegt noch eine alte, mit PIN verschlüsselte Sicherung. PIN eingeben, um sie zu übernehmen.</p><input id="cy-pin" type="password" autocomplete="off" placeholder="PIN"><button class="btn primary" data-act="cycunlock" type="button">Entsperren</button></div>';
-  return '<div class="card row" style="gap:10px;align-items:center"><span style="font-size:1.4rem">'+(gh&&S.ghPriv?'☁️':'📱')+'</span><span class="small" style="flex:1"><b>'+(ggOn()?'Gesichert in deinem Google Drive':gh&&S.ghPriv?'Gesichert in deinem Ordner auf GitHub':'Noch nur auf diesem Handy')+'</b><br><span class="muted">'+(ggOn()?'Nur du hast Zugriff.':gh&&S.ghPriv?'Das Repo ist privat – nur eingeladene Personen sehen die Daten.':!gh?'Mit Google anmelden (Profil › Konto & Daten), dann wird gesichert.':'Wird gesichert, sobald das Repo auf privat gestellt ist.')+'</span></span></div>';}
+  if(cycLockState()==="locked"&&!S.ghPriv)return '<div class="card stack" style="gap:8px;border:2px solid var(--pause)"><h3>🔐 Alte Sicherung entsperren</h3><p class="small">Es gibt noch eine alte, mit PIN verschlüsselte Sicherung. PIN eingeben, um sie zu übernehmen.</p><input id="cy-pin" type="password" autocomplete="off" placeholder="PIN"><button class="btn primary" data-act="cycunlock" type="button">Entsperren</button></div>';
+  return '<div class="card row" style="gap:10px;align-items:center"><span style="font-size:1.4rem">'+(gh&&S.ghPriv?'☁️':'📱')+'</span><span class="small" style="flex:1"><b>'+(ggOn()?'Gesichert in deinem Google Drive':gh&&S.ghPriv?'Gesichert':'Noch nur auf diesem Handy')+'</b><br><span class="muted">'+(ggOn()?'Nur du hast Zugriff.':gh&&S.ghPriv?'Nur du hast Zugriff.':!gh?'Mit Google anmelden (Profil › Konto & Daten), dann wird gesichert.':'Mit Google anmelden (Profil › Konto & Daten), dann wird gesichert.')+'</span></span></div>';}
 function dDiff(a,b){return Math.round((parseD(b)-parseD(a))/864e5);}
 function cycStarts(C){const out=[];C.periods.map(p=>p.s).sort().forEach(s=>{if(!out.length||dDiff(out[out.length-1],s)>12)out.push(s);});return out;}
 function cycAddStart(st,en){const C=cyc();const ex=C.periods.find(p=>Math.abs(dDiff(p.s,st))<=3);if(ex){ex.s=st;if(en)ex.e=en;}else C.periods.push({s:st,e:en||"",src:"m"});cycSave(C);toast(en?"Periode eingetragen":"Periode gestartet – gute Besserung!");render();}
@@ -4285,7 +4352,7 @@ function vWerte(){if(!WV_M.some(x=>x[0]===S.wm))S.wm="w";if(!WV_P.some(x=>x[0]==
     const K=[[chg?tr("pro Tag"):"Ø",chg?wvFmt(m,(l[1]-f[1])/days,1,1):wvFmt(m,avg)],[tr("Trend"),wvFmt(m,l[1]-f[1],1)],[tr("Höchster"),wvFmt(m,Math.max(...vs))],[tr("Tiefster"),wvFmt(m,Math.min(...vs))]];
     h+='<div class="tggrid">'+K.map(k=>'<div class="tgm"><span>'+k[0]+'</span><b>'+k[1]+(def[2]&&m!=="sl"&&m!=="st"?' <small class="muted">'+def[2]+'</small>':'')+'</b></div>').join("")+'</div>';}
   h+='<p class="small muted" style="margin:0">'+tr("Punkt oder Balken antippen = diesen Tag ansehen.")+'</p></div>';
-  if(m==="vo")h+='<p class="small muted">'+tr("VO₂max geschätzt aus Ruhepuls und Max-Puls (Uth et al. 2004).")+'</p>';
+  if(m==="vo")h+=modOn("vo2")?vo2Card():'<p class="small muted">'+tr("VO₂max geschätzt aus Ruhepuls und Max-Puls (Uth et al. 2004).")+'</p>';/* 5.68: ganze VO₂max-Karte (Fitness-Alter, Einordnung) hier */
   return h;}
 function wvGo(m){S.wm=m||S.wm||"w";S.wo=0;if(S.tab!=="werte")go("werte");else render();}
 document.addEventListener("click",ev=>{const b=ev.target.closest&&ev.target.closest("[data-act]");if(!b)return;const a=b.dataset.act;
@@ -4344,7 +4411,7 @@ async function hcTest(){const P=hcP();if(!P){toast("Braucht die neue APK");retur
 function hcTestTable(){const T=S.cfg.hcTest;if(!T)return "";const lab=Object.fromEntries(HC_TEST.concat(HC_TEST_WH));
   return '<div class="small muted">Test vom '+fmtD(T.date.slice(0,10))+' · letzte 7 Tage</div><div class="tbl"><table class="ctbl"><thead><tr><th>Wert</th><th class="num">Einträge</th><th class="wrap">Letzter Wert · Quelle</th></tr></thead><tbody>'+
     T.rows.map(r=>'<tr><td>'+(r.n>0?'✅ ':r.n===0?'❌ ':'⚠️ ')+esc(lab[r.t]||r.t)+'</td><td class="num">'+(r.n<0?'–':r.n)+'</td><td class="wrap">'+esc(r.last||(r.n===0?'keine Daten':''))+(r.src?'<br><span class="small muted">'+esc(r.src.split(", ").map(x=>/\./.test(x)?srcName(x):x).join(", "))+'</span>':'')+'</td></tr>').join("")+'</tbody></table></div>'+
-    '<p class="small muted">❌ = Health Connect hat keine Daten (die Quell-App teilt diesen Wert nicht oder das Teilen ist aus). ⚠️ = Fehler/keine Berechtigung. Das Ergebnis liegt auch auf GitHub – Claude kann es lesen.</p>';}
+    '<p class="small muted">❌ = Health Connect hat keine Daten (die Quell-App teilt diesen Wert nicht oder das Teilen ist aus). ⚠️ = Fehler/keine Berechtigung.'+(devOn()?' Das Ergebnis liegt auch auf GitHub – Claude kann es lesen.':'')+'</p>';}
 function hcCard(){const P=hcP(),on=hcOn();
   return '<div class="card stack" style="gap:8px"><div class="row between"><h3>Health Connect</h3><span class="pill">'+(on?'✓ verbunden':P?'nicht verbunden':'nicht verfügbar')+'</span></div>'+
     (P?'<p class="small">Liest Schritte, Puls, HRV, Schlaf und Gewicht aus Health Connect (Fitbit/Google Health, Oura, Withings …) – für das Dashboard und zum Vorausfüllen des Wochen-Checks. Gratis.</p>'+
@@ -4452,7 +4519,7 @@ async function gdMigrate(){if(!ggOn()||S.gg.mig==="run")return;S.gg.mig="run";re
     S.gg.mig="";toast(isEN()?"Move checked ✓":"Umzug geprüft ✓");if(ghTok())ghSyncGH();}
   catch(e){S.gg.mig="err";S.gg.migMsg=String((e&&e.code)||(e&&e.message)||e).slice(0,160);}
   render();}
-function ggMigBox(){if(!ghTok())return "";const m=ggMig();
+function ggMigBox(){if(!ghTok()||!devOn())return "";/* 5.68: GitHub nur im Entwicklermodus */const m=ggMig();
   if(m)return '<div class="card flat small" style="margin:0;border:1px solid var(--ok)"><b>✓ Umzug fertig</b> · Hauptspeicher: Google Drive · GitHub: Kopie zum Auswerten<br><span class="muted">Geprüft am <span>'+fmtD(m.at.slice(0,10))+'</span><span> · '+m.s+' Einheiten · '+m.b+' Körperwerte auf Drive</span></span></div>';
   return '<div class="card flat small stack" style="margin:0;gap:6px"><span><b>Umzug auf Google Drive</b> – Drive wird Hauptspeicher, GitHub bekommt weiter eine Kopie, damit Claude auswerten kann.</span>'+
     (S.gg.mig==="err"?'<span style="color:var(--cardio)">'+esc(S.gg.migMsg||"")+'</span>':'')+
@@ -4475,7 +4542,7 @@ function ggCard(){if(!slP())return '';const a=ggAcc();let h='<div class="card st
       '<div class="row">'+(S.gg.state==="relogin"?'<button class="btn primary" data-act="gglogin" type="button">Neu anmelden</button>':'<button class="btn" data-act="ghsync" type="button">Jetzt sichern</button>')+'<button class="btn ghost danger" data-act="gglogout" type="button">Abmelden</button></div>'+
       (S.gg.delAsk?'<div class="confirm"><span>Deine Sicherung in Google Drive endgültig löschen? Die Daten auf diesem Handy bleiben, die App meldet sich von Google ab.</span><button class="btn sm danger" data-act="ggdelok" type="button">Löschen</button><button class="btn sm" data-act="ggdelno" type="button">Abbrechen</button></div>':
        '<button class="btn sm ghost danger" data-act="ggdel" type="button" style="align-self:flex-start"'+(S.gg.del==="run"?' disabled':'')+'>'+(S.gg.del==="run"?'lösche…':'Daten auf Google Drive löschen')+'</button>');}
-  else{h+='<p class="small">Sichert deine Daten in deinem eigenen Google Drive – gratis, privat, nach einer Neuinstallation wieder da.</p>'+(ghTok()?'<p class="small muted">Umzug: Nach der Anmeldung kommen deine Daten in dein Google Drive. GitHub bleibt als Kopie zum Auswerten.</p>':'')+
+  else{h+='<p class="small">Sichert deine Daten in deinem eigenen Google Drive – gratis, privat, nach einer Neuinstallation wieder da.</p>'+(ghTok()&&devOn()?'<p class="small muted">Umzug: Nach der Anmeldung kommen deine Daten in dein Google Drive. GitHub bleibt als Kopie zum Auswerten.</p>':'')+
       (ggCid()?'<button class="btn primary" data-act="gglogin" type="button"'+(S.gg.state==="login"?' disabled':'')+'>'+(S.gg.state==="login"?'verbinde…':'Mit Google anmelden')+'</button>':'<p class="small muted">Google-Anmeldung ist in dieser Version noch nicht eingerichtet.</p>')+
       (S.gg.state==="err"?'<p class="small" style="color:var(--cardio)">'+esc(S.gg.msg)+'</p>':'');}
   return h+tip("Technisch","Web-Client-ID der Google-Cloud-App:<br><input id=\"gg-cid\" value=\""+esc(ggCid())+"\" placeholder=\"….apps.googleusercontent.com\" autocapitalize=\"off\" autocomplete=\"off\" style=\"margin-top:6px\"><button class=\"btn sm\" data-act=\"ggcid\" type=\"button\" style=\"margin-top:6px\">Speichern</button>")+'</div>';}
@@ -4499,7 +4566,8 @@ async function kvWipe(pre){const db=await kvDb();if(!db)return;await new Promise
   q.onsuccess=()=>{const c=q.result;if(c){if(String(c.key).indexOf(pre)===0)c.delete();c.continue();}};x.oncomplete=res;x.onerror=res;x.onabort=res;}catch(e){res();}});}
 async function resetAll(){if(S.rst==="run")return;S.rst="run";S.rstErr="";render();const wasMain=isMain()&&!!profId();
   S.wipe=1;clearTimeout(ghTimer);for(let i=0;i<60&&(ghBusy||gdBusy);i++)await new Promise(r=>setTimeout(r,200));
-  try{await gdWipeRemote();await ghWipeRemote();}
+  /* 5.68: die GitHub-Kopie bleibt (Olivers Wunsch) – gelöscht wird sie nur im Entwicklermodus */
+  try{await gdWipeRemote();if(devOn())await ghWipeRemote();}
   catch(e){S.wipe=0;S.rst=0;S.rstErr=String((e&&e.code)||(e&&e.message)||e).slice(0,160);render();ghSync();return;}/* gleich wieder hochladen, falls ein Teil schon gelöscht war */
   clearTimeout(lsTimer);lsTimer=null;
   try{if(NAT.fgs)await fgsStop();}catch(e){}
@@ -4511,7 +4579,7 @@ async function resetAll(){if(S.rst==="run")return;S.rst="run";S.rstErr="";render
   if(wasMain)try{localStorage.setItem(LS+"-mainkeep","1");}catch(e){}
   await kvWipe(LS);location.reload();}
 function resetCard(){if(S.mode!=="local"||pvOn())return "";
-  const where=[tr("auf diesem Handy")].concat(ggOn()?[tr("in deinem Google Drive")]:[]).concat(ghTok()?[tr("auf GitHub")]:[]);
+  const where=[tr("auf diesem Handy")].concat(ggOn()?[tr("in deinem Google Drive")]:[]).concat(ghTok()&&devOn()?[tr("auf GitHub")]:[]);
   let h='<div class="card stack" style="gap:8px"><h3>'+tr("Alles zurücksetzen")+'</h3><p class="small">'+tr("Löscht alle deine Daten – Trainings, Körperwerte, Plan, Einstellungen und Fotos. Danach startet die App wie beim ersten Mal.")+'</p>';
   if(S.rst==="ask")h+='<div class="confirm"><span>'+tr("Wirklich alles löschen")+' – '+(where.length>1?where.slice(0,-1).join(", ")+' '+tr("und")+' '+where[where.length-1]:where[0])+'? '+tr("Das lässt sich nicht rückgängig machen.")+'</span><button class="btn sm danger" data-act="rstok" type="button">'+tr("Ja, alles löschen")+'</button><button class="btn sm" data-act="rstno" type="button">'+tr("Abbrechen")+'</button></div>';
   else h+='<button class="btn sm ghost danger" data-act="rstask" type="button" style="align-self:flex-start"'+(S.rst==="run"?' disabled':'')+'>'+(S.rst==="run"?tr("lösche…"):tr("Alles zurücksetzen"))+'</button>';
@@ -4756,10 +4824,10 @@ function pwApply(p,ob){const c=S.cfg,wh=hasGoal("wh");c.goals=p.goals.slice().co
   if(p.eqs){c.places=placesCfg();Object.keys(p.eqs).forEach(k=>{if(c.places[k])c.places[k].eq=p.eqs[k].slice();});}
   if(p.start||ob){const mn=todayStr();c.startDate=p.start&&p.start>=mn?p.start:(p.start?mn:nextMonday());}
   planEnsure();const P=S.plan;if(P.active&&!PLAN_TPL[P.active]&&P.slots&&P.slots[P.active])P.slots[P.active].days=clone(P.days);
-  if(p.mode==="huber"){c.cycleOffset=+p.offset;P.days=clone(PLAN_TPL.protocols.plan().days);P.active="protocols";P.name=PLAN_TPL.protocols.name;P.phases=true;P.wk=false;}
+  if(p.mode==="huber"){c.cycleOffset=+p.offset;P.days=clone(PLAN_TPL.protocols.plan().days);P.active="protocols";P.name=PLAN_TPL.protocols.name;P.phases=true;P.wk=false;P.wmap=null;}
   else{P.slots=P.slots||{};let sid=Object.keys(P.slots).find(k=>P.slots[k]&&P.slots[k].wiz)||["s1","s2","s3"].find(k=>!P.slots[k])||"s3";
     const days=pwBuildDays(p.week);P.slots[sid]={name:tr("Mein Wochenplan"),phases:false,wk:true,wiz:true,days:clone(days),at:todayStr()};
-    P.days=days;P.active=sid;P.name=P.slots[sid].name;P.phases=false;P.wk=true;}
+    P.days=days;P.active=sid;P.name=P.slots[sid].name;P.phases=false;P.wk=true;P.wmap=null;P.slots[sid].wmap=null;}
   save("config","main",0);save("config","plan",0);}
 function vPlanWiz(){const p=pwS(),st=p.step||"ziel",i=PW_STEPS.indexOf(st);
   let h='<div class="pwdots">'+PW_STEPS.map((x,k)=>'<i'+(k<=i?' class="on"':'')+'></i>').join("")+'</div>'+vPwStep(st);
@@ -4800,7 +4868,7 @@ function vBuch(){
     '<div class="card stack" style="gap:8px"><h3>Buchzusammenfassung in der App</h3><p class="small">Die Buchzusammenfassung fasst die Kapitel zu Kraft, Cardio, Mobilität und Ernährung mit Seitenzahlen zusammen.</p><button class="btn" data-tab="bibel" type="button" style="align-self:flex-start">Zur Buchzusammenfassung →</button></div>';
 }
 /* Wochenablauf aus Plan + Reihenfolge (statt fester Text) */
-function bibleWeek(){return [0,1,2,3,4,5,6].map(w=>{const d=S.plan.days.find(x=>wdOfN(x.n)===w)||{};return WDM[w]+" "+tr(d.type==="rest"?"Ruhe":d.title||"–");}).join(" · ");}
+function bibleWeek(){return [0,1,2,3,4,5,6].map(w=>{const d=day(dayNFor(addDays(mondayOf(todayStr()),w)))||{};return WDM[w]+" "+tr(d.type==="rest"?"Ruhe":d.title||"–");}).join(" · ");}
 function B(title,pages,items,open){return '<details class="card bible"'+(open?" open":"")+'><summary><h3 style="margin:0">'+title+'</h3><span class="pg">'+pages+'</span></summary><ul>'+items.map(x=>'<li>'+x+'</li>').join("")+'</ul></details>';}
 function vBibel(){
   const z=zones(); const zr=a=>Math.round(a[0])+'–'+Math.round(a[1])+' bpm';
@@ -4946,7 +5014,7 @@ function vProfil(){
   /* 5.49: Programm in den Tab Training verschoben (vProgramm) – hier nur noch Konto, Verbindungen, Sicherung. */
   if(devOn()&&!isMain())h+='<div class="card stack" style="gap:8px"><h3>Hauptprofil</h3><p class="small">Nur für dich als Entwickler: macht dieses Profil wieder zum Hauptprofil (GitHub-Kopie, Beta-Schalter).</p><button class="btn" data-act="setmain" type="button">Als Hauptprofil markieren</button></div>';
   h+=sigCard();h+=ggCard();h+=hcCard();h+=ghCard();h+=betaCard();h+=privacyCard();h+=pvCard();h+=resetCard();
-  h+='<div class="card stack" style="gap:10px"><h3>Daten</h3><p class="small">'+(S.mode==="cloud"?"Alles wird automatisch beim Artifact gespeichert und ist auf jedem Gerät verfügbar, auf dem du angemeldet bist.":(ggOn()&&ghTok()?"Daten liegen auf dem Handy. Hauptspeicher ist dein Google Drive, GitHub bekommt automatisch eine Kopie zum Auswerten.":ggOn()?"Daten liegen auf dem Handy und werden automatisch in deinem Google Drive gesichert.":ghTok()?"Daten liegen auf dem Handy und werden automatisch auf GitHub gesichert (siehe GitHub-Sync).":"Daten liegen nur auf diesem Gerät – mit Google sichern (oben) oder regelmässig exportieren."))+'</p>'+
+  h+='<div class="card stack" style="gap:10px"><h3>Daten</h3><p class="small">'+(S.mode==="cloud"?"Alles wird automatisch beim Artifact gespeichert und ist auf jedem Gerät verfügbar, auf dem du angemeldet bist.":(ggOn()&&ghTok()&&devOn()?"Daten liegen auf dem Handy. Hauptspeicher ist dein Google Drive, GitHub bekommt automatisch eine Kopie zum Auswerten.":ggOn()?"Daten liegen auf dem Handy und werden automatisch in deinem Google Drive gesichert.":ghTok()&&devOn()?"Daten liegen auf dem Handy und werden automatisch auf GitHub gesichert (siehe GitHub-Sync).":"Daten liegen nur auf diesem Gerät – mit Google sichern (oben) oder regelmässig exportieren."))+'</p>'+
     '<div class="row"><button class="btn" data-act="export" type="button">Sicherung (JSON)</button><button class="btn" data-act="exportcsv" type="button">Tabelle (CSV)</button><label class="btn" style="display:inline-flex;align-items:center">Import<input type="file" id="imp" accept=".json,application/json" hidden></label></div>'+
     '</div>';
   return h;
@@ -4996,13 +5064,13 @@ function kfaTabTip(w,c){const act=+c.act||1.55,erh=kk=>Math.round((370+21.6*w*(1
 function vProgramm(){const c=S.cfg,G=goals(),env=(c.setup&&c.setup.env)||"gym",wk=!!(S.plan&&S.plan.wk);
   /* 5.53: Wochen-Vorschau – Änderungen hier sieht man sofort (Oliver: «egal was ich eintrage, es ändert sich nichts») */
   let h='<div class="card stack" style="gap:10px"><div class="row between"><h3 style="margin:0">'+tr("Deine Woche")+'</h3><span class="chip sm">'+esc(planName())+'</span></div>'+pwWeekList(pwRealWeek())+
-    '<div class="row" style="gap:8px;flex-wrap:wrap"><button class="btn primary" data-act="pwstart" type="button">'+tr("Plan neu einrichten")+'</button><button class="btn" data-tab="plan" type="button">'+tr("Übungen anpassen")+'</button></div></div>';
+    '<div class="row" style="gap:8px;flex-wrap:wrap"><button class="btn primary" data-act="pwstart" type="button">'+tr("Plan neu einrichten")+'</button>'+(planEditable()?'<button class="btn" data-tab="planed" type="button">'+tr("Plan bearbeiten")+'</button>':'')+'</div></div>';
   h+='<div class="card stack" style="gap:10px"><h3>'+tr("Programm")+'</h3>'+
     '<div class="ci-f"><span class="ci-l">'+tr("Was willst du machen?")+'</span><div class="mseg">'+[["kraft","💪","Kraft"],["ausdauer","🫀","Ausdauer"]].map(x=>'<button type="button" data-act="pgoal" data-v="'+x[0]+'"'+(G.includes(x[0])?' class="on"':'')+'><span class="e">'+x[1]+'</span>'+tr(x[2])+'</button>').join("")+'</div></div>'+
     '<div class="ci-f"><span class="ci-l">'+tr("Wie trainierst du am liebsten?")+'</span><div class="seg envseg">'+[["gym","Maschinen","z. B. im Gym"],["hotel","Therabänder / Freihanteln","z. B. im Hotel"],["bw","Körpergewicht","z. B. zuhause"]].map(x=>'<button type="button" data-act="penv" data-v="'+x[0]+'"'+(env===x[0]?' class="on"':'')+'><b>'+tr(x[1])+'</b><span>'+tr(x[2])+'</span></button>').join("")+'</div></div>'+
     '<div class="grid2"><label class="f">Startdatum<input type="date" data-cfg="startDate" min="'+suStartMin(c.startDate)+'" value="'+esc(c.startDate)+'"></label>'+
-    (wk?'':'<label class="f">Ruhetag<select data-cfg="cycleOffset"><option value="1"'+(+c.cycleOffset===1?' selected':'')+'>Dienstag (Mo Beine)</option><option value="6"'+(+c.cycleOffset===6?' selected':'')+'>Donnerstag (Mi Beine)</option><option value="0"'+(!+c.cycleOffset?' selected':'')+'>Mittwoch (Di Beine)</option></select></label>')+
-    (wk?'':'<label class="f">Reihenfolge der Ausdauertage<select data-cfg="seqMode"><option value=""'+(c.seqMode!=="buch"?' selected':'')+'>Kurzes Intervall unter der Woche, längere Einheit später (Standard)</option><option value="buch"'+(c.seqMode==="buch"?' selected':'')+'>Genau wie im Buch</option></select></label>')+
+    (wk||wmapOn()?'':'<label class="f">Ruhetag<select data-cfg="cycleOffset"><option value="1"'+(+c.cycleOffset===1?' selected':'')+'>Dienstag (Mo Beine)</option><option value="6"'+(+c.cycleOffset===6?' selected':'')+'>Donnerstag (Mi Beine)</option><option value="0"'+(!+c.cycleOffset?' selected':'')+'>Mittwoch (Di Beine)</option></select></label>')+
+    (wk||wmapOn()?'':'<label class="f">Reihenfolge der Ausdauertage<select data-cfg="seqMode"><option value=""'+(c.seqMode!=="buch"?' selected':'')+'>Kurzes Intervall unter der Woche, längere Einheit später (Standard)</option><option value="buch"'+(c.seqMode==="buch"?' selected':'')+'>Genau wie im Buch</option></select></label>')+
     (!(goals().includes("kraft")&&goals().includes("ausdauer"))?'<label class="f">Tage, die du nicht trainierst<select data-cfg="offDays"><option value="rest"'+(c.offDays!=="frei"?' selected':'')+'>Erholung (Ruhetag)</option><option value="frei"'+(c.offDays==="frei"?' selected':'')+'>Frei – trainiere, worauf du Lust hast</option></select></label>':'')+
     (wk?'</div>':'<label class="f">Wochen bis zur Pausenwoche (10–16)<input inputmode="numeric" data-cfg="blockWeeks" value="'+esc(c.blockWeeks)+'"></label>'+
     '<label class="f">Wochen Grundlagenphase<input inputmode="numeric" data-cfg="phaseWeeks" value="'+esc(c.phaseWeeks)+'"></label></div>'+
