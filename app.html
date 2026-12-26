@@ -827,7 +827,7 @@ body.pip #pipt{font-size:10vh;opacity:.7}
 .tgcurve,.slchart{width:100%;height:auto;display:block}.tgax{font-size:9px;fill:var(--muted)}
 .tggrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.tgm{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:10px 12px;display:flex;flex-direction:column;gap:2px}.tgm span{font-size:.78rem;color:var(--muted)}.tgm b{font-size:1.15rem}
 .tgtr{display:flex;flex-direction:column;padding:6px 0;border-top:1px solid var(--line)}.tgtr:first-of-type{border-top:0}.tgtr span{font-size:.82rem;color:var(--muted)}
-.slbar{cursor:pointer}.db-leg i.dash{background:none;border-top:2px dashed var(--fg);height:0;border-radius:0}.tgh4{margin:10px 0 2px;font-size:.95rem}
+.slbar{cursor:pointer}.wvtipt{font-size:10px;font-weight:600;fill:var(--bg)}.wvtip rect{opacity:.95}.db-leg i.dash{background:none;border-top:2px dashed var(--fg);height:0;border-radius:0}.tgh4{margin:10px 0 2px;font-size:.95rem}
 .pill.ok{color:var(--ok);border-color:var(--ok)}
 /* 5.67: Werte & Trends */
 .wvtabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px 0 4px;margin:0 -2px}.wvtabs::-webkit-scrollbar{display:none}
@@ -866,7 +866,7 @@ button.tgm{font:inherit;color:inherit;text-align:left;cursor:pointer}
 <script>
 (function(){
 "use strict";
-const APP_VERSION="5.70";
+const APP_VERSION="5.71";
 /* Netz: normal über fetch; schlägt das fehl, über den Browser-fetch der WebView (CORS-fähige Ziele) */
 function xfetch(u,o){return fetch(u,o).catch(e=>{if(window.CapacitorWebFetch&&window.CapacitorWebFetch!==fetch)return window.CapacitorWebFetch(u,o);throw e;});}
 /* ---------------- Grunddaten aus dem Buch ---------------- */
@@ -1097,6 +1097,7 @@ Object.assign(I18N_EN,{"Es gibt noch eine alte, mit PIN verschlüsselte Sicherun
 Object.assign(I18N_EN,{"Rumpf {0}–{1} Wdh., Unterarme {2}–{3} Wdh. in jeder Phase (S. {4}). Reihenfolge Basis → Kraft ist meine Strukturierung der Buch-Optionen; Längen unter Pläne › Plan bearbeiten.": "Core {0}–{1} reps, forearms {2}–{3} reps in every phase (p. {4}). The order base → strength is my structuring of the book's options; lengths under Plans › Edit plan."});
 Object.assign(I18N_EN,{"zuletzt {0}": "last {0}"});
 Object.assign(I18N_EN,{"Hauttemperatur (Nacht)": "Skin temperature (night)", "Hauttemp. (Nacht)": "Skin temp. (night)"});
+Object.assign(I18N_EN,{"Punkt oder Balken antippen = Wert anzeigen.": "Tap a point or bar to show its value."});
 /* ---------------- Übersetzen: tr() für Texte, trDom() nach jedem Rendern ---------------- */
 function isEN(){return S&&S.cfg&&S.cfg.lang==="en";}
 function applyLang(){const L=isEN()?L_EN:L_DE;WD.splice(0,7,...L.WD);WDM.splice(0,7,...L.WDM);MON.splice(0,12,...L.MON);document.documentElement.lang=isEN()?"en":"de";}
@@ -3772,7 +3773,9 @@ async function dbLoad(loud){if(S.dbLoading)return;const P=hcP();if(!P){toast("Br
   /* nur lesen, wenn ein Ring es braucht (Etagen: eigene Berechtigung, Fehler zählt nicht als «ohne Zugriff») */
   if(ringNeeds("akcal")){const ak=await rd("ActiveCaloriesBurned",parseD(t));D.akcal=sumByDay(ak,r=>+(r.energy||{}).value||0,[t])[t];}
   /* 5.55: gegessene Kalorien/Protein (MyFitnessPal, Cronometer, Yazio … via Health Connect) – eigene Berechtigung */
-  if(ringNeeds("food")||ringNeeds("prot")){try{const nu=await hcRead("Nutrition",parseD(t),now);D.nut={k:nu.reduce((a,r)=>a+(+((r.energy||{}).value)||0),0),p:nu.reduce((a,r)=>a+(+((r.protein||{}).value)||0),0)};D.nutDay=t;}catch(e){D.nutErr=1;}}
+  /* 5.71: 35 Tage lesen und pro Tag ins Tages-Archiv (hc.nk/np), damit Gegessenes nicht mit dem Tag verschwindet (Olivers Wunsch) */
+  try{const nu=await hcRead("Nutrition",parseD(addDays(t,-34)),now),nd={};nu.forEach(r=>{const d=dKey(new Date(r.startTime)),o=nd[d]=nd[d]||{k:0,p:0};o.k+=+((r.energy||{}).value)||0;o.p+=+((r.protein||{}).value)||0;});
+    D.nutD=nd;D.nut=nd[t]||{k:0,p:0};D.nutDay=t;}catch(e){D.nutErr=1;}
   if(ringNeeds("floors")){try{const fl=await hcRead("FloorsClimbed",parseD(t),now);hcFresh(D,"FloorsClimbed",fl);D.floors=sumByDay(fl,r=>+r.floors||0,[t])[t];}catch(e){D.floorsErr=1;}}
   const hz=zones(),hf=hz.hf,cm={},hrT=[];days.forEach(d=>cm[d]={z2:0,z34:0,z5:0});
   const hr=await rd("HeartRateSeries",d0);D.hrd=hrDaySum(hr,days);const mins={};hr.forEach(r=>(r.samples||[]).forEach(x=>{const tm=new Date(x.time),k=Math.floor(tm.getTime()/6e4);(mins[k]=mins[k]||[]).push(+x.beatsPerMinute);}));
@@ -4085,7 +4088,7 @@ document.addEventListener("click",ev=>{const b=ev.target.closest&&ev.target.clos
    Olivers Wunsch: nicht nur «heute» bzw. «letzte Nacht» sehen, sondern durch die Tage blättern und Trends erkennen.
    Health Connect gibt Apps meist nur ca. 30 Tage zurück heraus – darum behält die App eine kleine Zusammenfassung pro Tag:
    sl = Schlaf der Nacht AUF diesen Tag {m: Minuten, d/r/l/w: Tief/REM/Leicht/Wach in Min, s/e: Beginn/Ende ISO, o: Quelle}
-   r = Ruhepuls, v = HRV, rr = Atmung, o2 = SpO₂, st = Schritte, km = Distanz, w = Gewicht,
+   r = Ruhepuls, v = HRV, rr = Atmung, o2 = SpO₂, st = Schritte, km = Distanz, w = Gewicht, nk/np = gegessen kcal/Protein g aus Health Connect (seit 5.71),
    hr = {mn,av,mx,c:[96 Werte je 15 Min, 0 = keine Daten]}, z = Zonen-Minuten {z2,z34,z5}, ex = Trainings der Uhr [{t,ty,s,e}] */
 function hrDaySum(R,days){const mins={};(R||[]).forEach(r=>(r.samples||[]).forEach(x=>{const k=Math.floor(new Date(x.time).getTime()/6e4);(mins[k]=mins[k]||[]).push(+x.beatsPerMinute);}));
   const out={};Object.entries(mins).forEach(([k,a])=>{const v=a.reduce((x,y)=>x+y,0)/a.length,dt=new Date(k*6e4),d=dKey(dt);if(days&&!days.includes(d))return;
@@ -4107,6 +4110,7 @@ function arcFromD(D){if(!D)return;const M={},p=(d,k,v)=>{(M[d]=M[d]||{})[k]=v;};
   Object.entries(D.rr||{}).forEach(([d,v])=>p(d,"rr",Math.round(v*10)/10));Object.entries(D.o2||{}).forEach(([d,v])=>p(d,"o2",Math.round(v*10)/10));
   Object.entries(D.steps||{}).forEach(([d,v])=>{if(v>0)p(d,"st",Math.round(v));});Object.entries(D.distD||{}).forEach(([d,v])=>{if(v>0)p(d,"km",Math.round(v*100)/100);});
   Object.entries(D.cm||{}).forEach(([d,c])=>{if(c&&(c.z2||c.z34||c.z5))p(d,"z",c);});Object.entries(D.hrd||{}).forEach(([d,h])=>p(d,"hr",h));
+  Object.entries(D.nutD||{}).forEach(([d,o])=>{if(o.k>0)p(d,"nk",Math.round(o.k));if(o.p>0)p(d,"np",Math.round(o.p));});
   (D.w||[]).forEach(([d,kg])=>{if(kg>20)p(d,"w",kg);});(D.kf||[]).forEach(([d,v])=>p(d,"kf",v));
   const ex={};(D.exAll||D.ex||[]).forEach(x=>{const d=dKey(new Date(x.s));(ex[d]=ex[d]||[]).push({t:x.t||"",ty:x.type,s:x.s,e:x.e});});Object.entries(ex).forEach(([d,a])=>p(d,"ex",a.slice(0,6)));
   return arcPutAll(M);}
@@ -4148,7 +4152,8 @@ function tgPulse(d){const a=arcDay(d),h=a.hr,z=a.z,kv=[];
 function tgAct(d){const a=arcDay(d),e=(S.diary||{})[d]||{},f=Array.isArray(e.food)?e.food:[],b=(S.body||{})[d]||{},kg=a.w!=null?a.w:num(b.w),T=[];
   if(a.st!=null)T.push([tr("Schritte"),a.st.toLocaleString("de-CH"),"st"]);if(a.km!=null)T.push([tr("Distanz"),String(Math.round(a.km*10)/10).replace(".",isEN()?".":",")+' km']);
   if(kg)T.push([tr("Gewicht"),String(Math.round(kg*10)/10).replace(".",isEN()?".":",")+' kg',"w"]);
-  if(f.length){T.push([tr("Protein"),f.reduce((x,y)=>x+(+y.p||0),0)+' g']);T.push([tr("Gegessen"),f.reduce((x,y)=>x+(+y.k||0),0)+' kcal']);}
+  const fk=f.reduce((x,y)=>x+(+y.k||0),0)+(a.nk||0),fp=f.reduce((x,y)=>x+(+y.p||0),0)+(a.np||0);
+  if(fk||fp){T.push([tr("Gegessen"),Math.round(fk)+' kcal',"nk"]);T.push([tr("Protein"),Math.round(fp)+' g',"np"]);}
   if(!T.length)return '';return '<div class="tggrid">'+T.map(x=>x[2]?'<button type="button" class="tgm" data-act="wv" data-m="'+x[2]+'"><span>'+x[0]+' ›</span><b>'+x[1]+'</b></button>':'<div class="tgm"><span>'+x[0]+'</span><b>'+x[1]+'</b></div>').join("")+'</div>';}
 function tgTrain(d){const a=arcDay(d),L=[];
   Object.values(S.sessions||{}).filter(s=>s&&s.date===d).forEach(s=>{const ms=sessMs(s),hr=(s.hr&&s.hr.hr)||(s.cardio&&s.cardio.hr)||"";L.push('<div class="tgtr"><b>'+esc(s.title||tr("Einheit"))+'</b><span>'+(ms?Math.round(ms/6e4)+' '+tr("Min"):'')+(hr?' · Ø '+esc(String(hr))+' bpm':'')+'</span></div>');});
@@ -4178,20 +4183,22 @@ function slChart(L){const n=L.length,have=L.filter(x=>x.m);if(!have.length)retur
   let g='';L.forEach((x,i)=>{const x0=pad+i*bw,w=Math.max(.6,bw-(n>30?.6:2));let bar='';
     if(x.m){if(x.d+x.r+x.l>0){let acc=0;[["d","#3b82f6"],["r","#a78bfa"],["l","#4cc9f0"]].forEach(([k,c])=>{const v=x[k]||0;if(!v)return;const sc=x.m/(x.d+x.r+x.l);bar+='<rect x="'+x0.toFixed(1)+'" y="'+y(acc+v*sc)+'" width="'+w.toFixed(1)+'" height="'+(y(acc)-y(acc+v*sc)).toFixed(1)+'" fill="'+c+'"/>';acc+=v*sc;});}
       else bar='<rect x="'+x0.toFixed(1)+'" y="'+y(x.m)+'" width="'+w.toFixed(1)+'" height="'+(H-y(x.m)).toFixed(1)+'" fill="#8792a0"/>';}
-    g+='<g data-act="tg-open" data-d="'+x.k+'" class="slbar"><rect x="'+x0.toFixed(1)+'" y="0" width="'+bw.toFixed(1)+'" height="'+H+'" fill="transparent"/>'+bar+'</g>';});
+    g+='<g data-act="wvsel" data-d="'+x.k+'" class="slbar'+(x.k===wvSelD()?' sel':'')+'"><rect x="'+x0.toFixed(1)+'" y="0" width="'+bw.toFixed(1)+'" height="'+H+'" fill="transparent"/>'+bar+'</g>';});
   const lab=(n<=7?[...Array(n).keys()]:[0,Math.floor((n-1)/2),n-1]).map(i=>'<text x="'+Math.min(W-30,pad+i*bw+(n<=7?bw/2-8:0)).toFixed(1)+'" y="'+(H+13)+'" class="tgax">'+(n<=7?tr(WD[parseD(L[i].k).getDay()]):fmtD(L[i].k))+'</text>').join("");
   const yl=[4,6,8,10].filter(hh=>hh*60<=maxM).map(hh=>'<text x="0" y="'+(y(hh*60)+4)+'" class="tgax">'+hh+'h</text><line x1="'+pad+'" x2="'+W+'" y1="'+y(hh*60)+'" y2="'+y(hh*60)+'" stroke="var(--line)" stroke-width=".5"/>').join("");
+  const si=L.findIndex(x=>x.k===wvSelD()&&x.m),sx=L[si],tip=sx?'<line x1="'+(pad+si*bw+bw/2).toFixed(1)+'" x2="'+(pad+si*bw+bw/2).toFixed(1)+'" y1="0" y2="'+H+'" stroke="var(--fg)" stroke-width=".8" stroke-dasharray="3 3" pointer-events="none"/>'+wvTip(pad+si*bw+bw/2,y(sx.m),hm(sx.m*6e4)+(sx.d+sx.r+sx.l>0?' · '+tr("Tief")+' '+hm((sx.d||0)*6e4)+' · REM '+hm((sx.r||0)*6e4):'')+' · '+fmtD(sx.k,true),W,H):'';
   return '<div class="small muted">Ø '+hm(avg*6e4)+' · '+tr("Nächte ≥ 7 h")+': '+ok+' / '+have.length+'</div><svg class="slchart" viewBox="0 -4 '+W+' '+(H+18)+'" role="img" aria-label="'+tr("Schlafdauer pro Nacht")+'">'+yl+g+
-    '<line x1="'+pad+'" x2="'+W+'" y1="'+y(420)+'" y2="'+y(420)+'" stroke="var(--ok)" stroke-width="1.2"/><line x1="'+pad+'" x2="'+W+'" y1="'+y(avg)+'" y2="'+y(avg)+'" stroke="var(--fg)" stroke-width="1" stroke-dasharray="4 3"/>'+lab+'</svg>'+
+    '<line x1="'+pad+'" x2="'+W+'" y1="'+y(420)+'" y2="'+y(420)+'" stroke="var(--ok)" stroke-width="1.2"/><line x1="'+pad+'" x2="'+W+'" y1="'+y(avg)+'" y2="'+y(avg)+'" stroke="var(--fg)" stroke-width="1" stroke-dasharray="4 3"/>'+lab+tip+'</svg>'+
     '<div class="db-leg"><span><i style="background:#3b82f6"></i>'+tr("Tief")+'</span><span><i style="background:#a78bfa"></i>REM</span><span><i style="background:#4cc9f0"></i>'+tr("Leicht")+'</span><span><i style="background:var(--ok)"></i>'+tr("Ziel 7 h")+'</span><span><i class="dash"></i>Ø</span></div>';}
 /* Schlafzeiten: Balken von Einschlafen bis Aufwachen auf einer Zeitachse 18:00–14:00 */
 function slTimes(L){const n=L.length,tm=L.filter(x=>x.s&&x.e);if(tm.length<2)return '';
   const W=320,pad=22,bw=(W-pad)/n,TH=110,yy=m=>Math.round(m/1200*TH*10)/10,st=tm.map(x=>slMin(x.s)),en=tm.map(x=>slMin(x.e)),mean=a=>a.reduce((p,q)=>p+q,0)/a.length,sd=a=>{const m=mean(a);return Math.sqrt(a.reduce((p,q)=>p+(q-m)*(q-m),0)/a.length);};
   const fmt=m=>{const v=Math.round(m+18*60)%1440;return String(Math.floor(v/60)).padStart(2,"0")+":"+String(v%60).padStart(2,"0");};
-  let bars='';L.forEach((x,i)=>{if(!x.s||!x.e)return;const a=slMin(x.s),b=slMin(x.e),x0=pad+i*bw,w=Math.max(.6,bw-(n>30?.6:2));if(b<=a)return;bars+='<g data-act="tg-open" data-d="'+x.k+'" class="slbar"><rect x="'+x0.toFixed(1)+'" y="'+yy(a)+'" width="'+w.toFixed(1)+'" height="'+(yy(b)-yy(a)).toFixed(1)+'" rx="1" fill="#a78bfa"/></g>';});
+  let bars='';L.forEach((x,i)=>{if(!x.s||!x.e)return;const a=slMin(x.s),b=slMin(x.e),x0=pad+i*bw,w=Math.max(.6,bw-(n>30?.6:2));if(b<=a)return;bars+='<g data-act="wvsel" data-d="'+x.k+'" class="slbar'+(x.k===wvSelD()?' sel':'')+'"><rect x="'+x0.toFixed(1)+'" y="'+yy(a)+'" width="'+w.toFixed(1)+'" height="'+(yy(b)-yy(a)).toFixed(1)+'" rx="1" fill="#a78bfa"/></g>';});
   const gl=[[240,"22"],[360,"00"],[480,"02"],[600,"04"],[720,"06"],[840,"08"],[960,"10"]].map(([m,l])=>'<line x1="'+pad+'" x2="'+W+'" y1="'+yy(m)+'" y2="'+yy(m)+'" stroke="var(--line)" stroke-width=".5"/><text x="0" y="'+(yy(m)+3)+'" class="tgax">'+l+'</text>').join("");
+  const ti=L.findIndex(x=>x.k===wvSelD()&&x.s&&x.e),tx=L[ti],tip=tx?wvTip(pad+ti*bw+bw/2,yy(slMin(tx.s)),fmt(slMin(tx.s))+' – '+fmt(slMin(tx.e))+' · '+fmtD(tx.k,true),W,yy(1000),yy(200)):'';
   return '<h4 class="tgh4">'+tr("Schlafzeiten")+'</h4><div class="small muted">'+tr("Einschlafen")+' Ø '+fmt(mean(st))+' (± '+Math.round(sd(st))+' '+tr("Min")+') · '+tr("Aufwachen")+' Ø '+fmt(mean(en))+' (± '+Math.round(sd(en))+' '+tr("Min")+')</div>'+
-    '<svg class="slchart" viewBox="0 '+(yy(200))+' '+W+' '+(yy(1000)-yy(200))+'" role="img" aria-label="'+tr("Einschlaf- und Aufwachzeit pro Nacht")+'">'+gl+bars+'</svg><p class="small muted" style="margin:0">'+tr("Je kleiner die ± Minuten, desto regelmässiger schläfst du.")+'</p>';}
+    '<svg class="slchart" viewBox="0 '+(yy(200))+' '+W+' '+(yy(1000)-yy(200))+'" role="img" aria-label="'+tr("Einschlaf- und Aufwachzeit pro Nacht")+'">'+gl+bars+tip+'</svg><p class="small muted" style="margin:0">'+tr("Je kleiner die ± Minuten, desto regelmässiger schläfst du.")+'</p>';}
 /* ---------------- Women's Health: Zyklus (nur lokal gespeichert) ---------------- */
 function whOn(){return hasGoal("wh");}
 function cycKey(){return LS+"-cyc-"+(profId()||"x");}
@@ -4311,20 +4318,23 @@ async function whSync(loud){const P=hcP();if(!P){toast("Braucht die neue APK");r
 /* ---------- 5.67: Werte & Trends (Gesundheit › Werte & Trends) – nach Olivers Screenshots seiner Waagen-App ----------
    Reiter oben, aktueller Wert mit Datum, Zeitraum W / M / 3M / J / Alle mit ‹ ›, Linie mit Punkten (Zahl an jedem Punkt, solange es wenige sind),
    Ziellinie wo es eine gibt, darunter 4 Zahlen. Schlaf: Balken mit Phasen + Schlafzeiten (wie vorher Schlaf-Verlauf). Keine farbige Skala (keine Quelle im Buch). */
-const WV_M=[["w","Gewicht","kg",1],["kf","Körperfett","%",1],["sl","Schlaf","h",1],["r","Ruhepuls","bpm",0],["v","HRV","ms",0],["st","Schritte","",0],["vo","VO₂max","",1]];
+const WV_M=[["w","Gewicht","kg",1],["kf","Körperfett","%",1],["sl","Schlaf","h",1],["r","Ruhepuls","bpm",0],["v","HRV","ms",0],["st","Schritte","",0],["nk","Gegessen","kcal",0],["np","Protein","g",0],["vo","VO₂max","",1]];
 const WV_P=[["W",7],["M",30],["3M",90],["J",365],["A",0]];
 function wvDef(m){return WV_M.find(x=>x[0]===m)||WV_M[0];}
 /* alle Werte einer Grösse, je Tag einer: [[datum,wert],…] aufsteigend */
 function wvSeries(m){const out={},D=S.diary||{},N=nightsGet(),put=(d,v)=>{if(v!=null&&isFinite(v)&&out[d]==null)out[d]=v;};
   Object.keys(D).forEach(d=>{const a=(D[d]||{}).hc||{};
     if(m==="w")put(d,a.w);else if(m==="kf")put(d,a.kf);else if(m==="sl")put(d,a.sl&&a.sl.m?Math.round(a.sl.m/6)/10:null);else if(m==="r")put(d,a.r);else if(m==="v")put(d,a.v);else if(m==="st")put(d,a.st);
-    else if(m==="vo")put(d,a.r?vo2Uth(a.r):null);});
+    else if(m==="vo")put(d,a.r?vo2Uth(a.r):null);
+    else if(m==="nk"||m==="np"){const f=Array.isArray(D[d].food)?D[d].food:[],k=m==="nk"?"k":"p",v=f.reduce((x,y)=>x+(+y[k]||0),0)+(a[m]||0);put(d,v>0?Math.round(v):null);}});
+  /* heute: auch der Live-Abruf, falls das Archiv noch nicht nachgezogen ist */
+  if(m==="nk"||m==="np"){const t=todayStr(),F=foodTotal(t),v=m==="nk"?F.k:F.p;if(v>0)out[t]=Math.max(out[t]||0,v);}
   if(m==="w")Object.values(S.body||{}).forEach(b=>{if(b&&b.date)put(b.date,num(b.w));});
   if(m==="kf")Object.values(S.body||{}).forEach(b=>{if(b&&b.date)put(b.date,num(b.kfa));});
   if(m==="sl"||m==="r"||m==="v"||m==="vo")Object.entries(N).forEach(([d,n])=>{if(m==="sl")put(d,n.s?Math.round(n.s*10)/10:null);else if(m==="r")put(d,num(n.r));else if(m==="v")put(d,num(n.v));else put(d,n.r?vo2Uth(n.r):null);});
   if(m==="vo")ciList().forEach(b=>put(b.date,vo2Uth(b.rhr)));
   return Object.entries(out).filter(([d,v])=>d<=todayStr()&&v>0).sort((a,b)=>a[0]<b[0]?-1:1);}
-function wvGoal(m){if(m==="sl")return 7;if(m==="st")return ringGoal("steps");if(modOn("sixpack")){try{if(m==="w")return spCalc().goalW;if(m==="kf")return spCfg().goal;}catch(e){}}return null;}
+function wvGoal(m){if(m==="nk"||m==="np"){const T=nutrTarget();return T?(m==="nk"?T.kcal:T.prot):null;}if(m==="sl")return 7;if(m==="st")return ringGoal("steps");if(modOn("sixpack")){try{if(m==="w")return spCalc().goalW;if(m==="kf")return spCfg().goal;}catch(e){}}return null;}
 function wvFmt(m,v,sign,prec){if(v==null||!isFinite(v))return "–";const dec=wvDef(m)[3],s=sign&&v>0?"+":"";
   if(prec)return s+String(Math.round(v*100)/100).replace(".",isEN()?".":",");/* Veränderung pro Tag: 2 Stellen */
   if(m==="sl")return s+(sign?(Math.round(v*60))+" "+tr("Min"):hm(v*36e5));if(m==="st")return s+Math.round(v).toLocaleString("de-CH");
@@ -4333,6 +4343,10 @@ function wvWin(all){const p=WV_P.find(x=>x[0]===S.wp)||WV_P[0],t=todayStr();
   if(!p[1]){const s=all.length?all[0][0]:t;return {s,e:t,n:Math.max(1,dDiff(s,t)+1),all:true};}
   const off=Math.max(0,S.wo||0),e=addDays(t,-off*p[1]),s=addDays(e,-(p[1]-1));return {s,e,n:p[1],all:false};}
 function wvRange(W){const f=d=>parseD(d).toLocaleDateString(isEN()?"en-GB":"de-CH",{day:"numeric",month:"short"});return W.s===W.e?f(W.s):f(W.s)+" – "+f(W.e);}
+/* 5.71 (Olivers Wunsch): Punkt/Balken antippen zeigt den Wert IN der Grafik (S.wsel = Datum), kein Seitenwechsel mehr */
+function wvTip(cx,cy,txt,Wd,H,top){top=top||0;const w=Math.round(txt.length*5.6+14),h=18,x=Math.min(Wd-w-2,Math.max(2,cx-w/2)),y=cy-h-10<top?cy+10:cy-h-10;
+  return '<g class="wvtip" pointer-events="none"><rect x="'+x.toFixed(1)+'" y="'+Math.min(H-h,y).toFixed(1)+'" width="'+w+'" height="'+h+'" rx="6" fill="var(--fg)"/><text x="'+(x+w/2).toFixed(1)+'" y="'+(Math.min(H-h,y)+12.5).toFixed(1)+'" text-anchor="middle" class="wvtipt">'+esc(txt)+'</text></g>';}
+function wvSelD(){return S.wsel||null;}
 function wvLine(m,P,W,goal){if(!P.length)return '<p class="small muted" style="margin:8px 0">'+tr("Keine Werte in diesem Zeitraum.")+'</p>';
   const Wd=320,H=170,pl=4,pr=40,vs=P.map(x=>x[1]);let lo=Math.min(...vs),hi=Math.max(...vs);const sp=Math.max(hi-lo,(m==="st"?500:m==="w"?1:m==="sl"?.5:2));
   lo-=sp*.15;hi+=sp*.15;let gIn=goal!=null&&goal>=lo-sp*.6&&goal<=hi+sp*.6;if(gIn){lo=Math.min(lo,goal-sp*.1);hi=Math.max(hi,goal+sp*.1);}
@@ -4340,9 +4354,10 @@ function wvLine(m,P,W,goal){if(!P.length)return '<p class="small muted" style="m
   const grid=[0,1,2,3].map(i=>{const v=lo+(hi-lo)*(i+.5)/4;return '<line x1="'+pl+'" x2="'+(Wd-pr)+'" y1="'+y(v).toFixed(1)+'" y2="'+y(v).toFixed(1)+'" stroke="var(--line)" stroke-width=".5"/><text x="'+(Wd-pr+4)+'" y="'+(y(v)+3).toFixed(1)+'" class="tgax">'+(m==="st"?(v>=1000?Math.round(v/100)/10+"k":Math.round(v)):dec?fmtKg(Math.round(v*10)/10):Math.round(v))+'</text>';}).join("");
   const gy=goal==null?null:gIn?y(goal):H-6,gl=goal==null?'':'<line x1="'+pl+'" x2="'+(Wd-pr)+'" y1="'+gy.toFixed(1)+'" y2="'+gy.toFixed(1)+'" stroke="var(--ok)" stroke-width="1.2" stroke-dasharray="5 4"/><text x="'+(pl+2)+'" y="'+(gy-4).toFixed(1)+'" class="tgax wvgoal">⚑ '+wvFmt(m,goal)+(gIn?'':' ↓')+'</text>';
   const pts=P.map(([d,v])=>x(d).toFixed(1)+","+y(v).toFixed(1)).join(" "),many=P.length>16;
-  const dots=P.map(([d,v],i)=>'<g data-act="tg-open" data-d="'+d+'" class="slbar">'+(many?'':'<circle cx="'+x(d).toFixed(1)+'" cy="'+y(v).toFixed(1)+'" r="3.2" fill="var(--bg)" stroke="var(--accent)" stroke-width="1.8"/>')+'<rect x="'+(x(d)-6).toFixed(1)+'" y="0" width="12" height="'+H+'" fill="transparent"/>'+(many&&i!==P.length-1&&v!==Math.max(...vs)&&v!==Math.min(...vs)?'':'<text x="'+Math.min(Wd-pr-20,Math.max(0,x(d)-12)).toFixed(1)+'" y="'+(y(v)-7).toFixed(1)+'" class="tgax wvlab">'+(m==="sl"?fmtKg(v):m==="st"?(v>=1000?Math.round(v/100)/10+"k":v):dec?fmtKg(v):v)+'</text>')+'</g>').join("");
+  const sel=wvSelD(),iMx=vs.lastIndexOf(Math.max(...vs)),iMn=vs.lastIndexOf(Math.min(...vs)),dots=P.map(([d,v],i)=>'<g data-act="wvsel" data-d="'+d+'" class="slbar">'+(many?'':'<circle cx="'+x(d).toFixed(1)+'" cy="'+y(v).toFixed(1)+'" r="3.2" fill="var(--bg)" stroke="var(--accent)" stroke-width="1.8"/>')+'<rect x="'+(x(d)-6).toFixed(1)+'" y="0" width="12" height="'+H+'" fill="transparent"/>'+(many&&i!==P.length-1&&i!==iMx&&i!==iMn?'':'<text x="'+Math.min(Wd-pr-20,Math.max(0,x(d)-12)).toFixed(1)+'" y="'+(y(v)-7).toFixed(1)+'" class="tgax wvlab">'+(m==="sl"?fmtKg(v):m==="st"?(v>=1000?Math.round(v/100)/10+"k":v):dec?fmtKg(v):v)+'</text>')+'</g>').join("");
+  const sp2=sel&&P.find(x=>x[0]===sel),selG=sp2?'<line x1="'+x(sel).toFixed(1)+'" x2="'+x(sel).toFixed(1)+'" y1="0" y2="'+H+'" stroke="var(--fg)" stroke-width=".8" stroke-dasharray="3 3" pointer-events="none"/><circle cx="'+x(sel).toFixed(1)+'" cy="'+y(sp2[1]).toFixed(1)+'" r="5" fill="var(--accent)" stroke="var(--bg)" stroke-width="2" pointer-events="none"/>'+wvTip(x(sel),y(sp2[1]),wvFmt(m,sp2[1])+(wvDef(m)[2]&&m!=="sl"?' '+wvDef(m)[2]:'')+' · '+fmtD(sel,true),Wd,H):'';
   const ax=(W.n<=7?[...Array(W.n)].map((_,i)=>addDays(W.s,i)):[W.s,addDays(W.s,Math.floor((W.n-1)/2)),W.e]).map(d=>'<text x="'+Math.min(Wd-pr-22,Math.max(0,x(d)-(W.n<=7?8:14))).toFixed(1)+'" y="'+(H+12)+'" class="tgax">'+(W.n<=7?tr(WD[parseD(d).getDay()]):fmtD(d))+'</text>').join("");
-  return '<svg class="slchart wvchart" viewBox="0 -2 '+Wd+' '+(H+16)+'" role="img" aria-label="'+tr(wvDef(m)[1])+' '+wvRange(W)+'">'+grid+gl+(P.length>1?'<polyline fill="none" stroke="var(--accent)" stroke-width="2" stroke-linejoin="round" points="'+pts+'"/>':'')+dots+ax+'</svg>';}
+  return '<svg class="slchart wvchart" viewBox="0 -2 '+Wd+' '+(H+16)+'" role="img" aria-label="'+tr(wvDef(m)[1])+' '+wvRange(W)+'">'+grid+gl+(P.length>1?'<polyline fill="none" stroke="var(--accent)" stroke-width="2" stroke-linejoin="round" points="'+pts+'"/>':'')+dots+selG+ax+'</svg>';}
 function vWerte(){if(!WV_M.some(x=>x[0]===S.wm))S.wm="w";if(!WV_P.some(x=>x[0]===S.wp))S.wp="W";const m=S.wm,def=wvDef(m),all=wvSeries(m),W=wvWin(all),P=all.filter(x=>x[0]>=W.s&&x[0]<=W.e),goal=wvGoal(m),last=all[all.length-1];
   let h='<div class="wvtabs" role="tablist">'+WV_M.map(x=>'<button type="button" role="tab" data-act="wv" data-m="'+x[0]+'" aria-selected="'+(x[0]===m)+'"'+(x[0]===m?' class="on"':'')+'>'+tr(x[1])+'</button>').join("")+'</div>';
   h+='<div class="card stack" style="gap:10px"><div><span class="wvbig num">'+(last?wvFmt(m,last[1]):'–')+'</span>'+(last&&def[2]&&m!=="sl"?' <span class="muted">'+def[2]+'</span>':'')+'<div class="small muted">'+(last?fmtD(last[0],true):tr("Noch keine Werte"))+(goal!=null?' · '+tr("Ziel")+' '+wvFmt(m,goal)+(def[2]&&m!=="sl"?' '+def[2]:''):'')+'</div></div>';
@@ -4355,14 +4370,15 @@ function vWerte(){if(!WV_M.some(x=>x[0]===S.wm))S.wm="w";if(!WV_P.some(x=>x[0]==
   if(P.length){const vs=P.map(x=>x[1]),f=P[0],l=P[P.length-1],days=Math.max(1,dDiff(f[0],l[0])),chg=["w","kf","vo"].includes(m),avg=vs.reduce((a,b)=>a+b,0)/vs.length;
     const K=[[chg?tr("pro Tag"):"Ø",chg?wvFmt(m,(l[1]-f[1])/days,1,1):wvFmt(m,avg)],[tr("Trend"),wvFmt(m,l[1]-f[1],1)],[tr("Höchster"),wvFmt(m,Math.max(...vs))],[tr("Tiefster"),wvFmt(m,Math.min(...vs))]];
     h+='<div class="tggrid">'+K.map(k=>'<div class="tgm"><span>'+k[0]+'</span><b>'+k[1]+(def[2]&&m!=="sl"&&m!=="st"?' <small class="muted">'+def[2]+'</small>':'')+'</b></div>').join("")+'</div>';}
-  h+='<p class="small muted" style="margin:0">'+tr("Punkt oder Balken antippen = diesen Tag ansehen.")+'</p></div>';
+  h+='<p class="small muted" style="margin:0">'+tr("Punkt oder Balken antippen = Wert anzeigen.")+'</p></div>';
   if(m==="vo")h+=modOn("vo2")?vo2Card():'<p class="small muted">'+tr("VO₂max geschätzt aus Ruhepuls und Max-Puls (Uth et al. 2004).")+'</p>';/* 5.68: ganze VO₂max-Karte (Fitness-Alter, Einordnung) hier */
   return h;}
 function wvGo(m){S.wm=m||S.wm||"w";S.wo=0;if(S.tab!=="werte")go("werte");else render();}
 document.addEventListener("click",ev=>{const b=ev.target.closest&&ev.target.closest("[data-act]");if(!b)return;const a=b.dataset.act;
-  if(a==="wv"){S.wm=b.dataset.m;S.wo=0;wvGo(S.wm);}
-  else if(a==="wvp"){S.wp=b.dataset.p;S.wo=0;render();}
-  else if(a==="wvo"){S.wo=Math.max(0,(S.wo||0)+(+b.dataset.n||0));render();}});
+  if(a==="wv"){S.wm=b.dataset.m;S.wo=0;S.wsel=null;wvGo(S.wm);}
+  else if(a==="wvp"){S.wp=b.dataset.p;S.wo=0;S.wsel=null;render();}
+  else if(a==="wvo"){S.wo=Math.max(0,(S.wo||0)+(+b.dataset.n||0));S.wsel=null;render();}
+  else if(a==="wvsel"){const d=b.dataset.d;S.wsel=S.wsel===d?null:d;render();}});
 /* ---------------- Health Connect (Android): Ruhepuls, Schlaf, Gewicht für den Wochen-Check ---------------- */
 const HC_READ=["RestingHeartRate","SleepSession","Weight","HeartRateSeries","Steps","TotalCaloriesBurned","ActiveCaloriesBurned","Distance","HeartRateVariabilityRmssd","ExerciseSession","OxygenSaturation","RespiratoryRate","Height","BodyFat"];
 function hcP(){const c=window.Capacitor;return c&&c.Plugins&&c.Plugins.HealthConnect||null;}
