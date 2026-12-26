@@ -866,7 +866,7 @@ button.tgm{font:inherit;color:inherit;text-align:left;cursor:pointer}
 <script>
 (function(){
 "use strict";
-const APP_VERSION="5.68";
+const APP_VERSION="5.69";
 /* Netz: normal über fetch; schlägt das fehl, über den Browser-fetch der WebView (CORS-fähige Ziele) */
 function xfetch(u,o){return fetch(u,o).catch(e=>{if(window.CapacitorWebFetch&&window.CapacitorWebFetch!==fetch)return window.CapacitorWebFetch(u,o);throw e;});}
 /* ---------------- Grunddaten aus dem Buch ---------------- */
@@ -1095,6 +1095,7 @@ Object.assign(I18N_EN,{"Werte & Trends": "Values & trends", "Gewicht, Schlaf, Pu
 Object.assign(I18N_EN,{"nicht eingeplant": "not scheduled", "Woche & Pläne": "Week & plans", "Vorlage – zum Ändern unter Pläne kopieren": "Template – copy it under Plans to change it", "Vorlagen sind fest. Unter Pläne bei einer Vorlage ⋯ › «Kopieren» tippen – die Kopie kannst du hier bearbeiten.": "Templates are fixed. Under Plans, tap ⋯ › “Copy” on a template – you can edit the copy here.", "Buch: 3× Kraft und 3× Ausdauer pro Woche (S. 224, 276).": "Book: 3× strength and 3× cardio per week (p. 224, 276).", "Name des Tags": "Name of the day", "Phasen aus Protocols?": "Phases from Protocols?", "Basis → Kraft → alle 12–16 Wochen eine Pausenwoche (S. 227, 254, 269).": "Base → strength → a break week every 12–16 weeks (p. 227, 254, 269).", "Mit Phasen": "With phases", "Immer gleich": "Always the same", "Ziele & Trainingsart": "Goals & training style", "Eigene Übung": "Own exercise", "Vorlage – zum Ändern über ⋯ kopieren.": "Template – copy it via ⋯ to change it.", "löschen? Deine Logs bleiben erhalten.": "delete? Your logs are kept.", "Mit Protocols-Phasen": "With Protocols phases", "Kopie von": "Copy of", "Noch kein eigener Plan. Bei einer Vorlage ⋯ › «Kopieren» tippen.": "No own plan yet. Tap ⋯ › “Copy” on a template.", "Vorlagen bleiben immer unverändert. Deine Logs bleiben bei jedem Wechsel erhalten – sie hängen an der Übung, nicht am Plan.": "Templates never change. Your logs are kept whenever you switch – they belong to the exercise, not the plan.", "Alle 3 Plätze sind belegt – welcher soll ersetzt werden?": "All 3 slots are taken – which one should be replaced?", "wird ersetzt.": "will be replaced.", "Name eingeben": "Enter a name", "z. B. Smith-Kniebeuge": "e.g. Smith machine squat", "Grundübung = mehrere Gelenke (z. B. Kniebeuge), Einzelübung = ein Gelenk (z. B. Bizeps-Curls). Danach richten sich die Wiederholungen.": "Compound = several joints (e.g. squat), isolation = one joint (e.g. biceps curls). The rep ranges depend on this.", "Eigenes Gerät, z. B. Smith-Maschine": "Own equipment, e.g. Smith machine", "Name des Geräts eingeben": "Enter the equipment name", "Gibt es schon": "Already exists", "{0} Trainingstage · {1} Ruhetage": "{0} training days · {1} rest days", "Plan bearbeiten": "Edit plan", "Ziele & Start": "Goals & start", "Kopieren": "Copy", "Platz": "Slot", "Aktiver Plan": "Active plan", "Wochen bis zur Pausenwoche (10–16)": "Weeks until the break week (10–16)"});
 Object.assign(I18N_EN,{"Es gibt noch eine alte, mit PIN verschlüsselte Sicherung. PIN eingeben, um sie zu übernehmen.": "There is still an old, PIN-encrypted backup. Enter the PIN to take it over.", "❌ = Health Connect hat keine Daten (die Quell-App teilt diesen Wert nicht oder das Teilen ist aus). ⚠️ = Fehler/keine Berechtigung.": "❌ = Health Connect has no data (the source app doesn’t share this value or sharing is off). ⚠️ = error/no permission.", "Das Ergebnis liegt auch auf GitHub – Claude kann es lesen.": "The result is also on GitHub – Claude can read it."});
 Object.assign(I18N_EN,{"Rumpf {0}–{1} Wdh., Unterarme {2}–{3} Wdh. in jeder Phase (S. {4}). Reihenfolge Basis → Kraft ist meine Strukturierung der Buch-Optionen; Längen unter Pläne › Plan bearbeiten.": "Core {0}–{1} reps, forearms {2}–{3} reps in every phase (p. {4}). The order base → strength is my structuring of the book's options; lengths under Plans › Edit plan."});
+Object.assign(I18N_EN,{"zuletzt {0}": "last {0}"});
 /* ---------------- Übersetzen: tr() für Texte, trDom() nach jedem Rendern ---------------- */
 function isEN(){return S&&S.cfg&&S.cfg.lang==="en";}
 function applyLang(){const L=isEN()?L_EN:L_DE;WD.splice(0,7,...L.WD);WDM.splice(0,7,...L.WDM);MON.splice(0,12,...L.MON);document.documentElement.lang=isEN()?"en":"de";}
@@ -4367,7 +4368,7 @@ function dKey(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0
 async function hcRead(type,from,to){const P=hcP();let out=[],tok;for(let i=0;i<10;i++){const q={type,timeRangeFilter:{type:"between",startTime:from.toISOString(),endTime:to.toISOString()},pageSize:1000,failSafe:{mode:"inProcess"}};if(tok)q.pageToken=tok;const r=await P.readRecords(q);out=out.concat(r.records||[]);tok=r.pageToken;if(!tok)break;}return out;}
 async function hcConnect(){const P=hcP();if(!P){toast("Braucht die neue APK");return false;}
   try{const a=await P.checkAvailability();if(a.availability!=="Available"){toast(a.availability==="NotInstalled"?"Health Connect ist nicht installiert":"Health Connect wird nicht unterstützt");try{await P.openHealthConnectSetting();}catch(e){}return false;}
-    const r=await P.requestHealthPermissions({read:hcTypes(),write:[],history:true});const ok=(r.grantedPermissions||[]).length>0;S.cfg.hc=ok?1:0;save("config","main",0);toast(ok?"Health Connect verbunden":"Keine Berechtigung erteilt");render();return ok;}
+    const r=await hcAsk();const ok=(r.grantedPermissions||[]).length>0;S.cfg.hc=ok?1:0;save("config","main",0);toast(ok?"Health Connect verbunden":"Keine Berechtigung erteilt");render();return ok;}
   catch(e){toast("Health Connect: "+(e&&e.message||e));return false;}}
 async function hcWeek(dateStr){const end=parseD(dateStr);end.setHours(23,59,59,0);const start=new Date(end.getTime()-7*864e5),res={};
   try{const v=(await hcRead("RestingHeartRate",start,end)).map(r=>+r.beatsPerMinute).filter(x=>x>25&&x<130);if(v.length){res.rhr=Math.round(v.reduce((a,b)=>a+b,0)/v.length);res.rhrN=v.length;}}catch(e){res.err=1;}
@@ -4386,8 +4387,12 @@ async function hcFillCi(){const box=$("ci-hc");if(!box||!hcOn())return;box.textC
   box.innerHTML=parts.length?'⌚ '+(isEN()?"From Health Connect: ":"Aus Health Connect: ")+esc(parts.join(" · ")):esc(isEN()?"Health Connect: no data for this week":"Health Connect: keine Daten für diese Woche");}
 const HC_WH=["MenstruationPeriod","MenstruationFlow","BasalBodyTemperature","BodyTemperature"];
 function hcTypes(){return whOn()?HC_READ.concat(HC_WH):HC_READ;}
+/* 5.69 (Olivers Wunsch): beim Verbinden auch «Ernährung» (Cronometer, MyFitnessPal, Yazio …) mitfragen, damit niemand im Ring «Gegessen» hängen bleibt.
+   Alte APK ohne READ_NUTRITION: schlägt die Anfrage fehl, nochmals ohne Ernährung fragen. */
+async function hcAsk(){const P=hcP();try{return await P.requestHealthPermissions({read:hcTypes().concat(["Nutrition"]),write:[],history:true});}
+  catch(e){return await P.requestHealthPermissions({read:hcTypes(),write:[],history:true});}}
 const HC_TEST_WH=[["MenstruationPeriod","Periode"],["MenstruationFlow","Blutung (Tage)"],["BasalBodyTemperature","Basaltemperatur"],["BodyTemperature","Körpertemperatur"]];
-const HC_TEST=[["Steps","Schritte"],["TotalCaloriesBurned","Kalorien gesamt"],["ActiveCaloriesBurned","Aktive Kalorien"],["Distance","Distanz"],["HeartRateSeries","Herzfrequenz"],["RestingHeartRate","Ruhepuls"],["HeartRateVariabilityRmssd","HRV"],["SleepSession","Schlaf"],["Weight","Gewicht"],["ExerciseSession","Workouts"],["OxygenSaturation","Sauerstoff (SpO₂)"],["RespiratoryRate","Atemfrequenz"]];
+const HC_TEST=[["Steps","Schritte"],["TotalCaloriesBurned","Kalorien gesamt"],["ActiveCaloriesBurned","Aktive Kalorien"],["Distance","Distanz"],["HeartRateSeries","Herzfrequenz"],["RestingHeartRate","Ruhepuls"],["HeartRateVariabilityRmssd","HRV"],["SleepSession","Schlaf"],["Weight","Gewicht"],["ExerciseSession","Workouts"],["OxygenSaturation","Sauerstoff (SpO₂)"],["RespiratoryRate","Atemfrequenz"],["Nutrition","Ernährung"]];
 function hcLast(t,R){if(!R.length)return "";const L=R.slice().sort((a,b)=>String(a.time||a.endTime)<String(b.time||b.endTime)?1:-1)[0],d=fmtD(dKey(new Date(L.time||L.endTime)));
   if(t==="Steps"){const td=dKey(new Date());return R.filter(r=>dKey(new Date(r.endTime))===td).reduce((a,r)=>a+(+r.count||0),0)+" heute";}
   if(t==="TotalCaloriesBurned"||t==="ActiveCaloriesBurned"){const td=dKey(new Date());return Math.round(R.filter(r=>dKey(new Date(r.endTime))===td).reduce((a,r)=>a+(+(r.energy||{}).value||0),0))+" kcal heute";}
@@ -4396,6 +4401,7 @@ function hcLast(t,R){if(!R.length)return "";const L=R.slice().sort((a,b)=>String
   if(t==="RestingHeartRate")return L.beatsPerMinute+" bpm · "+d;
   if(t==="HeartRateVariabilityRmssd")return Math.round(L.heartRateVariabilityMillis)+" ms · "+d;
   if(t==="SleepSession"){const ms=new Date(L.endTime)-new Date(L.startTime);return Math.floor(ms/36e5)+" h "+Math.round(ms%36e5/6e4)+" min · "+d+((L.stages||[]).length?" · Phasen":"");}
+  if(t==="Nutrition"){const td=dKey(new Date()),T=R.filter(r=>dKey(new Date(r.startTime))===td);return T.length?Math.round(T.reduce((a,r)=>a+(+(r.energy||{}).value||0),0))+" kcal heute":"zuletzt "+d;}
   if(t==="Weight"){const g=L.weight||{};return fmtKg(g.unit==="kilogram"?g.value:g.value/1000)+" kg · "+d;}
   if(t==="ExerciseSession")return (L.title||"Workout")+" · "+d;
   if(t==="Vo2Max")return fmtKg(L.vo2MillilitersPerMinuteKilogram)+" · "+d;
@@ -4403,7 +4409,7 @@ function hcLast(t,R){if(!R.length)return "";const L=R.slice().sort((a,b)=>String
   if(t==="RespiratoryRate")return fmtKg(L.rate)+"/min · "+d;
   return d;}
 async function hcTest(){const P=hcP();if(!P){toast("Braucht die neue APK");return;}
-  try{await P.requestHealthPermissions({read:hcTypes(),write:[],history:true});}catch(e){}
+  try{await hcAsk();}catch(e){}
   S.hcTesting=1;render();const end=new Date(),start=new Date(end.getTime()-7*864e5),rows=[];
   for(const [t,l] of HC_TEST.concat(whOn()?HC_TEST_WH:[])){try{const wh=HC_WH.includes(t),R=await hcRead(t,wh?new Date(end.getTime()-60*864e5):t==="Weight"?new Date(end.getTime()-90*864e5):start,end);const or=[...new Set(R.map(r=>(r.metadata||{}).dataOrigin).filter(Boolean))];rows.push({t,n:R.length,last:wh?"":hcLast(t,R),src:or.map(srcName).filter(Boolean).join(", ")});}
     catch(e){rows.push({t,n:-1,last:"",src:String(e&&e.message||e).slice(0,80)});}}
@@ -4425,7 +4431,7 @@ function hcCard(){const P=hcP(),on=hcOn();
 
 
 /* Quellen (Uhr/Ring) unterscheiden: pro Tag ein Wert von einer Quelle, bevorzugt das Hauptgerät (meiste Tage) */
-const SRC_NAMES={"com.ouraring.oura":"Oura","com.fitbit.FitbitMobile":"Fitbit","com.google.android.apps.fitness":"Google","com.google.android.apps.healthdata":"Health Connect","com.garmin.android.apps.connectmobile":"Garmin","com.sec.android.app.shealth":"Samsung","com.withings.wiscale2":"Withings","com.whoop.android":"WHOOP","com.polar.polarflow":"Polar","com.huawei.health":"Huawei","com.xiaomi.wearable":"Xiaomi","com.mi.health":"Xiaomi"};
+const SRC_NAMES={"com.ouraring.oura":"Oura","com.fitbit.FitbitMobile":"Fitbit","com.google.android.apps.fitness":"Google","com.google.android.apps.healthdata":"Health Connect","com.garmin.android.apps.connectmobile":"Garmin","com.sec.android.app.shealth":"Samsung","com.withings.wiscale2":"Withings","com.whoop.android":"WHOOP","com.polar.polarflow":"Polar","com.huawei.health":"Huawei","com.xiaomi.wearable":"Xiaomi","com.mi.health":"Xiaomi","com.cronometer.android":"Cronometer","com.cronometer.android.gold":"Cronometer","com.myfitnesspal.android":"MyFitnessPal","com.yazio.android":"YAZIO","com.lifesum.android":"Lifesum"};
 function hcOrigin(r){return ((r&&r.metadata)||{}).dataOrigin||"?";}
 function srcName(o){if(!o||o==="?")return "";if(/healthconnect\.phone|android\.health\.connect/.test(o))return tr("Handy");return SRC_NAMES[o]||String(o).split(".").filter(x=>!/^(com|android|app|apps|mobile)$/i.test(x)).pop()||o;}
 function pickSrc(by,red){const cnt={};Object.values(by).forEach(O=>Object.keys(O).forEach(o=>cnt[o]=(cnt[o]||0)+1));const v={},src={};
@@ -5641,7 +5647,7 @@ document.addEventListener("change",ev=>{const el=ev.target.closest&&ev.target.cl
 const HC_HIST="android.permission.health.READ_HEALTH_DATA_HISTORY";
 async function hcHistCheck(){const P=hcP();if(!P||!S.cfg.hc||S.hcHistChecked||!P.checkHealthPermissions)return;S.hcHistChecked=1;
   try{const r=await P.checkHealthPermissions({read:["Steps"],write:[],history:true});const g=r.grantedPermissions||[];S.hcHistNeed=!!(r.historyAvailable&&!g.includes(HC_HIST));if(S.hcHistNeed&&(S.tab==="start"||S.tab==="zyklus"))render();}catch(e){}}
-async function hcHistAsk(){const P=hcP();if(!P)return;try{const r=await P.requestHealthPermissions({read:hcTypes(),write:[],history:true});const g=r.grantedPermissions||[];S.hcHistNeed=!g.includes(HC_HIST);toast(S.hcHistNeed?"Nicht erlaubt – geht später unter Profil › Konto & Daten":"Ältere Daten erlaubt");if(!S.hcHistNeed){try{localStorage.removeItem(LS+"-hcdash-"+(profId()||"x"));}catch(e){}if(whOn())whSync(false);dbLoad(false);}}catch(e){toast("Health Connect: "+(e&&e.message||e));}render();}
+async function hcHistAsk(){const P=hcP();if(!P)return;try{const r=await hcAsk();const g=r.grantedPermissions||[];S.hcHistNeed=!g.includes(HC_HIST);toast(S.hcHistNeed?"Nicht erlaubt – geht später unter Profil › Konto & Daten":"Ältere Daten erlaubt");if(!S.hcHistNeed){try{localStorage.removeItem(LS+"-hcdash-"+(profId()||"x"));}catch(e){}if(whOn())whSync(false);dbLoad(false);}}catch(e){toast("Health Connect: "+(e&&e.message||e));}render();}
 function hcHistBanner(){if(!S.hcHistNeed)return '';return '<div class="card row" style="gap:10px;align-items:center;border:2px solid var(--accent)"><span class="small" style="flex:1"><b>Ältere Gesundheitsdaten freigeben</b><br><span class="muted">Ohne diese Erlaubnis sieht die App nur die letzten 30 Tage vor der ersten Verbindung – z. B. ältere Perioden oder Schlaf fehlen.</span></span><button class="btn sm primary" data-act="x-hchist" type="button">Erlauben</button></div>';}
 /* ---------- Nachtwerte (lokaler Verlauf aus Health Connect) ---------- */
 function nightsKey(){return LS+"-nights-"+(profId()||"x");}
