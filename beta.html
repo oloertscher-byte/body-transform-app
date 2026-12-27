@@ -859,6 +859,9 @@ button.tgm{font:inherit;color:inherit;text-align:left;cursor:pointer}
 /* 5.75 vorzeitig beendet */
 .earlybox{display:flex;flex-wrap:wrap;gap:2px 10px;margin-top:10px;padding:9px 12px;border-radius:12px;border:1px solid color-mix(in srgb,var(--pause) 45%,transparent);background:color-mix(in srgb,var(--pause) 12%,transparent);font-size:.9rem}
 .earlybox b,.earlyl{color:var(--pause)}
+/* 5.76 Kamera-Scanner */
+.esqr{display:flex;gap:8px;align-items:stretch}.essh .esqr #es-q{flex:1;min-width:0;width:auto}
+.esscan{flex:none;display:flex;align-items:center;gap:7px;padding:0 14px;min-height:46px}.esscan svg{width:22px;height:22px}
 </style>
 
 <header class="top"><div class="wrap">
@@ -884,7 +887,7 @@ button.tgm{font:inherit;color:inherit;text-align:left;cursor:pointer}
 <script>
 (function(){
 "use strict";
-const APP_VERSION="5.75";
+const APP_VERSION="5.76";
 /* Netz: normal über fetch; schlägt das fehl, über den Browser-fetch der WebView (CORS-fähige Ziele) */
 function xfetch(u,o){return fetch(u,o).catch(e=>{if(window.CapacitorWebFetch&&window.CapacitorWebFetch!==fetch)return window.CapacitorWebFetch(u,o);throw e;});}
 /* ---------------- Grunddaten aus dem Buch ---------------- */
@@ -1122,6 +1125,8 @@ Object.assign(I18N_EN,{"Es kann nur eine Einheit laufen. Beende sie zuerst, dann
 Object.assign(I18N_EN,{"Start morgen":"Starts tomorrow"});
 Object.assign(I18N_EN,{"{0} von {1} Sätzen":"{0} of {1} sets","{0} von {1} Min":"{0} of {1} min","Vorzeitig beendet":"Finished early","Ziel noch nicht erreicht":"Goal not reached yet","Wenn du jetzt beendest, steht in der Einheit «Vorzeitig beendet».":"If you finish now, the session will be marked “Finished early”.","Weiter trainieren":"Keep training","Trotzdem beenden & speichern":"Finish & save anyway"});
 Object.assign(I18N_EN,{"{0} bpm zu hoch":"{0} bpm too high","{0} bpm zu tief":"{0} bpm too low","Im Zielbereich":"In the target range","Eigenes Ziel":"Own target","Dauer: bitte 1–600 Minuten eintragen":"Duration: please enter 1–600 minutes","Puls: bitte von und bis eintragen, z. B. 120 bis 140":"Heart rate: please enter from and to, e.g. 120 to 140","Bitte Dauer und Zielpuls eintragen":"Please enter a duration and target heart rate","Puls von":"HR from","Puls bis":"HR to","Eigenes Cardio":"Own cardio","Eigene Dauer und eigener Zielpuls":"Your own duration and target heart rate","Ziel (freiwillig)":"Goal (optional)"});
+Object.assign(I18N_EN,{"Mit der Kamera scannen": "Scan with the camera", "Scannen": "Scan", "Der Scanner wird einmalig geladen …": "Loading the scanner (only once) …", "Zum Scannen braucht es die neue App-Version (APK). Bis dahin: Nummer unter dem Strichcode eintippen.": "Scanning needs the new app version (APK). Until then, type the number under the barcode.", "Der Scanner konnte nicht geladen werden. Bitte Internet prüfen und nochmals versuchen.": "The scanner couldn’t be loaded. Please check your internet connection and try again.", "Der Scanner liess sich nicht öffnen. Bitte nochmals versuchen.": "The scanner couldn’t be opened. Please try again.", "Das ist kein Produktcode. Bitte den Strichcode auf der Packung scannen.": "This isn’t a product code. Please scan the barcode on the packaging.", "Das ist ein Laden-Code, zum Beispiel von der Waage. Bitte das Lebensmittel oben nach Namen suchen.": "This is a store code, for example from the scales. Please search for the food by name above."});
+Object.assign(I18N_EN,{"Suchen …":"Search …"});
 /* ---------------- Übersetzen: tr() für Texte, trDom() nach jedem Rendern ---------------- */
 function isEN(){return S&&S.cfg&&S.cfg.lang==="en";}
 function applyLang(){const L=isEN()?L_EN:L_DE;WD.splice(0,7,...L.WD);WDM.splice(0,7,...L.WDM);MON.splice(0,12,...L.MON);document.documentElement.lang=isEN()?"en":"de";}
@@ -5482,7 +5487,7 @@ function esOpen(o){fabClose();esClose();ES=Object.assign({v:"list",q:"",d:esDay(
 function esDraw(){const b=document.querySelector("#essheet .essh");if(!b||!ES)return;const lab=(ES_M.find(x=>x[0]===ES.m)||ES_M[3])[1];
   let h='<div class="row between" style="flex-wrap:nowrap;align-items:center;margin-bottom:12px">'+(ES.v!=="list"&&!ES.only?'<button type="button" class="btn sm ghost" data-es="back" aria-label="'+tr("Zurück")+'">‹</button>':'')+'<h2 style="margin:0;flex:1;min-width:0">'+tr(ES.v==="own"?"Eigenes Lebensmittel":ES.v==="kcal"?"Nur kcal eintragen":ES.v==="name"?"Als Mahlzeit speichern":lab)+'</h2><button type="button" class="btn sm ghost" data-es="x" aria-label="'+tr("Schliessen")+'">✕</button></div>';
   h+=ES.v==="food"?esFoodHtml():ES.v==="own"?esOwnHtml():ES.v==="kcal"?esKcalHtml():ES.v==="name"?'<label class="f">'+tr("Name")+'<input id="es-mn" maxlength="60" placeholder="'+tr("z. B. Müesli mit Beeren")+'"></label><button type="button" class="btn primary block" data-es="mealsave" style="margin-top:12px">'+tr("Speichern")+'</button>':
-    '<input id="es-q" type="search" enterkeyhint="search" autocomplete="off" value="'+esc(ES.q)+'" placeholder="'+tr("Lebensmittel oder Strichcode-Nummer")+'" aria-label="'+tr("Lebensmittel oder Strichcode-Nummer")+'"><div class="row" style="gap:8px;margin:10px 0"><button type="button" class="btn sm" data-es="kcal" style="flex:1">'+tr("Nur kcal")+'</button><button type="button" class="btn sm" data-es="own" style="flex:1;white-space:nowrap" aria-label="'+tr("Eigenes Lebensmittel")+'">＋ '+tr("Eigenes")+'</button></div><div id="es-res"></div>';
+    '<div class="esqr"><input id="es-q" type="search" enterkeyhint="search" autocomplete="off" value="'+esc(ES.q)+'" placeholder="'+tr("Suchen …")+'" aria-label="'+tr("Lebensmittel oder Strichcode-Nummer")+'"><button type="button" class="btn primary esscan" data-es="scan" aria-label="'+tr("Mit der Kamera scannen")+'">'+ES_SCAN+'<span>'+tr("Scannen")+'</span></button></div><div class="row" style="gap:8px;margin:10px 0"><button type="button" class="btn sm" data-es="kcal" style="flex:1">'+tr("Nur kcal")+'</button><button type="button" class="btn sm" data-es="own" style="flex:1;white-space:nowrap" aria-label="'+tr("Eigenes Lebensmittel")+'">＋ '+tr("Eigenes")+'</button></div><div id="es-res"></div>';
   b.innerHTML=h;b.scrollTop=0;if(ES.v==="list")esRes();else if(isEN())trDom(b);}
 function esRow(f,i){return '<button type="button" class="it row between esit" data-es="pick" data-i="'+i+'"><span class="esn">'+esc(f.n)+(f.b||f.own?'<small>'+esc(f.own?tr("Eigenes"):f.b)+'</small>':'')+'</span><span class="small muted" style="white-space:nowrap"><b class="num">'+Math.round(f.h[0]||0)+'</b> kcal/100 '+(f.q&&f.q!==1?"g":f.u)+'</span></button>';}
 function esRes(){const e=$("es-res");if(!e||!ES)return;const q=ES.q.trim(),X=fx(),R=ES.R=[];let h='';const sec=(t,L)=>{if(!L.length)return;h+='<div class="eyebrow" style="margin-top:10px">'+tr(t)+'</div><div class="list">'+L.map(f=>{R.push(f);return esRow(f,R.length-1);}).join("")+'</div>';};
@@ -5499,9 +5504,25 @@ async function esOff(kind){const me=ES,q=me.q.trim();if(me.busy)return;let g=nul
   me.busy=1;me.msg="";esRes();let r=null,err=0;try{r=kind==="code"?await offCode(g):await offSearch(q);}catch(e){err=1;}
   if(ES!==me)return;me.busy=0;if(me.v!=="list"||me.q.trim()!==q){if(me.v==="list")esRes();return;}
   if(err)me.msg="Open Food Facts ist gerade nicht erreichbar. Bitte später nochmals versuchen.";
-  else if(kind==="code"){if(r&&!fMiss(r)){esPick(r);return;}me.v="own";me.own={code:g,n:r?r.n:"",h:r?r.h:[],u:r?r.u:"g"};me.note=r?"Zu diesem Produkt fehlen Nährwerte. Bitte von der Packung abtippen.":"Dieses Produkt ist noch nicht erfasst. Bitte von der Packung abtippen – beim nächsten Mal kennt es die App.";esDraw();return;}
+  else if(kind==="code"){if(r&&!fMiss(r)){esPick(r);return;}/* 20–29 = Code des Ladens (Waage, Theke), enthält oft Gewicht oder Preis */if(!r&&/^2\d{12}$/.test(g)){me.msg="Das ist ein Laden-Code, zum Beispiel von der Waage. Bitte das Lebensmittel oben nach Namen suchen.";me.q="";const i=$("es-q");if(i)i.value="";esRes();return;}
+    me.v="own";me.own={code:g,n:r?r.n:"",h:r?r.h:[],u:r?r.u:"g"};me.note=r?"Zu diesem Produkt fehlen Nährwerte. Bitte von der Packung abtippen.":"Dieses Produkt ist noch nicht erfasst. Bitte von der Packung abtippen – beim nächsten Mal kennt es die App.";esDraw();return;}
   else{me.off={q,L:r};if(!r.length)me.msg="Keine Markenprodukte gefunden.";}
   esRes();}
+/* ---------- Kamera-Scanner (5.76, APK v1.42+): Google-Scanner, liest Strichcode, QR-Code und DataMatrix; Auswertung auf dem Handy, zurück kommt nur der Inhalt des Codes ---------- */
+const ES_SCAN='<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8V5a2 2 0 0 1 2-2h3M16 3h3a2 2 0 0 1 2 2v3M21 16v3a2 2 0 0 1-2 2h-3M8 21H5a2 2 0 0 1-2-2v-3M7 8v8M10.5 8v8M14 8v8M17 8v8"/></svg>';
+/* Scanner-Modul der Google-Play-Dienste: fehlt es noch, einmal laden (höchstens 60 s warten) */
+async function scanReady(P,me){const ok=async()=>{try{return !!(await P.isGoogleBarcodeScannerModuleAvailable()).available;}catch(e){return true;}};
+  if(await ok())return true;me.msg="Der Scanner wird einmalig geladen …";esRes();try{await P.installGoogleBarcodeScannerModule();}catch(e){}
+  for(let i=0;i<40&&ES===me;i++){await new Promise(r=>setTimeout(r,1500));if(await ok())return true;}return false;}
+async function esScan(){const me=ES,P=capP("BarcodeScanner");if(!me||me.busy||me.scan)return;
+  const say=t=>{if(ES===me&&me.v==="list"){me.msg=t;esRes();}};
+  if(!P){say("Zum Scannen braucht es die neue App-Version (APK). Bis dahin: Nummer unter dem Strichcode eintippen.");return;}
+  me.scan=1;let raw="";try{if(!await scanReady(P,me)){say("Der Scanner konnte nicht geladen werden. Bitte Internet prüfen und nochmals versuchen.");return;}
+      if(ES!==me)return;me.msg="";const r=await P.scan({formats:["EAN_13","EAN_8","UPC_A","QR_CODE","DATA_MATRIX"]});raw=((r&&r.barcodes&&r.barcodes[0])||{}).rawValue||"";}
+    catch(e){if(!/cancel/i.test(String(e&&e.message||e)))say("Der Scanner liess sich nicht öffnen. Bitte nochmals versuchen.");else say("");return;}
+    finally{me.scan=0;}
+  if(ES!==me||me.v!=="list"||!raw)return;const g=gtinOf(raw);if(!g){say("Das ist kein Produktcode. Bitte den Strichcode auf der Packung scannen.");return;}
+  me.q=g;const i=$("es-q");if(i)i.value=g;await esOff("code");}
 function esPick(f){const last=fRecent(200).find(x=>x.id===f.id);ES.food=f;ES.g=(last&&last.g0)||f.g0||f.pt||(f.u==="ml"?200:100);ES.v="food";ES.msg="";esDraw();}
 function esFoodVals(){const f=ES.food,v=fVals(f,num(ES.g)||0);return '<b class="esbig num">'+v.k+'</b> <span class="muted">kcal</span><div class="esmac" style="margin-top:8px"><div><b class="num">'+fmtKg(v.p)+' g</b><span>'+tr("Protein")+'</span></div><div><b class="num">'+fmtKg(v.c)+' g</b><span>'+tr("Kohlenhydrate")+'</span></div><div><b class="num">'+fmtKg(v.f)+' g</b><span>'+tr("Fett")+'</span></div></div>';}
 function esFoodHtml(){const f=ES.food,on=fFav(f.id),ch=[f.pt,50,100,150,200,300].filter((x,i,a)=>x>0&&a.indexOf(x)===i).slice(0,5);
@@ -5528,7 +5549,7 @@ function esClick(ev){if(ev.target.id==="essheet"){esClose();return;}const b=ev.t
   else if(a==="own"){ES.v="own";ES.note="";ES.own={n:/^\d/.test(ES.q)?"":ES.q.trim(),h:[],u:"g"};esDraw();}
   else if(a==="ou"){esOwnRead().u=b.dataset.u;esDraw();}
   else if(a==="pick"){const f=ES.R[+b.dataset.i];if(f)esPick(f);}
-  else if(a==="off"||a==="code")esOff(a);
+  else if(a==="off"||a==="code")esOff(a);else if(a==="scan")esScan();
   else if(a==="g"){ES.g=+b.dataset.g;esDraw();}
   else if(a==="m"){ES.m=b.dataset.m;esDraw();}
   else if(a==="fav"){const f=ES.food;X.fav=fFav(f.id)?X.fav.filter(x=>x.id!==f.id):X.fav.concat([Object.assign({},f,{g0:num(ES.g)||f.g0||0})]);fxSave(X);esDraw();}
