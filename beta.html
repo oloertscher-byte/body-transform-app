@@ -866,7 +866,7 @@ button.tgm{font:inherit;color:inherit;text-align:left;cursor:pointer}
 <script>
 (function(){
 "use strict";
-const APP_VERSION="5.71";
+const APP_VERSION="5.72";
 /* Netz: normal über fetch; schlägt das fehl, über den Browser-fetch der WebView (CORS-fähige Ziele) */
 function xfetch(u,o){return fetch(u,o).catch(e=>{if(window.CapacitorWebFetch&&window.CapacitorWebFetch!==fetch)return window.CapacitorWebFetch(u,o);throw e;});}
 /* ---------------- Grunddaten aus dem Buch ---------------- */
@@ -1784,6 +1784,7 @@ function render(){
   if(S.tab==="setup"&&!S.setupEdit&&profId()&&!S.ob)S.tab="start";
   document.documentElement.classList.toggle("insetup",S.tab==="setup"&&!S.setupEdit);
   const views={planed:vPlanEd,orte:()=>placesCard(),werte:vWerte,form:()=>formCard(todayStr()),nacht:()=>nightCard(todayStr()),quellen:()=>{const o=dbBuild();return o.gate?o.gate:frCard(o.D)+o.stand;},start:vStart,gesund:vGesund,zyklus:vZyklus,konfig:vKonfig,plaene:vPlaene,setup:()=>S.ob&&!S.setupEdit&&S.ob.step!=="form"?vOnboard():vSetup(),check:vCheck,heute:vHeute,log:vLog,plan:vPlan,uebungen:vUebungen,knie:vKnie,kraft:vKraft,ausdauer:vAusdauer,puls:vPuls,cooper:vCooper,sixpack:vSixpack,verlauf:vVerlauf,bibel:vBibel,profil:vProfil,buecher:vBuecher,planwiz:vPlanWiz,programm:vProgramm,mehr:vMehr,buch:vBuch,frei:vFrei,qv:vQuellen,kdaten:vKoerperDaten,training:vTraining};
+  const wvX=(v.querySelector(".wvtabs")||{}).scrollLeft||0;
   v.innerHTML='<div class="stack">'+pvBanner()+(S.update&&S.tab!=="log"?'<div class="banner info"><b>Update '+esc(S.update)+(S.updateBeta?' (Beta)':'')+' bereit</b><span class="small">Neue App-Version geladen. Deine Daten bleiben.</span><button class="btn sm primary" data-act="appreload" type="button" style="align-self:flex-start">Jetzt neu starten</button></div>':'')+backBtn()+autoHead(S.tab)+subTabs(S.tab)+(views[S.tab]||vHeute)()+'</div>';
   /* Firmenstempel ganz unten auf jeder Seite */
   if(S.tab!=="setup")v.insertAdjacentHTML("beforeend",'<div class="stamp" translate="no">Little Globe Labs</div>');
@@ -1792,6 +1793,7 @@ function render(){
   const cr=crumb();document.documentElement.classList.toggle("hascrumb",!!cr);if(cr)document.documentElement.classList.remove("hashead");
   if(cr)$("hdr").innerHTML=crumbHtml(cr);else $("hdr").textContent=PAGE_T[S.tab]?tr(PAGE_T[S.tab]):S.tab==="setup"?(S.setupEdit?"Profil":"Einrichtung"):(i.before?"Start "+fmtD(S.cfg.startDate):"Woche "+i.week+" · "+phaseName(i.phase));
   if(S.tab==="log") swAfter();
+  if(S.tab==="werte") wvTabsPos(wvX);
   if(S.tab==="verlauf") drawCharts();
   if(S.tab==="cooper") drawCoopChart();
   if(S.tab==="sixpack") drawSpCharts();
@@ -4373,6 +4375,10 @@ function vWerte(){if(!WV_M.some(x=>x[0]===S.wm))S.wm="w";if(!WV_P.some(x=>x[0]==
   h+='<p class="small muted" style="margin:0">'+tr("Punkt oder Balken antippen = Wert anzeigen.")+'</p></div>';
   if(m==="vo")h+=modOn("vo2")?vo2Card():'<p class="small muted">'+tr("VO₂max geschätzt aus Ruhepuls und Max-Puls (Uth et al. 2004).")+'</p>';/* 5.68: ganze VO₂max-Karte (Fitness-Alter, Einordnung) hier */
   return h;}
+/* 5.72: Reiter-Leiste nach dem Neuzeichnen wieder an die alte Stelle, offener Reiter immer ganz sichtbar */
+function wvTabsPos(x){const c=document.querySelector(".wvtabs"),b=c&&c.querySelector(".on");if(!b)return;c.scrollLeft=x;
+  const r=c.getBoundingClientRect(),q=b.getBoundingClientRect(),pad=24;
+  if(q.left<r.left)c.scrollLeft-=r.left-q.left+pad;else if(q.right>r.right)c.scrollLeft+=q.right-r.right+pad;}
 function wvGo(m){S.wm=m||S.wm||"w";S.wo=0;if(S.tab!=="werte")go("werte");else render();}
 document.addEventListener("click",ev=>{const b=ev.target.closest&&ev.target.closest("[data-act]");if(!b)return;const a=b.dataset.act;
   if(a==="wv"){S.wm=b.dataset.m;S.wo=0;S.wsel=null;wvGo(S.wm);}
