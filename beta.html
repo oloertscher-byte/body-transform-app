@@ -804,9 +804,9 @@ body.pip{overflow:hidden}
 body.pip #pipv{display:flex;position:fixed;inset:0;z-index:10000;flex-direction:column;align-items:center;justify-content:center;gap:1vh;background:#07090c;color:#fff;--zc:#8d99a6;padding:0}
 body.pip #pipv .pipb{display:flex;align-items:baseline;gap:2vw}
 body.pip #pipn{font-size:min(56vh,34vw);line-height:.9;font-weight:800;color:var(--zc);font-variant-numeric:tabular-nums}
+body.pip #pipv #pipz.in{color:#2ee59d}body.pip #pipv #pipz.lo{color:#6aa8ff}body.pip #pipv #pipz.hi{color:#ff7a85}
 body.pip #pipv small{font-size:12vh;opacity:.7}
-body.pip #pipz{font-size:12vh;font-weight:700;white-space:nowrap;max-width:96vw;overflow:hidden;text-overflow:ellipsis}
-body.pip #pipt{font-size:10vh;opacity:.7}
+body.pip #pipz{font-size:min(15vh,9vw);font-weight:700;white-space:nowrap;max-width:96vw;overflow:hidden;text-overflow:ellipsis}
 .hrrecchip{color:var(--cardio);border-color:color-mix(in srgb,var(--cardio) 40%,transparent);white-space:nowrap}
 /* 5.63: ✎ Startseite anpassen, grosse Zyklus-Karte */
 .dashpen{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--muted);font-size:1rem;display:flex;align-items:center;justify-content:center;cursor:pointer}
@@ -856,6 +856,9 @@ button.tgm{font:inherit;color:inherit;text-align:left;cursor:pointer}
 .esname{font-size:1.1rem;overflow-wrap:anywhere}
 .esms button{font:600 .72rem var(--f-body);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .esodd{color:var(--pause);margin:8px 0 0}
+/* 5.75 vorzeitig beendet */
+.earlybox{display:flex;flex-wrap:wrap;gap:2px 10px;margin-top:10px;padding:9px 12px;border-radius:12px;border:1px solid color-mix(in srgb,var(--pause) 45%,transparent);background:color-mix(in srgb,var(--pause) 12%,transparent);font-size:.9rem}
+.earlybox b,.earlyl{color:var(--pause)}
 </style>
 
 <header class="top"><div class="wrap">
@@ -876,12 +879,12 @@ button.tgm{font:inherit;color:inherit;text-align:left;cursor:pointer}
 
 <nav class="tabs" aria-label="Bereiche"><div class="wrap" id="tabs"></div></nav>
 <div class="toast" id="toast" hidden></div>
-<div id="pipv" aria-live="polite"><div class="pipb"><b id="pipn" class="num">–</b><small>bpm</small></div><div id="pipz"></div><div id="pipt" class="num"></div></div>
+<div id="pipv" aria-live="polite"><div class="pipb"><b id="pipn" class="num">–</b><small>bpm</small></div><div id="pipz"></div></div>
 
 <script>
 (function(){
 "use strict";
-const APP_VERSION="5.73";
+const APP_VERSION="5.75";
 /* Netz: normal über fetch; schlägt das fehl, über den Browser-fetch der WebView (CORS-fähige Ziele) */
 function xfetch(u,o){return fetch(u,o).catch(e=>{if(window.CapacitorWebFetch&&window.CapacitorWebFetch!==fetch)return window.CapacitorWebFetch(u,o);throw e;});}
 /* ---------------- Grunddaten aus dem Buch ---------------- */
@@ -1115,6 +1118,10 @@ Object.assign(I18N_EN,{"Hauttemperatur (Nacht)": "Skin temperature (night)", "Ha
 Object.assign(I18N_EN,{"Punkt oder Balken antippen = Wert anzeigen.": "Tap a point or bar to show its value."});
 Object.assign(I18N_EN,{"Mittagessen": "Lunch", "Abendessen": "Dinner", "Snacks": "Snacks", "kcal übrig": "kcal left", "kcal über dem Ziel": "kcal over the goal", "Kohlenhydrate": "Carbs", "Fett": "Fat", "Davon aus Health Connect: {0} kcal": "Of which from Health Connect: {0} kcal", "Lebensmittel hinzufügen": "Add food", "Nur kcal": "Just kcal", "Als Mahlzeit speichern": "Save as meal", "Vom Vortag kopieren": "Copy from the day before", "Nährwerte: Schweizer Nährwertdatenbank (BLV)": "Nutrition data: Swiss Food Composition Database (FSVO)", "Eigenes Lebensmittel": "Own food", "Eigenes": "Own", "Nur kcal eintragen": "Enter just kcal", "z. B. Müesli mit Beeren": "e.g. muesli with berries", "Lebensmittel oder Strichcode-Nummer": "Food or barcode number", "Favoriten": "Favourites", "Favorit": "Favourite", "Meine Mahlzeiten": "My meals", "Zuletzt": "Recent", "Tippe oben, was du gegessen hast, z. B. «Apfel» oder «Poulet».": "Type what you ate above, e.g. “apple” or “chicken”.", "Produkt mit dieser Nummer suchen": "Look up the product with this number", "Nichts gefunden in der Schweizer Nährwertdatenbank.": "Nothing found in the Swiss Food Composition Database.", "Markenprodukte suchen (Internet)": "Search branded products (internet)", "Suche läuft …": "Searching …", "Keine gültige Produktnummer. Bitte die Zahlen unter dem Strichcode prüfen.": "Not a valid product number. Please check the digits under the barcode.", "Open Food Facts ist gerade nicht erreichbar. Bitte später nochmals versuchen.": "Open Food Facts can’t be reached right now. Please try again later.", "Zu diesem Produkt fehlen Nährwerte. Bitte von der Packung abtippen.": "This product has no nutrition values. Please copy them from the packaging.", "Dieses Produkt ist noch nicht erfasst. Bitte von der Packung abtippen – beim nächsten Mal kennt es die App.": "This product isn’t listed yet. Please copy the values from the packaging – the app will know it next time.", "Keine Markenprodukte gefunden.": "No branded products found.", "Die Werte passen nicht zusammen. Bitte mit der Packung vergleichen.": "These values don’t add up. Please compare them with the packaging.", "Menge": "Amount", "Werte korrigieren": "Correct the values", "Eigenes Lebensmittel löschen": "Delete own food", "Energie (kcal)": "Energy (kcal)", "Protein (g)": "Protein (g)", "Kohlenhydrate (g)": "Carbs (g)", "Fett (g)": "Fat (g)", "pro 100 g": "per 100 g", "pro 100 ml": "per 100 ml", "Bitte eine Menge eintragen": "Please enter an amount", "Bitte Name und kcal eintragen": "Please enter a name and kcal", "Bitte einen Namen eintragen": "Please enter a name", "Mahlzeit gespeichert": "Meal saved", "Kopiert": "Copied", "Gelöscht": "Deleted", "Weitere Bereiche": "More areas", "nicht in der Leiste unten": "not in the bar below", "Höchstens 5 auswählen. Was nicht in der Leiste steht, findest du im Profil oder unter Gesundheit.": "Choose up to 5. Anything not in the bar is in your profile or under Health.", "immer dabei": "always there", "zuerst Women’s Health im Profil einschalten": "switch on Women’s Health in your profile first", "erscheint immer, wenn ein Training läuft": "always appears while a session is running", "Start-Knopf ▶": "Start button ▶", "Höchstens 5 – schalte zuerst etwas aus.": "5 at most – switch something off first."});
 Object.assign(I18N_EN,{"nur in der Android-App":"only in the Android app"});
+Object.assign(I18N_EN,{"Es kann nur eine Einheit laufen. Beende sie zuerst, dann kannst du eine andere wählen.":"Only one session can run at a time. Finish it first, then you can choose another.","Zur laufenden Einheit":"Go to the running session"});
+Object.assign(I18N_EN,{"Start morgen":"Starts tomorrow"});
+Object.assign(I18N_EN,{"{0} von {1} Sätzen":"{0} of {1} sets","{0} von {1} Min":"{0} of {1} min","Vorzeitig beendet":"Finished early","Ziel noch nicht erreicht":"Goal not reached yet","Wenn du jetzt beendest, steht in der Einheit «Vorzeitig beendet».":"If you finish now, the session will be marked “Finished early”.","Weiter trainieren":"Keep training","Trotzdem beenden & speichern":"Finish & save anyway"});
+Object.assign(I18N_EN,{"{0} bpm zu hoch":"{0} bpm too high","{0} bpm zu tief":"{0} bpm too low","Im Zielbereich":"In the target range","Eigenes Ziel":"Own target","Dauer: bitte 1–600 Minuten eintragen":"Duration: please enter 1–600 minutes","Puls: bitte von und bis eintragen, z. B. 120 bis 140":"Heart rate: please enter from and to, e.g. 120 to 140","Bitte Dauer und Zielpuls eintragen":"Please enter a duration and target heart rate","Puls von":"HR from","Puls bis":"HR to","Eigenes Cardio":"Own cardio","Eigene Dauer und eigener Zielpuls":"Your own duration and target heart rate","Ziel (freiwillig)":"Goal (optional)"});
 /* ---------------- Übersetzen: tr() für Texte, trDom() nach jedem Rendern ---------------- */
 function isEN(){return S&&S.cfg&&S.cfg.lang==="en";}
 function applyLang(){const L=isEN()?L_EN:L_DE;WD.splice(0,7,...L.WD);WDM.splice(0,7,...L.WDM);MON.splice(0,12,...L.MON);document.documentElement.lang=isEN()?"en":"de";}
@@ -1179,7 +1186,9 @@ function subFor(d,date){if(d.type==="cardio"&&cardioCustom(d))return cardioLine(
 function phaseName(p){if(!planPhases())return "Ohne Phasen";return p==="kraft"?"Kraftphase":p==="pause"?"Pausenwoche":"Basisphase";}
 function rangeTxt(kind,phase){const r=RANGES[phase==="kraft"?"kraft":"basis"][kind];return r?r[0]+"–"+r[1]+" Wdh.":"Wdh. frei";}
 function sessId(date,n){return "s_"+date+"_d"+n;}
-function sessionsSorted(){return Object.values(S.sessions).filter(s=>s&&s.date).sort((a,b)=>a.date<b.date?1:a.date>b.date?-1:((+b.dayN)||0)-((+a.dayN)||0));}
+function sessionsSorted(){return Object.values(S.sessions).filter(s=>s&&s.date).sort((a,b)=>a.date<b.date?1:a.date>b.date?-1:sessT(b)-sessT(a)||((+b.dayN)||0)-((+a.dayN)||0));}
+/* 5.75: Zeitpunkt am Tag – Start, sonst Ende, sonst Anlegezeit der freien Einheit */
+function sessT(s){if(s.start||s.end)return s.start||s.end;const m=/_([0-9a-z]{8,})$/.exec(String(s.dayN||""));return m?parseInt(m[1],36)||0:0;}
 function hasData(s){
   if(!s) return false;
   if(s.kind==="knee"&&num(s.slsq)!=null) return true;
@@ -1654,7 +1663,7 @@ function renderTabs(){const cur=hubOf(S.tab);
   const mb=$("menubtn");if(mb){mb.hidden=false;mb.classList.add("avatar");mb.classList.toggle("on",cur==="mehr");mb.setAttribute("aria-label",tr("Profil"));const ini=initials();mb.innerHTML=ini?'<span>'+esc(ini)+'</span>':(ICONS.profil||"");}
 }
 let NAVH=[],NAVBACK=0,backHint=0;
-function go(tab){if(!NAVBACK&&S.tab&&S.tab!==tab&&S.tab!=="setup"){NAVH.push(S.tab);if(NAVH.length>30)NAVH.shift();}NAVBACK=0;if(S.tab==="log"&&tab!=="log"&&S.active&&S.sessions[S.active]&&S.sessions[S.active].kind==="cardio")S.hrSid=S.active;if(tab==="log")S.hrSid=null;S.tab=tab;S.confirm=null;if(tab!=="log")S.active=null;try{localStorage.setItem(LS+"-tab",tab==="log"?"heute":tab);}catch(e){}render();window.scrollTo(0,0);}
+function go(tab){if(tab==="frei"&&sessLocked(null))return;if(!NAVBACK&&S.tab&&S.tab!==tab&&S.tab!=="setup"){NAVH.push(S.tab);if(NAVH.length>30)NAVH.shift();}NAVBACK=0;if(S.tab==="log"&&tab!=="log"&&S.active&&S.sessions[S.active]&&S.sessions[S.active].kind==="cardio")S.hrSid=S.active;if(tab==="log")S.hrSid=null;S.tab=tab;S.confirm=null;if(tab!=="log")S.active=null;try{localStorage.setItem(LS+"-tab",tab==="log"?"heute":tab);}catch(e){}render();window.scrollTo(0,0);}
 ICONS.buecher=ICONS.buch=ICONS.qv=ICONS.bibel;
 /* ---------------- Start-Knopf (Mitte), «Einheit starten?», laufende Einheit beenden oder abbrechen ---------------- */
 const FAB_PZ='<svg viewBox="0 0 24 24" aria-hidden="true" style="margin-left:0"><rect x="6.5" y="5" width="4" height="14" rx="1.2" fill="currentColor"/><rect x="13.5" y="5" width="4" height="14" rx="1.2" fill="currentColor"/></svg>';
@@ -1679,13 +1688,24 @@ function fabRunSheet(id){fabClose();const s=S.sessions[id];if(!s)return;const pz
   document.body.appendChild(el);if(isEN())trDom(el);
   el.addEventListener("click",ev=>{const b=ev.target.closest("[data-fr]");if(ev.target===el){fabClose();return;}if(!b)return;const a=b.dataset.fr;fabClose();
     if(a==="pz")sessPause(id);else if(a==="go")sessResume(id);else if(a==="open"){S.active=id;go("log");}else if(a==="end"){S.active=id;stopSheet();}});}
+/* 5.74 (Olivers Wunsch): Solange eine Einheit läuft (auch pausiert), lässt sich keine andere öffnen oder starten. Erledigte bleiben zum Ansehen offen.
+   true = gesperrt, Hinweis-Fenster ist offen. id = gewünschte Einheit (null = neue) */
+function sessLocked(id){const run=fabRunning();if(!run||run===id)return false;const x=id&&S.sessions[id];if(x&&x.end)return false;
+  fabClose();const s=S.sessions[run],el=document.createElement("div");el.id="fabsheet";el.className="fabback";
+  el.innerHTML='<div class="fabsheet" role="dialog" aria-modal="true"><div class="eyebrow">'+tr(sessPaused(s)?"Training pausiert":"Training läuft")+'</div><h2 style="margin:4px 0 6px">'+esc(tr(s.title||"Einheit"))+'</h2>'+
+    '<p class="small muted" style="margin:0 0 14px">'+tr("Es kann nur eine Einheit laufen. Beende sie zuerst, dann kannst du eine andere wählen.")+'</p>'+
+    '<button class="btn primary block" data-lk="open" type="button">'+tr("Zur laufenden Einheit")+'</button><button class="btn block" data-lk="end" type="button" style="margin-top:8px">■ '+tr("Beenden")+'</button><button class="btn ghost block" data-lk="x" type="button" style="margin-top:8px">'+tr("Schliessen")+'</button></div>';
+  document.body.appendChild(el);if(isEN())trDom(el);
+  el.addEventListener("click",ev=>{const b=ev.target.closest("[data-lk]");if(ev.target===el){fabClose();return;}if(!b)return;fabClose();
+    if(b.dataset.lk==="open"){S.active=run;go("log");}else if(b.dataset.lk==="end"){S.active=run;stopSheet();}});
+  return true;}
 function fabTap(){const run=fabRunning();if(run){fabRunSheet(run);return;}fabGo();}
 function fabNext(){const t=todayStr();
   const n=dayNFor(t),d=dayF(n),s=S.sessions[sessId(t,n)];
   if(d.type!=="rest"&&!(s&&s.end))return {date:t,n,today:true};
   for(let k=1;k<=7;k++){const dt=addDays(t,k),m=dayNFor(dt);if(dayF(m).type!=="rest")return {date:dt,n:m,today:false,why:d.type==="rest"?"rest":"done"};}
   return null;}
-function fabStart(date,n){openSession(date,n);const s=S.sessions[S.active];if(!s)return;
+function fabStart(date,n){if(!openSession(date,n))return;const s=S.sessions[S.active];if(!s)return;
   if(!s.start){s.start=Date.now();save("sessions",S.active,0);}if(HR.st==="on"&&!HR.rec)hrStart();else render();}
 function fabGo(){const run=fabRunning();if(run){S.active=run;go("log");return;}
   const nx=fabNext();if(!nx){toast(tr("Kein Training im Plan."));return;}
@@ -1704,11 +1724,13 @@ function fabHtml(){const id=fabRunning(),run=!!id,pz=run&&sessPaused(S.sessions[
   return '<button type="button" class="fab'+(run?' run':'')+(pz?' pz':'')+'" data-act="fabgo" aria-label="'+tr(pz?"Training pausiert":run?"Training läuft":"Training starten")+'"><span class="fabc">'+(run&&!pz?FAB_PZ:FAB_ICON)+'</span><span class="fabl">'+tr(pz?"Pausiert":run?"Läuft":"Start")+'</span></button>';}
 function sessSets(s){return Object.values((s&&s.ex)||{}).reduce((a,e)=>a+(e.sets||[]).filter(x=>num(x.r)!=null||num(x.w)!=null).length,0);}
 function hrCancel(){if(!HR.rec)return;HR.rec=null;try{HR.wl&&HR.wl.release();}catch(e){}HR.wl=null;fgsStop();natAwake(false);}
-function stopSheet(step){fabClose();const id=S.active,s=S.sessions[id];if(!s)return;const n=sessSets(s);
+function stopSheet(step){fabClose();const id=S.active,s=S.sessions[id];if(!s)return;const n=sessSets(s),g=sessGoal(s);
   const el=document.createElement("div");el.id="fabsheet";el.className="fabback";
   el.innerHTML='<div class="fabsheet" role="dialog" aria-modal="true">'+(step==="drop"?
     '<div class="eyebrow">'+tr("Abbrechen")+'</div><h2 style="margin:4px 0 6px">'+tr("Wirklich verwerfen?")+'</h2><p class="small muted" style="margin:0 0 14px">'+tr(n===1?"1 eingetragener Satz geht verloren.":"{0} eingetragene Sätze gehen verloren.").replace("{0}",n)+'</p>'+
     '<button class="btn danger block" data-st="dropok" type="button">'+tr("Ja, verwerfen")+'</button><button class="btn ghost block" data-st="save" type="button" style="margin-top:8px">'+tr("Doch speichern & beenden")+'</button>'
+   :step==="early"?'<div class="eyebrow">'+esc(tr(s.title||"Einheit"))+'</div><h2 style="margin:4px 0 6px">'+tr("Ziel noch nicht erreicht")+'</h2><p style="margin:0 0 4px"><b class="num">'+goalTxt(g)+'</b></p><p class="small muted" style="margin:0 0 14px">'+tr("Wenn du jetzt beendest, steht in der Einheit «Vorzeitig beendet».")+'</p>'+
+    '<button class="btn primary block" data-st="x" type="button">'+tr("Weiter trainieren")+'</button><button class="btn block" data-st="saveok" type="button" style="margin-top:8px">'+tr("Trotzdem beenden & speichern")+'</button>'
    :'<div class="eyebrow">'+esc(tr(s.title||"Einheit"))+'</div><h2 style="margin:4px 0 6px">'+tr("Training beenden?")+'</h2><p class="small muted" style="margin:0 0 12px">'+(n?tr(n===1?"1 Satz eingetragen.":"{0} Sätze eingetragen.").replace("{0}",n):tr("Noch nichts eingetragen."))+'</p>'+
     (kneeOn()?'<div class="stack" style="gap:10px;margin-bottom:14px"><label class="f">'+tr("Knie – Schmerz 0 bis 10 während der Einheit (0 = keiner)")+'<input inputmode="numeric" id="s-knee" value="'+esc(s.knee==null?"":s.knee)+'" placeholder="'+tr("z. B. 2")+'"></label></div>':'')+
     '<button class="btn primary block" data-st="save" type="button">✓ '+tr("Beenden & speichern")+'</button>'+
@@ -1717,7 +1739,12 @@ function stopSheet(step){fabClose();const id=S.active,s=S.sessions[id];if(!s)ret
   document.body.appendChild(el);if(isEN())trDom(el);
   el.addEventListener("click",ev=>{const b=ev.target.closest("[data-st]");if(ev.target===el||(b&&b.dataset.st==="x")){fabClose();return;}if(!b)return;const a=b.dataset.st;
     const kn=el.querySelector("#s-knee"),nt=$("s-note");if(kn){const v=num(kn.value);s.knee=v==null?null:Math.max(0,Math.min(10,v));}if(nt)s.note=nt.value;
-    if(a==="save"){fabClose();if(HR.rec&&HR.rec.sid===id)hrStop();sessEnd(s);save("sessions",id,0);toast(tr("Einheit gespeichert"));go("heute");}
+    if(a==="save"||a==="saveok"){const G=sessGoal(s);if(G&&G.n<G.z){if(a==="save"){stopSheet("early");return;}s.early={u:G.u,z:G.z};}else delete s.early;
+      fabClose();if(HR.rec&&HR.rec.sid===id)hrStop();sessEnd(s);
+      /* 5.75: Ausdauer ohne Pulsaufzeichnung – Minuten aus der Uhr, sonst fehlt die Einheit im Verlauf */
+      if(s.kind==="cardio"&&num((s.cardio||{}).min)==null){const m=Math.round(sessMs(s)/60000);if(m>0)s.cardio=Object.assign({},s.cardio||{},{min:String(m)});}
+      if(s.kind==="frei"&&num(s.min)==null){const m=Math.round(sessMs(s)/60000);if(m>0)s.min=m;}
+      save("sessions",id,0);toast(tr("Einheit gespeichert"));go("heute");}
     else if(a==="drop"){if(sessSets(s))stopSheet("drop");else{fabClose();sessDrop(id);}}
     else if(a==="dropok"){fabClose();sessDrop(id);}});}
 function sessDrop(id){if(HR.rec&&HR.rec.sid===id)hrCancel();delete S.sessions[id];save("sessions",id,0);toast(tr("Einheit abgebrochen – nichts gespeichert"));go("heute");}
@@ -1733,7 +1760,23 @@ function askStart(){const id=S.active,s=S.sessions[id];if(!s||s.start||s.end||s.
     '<button class="btn primary block" data-as="go" type="button">▶ '+tr("Jetzt starten")+'</button><button class="btn ghost block" data-as="x" type="button" style="margin-top:8px">'+tr(today?"Nur ansehen":"Nur ansehen / nachtragen")+'</button></div>';
   document.body.appendChild(el);if(isEN())trDom(el);
   el.addEventListener("click",ev=>{const b=ev.target.closest("[data-as]");if(ev.target===el||(b&&b.dataset.as==="x")){fabClose();setTimeout(()=>whPopMaybe(id),60);return;}
-    if(b&&b.dataset.as==="go"){fabClose();const x=S.sessions[id];if(!x)return;if(!x.start){x.start=Date.now();save("sessions",id,0);}if(HR.st==="on"&&!HR.rec)hrStart();else render();setTimeout(()=>whPopMaybe(id),60);}});}
+    if(b&&b.dataset.as==="go"){fabClose();const x=S.sessions[id];if(!x||sessLocked(id))return;if(!x.start){x.start=Date.now();save("sessions",id,0);}if(HR.st==="on"&&!HR.rec)hrStart();else render();setTimeout(()=>whPopMaybe(id),60);}});}
+/* ---------------- Ziel der Einheit und «vorzeitig beendet» (5.75, Olivers Wunsch 27.12.2026) ----------------
+   Ausdauer/Freies mit Dauer: Minuten (untere Grenze, z. B. 45 von 45–75; HIIT = alle Runden). Kraft: geplante Sätze, freies Krafttraining mit eigener Dauer: Minuten (optionale Übungen zählen nicht, ✓ erledigte ganz).
+   Knie und Einheiten ohne Ziel: null. Beim Beenden vor dem Ziel fragt stopSheet nach und merkt sich s.early={u:"min"|"set",z:Ziel}; der Vermerk
+   rechnet mit den aktuellen Werten und verschwindet, wenn man später genug nachträgt. */
+function sessGoal(s){if(!s)return null;
+  if(s.kind==="kraft"&&!(s.free&&num(s.free.dur)>0)){const d=day(s.dayN),md=s.mode==="hotel"?"hotel":s.mode==="bw"?"bw":"gym";let n=0,z=0;
+    sessEx(s,d,md).forEach(e=>{const x=(s.ex&&s.ex[e.id])||{};if(e.opt||x.skip)return;const p=e.nsets||SETS[e.kind]||2,k=(x.sets||[]).filter(y=>num(y.r)!=null).length;z+=p;n+=x.done?p:Math.min(p,k);});
+    return z?{u:"set",n,z}:null;}
+  if(s.kind==="knee"||s.kind==="mob")return null;
+  const d=day(s.dayN)||{};let z=num(d.dur);
+  if(s.kind==="cardio"&&z==null){const k=d.cardio||"z2";if(k==="z5"){const iv=cardioIv(d);z=Math.round(iv.n*(iv.w+iv.r)/60);}else z=CARDIO_BOOK[k].lo;}
+  if(!(z>0))return null;return {u:"min",n:Math.max(Math.round(sessMs(s)/60000),num(s.kind==="frei"?s.min:(s.cardio||{}).min)||0),z};}
+function goalTxt(g){return tr(g.u==="set"?"{0} von {1} Sätzen":"{0} von {1} Min").replace("{0}",g.n).replace("{1}",g.z);}
+/* offener Vermerk einer beendeten Einheit, sonst null */
+function sessEarly(s){if(!s||!s.end||!s.early)return null;const g=sessGoal(s);if(!g||g.u!==s.early.u)return null;g.z=s.early.z;return g.n<g.z?g:null;}
+function earlyBox(s){const g=sessEarly(s);return g?'<div class="earlybox" role="note"><b>'+tr("Vorzeitig beendet")+'</b><span>'+goalTxt(g)+'</span></div>':'';}
 /* ---------------- App-Verknüpfungen (langer Druck aufs App-Symbol, ab APK v1.34) ----------------
    bodytransform://train → Start-Knopf · rest → Pause 2 Min · hr → Puls · check → Wochen-Check */
 function scHandle(url){const m=/^bodytransform:\/\/([a-z]+)/.exec(String(url||""));if(!m)return;const k=m[1];
@@ -1975,7 +2018,7 @@ function loadGap(t){let best=null;Object.values(S.sessions).forEach(s=>{if(s&&s.
 function gapBanner(t){const g=loadGap(t);if(g==null||g<4)return "";return '<div class="banner warn"><b>'+g+' Tage ohne Belastung für die Sehne</b><span class="small">Bisher kam der Schmerz nach etwa 1 Woche Pause zurück. Heute 10 Min halten (5 × 45 s) – geht auch im Hotelzimmer.</span><span class="pg" style="align-self:flex-start">deine Erfahrung · nicht im Buch</span></div>';}
 function rehaWeekDone(ws){let c=0;for(let k=0;k<7;k++){if(hasData(S.sessions["knee_"+addDays(ws,k)]))c++;}return c;}
 function kneeTarget(){return rehaCfg().stage===5?2:7;}
-function openKnee(date){const id="knee_"+date;if(!S.sessions[id]){const r=rehaCfg();S.sessions[id]={date,dayN:0,kind:"knee",title:"Knie-Reha",stage:r.stage,ktype:rehaType(date),env:r.env,start:null,ex:{},note:""};}S.active=id;go("log");}
+function openKnee(date){const id="knee_"+date;if(sessLocked(id))return false;if(!S.sessions[id]){const r=rehaCfg();S.sessions[id]={date,dayN:0,kind:"knee",title:"Knie-Reha",stage:r.stage,ktype:rehaType(date),env:r.env,start:null,ex:{},note:""};}S.active=id;go("log");return true;}
 function kneeDone(s){return !!(s&&s.ex&&Object.keys(s.ex).some(id=>(id.indexOf("k_")===0||id.indexOf("r_")===0)&&(s.ex[id].sets||[]).some(x=>num(x.r)!=null)));}
 function countKnee(ws){let c=0;for(let k=0;k<7;k++){const dt=addDays(ws,k);if(kneeDone(S.sessions["knee_"+dt])||KNEE_DAYS.some(n=>kneeDone(S.sessions[sessId(dt,n)])))c++;}return c;}
 function stageNext(t){const r=rehaCfg();if(r.stage>=4)return "";const days=Math.max(0,dSince(t,r.start))+1;const lastT=sessionsSorted().find(s=>s.kind==="knee"&&num(s.slsq)!=null&&s.date>=r.start);const okD=days>=7,okT=!!lastT&&num(lastT.slsq)<=3;
@@ -2156,7 +2199,7 @@ function vHeute(){
   void w;void kt;void kT;
   const wk=i.pause?tr("Pausenwoche"):i.free?tr("Woche")+' '+i.week:tr("Woche {0} von {1}").replace("{0}",Math.min(i.wib,bw)).replace("{1}",bw)+' · '+tr(phaseName(i.phase).replace("phase","").trim());
   if(i.before){
-    h+='<div class="card today"><div class="eyebrow">'+tr("Programmstart")+'</div><h2 class="xl" style="margin-top:4px">'+fmtD(S.cfg.startDate,true)+'</h2><p class="small muted">'+tr("Start in {0} Tagen").replace("{0}",i.daysTo)+'</p></div>';
+    h+='<div class="card today"><div class="eyebrow">'+tr("Programmstart")+'</div><h2 class="xl" style="margin-top:4px">'+fmtD(S.cfg.startDate,true)+'</h2><p class="small muted">'+tr(i.daysTo===1?"Start morgen":"Start in {0} Tagen").replace("{0}",i.daysTo)+'</p></div>';
   } else {
     const hints=banners(i).map(b=>'<details class="hhint"><summary>'+esc(tr(b[1]))+'</summary><p class="small muted">'+tr(b[2])+'</p></details>').join("");
     const d=dayF(i.cday), sid=sessId(t,d.n), s=S.sessions[sid], pz=i.pause&&d.type==="kraft";
@@ -2166,7 +2209,7 @@ function vHeute(){
     h+='<div class="card hero-today" style="--tc:'+col+'"><div class="row between"><span class="eyebrow" style="color:var(--tc)">'+tr("Heute")+' · '+tr(d.type==="kraft"?"Kraft":d.type==="cardio"?"Ausdauer":"Ruhetag")+' · '+wk+'</span>'+(hasData(s)&&s.end?'<span class="okbadge">✓</span>':'')+'</div>'+
       '<h2 class="xxl">'+esc(pz?"Pause":d.title)+'</h2>'+
       (d.type==="rest"||pz?'<p class="muted">'+(pz?'Pausenwoche – kein Krafttraining.':d.frei?'Frei – heute kannst du ein Freies Training machen (unten).':'Erholung. Schritte und Mobilität sind gut.')+'</p>':'<div class="chips">'+chips.map(x=>'<span class="chip">'+esc(x)+'</span>').join("")+'</div>'+
-      hints+'<button class="btn primary block cta" data-act="open" data-date="'+t+'" data-n="'+d.n+'" type="button">'+(hasData(s)?(s.end?"Ansehen":"▶ Weiter"):"▶ Training starten")+'</button>')+(d.type==="rest"||pz?hints:'')+'</div>';
+      hints+'<button class="btn primary block cta" data-act="open" data-date="'+t+'" data-n="'+d.n+'" type="button">'+(hasData(s)||(s&&s.start)?(s.end?"Ansehen":"▶ Weiter"):"▶ Training starten")+'</button>')+(d.type==="rest"||pz?hints:'')+'</div>';
   }
   if(!i.before)h+=frEntry(t,true);
   /* 5.63: Tagesform und Zyklus stehen auf Heute und unter Gesundheit – hier nur, wenn die Übersicht (Modul dash) aus ist */
@@ -2242,14 +2285,14 @@ function stalledList(){
   return out;
 }
 function openSession(date,n){
-  const d=day(n); const id=d.type==="rest"?null:sessId(date,n); if(!id) return;
+  const d=day(n); const id=d.type==="rest"?null:sessId(date,n); if(!id||sessLocked(id)) return false;
   if(!S.sessions[id]){
     const i=info(date);
     S.sessions[id]={date,dayN:n,kind:d.type,title:d.title,week:i.week||0,phase:i.phase||"basis",start:null,ex:{},cardio:{},note:""};
     /* 5.52: «Wie trainierst du am liebsten?» (Training › Programm) wirkte nicht – neue Einheiten starten jetzt mit diesem Ort */
     const env=S.cfg.setup&&S.cfg.setup.env;if(env==="hotel"||env==="bw")S.sessions[id].mode=env;
   }
-  S.active=id; go("log");
+  S.active=id; go("log"); return true;
 }
 function vLog(){
   const s=S.sessions[S.active]; if(!s) return '<div class="card">Keine Einheit gewählt.</div>';
@@ -2258,8 +2301,8 @@ function vLog(){
   let h='<div class="row between"><button class="btn ghost sm" data-act="back" type="button">← Zurück</button><span class="typebadge t-'+s.kind+'">'+(s.kind==="knee"?"Knie":s.free?"Frei":"Tag "+s.dayN)+'</span></div>';
   h+='<div class="card"><h2>'+esc(d.title)+'</h2><p class="muted small">'+esc(d.type==="cardio"&&cardioCustom(d)?cardioLine(d):(d.sub||""))+'</p>'+
      '<div class="grid2" style="margin-top:10px"><label class="f">Datum<input type="date" id="s-date" value="'+s.date+'"></label>'+
-     '<div><div class="small muted">Dauer · Ziel '+(s.kind==="cardio"?cardioDur(d):s.kind==="knee"?"ca. 10":s.kind==="frei"?(d.dur||"–"):"60 ± 20")+' Min</div>'+(s.start?'<div class="row" style="gap:8px;align-items:center"><div class="clock" id="sclock">0:00</div>'+stopBtn(s)+'</div>':'<button class="btn primary" data-act="startsess" type="button">▶ Training starten</button>')+'</div></div>'+
-     (s.kind==="kraft"?'<p class="small muted" style="margin-top:8px">'+phaseName(phase)+' · Grundübungen '+rangeTxt("V",phase)+' · Einzelübungen '+rangeTxt("I",phase)+'. Erst 5 Min Ganzkörper-Warm-up (S. 233).</p>':'')+'</div>';
+     '<div><div class="small muted">Dauer · Ziel '+(s.kind==="cardio"?cardioDur(d):s.kind==="knee"?"ca. 10":s.kind==="frei"?(d.dur||"–"):(s.free&&d.dur)||"60 ± 20")+' Min</div>'+(s.start?'<div class="row" style="gap:8px;align-items:center"><div class="clock" id="sclock">0:00</div>'+stopBtn(s)+'</div>':'<button class="btn primary" data-act="startsess" type="button">▶ Training starten</button>')+'</div></div>'+
+     (s.kind==="kraft"?'<p class="small muted" style="margin-top:8px">'+phaseName(phase)+' · Grundübungen '+rangeTxt("V",phase)+' · Einzelübungen '+rangeTxt("I",phase)+'. Erst 5 Min Ganzkörper-Warm-up (S. 233).</p>':'')+earlyBox(s)+'</div>';
   h+=whLogCard(s);
   if(s.kind!=="cardio")h+=hrSessBox(s);
   if(s.kind==="kraft"){
@@ -2283,7 +2326,7 @@ function vLog(){
   /* 5.61: läuft die Einheit, beendet man sie über den Start-Knopf; hier nur für nachgetragene oder beendete Einheiten */
   if(!(s.start&&!s.end))h+='<button class="btn primary block" data-act="finish" type="button">'+(s.end?"Änderungen gespeichert – zurück":"Einheit abschliessen")+'</button>';
   if(S.confirm==="del-"+S.active) h+='<div class="confirm"><span>Diese Einheit wirklich löschen?</span><button class="btn sm danger" data-act="delsess" data-id="'+S.active+'" type="button">Löschen</button><button class="btn sm" data-act="cancel" type="button">Abbrechen</button></div>';
-  else h+='<button class="btn ghost danger block" data-act="askdel" data-id="'+S.active+'" type="button">Einheit löschen</button>';
+  else if(!(s.start&&!s.end))h+='<button class="btn ghost danger block" data-act="askdel" data-id="'+S.active+'" type="button">Einheit löschen</button>';
   return h;
 }
 
@@ -2396,20 +2439,20 @@ function cardioCard(s,d){
               z5:["5–10 Min einwärmen, dann 30 s bei ~95 % / 60 s Erholung, 8–12 Runden. SkiErg oder Rudergerät fordern den ganzen Körper ohne Stoss aufs Knie. HFmax musst du nicht erreichen – Ziel sind ca. 95 %. Der Puls hinkt in 30 s hinterher: in den ersten Runden nach Gefühl (nach 30 s wirklich am Limit), in den späteren Runden landet er meist im Zielbereich (Puls-Verzögerung: nicht im Buch).","S. 282–283","Atmung frei – in der Erholung bewusst langsam ausatmen."]}[key];
   const pct=z.tgt[key], tgt=cardioCustom(d)&&num(d.hrLo)!=null?Math.round((zr[0]+zr[1])/2):Math.round(z.hf*pct);
   let h='<div class="card stack" style="gap:10px"><div class="row between"><h3>'+(key==="z5"?"Ziel in der Arbeitsphase":"Zielpuls")+'</h3><span class="num" style="font-size:1.4rem;font-weight:700">'+tgt+' bpm</span></div>'+
-    '<p class="small"><b>'+Math.round(pct*100)+' % von '+Math.round(z.hf)+'</b> · Bereich '+Math.round(zr[0])+'–'+Math.round(zr[1])+' bpm</p>'+
-    '<p class="small">🫁 <b>Atmung:</b> '+meta[2]+'</p>'+
+    '<p class="small">'+(d.ownc?'<b>'+tr("Eigenes Ziel")+'</b>':'<b>'+Math.round(pct*100)+' % von '+Math.round(z.hf)+'</b>')+' · Bereich '+Math.round(zr[0])+'–'+Math.round(zr[1])+' bpm</p>'+
+    (d.ownc?'':'<p class="small">🫁 <b>Atmung:</b> '+meta[2]+'</p>')+
     (cardioCustom(d)?'<p class="small"><b>Dein Plan:</b> '+esc(cardioLine(d))+'</p>':'')+
-    '<p class="small">'+meta[0]+' <span class="pg">'+meta[1]+'</span></p>'+
+    (d.ownc?'':'<p class="small">'+meta[0]+' <span class="pg">'+meta[1]+'</span></p>')+
     '<p class="small muted">'+(num(S.cfg.hfmax)?'Maximalpuls gemessen: '+Math.round(z.hf)+' bpm (eigener Wert)':'HFmax ≈ 208 − 0,7 × '+S.cfg.age+' = '+Math.round(z.hf)+' bpm (S. 278)')+'</p>'+
-    hrBox(key,s)+cardioHint(key,s)+'<div class="grid3"><label class="f">Dauer (Min)<input inputmode="numeric" data-c="min" value="'+esc(c.min||"")+'"></label>'+
+    hrBox(key,s)+(d.ownc?"":cardioHint(key,s))+'<div class="grid3"><label class="f">Dauer (Min)<input inputmode="numeric" data-c="min" value="'+esc(c.min||"")+'"></label>'+
     '<label class="f">Ø Puls<input inputmode="numeric" data-c="hr" value="'+esc(c.hr||"")+'"></label>'+
     '<label class="f">'+(key==="z5"?"Runden":"Distanz (km)")+'<input inputmode="decimal" data-c="'+(key==="z5"?"rounds":"km")+'" value="'+esc((key==="z5"?c.rounds:c.km)||"")+'"></label></div>'+
     '<label class="f">Aktivität<input data-c="act" list="acts" value="'+esc(c.act||d.dev||"")+'" placeholder="z. B. Laufband 12 % / Rudern / Velo"></label>'+
     '<datalist id="acts"><option>SkiErg (Concept2)</option><option>Rudergerät (Concept2)</option><option>Stairmaster</option><option>Laufband mit Steigung</option><option>Gehen draussen</option><option>Rucksack-Wandern</option><option>Rudergerät</option><option>Velo / Ergometer</option><option>Assault-Bike</option><option>Crosstrainer</option><option>Schwimmen</option><option>Laufen</option></datalist>';
   if(key==="z5") h+='<label class="f">Max-Puls in den Arbeitsphasen<input inputmode="numeric" data-c="hrmax" value="'+esc(c.hrmax||"")+'" placeholder="z. B. 174"></label><p class="small muted">Ø Puls = ganze Einheit inkl. Pausen. Ziel ist der Max-Puls in den Arbeitsphasen (~'+tgt+' bpm).</p>';
-  if(key==="z34"&&kneeMode()) h+='<p class="small">🏃 <b>Knie-Aufbau:</b> Zuerst 12 Min Lauf konstant (oben eintragen), danach den Rest der 25–30 Min auf SkiErg, Rudergerät oder Stairmaster bei ~'+tgt+' bpm. <span class="pg">nicht im Buch</span></p>';
-  if(key==="z34"&&!kneeMode()) h+='<p class="small">🏃 <b>Cooper-Tipp:</b> als Tempolauf auf dem Laufband (1 % Steigung). Tempo so wählen, dass der Puls bei ~'+tgt+' bpm liegt und notieren. Wird das Tempo bei gleichem Puls über die Wochen höher, wirst du schneller. <span class="pg">nicht im Buch</span></p>';
-  if(key==="z2"&&!kneeMode()) h+='<p class="small muted">Optional fürs Laufen: Teil der Einheit lockerer Lauf oder Gehen mit Steigung – Umfang vor Tempo steigern. <span class="pg">nicht im Buch</span></p>';
+  if(!d.ownc&&key==="z34"&&kneeMode()) h+='<p class="small">🏃 <b>Knie-Aufbau:</b> Zuerst 12 Min Lauf konstant (oben eintragen), danach den Rest der 25–30 Min auf SkiErg, Rudergerät oder Stairmaster bei ~'+tgt+' bpm. <span class="pg">nicht im Buch</span></p>';
+  if(!d.ownc&&key==="z34"&&!kneeMode()) h+='<p class="small">🏃 <b>Cooper-Tipp:</b> als Tempolauf auf dem Laufband (1 % Steigung). Tempo so wählen, dass der Puls bei ~'+tgt+' bpm liegt und notieren. Wird das Tempo bei gleichem Puls über die Wochen höher, wirst du schneller. <span class="pg">nicht im Buch</span></p>';
+  if(!d.ownc&&key==="z2"&&!kneeMode()) h+='<p class="small muted">Optional fürs Laufen: Teil der Einheit lockerer Lauf oder Gehen mit Steigung – Umfang vor Tempo steigern. <span class="pg">nicht im Buch</span></p>';
   if(key==="z2") h+='<label class="check"><input type="checkbox" data-c="nasal"'+(c.nasal?" checked":"")+'><span>Durchgehend Nasenatmung geschafft</span></label>';
   if(key==="z5") h+='<div class="row"><label class="f" style="flex:1">Arbeit (s)<input inputmode="numeric" id="hiit-w" value="'+(c.hw||cardioIv(d).w)+'"></label><label class="f" style="flex:1">Erholung (s)<input inputmode="numeric" id="hiit-r" value="'+(c.hr2||cardioIv(d).r)+'"></label><label class="f" style="flex:1">Runden<input inputmode="numeric" id="hiit-n" value="'+(c.hn||cardioIv(d).n)+'"></label></div><button class="btn primary" data-act="hiit" type="button">Intervall-Timer starten</button><p class="small muted">Mit 3 Min Einfahren davor und 3 Min Ausfahren danach.</p>';
   return h+'</div>';
@@ -2445,7 +2488,7 @@ let clockInt=null;
 function startClock(){
   clearInterval(clockInt);
   const el=$("sclock"); if(!el) return; const s=S.sessions[S.active]; if(!s||!s.start) return;
-  const tick=()=>{const sec=Math.round(sessMs(s)/1000),pz=sessPaused(s);el.textContent=(pz?"⏸ ":"")+Math.floor(sec/60)+":"+pad(sec%60)+(s.end?" ✓":"");el.style.color=pz?"var(--pause)":sec>4800?"var(--cardio)":"";};
+  const tick=()=>{const sec=Math.round(sessMs(s)/1000),pz=sessPaused(s);el.textContent=(pz?"⏸ ":"")+Math.floor(sec/60)+":"+pad(sec%60)+(s.end&&!sessEarly(s)?" ✓":"");el.style.color=pz?"var(--pause)":sec>4800?"var(--cardio)":"";};
   tick(); if(!s.end) clockInt=setInterval(tick,1000);
 }
 
@@ -2526,7 +2569,7 @@ function hrPct(b){return b/zones().hf;}
 function hrBand(p){for(let i=0;i<HR_BANDS.length;i++)if(p<HR_BANDS[i][1])return i;return HR_BANDS.length-1;}
 function bandsOf(z){return z&&z.z&&z.z.length===4?HR_BANDS_OLD:HR_BANDS;}
 function hrData(v){const b=hrParse(v);if(!b||b<25||b>240)return;const now=Date.now(),r=HR.rec;
-  if(r){const dt=HR.t?Math.min(now-HR.t,5000):1000,zr=r.key?zoneFor(r.key,r.dayN?day(r.dayN):null):null;r.sum+=b*dt;r.ms+=dt;if(b>r.max)r.max=b;
+  if(r){const dt=HR.t?Math.min(now-HR.t,5000):1000,zr=zoneFor(r.key,r.dayN?day(r.dayN):null);r.sum+=b*dt;r.ms+=dt;if(b>r.max)r.max=b;
     if(r.key==="z5"){const ph=hrPhase();if(ph&&ph.p==="work"){r.wms=(r.wms||0)+dt;if(b>=zr[0]&&b<=zr[1])r.tin+=dt;}}else if(zr&&b>=zr[0]&&b<=zr[1])r.tin+=dt;r.zs[hrBand(hrPct(b))]+=dt;if(now-r.lp>=5000){r.pts.push(b);r.lp=now;}}
   HR.buf.push([now,b]);while(HR.buf.length&&now-HR.buf[0][0]>600000)HR.buf.shift();
   HR.bpm=b;HR.t=now;
@@ -2536,14 +2579,14 @@ function hrData(v){const b=hrParse(v);if(!b||b<25||b>240)return;const now=Date.n
 function hrTargetSid(){if(S.active&&S.sessions[S.active]&&S.tab==="log")return S.active;if(S.active&&S.sessions[S.active]&&S.sessions[S.active].kind==="cardio")return S.active;if(S.hrSid&&S.sessions[S.hrSid]&&S.sessions[S.hrSid].kind==="cardio")return S.hrSid;
   const t=todayStr(),n=dayNFor(t),d=day(n);if(d.type!=="cardio")return null;const id=sessId(t,n);
   if(!S.sessions[id]){const i=info(t);S.sessions[id]={date:t,dayN:n,kind:d.type,title:d.title,week:i.week||0,phase:i.phase||"basis",start:null,ex:{},cardio:{},note:""};}return id;}
-function hrKey(){if(HR.rec)return HR.rec.key;const s=(S.active&&S.sessions[S.active])||(S.hrSid&&S.sessions[S.hrSid]);if(s&&s.kind==="cardio")return day(s.dayN).cardio||"z2";const d=dayF(dayNFor(todayStr()));return d.type==="cardio"?(d.cardio||"z2"):null;}
+function hrKey(){if(HR.rec)return HR.rec.key;const s=(S.active&&S.sessions[S.active])||(S.hrSid&&S.sessions[S.hrSid]);if(s&&s.kind==="cardio")return day(s.dayN).cardio||"z2";if(s&&s.free)return null;const d=dayF(dayNFor(todayStr()));return d.type==="cardio"?(d.cardio||"z2"):null;}
 const HR_KEYN={z2:"Zone 2 · locker",z34:"Zone 3/4 · zügig",z5:"Zone 5 · Intervalle"};
 /* 5.59: Aufzeichnung hängt an der Einheit – läuft eine Einheit und die Uhr ist (oder wird) verbunden, startet sie von selbst; «Beenden» stoppt sie */
 function hrAuto(){if(HR.st!=="on"||HR.rec)return false;const run=fabRunning();if(!run)return false;hrStart(run);return true;}
 function hrStart(sidIn){const sid=sidIn||hrTargetSid();const key=sid&&S.sessions[sid].kind==="cardio"?(day(S.sessions[sid].dayN).cardio||"z2"):null;
-  HR.rcv=null;HR.rec={sid,key,dayN:(S.sessions[sid]&&S.sessions[sid].dayN)||null,t0:Date.now(),sum:0,ms:0,max:0,tin:0,zs:[0,0,0,0,0],pts:[],lp:0};
+  HR.rcv=null;HR.rec={sid,key,tgt:!!zoneFor(key,sid&&S.sessions[sid].dayN?day(S.sessions[sid].dayN):null),dayN:(S.sessions[sid]&&S.sessions[sid].dayN)||null,t0:Date.now(),sum:0,ms:0,max:0,tin:0,zs:[0,0,0,0,0],pts:[],lp:0};
   try{navigator.wakeLock&&navigator.wakeLock.request("screen").then(l=>HR.wl=l).catch(()=>{});}catch(e){}natAwake(true);fgsStart();
-  toast(sid?tr("Aufzeichnung")+" → "+(key?HR_KEYN[key]:tr(S.sessions[sid].title||"Einheit"))+" "+fmtD(S.sessions[sid].date):"Freie Messung gestartet");render();}
+  toast(sid?tr("Aufzeichnung")+" → "+(key&&!S.sessions[sid].free?HR_KEYN[key]:tr(S.sessions[sid].title||"Einheit"))+" "+fmtD(S.sessions[sid].date):"Freie Messung gestartet");render();}
 function hrFree(){try{return JSON.parse(localStorage.getItem(LS+"-hrfree")||"[]");}catch(e){return [];}}
 function hrStop(){const r=HR.rec;HR.rec=null;try{HR.wl&&HR.wl.release();}catch(e){}HR.wl=null;fgsStop();natAwake(false);
   if(!r){render();return;}if(r.ms<30000){toast("Zu kurz – nichts übernommen");render();return;}
@@ -2562,18 +2605,18 @@ function hrRecovery(b){const v=HR.rcv;HR.rcv=null;const drop=v.b0-b;if(!(drop>-4
   if(vz){vz.hrr=drop;save("sessions",v.sid,0);}
   else if(!v.sid){const L=hrFree();if(L[0]){L[0].hrr=drop;try{localStorage.setItem(LS+"-hrfree",JSON.stringify(L));}catch(e){}}}
   if(HR.last)HR.last.z.hrr=drop;toast("Erholung nach 1 Min: "+fHrr(drop)+" bpm");render();}
-function hrStatus(b,key){const zr=key&&zoneFor(key,hrDay());if(!zr||key==="z5")return["",""];if(b<zr[0])return["hr-lo","↑ etwas mehr"];if(b>zr[1])return["hr-hi","↓ etwas ruhiger"];return["hr-in","✓ im Ziel"];}
+function hrStatus(b,key){const zr=zoneFor(key,hrDay());if(!zr||key==="z5")return["",""];if(b<zr[0])return["hr-lo","↑ etwas mehr"];if(b>zr[1])return["hr-hi","↓ etwas ruhiger"];return["hr-in","✓ im Ziel"];}
 /* ---- Gauge (270°, 50–100 % HFmax) ---- */
 const GA={c:100,r:80,a0:135,span:270,lo:.5,hi:1};
 function gAng(p){p=Math.max(GA.lo,Math.min(GA.hi,p));return GA.a0+(p-GA.lo)/(GA.hi-GA.lo)*GA.span;}
 function gPt(a,r){const t=a*Math.PI/180;return [(GA.c+r*Math.cos(t)).toFixed(2),(GA.c+r*Math.sin(t)).toFixed(2)];}
 function gArc(a1,a2,r){const p1=gPt(a1,r),p2=gPt(a2,r);return 'M'+p1[0]+' '+p1[1]+' A'+r+' '+r+' 0 '+(a2-a1>180?1:0)+' 1 '+p2[0]+' '+p2[1];}
-function hrGauge(){const z=zones(),key=hrKey(),zr=key?zoneFor(key,hrDay()):null;let g='';
+function hrGauge(){const z=zones(),key=hrKey(),zr=zoneFor(key,hrDay());let g='';
   HR_BANDS.forEach((b,i)=>{const lo=Math.max(GA.lo,b[0]),hi=Math.min(GA.hi,b[1]);g+='<path d="'+gArc(gAng(lo)+(i?1:0),gAng(hi)-(i<4?1:0),GA.r)+'" stroke="'+b[4]+'" stroke-width="13" fill="none" opacity=".9"/>';});
   {const tg=hrTarget();if(tg)g+='<path id="hrm-tarc" d="'+gArc(gAng(tg.lo/z.hf),gAng(tg.hi/z.hf),GA.r+13)+'" stroke="currentColor" stroke-width="3" stroke-linecap="round" fill="none" opacity=".85"/>';}
   const d0=gPt(gAng(.5),GA.r);
   return '<svg viewBox="0 0 200 200" aria-hidden="true">'+g+'<circle id="hrm-dot" cx="'+d0[0]+'" cy="'+d0[1]+'" r="8.5" fill="#fff" stroke="var(--zc)" stroke-width="4" opacity="0"/></svg>';}
-function hrLiveSvg(dark){const now=Date.now(),B=HR.buf,W=320,H=120,span=Math.max(60000,B.length?now-B[0][0]:0),z=zones(),key=hrKey(),zr=key?zoneFor(key,hrDay()):null;
+function hrLiveSvg(dark){const now=Date.now(),B=HR.buf,W=320,H=120,span=Math.max(60000,B.length?now-B[0][0]:0),z=zones(),key=hrKey(),zr=zoneFor(key,hrDay());
   if(B.length<2)return '<p class="small muted" style="padding:20px 0;text-align:center">Kurve erscheint, sobald Pulswerte kommen.</p>';
   const vs=B.map(x=>x[1]),lo=Math.min(...vs,z.hf*.55)-4,hi=Math.max(...vs,zr?zr[1]:0,z.hf*.75)+4,y=v=>H-(v-lo)/(hi-lo)*H,x=t=>W-(now-t)/span*W;
   let g='';HR_BANDS.forEach(b=>{const y1=y(Math.min(hi,z.hf*Math.min(b[1],1.05))),y2=y(Math.max(lo,z.hf*b[0]));if(y2>0&&y1<H&&y2>y1)g+='<rect x="0" y="'+Math.max(0,y1).toFixed(1)+'" width="'+W+'" height="'+(Math.min(H,y2)-Math.max(0,y1)).toFixed(1)+'" fill="'+b[4]+'" opacity=".07"/>';});
@@ -2583,7 +2626,7 @@ function hrLiveSvg(dark){const now=Date.now(),B=HR.buf,W=320,H=120,span=Math.max
   return '<svg class="hrspark" style="height:130px" viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="none" aria-label="Puls letzte 10 Minuten">'+g+'</svg>'+
     '<div class="row between small muted"><span>−'+(span<120000?Math.round(span/1000)+' s':Math.round(span/60000)+' Min')+'</span><span>min '+Math.min(...vs)+' · max '+Math.max(...vs)+'</span><span>jetzt</span></div>';}
 function hrStatsNow(){const r=HR.rec,B=HR.buf,b=HR.bpm;
-  if(r){const sec=Math.round((Date.now()-r.t0)/1000);return [[fmtSec(sec),"Dauer"],[r.ms?Math.round(r.sum/r.ms):"–","Ø bpm"],[r.max||"–","Max"],r.key==="z5"?[r.wms?Math.round(100*r.tin/r.wms)+"%":"–","Arbeit i. Ziel"]:[r.key&&r.ms?Math.round(100*r.tin/r.ms)+"%":"–","im Ziel"]];}
+  if(r){const sec=Math.round((Date.now()-r.t0)/1000);return [[fmtSec(sec),"Dauer"],[r.ms?Math.round(r.sum/r.ms):"–","Ø bpm"],[r.max||"–","Max"],r.key==="z5"?[r.wms?Math.round(100*r.tin/r.wms)+"%":"–","Arbeit i. Ziel"]:[r.tgt&&r.ms?Math.round(100*r.tin/r.ms)+"%":"–","im Ziel"]];}
   if(HR.rcv){const left=Math.max(0,60-Math.round((Date.now()-HR.rcv.t0)/1000));return [["0:"+String(left).padStart(2,"0"),"Erholung"],[HR.rcv.b0,"Start"],[b||"–","jetzt"],[b?fHrr(HR.rcv.b0-b):"–","bisher"]];}
   const vs=B.map(x=>x[1]);return [[b?Math.round(hrPct(b)*100)+"%":"–","HFmax"],[vs.length?Math.round(vs.reduce((a,c)=>a+c,0)/vs.length):"–","Ø 10 Min"],[vs.length?Math.max(...vs):"–","Max 10 Min"],[vs.length?Math.min(...vs):"–","Min 10 Min"]];}
 function hrPaint(){liveNote();pipPaint();const pill=$("hrpill");if(pill){pill.hidden=HR.st!=="on"&&HR.st!=="lost";pill.classList.toggle("lost",HR.st==="lost");const pv=$("hrpv");if(pv)pv.textContent=HR.bpm||"–";}
@@ -2591,7 +2634,7 @@ function hrPaint(){liveNote();pipPaint();const pill=$("hrpill");if(pill){pill.hi
   document.querySelectorAll(".hr-bpm").forEach(e=>e.textContent=b||"–");
   document.querySelectorAll(".hr-st").forEach(se=>{se.className="st hr-st "+st[0];se.textContent=HR.st==="lost"?"Verbindung weg – verbinde neu…":st[1];});
   document.querySelectorAll(".hr-pct").forEach(pe=>pe.textContent=b?Math.round(hrPct(b)*100)+" % HFmax · "+bd[2]+" "+bd[3]:"warte auf Puls…");
-  const r=HR.rec;document.querySelectorAll(".hr-rec").forEach(re=>{if(!r)return;const sec=Math.round((Date.now()-r.t0)/1000);re.innerHTML='● '+fmtSec(sec)+(r.ms?' · Ø '+Math.round(r.sum/r.ms)+' · max '+r.max+(r.key&&r.key!=="z5"?' · im Ziel '+Math.round(100*r.tin/r.ms)+' %':''):'');});
+  const r=HR.rec;document.querySelectorAll(".hr-rec").forEach(re=>{if(!r)return;const sec=Math.round((Date.now()-r.t0)/1000);re.innerHTML='● '+fmtSec(sec)+(r.ms?' · Ø '+Math.round(r.sum/r.ms)+' · max '+r.max+(r.tgt&&r.key!=="z5"?' · im Ziel '+Math.round(100*r.tin/r.ms)+' %':''):'');});
   const m=document.querySelector(".hrm");
   if(m){m.style.setProperty("--zc",bd?bd[4]:"#8d99a6");m.style.setProperty("--beat",b?(60/b).toFixed(2)+"s":"1s");m.classList.toggle("live",!!b);
     const dot=$("hrm-dot");if(dot){if(b){const q=gPt(gAng(hrPct(b)),GA.r);dot.setAttribute("cx",q[0]);dot.setAttribute("cy",q[1]);dot.setAttribute("opacity","1");}else dot.setAttribute("opacity","0");}
@@ -2610,12 +2653,12 @@ function hrPaint(){liveNote();pipPaint();const pill=$("hrpill");if(pill){pill.hi
       const zt=m&&m.querySelector(".hrm-zone");if(zt&&b&&bd&&HR.st!=="lost")zt.textContent=bd[2]+" · "+bd[3];}}
   if(isEN())document.querySelectorAll(".hrm,.tgtbar,.hr-pct,.hr-st,.hr-rec,.mrow .mt").forEach(trDom);
   const lv=$("hr-live");if(lv&&Date.now()-HR.lp>900){HR.lp=Date.now();lv.innerHTML=hrLiveSvg();}}
-function hrSpark(pts,key){if(!pts||pts.length<3)return"";const z=zones(),zr=key?z[key]:null,lo=Math.min(...pts,zr?zr[0]:999)-5,hi=Math.max(...pts,zr?zr[1]:0)+5,W=300,H=64,y=v=>H-(v-lo)/(hi-lo)*H;
+function hrSpark(pts,key,d){if(!pts||pts.length<3)return"";const zr=zoneFor(key,d),lo=Math.min(...pts,zr?zr[0]:999)-5,hi=Math.max(...pts,zr?zr[1]:0)+5,W=300,H=64,y=v=>H-(v-lo)/(hi-lo)*H;
   return '<svg class="hrspark" viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="none" aria-label="Pulsverlauf">'+(zr?'<rect x="0" y="'+y(zr[1]).toFixed(1)+'" width="'+W+'" height="'+(y(zr[0])-y(zr[1])).toFixed(1)+'" fill="var(--cardio-soft)"/>':'')+'<polyline fill="none" stroke="var(--cardio)" stroke-width="1.5" vector-effect="non-scaling-stroke" points="'+pts.map((v,i)=>(i/(pts.length-1)*W).toFixed(1)+","+y(v).toFixed(1)).join(" ")+'"/></svg>';}
 function hrStack(z){const B=bandsOf(z),tot=z.z.reduce((a,b)=>a+b,0)||1;return '<div class="zstack">'+z.z.map((v,i)=>v?'<i style="width:'+(100*v/tot).toFixed(1)+'%;background:'+B[i][4]+'"></i>':'').join("")+'</div>';}
 function hrBars(z){const B=bandsOf(z),tot=z.z.reduce((a,b)=>a+b,0)||1;return '<div class="hrbars">'+B.map((bd,i)=>'<div><span><i class="zdot" style="background:'+bd[4]+'"></i>'+bd[2]+' <span class="muted">'+bd[3]+'</span></span><i style="width:'+Math.round(100*z.z[i]/tot)+'%;background:'+bd[4]+'"></i><span class="num">'+fmtSec(z.z[i])+'</span></div>').join("")+'</div>';}
-function hrSummary(c,key){const z=c.hrz;if(!z||!z.sec)return"";
-  return '<div class="hrbox"><b class="small">⌚ Aufgezeichnet: Ø '+esc(c.hr)+' · max '+esc(c.hrmax)+(key&&key!=="z5"?' · im Zielbereich '+fmtSec(z.tin)+' ('+Math.round(100*z.tin/z.sec)+' %)':z.wsec?' · Arbeit im Ziel '+Math.round(100*z.tin/z.wsec)+' %':'')+(z.hrr!=null?' · Erholung '+fHrr(z.hrr)+'/Min':'')+'</b>'+hrSpark(z.pts,key)+hrBars(z)+'</div>';}
+function hrSummary(c,key,d){const z=c.hrz;if(!z||!z.sec)return"";
+  return '<div class="hrbox"><b class="small">⌚ Aufgezeichnet: Ø '+esc(c.hr)+' · max '+esc(c.hrmax)+(key!=="z5"&&zoneFor(key,d)?' · im Zielbereich '+fmtSec(z.tin)+' ('+Math.round(100*z.tin/z.sec)+' %)':z.wsec?' · Arbeit im Ziel '+Math.round(100*z.tin/z.wsec)+' %':'')+(z.hrr!=null?' · Erholung '+fHrr(z.hrr)+'/Min':'')+'</b>'+hrSpark(z.pts,key,d)+hrBars(z)+'</div>';}
 function hrConnectUI(dark){const sv=hrSaved();
   if(!bleP()) return '<div class="hrbox"><b class="small">⌚ Live-Puls von der Uhr</b><p class="small">'+tr("Braucht eine neuere Version der App.")+'</p></div>';
   return (HR.err?'<p class="small" style="color:'+(dark?'#ffb066':'var(--warn)')+'">'+esc(HR.err)+'</p>':'')+
@@ -2629,12 +2672,12 @@ function hrLive(page,s){
     '<div class="hrbig"><span class="bpm hr-bpm">–</span><span class="small">bpm</span><span class="st hr-st"></span></div><div class="small hr-pct"></div>'+
     (s?hrSessState(s):HR.rec?'<div class="small num hr-rec"></div><button class="btn primary block" data-act="hrstop" type="button">■ Stopp – '+(sid?'Ø und max übernehmen':'Messung speichern')+'</button>'
       :'<button class="btn primary block" data-act="hrrec" type="button">● Aufzeichnung starten</button>'+tip("Aufzeichnung","Startet auch automatisch mit dem Intervall-Timer. Bei Stopp landen Ø und max in dieser Einheit. Der Bildschirm bleibt während der Aufzeichnung an."))+'</div>';}
-function hrBox(key,s){return hrSummary(s.cardio||{},key)+hrLive(false,s)+'<button class="btn sm ghost" data-tab="puls" type="button" style="align-self:flex-start">♥ Herzfrequenz-Monitor öffnen →</button>';}
+function hrBox(key,s){return hrSummary(s.cardio||{},key,day(s.dayN))+hrLive(false,s)+'<button class="btn sm ghost" data-tab="puls" type="button" style="align-self:flex-start">♥ Herzfrequenz-Monitor öffnen →</button>';}
 /* Puls in Kraft-, Knie- und anderen Einheiten: kompakt; Ø/max landen in s.hr */
-function hrSessBox(s){const on=HR.st==="on"||HR.st==="lost",rec=HR.rec&&HR.rec.sid===S.active,sum=s.hr&&s.hr.hrz?hrSummary(s.hr,null):"";
+function hrSessBox(s){const on=HR.st==="on"||HR.st==="lost",rec=HR.rec&&HR.rec.sid===S.active,dd=s.free?day(s.dayN):null,zr=zoneFor(null,dd),sum=(zr?'<div class="card row between" style="padding:12px 16px"><span class="small"><b>'+tr("Zielpuls")+'</b></span><b class="num">'+Math.round(zr[0])+"–"+Math.round(zr[1])+' bpm</b></div>':"")+(s.hr&&s.hr.hrz?hrSummary(s.hr,null,dd):"");
   if(!bleP())return sum;
   if(!on)return sum+'<div class="card hrsess"><div class="row between" style="gap:8px;flex-wrap:nowrap"><span class="small"><b>♥ '+tr("Puls")+'</b> <span class="muted">· '+tr("Uhr nicht verbunden")+'</span></span><span class="row" style="gap:6px;flex-wrap:nowrap"><button class="btn sm" data-act="hrcon" type="button"'+(HR.st==="conn"?' disabled':'')+'>'+(HR.st==="conn"?tr("verbinde…"):tr("Verbinden"))+'</button><button class="btn sm ghost" data-tab="puls" type="button" aria-label="'+tr("Hilfe")+'">?</button></span></div>'+(HR.err?'<p class="small" style="color:var(--warn);margin:6px 0 0">'+esc(HR.err)+'</p>':'')+'</div>';
-  return sum+'<div class="card hrsess on"><div class="row between" style="gap:8px;flex-wrap:nowrap"><div class="hrbig" style="margin:0"><span class="bpm hr-bpm">'+(HR.bpm||"–")+'</span><span class="small">bpm</span></div>'+
+  return sum+'<div class="card hrsess on"><div class="row between" style="gap:8px;flex-wrap:nowrap"><div class="hrbig" style="margin:0"><span class="bpm hr-bpm">'+(HR.bpm||"–")+'</span><span class="small">bpm</span>'+(zr?'<span class="st hr-st"></span>':'')+'</div>'+
     (rec?'<span class="chip hrrecchip">● '+tr("Aufzeichnung läuft")+'</span>':'')+'</div>'+hrSessState(s)+'</div>';}
 /* Zustand der Aufzeichnung in einer Einheit – ohne eigene Start/Stopp-Knöpfe (5.59) */
 function hrSessState(s){const id=Object.keys(S.sessions).find(k=>S.sessions[k]===s),rec=HR.rec&&HR.rec.sid===id;
@@ -2646,13 +2689,13 @@ function hrSessState(s){const id=Object.keys(S.sessions).find(k=>S.sessions[k]==
 function hrHistory(){const rows=sessionsSorted().filter(s=>s.kind==="cardio"&&s.cardio&&s.cardio.hrz&&s.cardio.hrz.sec).map(s=>({s,date:s.date,key:day(s.dayN).cardio||"z2",c:s.cardio,z:s.cardio.hrz}))
     .concat(sessionsSorted().filter(s=>s.kind!=="cardio"&&s.hr&&s.hr.hrz&&s.hr.hrz.sec).map(s=>({s,date:s.date,key:null,c:s.hr,z:s.hr.hrz})));
   const fr=hrFree().map(f=>({date:f.d,key:null,c:{hr:f.hr,hrmax:f.hrmax},z:f}));
-  return rows.concat(fr).sort((a,b)=>a.date<b.date?1:a.date>b.date?-1:0);}
+  const tm=x=>x.s?sessT(x.s):(x.z&&x.z.t0)||0;return rows.concat(fr).sort((a,b)=>a.date<b.date?1:a.date>b.date?-1:tm(b)-tm(a));}
 /* HIIT-Phase aus dem Intervall-Timer: Ziel wechselt automatisch (Arbeit/Erholung/Ein-/Ausfahren) */
 function hrPhase(){if(!T.seq||!T.seq[T.step]||!T.seq[T.step][3])return null;const st=T.seq[T.step];return {p:st[3],k:st[4]||0,n:st[5]||0,left:Math.max(0,Math.round((T.end-Date.now())/1000))};}
 const HR_PH={ready:["Gleich geht’s los",.5,.7,"warm"],warm:["Einfahren · locker",.6,.7,"z2"],work:["Arbeit · VOLL",.9,.95,"z5"],rest:["Erholung · locker lassen",.5,.75,"rest"],cool:["Ausfahren · locker",.5,.65,"cool"]};
 function hrTarget(){const z=zones(),ph=hrPhase();
   if(ph&&HR_PH[ph.p]){const d=HR_PH[ph.p];return {name:d[0],lo:z.hf*d[1],hi:z.hf*d[2],ph,below:ph.p!=="work"&&ph.p!=="warm"};}
-  const key=hrKey();if(!key)return null;const zr=zoneFor(key,hrDay());return {name:HR_KEYN[key],lo:zr[0],hi:zr[1],ph:null,key,below:false};}
+  const key=hrKey(),dd=hrDay(),zr=zoneFor(key,dd);if(!zr)return null;return {name:key&&!(dd&&dd.ownc)?HR_KEYN[key]:tr("Eigenes Ziel"),lo:zr[0],hi:zr[1],ph:null,key,below:false};}
 function hrTgtStatus(b,tg){if(!tg||!b)return ["",""];const lo=Math.round(tg.lo),hi=Math.round(tg.hi);
   if(tg.below){if(b>hi)return ["#ff7a85","↓ locker – noch "+(b-hi)+" bpm drüber"];return ["#2ee59d","✓ passt"];}
   if(tg.key==="z5"&&!tg.ph){if(b<lo)return ["#8f9aa6","Pause ok · Arbeit: "+(lo-b)+" bpm hoch"];}
@@ -2780,11 +2823,14 @@ async function liveBegin(){const L=capP("BtLive");if(!L)return;LIVE.k="";try{awa
 async function liveEnd(){const L=capP("BtLive");if(!L)return;pipSet(false);try{await L.end();}catch(e){}}
 function pipOn(){return S.cfg.pip!==false;}
 function pipSet(on){const L=capP("BtLive");if(!L)return;try{L.setPip({auto:!!on&&pipOn()}).catch(()=>{});}catch(e){}}
-/* Kleines Fenster: nur Puls, Zone und Zeit – gross genug, um es über einem Film zu lesen */
-function pipPaint(){const v=$("pipv");if(!v||!LIVE.pip)return;const b=HR.bpm,r=HR.rec,bd=b?HR_BANDS[hrBand(hrPct(b))]:null;
-  v.style.setProperty("--zc",bd?bd[4]:"#8d99a6");$("pipn").textContent=HR.st==="lost"||!b?"–":b;
-  $("pipz").textContent=HR.st==="lost"?tr("Verbindung weg"):bd?bd[2]+" · "+tr(bd[3]):tr("warte auf Puls…");
-  $("pipt").textContent=r?"● "+fmtSec(Math.round((Date.now()-r.t0)/1000)):"";}
+/* Kleines Fenster (5.75, Olivers Wunsch): Puls gross, darunter nur «im Zielbereich» oder Pfeil mit Abstand; Zone und Zeit stehen in der App.
+   Ohne Ziel (z. B. Kraft) steht dort weiter die Zone. */
+function pipState(){const b=HR.bpm;if(HR.st==="lost")return ["",tr("Verbindung weg")];if(!b)return ["",tr("warte auf Puls…")];
+  const g=hrTarget();if(!g){const bd=HR_BANDS[hrBand(hrPct(b))];return ["",bd[2]+" · "+tr(bd[3])];}
+  const lo=Math.round(g.lo),hi=Math.round(g.hi);
+  if(b>hi)return ["hi","↓ "+tr("{0} bpm zu hoch").replace("{0}",b-hi)];if(b<lo&&!g.below)return ["lo","↑ "+tr("{0} bpm zu tief").replace("{0}",lo-b)];return ["in","✓ "+tr("Im Zielbereich")];}
+function pipPaint(){const v=$("pipv");if(!v||!LIVE.pip)return;const b=HR.bpm,bd=b?HR_BANDS[hrBand(hrPct(b))]:null,st=pipState();
+  v.style.setProperty("--zc",bd?bd[4]:"#8d99a6");$("pipn").textContent=HR.st==="lost"||!b?"–":b;$("pipz").textContent=st[1];$("pipz").className=st[0];}
 function pipMode(on){LIVE.pip=!!on;document.body.classList.toggle("pip",LIVE.pip);pipPaint();}
 window.addEventListener("btpip",e=>pipMode(e&&e.on));
 setInterval(()=>{if(LIVE.pip)pipPaint();if(NAT.fgs&&HR.rec)liveNote();},1000);
@@ -2857,7 +2903,7 @@ function vLogSwipe(s,d){const L=swList(s),st=swSt(),i=Math.min(st.idx[S.active]|
   let h='<div class="row between" style="flex-wrap:nowrap;gap:8px"><button class="btn ghost sm" data-act="back" type="button">← '+tr("Zurück")+'</button><div style="text-align:center;min-width:0;flex:1"><div class="eyebrow">'+phaseName(ph)+' · '+(s.free?tr("Frei"):tr("Tag")+' '+s.dayN)+'</div><h2 class="swtitle">'+esc(d.title)+'</h2></div>'+
     (s.start?'<div class="swhead-r"><span class="clock swclock" id="sclock">0:00</span></div>':'<button class="btn sm" data-act="startsess" type="button">▶ '+tr("Start")+'</button>')+'</div>';
   if(!s.free)h+='<div class="seg swplace">'+PLACE_IDS.map(x=>'<button class="'+(md===x?'on':'')+'" data-act="smode" data-m="'+x+'" type="button">'+esc(placeName(x))+'</button>').join("")+'</div>';
-  h+=whLogCard(s)+hrSessBox(s);
+  h+=earlyBox(s)+whLogCard(s)+hrSessBox(s);
   if(!L.length)return h+'<div class="card">'+tr("Keine Übungen für diesen Ort.")+'</div>';
   h+='<div class="swc" data-id="log" data-i="'+i+'">'+L.map((it,k)=>swCard(s,it,k,L.length)).join("")+'</div>'+swDots(L.length,i,"log");
   h+='<div class="swcta"><button type="button" class="btn primary swgo" id="swgo" data-act="swgo">'+swCtaLabel(s)+'</button></div>';
@@ -2931,14 +2977,24 @@ function frSuggest(groups,place,have){const out=[],n=have||0,L=groups.map(g=>frE
 function frMin(ids){return 5+ids.reduce((a,id)=>{const e=findEx(id);return a+3*((e&&(e.nsets||SETS[e.kind]))||2);},0);}
 function frCount(z){const ids=z.ex||[],m=frMin(ids);if(!ids.length)return '';const miss=(z.groups||[]).filter(g=>!ids.some(id=>(findEx(id)||{}).group===g)).length;
   return '<b>'+ids.length+' '+tr(ids.length===1?"Übung":"Übungen")+' · '+tr("ca.")+' '+m+' Min</b>'+(miss?'<br><span class="muted">'+tr(miss===1?"1 Muskelgruppe ohne Übung – selbst anhaken oder weniger Gruppen wählen.":miss+" Muskelgruppen ohne Übung – selbst anhaken oder weniger Gruppen wählen.")+'</span>':'')+(m>75?'<br><span style="color:var(--pause)">'+tr("Mehr als ca. 75 Min – das Buch rechnet mit rund 60 Min pro Krafteinheit (ca. 3 Std. pro Woche, engl. S. 224). Lieber weniger Gruppen oder Übungen.")+'</span>':'');}
-function frTitle(c){if(c.cat==="kraft")return "Frei · "+(c.groups||[]).join(" · ");if(c.cat==="cardio")return "Frei · "+{z2:"Zone 2",z34:"Zone 3/4",z5:"Zone 5 · HIIT"}[c.key||"z2"];return "Frei · "+(FR_OPT[c.opt]||FR_OPT.yoga)[0];}
+function frTitle(c){if(c.cat==="kraft")return "Frei · "+(c.groups||[]).join(" · ");if(c.cat==="cardio")return "Frei · "+{z2:"Zone 2",z34:"Zone 3/4",z5:"Zone 5 · HIIT",own:"Eigenes Cardio"}[c.key||"z2"];return "Frei · "+(FR_OPT[c.opt]||FR_OPT.yoga)[0];}
+/* 5.75 (Olivers Wunsch): eigenes Ziel – Dauer und/oder Pulsbereich. frZone: passende Buch-Zone für Farbe, Belastung und Verlauf (nie z5 = Intervalle) */
+function frHr(c){const l=num(c.hrLo),h=num(c.hrHi);return l>=40&&h<=230&&h>l?[l,h]:null;}
+function frZone(c){const r=frHr(c);return r&&(r[0]+r[1])/2/zones().hf>=.725?"z34":"z2";}
+/* Eingaben prüfen: leer = kein Ziel; sonst Hinweis und nicht weiter */
+function frGoalOk(z){const has=x=>x!=null&&String(x).trim()!=="",own=z.cat==="cardio"&&z.key==="own",d=num(z.dur);
+  if(has(z.dur)&&!(d>=1&&d<=600)){toast("Dauer: bitte 1–600 Minuten eintragen");return false;}
+  if((has(z.hrLo)||has(z.hrHi))&&!frHr(z)){toast("Puls: bitte von und bis eintragen, z. B. 120 bis 140");return false;}
+  if(own&&(!frHr(z)||!has(z.dur))){toast("Bitte Dauer und Zielpuls eintragen");return false;}return true;}
+function frGoalForm(z,opt){return '<label class="f">'+tr("Dauer (Min)")+'<input data-fzi="dur" inputmode="numeric" value="'+esc(z.dur!=null?z.dur:"")+'" placeholder="'+(opt?"–":"45")+'"></label><div class="grid2"><label class="f">'+tr("Puls von")+'<input data-fzi="hrLo" inputmode="numeric" value="'+esc(z.hrLo!=null?z.hrLo:"")+'" placeholder="'+(opt?"–":"120")+'"></label><label class="f">'+tr("Puls bis")+'<input data-fzi="hrHi" inputmode="numeric" value="'+esc(z.hrHi!=null?z.hrHi:"")+'" placeholder="'+(opt?"–":"140")+'"></label></div>';}
 function frDay(c,n){const f={n,cat:c.cat,title:frTitle(c)};
-  if(c.cat==="kraft"){const ex=(c.ex||[]).map(id=>findEx(id)).filter(Boolean).map(e=>clone(e));Object.assign(f,{type:"kraft",sub:(c.groups||[]).join(" · "),ex,hotel:clone(ex),bw:clone(ex)});}
-  else if(c.cat==="cardio"){Object.assign(f,{type:"cardio",cardio:c.key||"z2"});if(c.dev)f.dev=c.dev;if(c.key!=="z5"&&num(c.dur)!=null)f.dur=num(c.dur);}
+  if(c.cat==="kraft"){const ex=(c.ex||[]).map(id=>findEx(id)).filter(Boolean).map(e=>clone(e));Object.assign(f,{type:"kraft",sub:(c.groups||[]).join(" · "),ex,hotel:clone(ex),bw:clone(ex)});if(num(c.dur)>0)f.dur=num(c.dur);}
+  else if(c.cat==="cardio"){const own=c.key==="own";Object.assign(f,{type:"cardio",cardio:own?frZone(c):c.key||"z2"});if(own)f.ownc=1;if(c.dev)f.dev=c.dev;if(c.key!=="z5"&&num(c.dur)!=null)f.dur=num(c.dur);}
   else{const o=FR_OPT[c.opt]||FR_OPT.yoga;Object.assign(f,{type:"frei",opt:c.opt||"yoga",sub:o[1]});if(num(c.dur)!=null&&c.opt!=="sigh"){f.dur=num(c.dur);f.sub=f.dur+" Min";}}
+  const hr=c.key&&c.cat==="cardio"&&c.key!=="own"?null:frHr(c);if(hr){f.hrLo=hr[0];f.hrHi=hr[1];}
   return f;}
-function frCfg(){const z=S.fz||{};return {cat:z.cat,groups:z.groups||[],place:z.place||"gym",ex:z.ex||[],key:z.key||"z2",dev:z.dev||"",dur:z.dur,opt:z.opt};}
-function frNew(c,startNow){const t=todayStr(),id="f_"+t+"_"+Date.now().toString(36),n="F:"+id,i=info(t),f=frDay(c,n);
+function frCfg(){const z=S.fz||{};return {cat:z.cat,groups:z.groups||[],place:z.place||"gym",ex:z.ex||[],key:z.key||"z2",dev:z.dev||"",dur:num(z.dur)!=null?num(z.dur):undefined,hrLo:z.hrLo,hrHi:z.hrHi,opt:z.opt};}
+function frNew(c,startNow){if(sessLocked(null))return;const t=todayStr(),id="f_"+t+"_"+Date.now().toString(36),n="F:"+id,i=info(t),f=frDay(c,n);
   const s=S.sessions[id]={date:t,dayN:n,kind:f.type,title:f.title,week:i.week||0,phase:i.phase||"basis",start:startNow?Date.now():null,ex:{},cardio:{},note:"",free:f};
   if(f.type==="kraft")s.mode=c.place||"gym";
   save("sessions",id,0);S.fz=null;S.active=id;go("log");if(startNow&&HR.st==="on"&&!HR.rec)hrStart();}
@@ -2946,7 +3002,7 @@ function frOk(z){if(!z||!z.cat)return false;if(z.cat==="kraft")return (z.groups|
 function frSum(c){const L=[];
   if(c.cat==="kraft"){L.push(tr("Ort")+": "+placeName(c.place||"gym")+" · "+tr("ca.")+" "+frMin(c.ex||[])+" Min");(c.ex||[]).forEach(id=>{const e=findEx(id);if(e)L.push("• "+tr(e.name)+" · "+tr(KINDS[e.kind]||"")+" · "+(e.nsets||SETS[e.kind]||2)+" "+tr("Sätze"));});}
   else if(c.cat==="cardio")L.push(cardioLine(frDay(c,"x")));
-  else{const o=FR_OPT[c.opt]||FR_OPT.yoga;if(c.opt!=="sigh"&&c.opt!=="reha"&&o[4].length)L.push((num(c.dur)||o[4][0])+" Min");L.push(o[2]+(o[3]?" ("+o[3]+")":""));}
+  else{const o=FR_OPT[c.opt]||FR_OPT.yoga;L.push(o[2]+(o[3]?" ("+o[3]+")":""));}
   return L;}
 function vFrei(){const z=S.fz=S.fz||{};let h='<div class="dhead"><div class="eyebrow">'+tr("Ausserhalb des Plans")+'</div></div>';
   const back='<button class="btn ghost sm" data-act="fz-back" type="button" style="align-self:flex-start">← '+tr("Zurück")+'</button>';
@@ -2958,6 +3014,7 @@ function vFrei(){const z=S.fz=S.fz||{};let h='<div class="dhead"><div class="eye
   h+=back;
   if(z.step===2){const c=frCfg();
     h+='<div class="card stack" style="gap:8px"><div class="eyebrow">'+tr(cat[2])+'</div><h2>'+esc(tr(frTitle(c)))+'</h2>'+frSum(c).map(l=>'<div class="small">'+esc(tr(l))+'</div>').join("")+'</div>';
+    if(z.cat!=="cardio"&&z.opt!=="sigh")h+='<div class="card stack" style="gap:8px"><h3>'+tr("Ziel (freiwillig)")+'</h3>'+frGoalForm(z,1)+'</div>';
     h+='<button class="btn primary block" data-act="fz-go" type="button">▶ '+tr("Jetzt starten")+'</button>';
     h+='<button class="btn block" data-act="fz-log" type="button">'+tr("Nur eintragen (ohne Uhr)")+'</button>';
     if(z.saving)h+='<div class="card row" style="gap:6px"><input id="fz-name" value="'+esc(tr(frTitle(c)).replace(/^(Frei|Free) · /,""))+'" style="flex:1"><button class="btn sm primary" data-act="fz-saveok" type="button">'+tr("Speichern")+'</button></div>';
@@ -2973,9 +3030,11 @@ function vFrei(){const z=S.fz=S.fz||{};let h='<div class="dhead"><div class="eye
     if(sel.length){h+='<div class="small muted">'+tr("Vorschlag: Grundübung zuerst, zusammen höchstens 8 Übungen. Weitere kannst du selbst anhaken.")+'</div><div class="small frcnt" id="fz-cnt">'+frCount(z)+'</div>';
       sel.forEach(g=>{h+='<div class="eyebrow" style="margin-top:4px">'+esc(tr(g))+'</div>'+frExOf(g,pl).map(e=>{const on=(z.ex||[]).includes(e.id);return '<label class="check"><input type="checkbox" data-fzex="'+esc(e.id)+'"'+(on?' checked':'')+'><span><b>'+esc(tr(e.name))+'</b> <span class="small muted">'+tr(KINDS[e.kind]||"")+'</span></span></label>';}).join("");});}
   } else if(z.cat==="cardio"){const k=z.key||"z2";
-    h+='<div class="stack" style="gap:6px">'+CARDIO_KEYS.map(x=>{const b=CARDIO_BOOK[x[0]];return '<button class="btn block'+(x[0]===k?' primary':'')+'" data-act="fz-key" data-k="'+x[0]+'" type="button" style="text-align:left"><b>'+tr(x[1])+'</b><br><span class="small">'+(x[0]==="z5"?tr("30 s hart / 60 s locker, 8–12 Runden"):b.lo+"–"+b.hi+" Min")+' · '+b.src+'</span></button>';}).join("")+'</div>';
+    h+='<div class="stack" style="gap:6px">'+CARDIO_KEYS.map(x=>{const b=CARDIO_BOOK[x[0]];return '<button class="btn block'+(x[0]===k?' primary':'')+'" data-act="fz-key" data-k="'+x[0]+'" type="button" style="text-align:left"><b>'+tr(x[1])+'</b><br><span class="small">'+(x[0]==="z5"?tr("30 s hart / 60 s locker, 8–12 Runden"):b.lo+"–"+b.hi+" Min")+' · '+b.src+'</span></button>';}).join("")+
+      '<button class="btn block'+(k==="own"?' primary':'')+'" data-act="fz-key" data-k="own" type="button" style="text-align:left"><b>'+tr("Eigenes Cardio")+'</b><br><span class="small">'+tr("Eigene Dauer und eigener Zielpuls")+'</span></button></div>';
+    if(k==="own")h+=frGoalForm(z);
     h+='<label class="f">'+tr("Gerät / Sportart")+'<select id="fz-dev"><option value="">–</option>'+CARDIO_DEVS.map(d=>'<option value="'+esc(d)+'"'+(d===z.dev?' selected':'')+'>'+esc(tr(d))+'</option>').join("")+'</select></label>';
-    if(k!=="z5")h+='<label class="f">'+tr("Dauer (Min)")+'<input id="fz-dur" inputmode="numeric" value="'+esc(z.dur!=null?z.dur:CARDIO_BOOK[k].lo)+'"></label>';
+    if(k!=="z5"&&k!=="own")h+='<label class="f">'+tr("Dauer (Min)")+'<input id="fz-dur" inputmode="numeric" value="'+esc(z.dur!=null?z.dur:CARDIO_BOOK[k].lo)+'"></label>';
   } else {const subs=(FR_SUB[z.cat]||[]).slice();
     if(z.cat==="mob"&&!kneeOn())subs.splice(subs.indexOf("reha"),1);
     if(subs.length===1&&!z.opt)z.opt=subs[0];
@@ -3004,14 +3063,14 @@ document.addEventListener("click",ev=>{const b=ev.target.closest&&ev.target.clos
   else if(a==="fz-place"){z.place=b.dataset.p;z.groups=(z.groups||[]).filter(g=>frGroups(z.place).includes(g));z.man=[];z.off=[];z.ex=frPick(z);}
   else if(a==="fz-g"){const g=b.dataset.g;z.groups=z.groups||[];z.groups=z.groups.includes(g)?z.groups.filter(x=>x!==g):z.groups.concat([g]);
     z.ex=frPick(z);}
-  else if(a==="fz-key"){z.key=b.dataset.k;z.dur=undefined;}
+  else if(a==="fz-key"){z.key=b.dataset.k;z.dur=undefined;if(z.key==="own"&&z.hrLo==null){const r=zones().z2;z.hrLo=Math.round(r[0]);z.hrHi=Math.round(r[1]);}}
   else if(a==="fz-opt"){z.opt=b.dataset.o;z.dur=undefined;}
   else if(a==="fz-dur"){z.dur=+b.dataset.m;}
-  else if(a==="fz-next"){if(!frOk(z))return;const dv=$("fz-dev"),du=$("fz-dur");if(dv)z.dev=dv.value;if(du)z.dur=num(du.value);
-    if(z.cat==="mob"&&z.opt==="reha"){S.fz=null;openKnee(todayStr());askStart();return;}
-    if(z.opt&&FR_OPT[z.opt]&&z.dur==null)z.dur=FR_OPT[z.opt][4][0];z.step=2;}
-  else if(a==="fz-go"||a==="fz-log"){frNew(frCfg(),a==="fz-go");return;}
-  else if(a==="fz-save"){z.saving=true;}
+  else if(a==="fz-next"){if(!frOk(z))return;const dv=$("fz-dev"),du=$("fz-dur");if(dv)z.dev=dv.value;if(du)z.dur=num(du.value);if(z.cat==="cardio"&&!frGoalOk(z))return;
+    if(z.cat==="mob"&&z.opt==="reha"){S.fz=null;if(openKnee(todayStr()))askStart();return;}
+    if(z.opt&&FR_OPT[z.opt]&&z.opt!=="sigh"&&z.dur==null)z.dur=FR_OPT[z.opt][4][0];z.step=2;}
+  else if(a==="fz-go"||a==="fz-log"){if(!frGoalOk(z))return;frNew(frCfg(),a==="fz-go");return;}
+  else if(a==="fz-save"){if(!frGoalOk(z))return;z.saving=true;}
   else if(a==="fz-saveok"){const n=($("fz-name")||{}).value||tr(frTitle(frCfg()));const L=frSaved().slice();L.unshift({name:n.trim()||"Vorlage",c:frCfg()});S.cfg.freeSaved=L.slice(0,20);z.saving=false;save("config","main",0);toast(tr("Vorlage gespeichert"));}
   else if(a==="fz-load"){const v=frSaved()[+b.dataset.i];if(v){const c=clone(v.c),ex=c.ex||[];S.fz=Object.assign(c,{step:2,from:"saved",man:ex.slice(),off:c.cat==="kraft"?frSuggest(c.groups||[],c.place||"gym").filter(id=>!ex.includes(id)):[]});}}
   else if(a==="fz-del"){const L=frSaved().slice();L.splice(+b.dataset.i,1);S.cfg.freeSaved=L;save("config","main",0);if(!L.length)S.fz={};}
@@ -3022,6 +3081,8 @@ document.addEventListener("change",ev=>{const t=ev.target;if(!t)return;
   else if(t.id==="fz-dur"&&S.fz)S.fz.dur=num(t.value);
   else if(t.id==="fr-title"&&S.active&&S.sessions[S.active]){const s=S.sessions[S.active],v=t.value.trim()||frTitle({cat:"own",opt:"own"});s.title=v;if(s.free)s.free.title=v;save("sessions",S.active,0);render();}
   else if(t.dataset&&t.dataset.fr&&S.active&&S.sessions[S.active]){const s=S.sessions[S.active];s[t.dataset.fr]=num(t.value);save("sessions",S.active,0);}});
+/* Zielfelder nur merken, nicht neu zeichnen – sonst ginge der Tipp auf «Jetzt starten» verloren */
+document.addEventListener("input",ev=>{const t=ev.target;if(t&&t.dataset&&t.dataset.fzi&&S.fz)S.fz[t.dataset.fzi]=t.value;});
 /* ---------------- WOCHENPLAN ---------------- */
 function vPlan(){
   const t=todayStr(), i=info(t), wi=i.before?info(S.cfg.startDate):i;
@@ -3356,11 +3417,11 @@ function cardioDur(d){const k=(d&&d.cardio)||"z2",b=CARDIO_BOOK[k];if(num(d&&d.d
 function cardioIv(d){const b=CARDIO_BOOK.z5,iv=(d&&d.iv)||{};return {w:num(iv.w)||b.w,r:num(iv.r)||b.r,n:num(iv.n)||10};}
 /* eigener Pulsbereich des Tages, sonst Zone aus HFmax */
 function zoneFor(key,d){const z=zones();if(d&&num(d.hrLo)!=null&&num(d.hrHi)!=null&&num(d.hrHi)>num(d.hrLo))return [num(d.hrLo),num(d.hrHi)];return key?z[key]:null;}
-function hrDay(){if(HR.rec&&HR.rec.dayN)return day(HR.rec.dayN);const s=(S.active&&S.sessions[S.active])||(S.hrSid&&S.sessions[S.hrSid]);if(s&&s.kind==="cardio")return day(s.dayN);const d=dayF(dayNFor(todayStr()));return d.type==="cardio"?d:null;}
+function hrDay(){if(HR.rec&&HR.rec.dayN)return day(HR.rec.dayN);const s=(S.active&&S.sessions[S.active])||(S.hrSid&&S.sessions[S.hrSid]);if(s&&(s.kind==="cardio"||s.free))return day(s.dayN);const d=dayF(dayNFor(todayStr()));return d.type==="cardio"?d:null;}
 function cardioCustom(d){return !!(d&&(d.dev||num(d.dur)!=null||num(d.dist)!=null||num(d.hrLo)!=null||d.iv));}
 /* Kurzzeile für Plan, Kalender, Workout */
 function cardioLine(d){const k=d.cardio||"z2",p=[];if(d.dev)p.push(tr(d.dev));
-  p.push({z2:"Zone 2",z34:"Zone 3/4",z5:"Zone 5"}[k]);
+  if(!d.ownc)p.push({z2:"Zone 2",z34:"Zone 3/4",z5:"Zone 5"}[k]);
   if(k==="z5"){const iv=cardioIv(d);p.push(iv.n+" × "+iv.w+" s / "+iv.r+" s");}else p.push(cardioDur(d)+" Min");
   if(num(d.dist)!=null)p.push(tr("Ziel")+" "+fmtKg(num(d.dist))+" km");
   if(num(d.hrLo)!=null&&num(d.hrHi)!=null)p.push(Math.round(d.hrLo)+"–"+Math.round(d.hrHi)+" bpm");
@@ -3463,9 +3524,10 @@ function vVerlauf(){
       if(s.kind==="kraft"||s.kind==="knee"){const n=Object.values(s.ex||{}).reduce((a,e)=>a+(e.sets||[]).filter(x=>num(x.r)!=null).length,0);sum=n+" Arbeitssätze";}
       else if(s.kind==="cardio") sum=(s.cardio.min||"?")+" Min"+(s.cardio.hr?" · Ø "+s.cardio.hr+" bpm":"");
       else if(s.kind==="mob") sum="Mobilität "+Object.values(s.mob||{}).filter(Boolean).length+"/4";
-      if(s.kind!=="cardio"&&s.hr&&s.hr.hr)sum+=" · ♥ Ø "+s.hr.hr+" · max "+s.hr.hrmax;
+      else if(s.kind==="frei"&&num(s.min)!=null)sum=s.min+" Min";
+      if(s.kind!=="cardio"&&s.hr&&s.hr.hr)sum+=(sum?" · ":"")+"♥ Ø "+s.hr.hr+" · max "+s.hr.hrmax;
       const openable=s.kind!=="mob";
-      return '<div class="it"><div><b>'+fmtD(s.date,true)+'</b><div class="small muted">'+esc(s.kind==="mob"?"Mobilität":s.kind==="knee"?(s.ktype?"Knie-Reha · "+RT[s.ktype]:"Knie-Programm"):tr(day(s.dayN).title))+' · '+esc(tr(sum))+'</div></div>'+(openable?'<button class="btn sm" '+(s.kind==="knee"?'data-act="openknee"':'data-act="open" data-n="'+s.dayN+'"')+' data-date="'+s.date+'" type="button">Öffnen</button>':'')+'</div>';
+      return '<div class="it"><div><b>'+fmtD(s.date,true)+'</b><div class="small muted">'+esc(s.kind==="mob"?"Mobilität":s.kind==="knee"?(s.ktype?"Knie-Reha · "+RT[s.ktype]:"Knie-Programm"):tr(day(s.dayN).title))+(sum?' · '+esc(tr(sum)):'')+'</div>'+(sessEarly(s)?'<div class="small earlyl">'+tr("Vorzeitig beendet")+' · '+goalTxt(sessEarly(s))+'</div>':'')+'</div>'+(openable?'<button class="btn sm" '+(s.kind==="knee"?'data-act="openknee"':'data-act="open" data-n="'+s.dayN+'"')+' data-date="'+s.date+'" type="button">Öffnen</button>':'')+'</div>';
     }).join("")+'</div>'+moreBtn("vs",Math.min(80,all.length),5);
   h+='</div>';
   /* 5.67: Belastung gehört zum Training (vorher unter Gesundheit) */
@@ -6864,7 +6926,7 @@ document.addEventListener("click",ev=>{const mgb=ev.target.closest("#view .mseg 
   const b=ev.target.closest("[data-act]"); if(!b) return;
   const a=b.dataset.act;
   if(a.slice(0,2)==="pw"&&pwEvent(a,b))return;/* 5.53: Plan-Assistent */
-  if(a==="openknee"){openKnee(b.dataset.date);askStart();}
+  if(a==="openknee"){if(openKnee(b.dataset.date))askStart();}
   else if(a==="exdone"||a==="exundo"){const s=S.sessions[S.active];if(s){const id=b.dataset.ex,e=findEx(id);s.ex=s.ex||{};const ex=s.ex[id]||(s.ex[id]={name:e?e.name:id,sets:[]});ex.done=a==="exdone";save("sessions",S.active,0);if(a==="exdone")toast("✓ "+(e?tr(e.name):tr("Übung"))+(isEN()?" done":" erledigt"));}render();}
   else if(a==="ghrelogin"){try{localStorage.removeItem(LS+"-ghtok");}catch(e){}S.gh.state="";S.ghPriv=null;if(S.tab!=="profil")go("profil");ghLogin();}
   else if(a==="ghlogin"){const v=($("gh-cid")||{}).value;if(v&&v.trim()){try{localStorage.setItem(LS+"-ghcid",v.trim());}catch(e){}}ghLogin();}
@@ -6886,10 +6948,10 @@ document.addEventListener("click",ev=>{const mgb=ev.target.closest("#view .mseg 
   else if(a==="tonvar"){const v=b.dataset.v,s=S.sessions[S.active];if(s){const from=v==="step"?"r_ton_band":"r_ton_step",to=v==="step"?"r_ton_step":"r_ton_band";s.ex=s.ex||{};const has=x=>!!x&&(x.sets||[]).some(y=>num(y.r)!=null||num(y.w)!=null);if(has(s.ex[from])&&!has(s.ex[to])){s.ex[to]=s.ex[from];s.ex[to].name=findEx(to).name;delete s.ex[from];}s.tonVar=v;save("sessions",S.active,0);}S.cfg.knee=Object.assign({},S.cfg.knee||{},{tonVar:v});save("config","main",0);render();}
   else if(a==="xvar"){const g=b.dataset.g,v=b.dataset.v,s=S.sessions[S.active];if(s){s.xvar=Object.assign({},s.xvar||{},{[g]:v});save("sessions",S.active,0);}const k=Object.assign({},S.cfg.knee||{});k.xvar=Object.assign({},k.xvar||{},{[g]:v});S.cfg.knee=k;save("config","main",0);render();}
   else if(a==="ktype"){const s=S.sessions[S.active];if(s){s.ktype=b.dataset.t;save("sessions",S.active,0);}render();}
-  else if(a==="open"){if(String(b.dataset.n).slice(0,2)==="F:"){const fid=b.dataset.n.slice(2);if(S.sessions[fid]){S.active=fid;go("log");askStart();}return;}const n=+b.dataset.n;if(dayF(n).type==="rest"&&!S.sessions[sessId(b.dataset.date,n)]){toast("Ruhetag – nichts zu loggen.");return;}openSession(b.dataset.date,n);askStart();}
+  else if(a==="open"){if(String(b.dataset.n).slice(0,2)==="F:"){const fid=b.dataset.n.slice(2);if(S.sessions[fid]&&!sessLocked(fid)){S.active=fid;go("log");askStart();}return;}const n=+b.dataset.n;if(dayF(n).type==="rest"&&!S.sessions[sessId(b.dataset.date,n)]){toast("Ruhetag – nichts zu loggen.");return;}if(openSession(b.dataset.date,n))askStart();}
   else if(a==="back"){go("heute");}
   else if(a==="wk"){const d=+b.dataset.d;S.weekShift=d===0?0:(S.weekShift||0)+d;render();}
-  else if(a==="startsess"){const s=S.sessions[S.active];if(s&&!s.start){s.start=Date.now();save("sessions",S.active,0);}if(s&&HR.st==="on"&&!HR.rec){hrStart();return;}render();}
+  else if(a==="startsess"){if(sessLocked(S.active))return;const s=S.sessions[S.active];if(s&&!s.start){s.start=Date.now();save("sessions",S.active,0);}if(s&&HR.st==="on"&&!HR.rec){hrStart();return;}render();}
   else if(a==="finish"){const s=S.sessions[S.active];if(HR.rec&&HR.rec.sid===S.active)hrStop();if(s){sessEnd(s);save("sessions",S.active,0);toast("Einheit gespeichert");}go("heute");}
   else if(a==="askdel"){S.confirm="del-"+b.dataset.id;render();}
   else if(a==="cancel"){S.confirm=null;render();}
