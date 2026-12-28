@@ -827,7 +827,7 @@ body.pip #pipz{font-size:min(15vh,9vw);font-weight:700;white-space:nowrap;max-wi
 .tgcurve,.slchart{width:100%;height:auto;display:block}.tgax{font-size:9px;fill:var(--muted)}
 .tggrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.tgm{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:10px 12px;display:flex;flex-direction:column;gap:2px}.tgm span{font-size:.78rem;color:var(--muted)}.tgm b{font-size:1.15rem}
 .tgtr{display:flex;flex-direction:column;padding:6px 0;border-top:1px solid var(--line)}.tgtr:first-of-type{border-top:0}.tgtr span{font-size:.82rem;color:var(--muted)}
-.slbar{cursor:pointer}.wvtipt{font-size:10px;font-weight:600;fill:var(--bg)}.wvtip rect{opacity:.95}.db-leg i.dash{background:none;border-top:2px dashed var(--fg);height:0;border-radius:0}.tgh4{margin:10px 0 2px;font-size:.95rem}
+.slbar{cursor:pointer}.modi{background:none;border:0;color:var(--accent);font-size:1rem;padding:0 4px;cursor:pointer;vertical-align:baseline}.modwhy{background:var(--surface-2);border-radius:10px;padding:8px 10px;margin:0 0 8px}.wvtipt{font-size:10px;font-weight:600;fill:var(--bg)}.wvtip rect{opacity:.95}.db-leg i.dash{background:none;border-top:2px dashed var(--fg);height:0;border-radius:0}.tgh4{margin:10px 0 2px;font-size:.95rem}
 .pill.ok{color:var(--ok);border-color:var(--ok)}
 /* 5.67: Werte & Trends */
 .wvtabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px 0 4px;margin:0 -2px}.wvtabs::-webkit-scrollbar{display:none}
@@ -887,7 +887,7 @@ button.tgm{font:inherit;color:inherit;text-align:left;cursor:pointer}
 <script>
 (function(){
 "use strict";
-const APP_VERSION="5.76";
+const APP_VERSION="5.77";
 /* Netz: normal über fetch; schlägt das fehl, über den Browser-fetch der WebView (CORS-fähige Ziele) */
 function xfetch(u,o){return fetch(u,o).catch(e=>{if(window.CapacitorWebFetch&&window.CapacitorWebFetch!==fetch)return window.CapacitorWebFetch(u,o);throw e;});}
 /* ---------------- Grunddaten aus dem Buch ---------------- */
@@ -1127,6 +1127,8 @@ Object.assign(I18N_EN,{"{0} von {1} Sätzen":"{0} of {1} sets","{0} von {1} Min"
 Object.assign(I18N_EN,{"{0} bpm zu hoch":"{0} bpm too high","{0} bpm zu tief":"{0} bpm too low","Im Zielbereich":"In the target range","Eigenes Ziel":"Own target","Dauer: bitte 1–600 Minuten eintragen":"Duration: please enter 1–600 minutes","Puls: bitte von und bis eintragen, z. B. 120 bis 140":"Heart rate: please enter from and to, e.g. 120 to 140","Bitte Dauer und Zielpuls eintragen":"Please enter a duration and target heart rate","Puls von":"HR from","Puls bis":"HR to","Eigenes Cardio":"Own cardio","Eigene Dauer und eigener Zielpuls":"Your own duration and target heart rate","Ziel (freiwillig)":"Goal (optional)"});
 Object.assign(I18N_EN,{"Mit der Kamera scannen": "Scan with the camera", "Scannen": "Scan", "Der Scanner wird einmalig geladen …": "Loading the scanner (only once) …", "Zum Scannen braucht es die neue App-Version (APK). Bis dahin: Nummer unter dem Strichcode eintippen.": "Scanning needs the new app version (APK). Until then, type the number under the barcode.", "Der Scanner konnte nicht geladen werden. Bitte Internet prüfen und nochmals versuchen.": "The scanner couldn’t be loaded. Please check your internet connection and try again.", "Der Scanner liess sich nicht öffnen. Bitte nochmals versuchen.": "The scanner couldn’t be opened. Please try again.", "Das ist kein Produktcode. Bitte den Strichcode auf der Packung scannen.": "This isn’t a product code. Please scan the barcode on the packaging.", "Das ist ein Laden-Code, zum Beispiel von der Waage. Bitte das Lebensmittel oben nach Namen suchen.": "This is a store code, for example from the scales. Please search for the food by name above."});
 Object.assign(I18N_EN,{"Suchen …":"Search …"});
+Object.assign(I18N_EN,{"Darstellung, Erinnerungen, Funktionen": "Display, reminders, features", "Während dem Training": "During training", "Schritte, Schlaf, Puls, HRV und Gewicht kommen über Health Connect – z. B. von Garmin, Fitbit, Samsung, Oura oder Withings. Gratis, ohne Abo.": "Steps, sleep, heart rate, HRV and weight come via Health Connect – e.g. from Garmin, Fitbit, Samsung, Oura or Withings. Free, no subscription.", "Etagen braucht die App-Version ab APK v1.31 und die Freigabe «Etagen» in Health Connect. Viele Uhren liefern Etagen nur, wenn sie einen Höhenmesser haben.": "Floors needs app version APK v1.31 or later and the «Floors climbed» permission in Health Connect. Many watches only provide floors if they have an altimeter.", "Etagen braucht die App-Version ab APK v{0} und die Freigabe «Etagen» in Health Connect. Viele Uhren liefern Etagen nur, wenn sie einen Höhenmesser haben.": "Floors needs app version APK v{0} or later and the «Floors climbed» permission in Health Connect. Many watches only provide floors if they have an altimeter.", "Liest Schritte, Puls, HRV, Schlaf und Gewicht aus Health Connect (Garmin, Fitbit, Samsung, Oura, Withings …) – für das Dashboard und zum Vorausfüllen des Wochen-Checks. Gratis.": "Reads steps, heart rate, HRV, sleep and weight from Health Connect (Garmin, Fitbit, Samsung, Oura, Withings …) – for the dashboard and to pre-fill the weekly check-in. Free.", "Schritte, Puls, Schlaf, HRV, Gewicht und Grösse von deiner Uhr und Waage (Garmin, Fitbit, Samsung, Oura, Withings …). Damit füllt die App vieles selbst aus. Tipp: «Alle erlauben».": "Steps, heart rate, sleep, HRV, weight and height from your watch and scale (Garmin, Fitbit, Samsung, Oura, Withings …). The app fills in a lot by itself. Tip: “Allow all”."});
+Object.assign(I18N_EN,{"Funktionen": "Features", "{0} von {1} an": "{0} of {1} on", "an": "on", "aus": "off", "Google, Health Connect, Sicherung": "Google, Health Connect, backup"});
 /* ---------------- Übersetzen: tr() für Texte, trDom() nach jedem Rendern ---------------- */
 function isEN(){return S&&S.cfg&&S.cfg.lang==="en";}
 function applyLang(){const L=isEN()?L_EN:L_DE;WD.splice(0,7,...L.WD);WDM.splice(0,7,...L.WDM);MON.splice(0,12,...L.MON);document.documentElement.lang=isEN()?"en":"de";}
@@ -1620,7 +1622,7 @@ const BAR_LBL={start:"Heute",training:"Training",verlauf:"Fortschritt",gesund:"G
 const NAV_ALL=["start","training","fab","verlauf","gesund","zyklus","essen"],NAV_DEF=["start","training","fab","verlauf","gesund"],NAV_MAX=5;
 function navList(){const c=Array.isArray(S.cfg.nav)?S.cfg.nav:NAV_DEF;return NAV_ALL.filter(k=>(k==="start"||c.includes(k))&&(k!=="zyklus"||whOn())).slice(0,NAV_MAX);}
 const HUB={essen:"gesund",planed:"plaene",orte:"plaene",werte:"gesund",form:"start",nacht:"start",quellen:"profil",heute:"training",plan:"training",frei:"training",plaene:"plan",uebungen:"training",kraft:"training",ausdauer:"training",cooper:"ausdauer",knie:"training",
-  programm:"plaene",planwiz:"programm",check:"gesund",sixpack:"gesund",puls:"training",zyklus:"gesund",konfig:"mehr",profil:"mehr",kdaten:"mehr",buecher:"mehr",bibel:"buecher",buch:"buecher",qv:"buecher"};
+  programm:"plaene",planwiz:"programm",check:"gesund",sixpack:"gesund",puls:"training",zyklus:"gesund",konfig:"mehr",darst:"konfig",signale:"konfig",funkt:"konfig",profil:"mehr",kdaten:"mehr",buecher:"mehr",bibel:"buecher",buch:"buecher",qv:"buecher"};
 function barTabs(){return navList().filter(k=>k!=="fab");}
 /* übergeordnete Seite: in der Leiste = keine; Bereich nicht in der Leiste → Profil › Weitere Bereiche */
 function upOf(t){if(barTabs().includes(t)||t==="mehr")return null;return BAR_FIX.includes(t)?"mehr":HUB[t]||null;}
@@ -1649,7 +1651,7 @@ function vMehr(){const row=(t,ic,l,sub)=>'<button type="button" class="it irow" 
   let h='<div class="card row" style="gap:14px;align-items:center"><div class="avatar lg">'+(esc(initials())||ICONS.profil||"")+'</div><div style="min-width:0"><h2 style="margin:0">'+esc(S.cfg.name||tr("Profil"))+'</h2><span class="small muted">'+(ggOn()?"Google Drive":ghTok()&&devOn()?"GitHub":tr("nur auf diesem Handy"))+'</span></div></div>';
   /* 5.73: Bereiche, die nicht in der Leiste stehen, bleiben hier erreichbar */
   const off=BAR_FIX.concat(["essen"]).filter(k=>!barTabs().includes(k)&&(k!=="essen"||!barTabs().includes("gesund")));if(off.length)h+='<div class="card list ilist"><div class="eyebrow">'+tr("Weitere Bereiche")+'</div>'+off.map(k=>row(k,k==="training"?"heute":k,BAR_LBL[k],tr("nicht in der Leiste unten"))).join("")+'</div>';
-  h+='<div class="card list ilist">'+row("kdaten","gesund","Körper & Gesundheit",tr("Gewicht, Körperfett, Ernährung, Max-Puls"))+row("profil","profil","Konto & Daten",tr("Google, Health Connect, Erinnerungen, Sicherung"))+row("konfig","konfig","Einstellungen",tr("Funktionen, Sprache, Design"))+'</div>';
+  h+='<div class="card list ilist">'+row("kdaten","gesund","Körper & Gesundheit",tr("Gewicht, Körperfett, Ernährung, Max-Puls"))+row("profil","profil","Konto & Daten",tr("Google, Health Connect, Sicherung"))+row("konfig","konfig","Einstellungen",tr("Darstellung, Erinnerungen, Funktionen"))+'</div>';
   /* 5.50: Women’s Health als eigener Menüpunkt mit Schalter (Olivers Wunsch) – an = Bereich Körper heisst «Körper & Zyklus» mit Zyklus-Karte oben (5.51) */
   h+='<div class="card list ilist"><label class="it irow swrow whrow"><span class="mi">'+(ICONS.zyklus||"")+'</span><span style="flex:1;min-width:0"><b style="display:block">Women’s Health</b><span class="src" style="display:block">'+tr("Zyklus, Beschwerden & Hinweise im Training")+'</span></span><input type="checkbox" data-mod="wh"'+(whOn()?' checked':'')+'><i class="sw"></i></label></div>';
   /* 5.50: Kurzfassung, Original und Quellen unter einem Menüpunkt «Buch» (Olivers Wunsch) */
@@ -1842,7 +1844,7 @@ function appBack(){if($("ci")){ciClose();return;}if(esBack())return;if(S.ob&&S.t
   const t=S.tab==="setup"?"mehr":S.tab==="log"?"training":upOf(S.tab)||"start";
   NAVBACK=1;go(t);}
 try{const A=window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.App;if(A&&A.addListener)A.addListener("backButton",()=>appBack());}catch(e){}
-const PAGE_T={essen:"Ernährung",planed:"Plan bearbeiten",orte:"Orte & Geräte",werte:"Werte & Trends",form:"Tagesform",nacht:"Nacht-Check",quellen:"Datenquellen",start:"Heute",training:"Training",gesund:"Gesundheit",heute:"Plan",log:"Training",puls:"Puls",verlauf:"Fortschritt",mehr:"Profil",kdaten:"Körper & Gesundheit",plan:"Wochenplan",check:"Wochen-Check",kraft:"Kraft",ausdauer:"Ausdauer",knie:"Reha",cooper:"Ausdauer",buch:"Original",bibel:"Kurzfassung",qv:"Quellen",uebungen:"Übungen",sixpack:"Körperfett-Ziel",profil:"Konto & Daten",buecher:"Buch",planwiz:"Plan einrichten",programm:"Programm",zyklus:"Women’s Health",konfig:"Einstellungen",plaene:"Pläne",frei:"Freies Training"};
+const PAGE_T={darst:"Darstellung",signale:"Erinnerungen & Signale",funkt:"Funktionen",essen:"Ernährung",planed:"Plan bearbeiten",orte:"Orte & Geräte",werte:"Werte & Trends",form:"Tagesform",nacht:"Nacht-Check",quellen:"Datenquellen",start:"Heute",training:"Training",gesund:"Gesundheit",heute:"Plan",log:"Training",puls:"Puls",verlauf:"Fortschritt",mehr:"Profil",kdaten:"Körper & Gesundheit",plan:"Wochenplan",check:"Wochen-Check",kraft:"Kraft",ausdauer:"Ausdauer",knie:"Reha",cooper:"Ausdauer",buch:"Original",bibel:"Kurzfassung",qv:"Quellen",uebungen:"Übungen",sixpack:"Körperfett-Ziel",profil:"Konto & Daten",buecher:"Buch",planwiz:"Plan einrichten",programm:"Programm",zyklus:"Women’s Health",konfig:"Einstellungen",plaene:"Pläne",frei:"Freies Training"};
 function autoHead(tab){const i=info(todayStr()),hz=zones(),m=num(S.cfg.hfmax);
   const H={puls:["Max-Puls "+Math.round(hz.hf)+" · "+(m&&m>120?"gemessen":"geschätzt"),"Puls"],verlauf:["Seit "+fmtD(S.cfg.startDate),"Fortschritt"],plan:[i.before?"Start "+fmtD(S.cfg.startDate):(i.pause?"Pausenwoche":phaseName(i.phase))+" · Woche "+i.week,"Plan"]}[tab];
   return H?'<div class="dhead"><div class="eyebrow">'+H[0]+'</div></div>':'';}
@@ -1855,7 +1857,7 @@ function render(){
   if(S.tab==="start"&&!modOn("dash"))S.tab="heute";
   if(S.tab==="setup"&&!S.setupEdit&&profId()&&!S.ob)S.tab="start";
   document.documentElement.classList.toggle("insetup",S.tab==="setup"&&!S.setupEdit);
-  const views={essen:vEssen,planed:vPlanEd,orte:()=>placesCard(),werte:vWerte,form:()=>formCard(todayStr()),nacht:()=>nightCard(todayStr()),quellen:()=>{const o=dbBuild();return o.gate?o.gate:frCard(o.D)+o.stand;},start:vStart,gesund:vGesund,zyklus:vZyklus,konfig:vKonfig,plaene:vPlaene,setup:()=>S.ob&&!S.setupEdit&&S.ob.step!=="form"?vOnboard():vSetup(),check:vCheck,heute:vHeute,log:vLog,plan:vPlan,uebungen:vUebungen,knie:vKnie,kraft:vKraft,ausdauer:vAusdauer,puls:vPuls,cooper:vCooper,sixpack:vSixpack,verlauf:vVerlauf,bibel:vBibel,profil:vProfil,buecher:vBuecher,planwiz:vPlanWiz,programm:vProgramm,mehr:vMehr,buch:vBuch,frei:vFrei,qv:vQuellen,kdaten:vKoerperDaten,training:vTraining};
+  const views={darst:vDarst,signale:vSignale,funkt:vFunkt,essen:vEssen,planed:vPlanEd,orte:()=>placesCard(),werte:vWerte,form:()=>formCard(todayStr()),nacht:()=>nightCard(todayStr()),quellen:()=>{const o=dbBuild();return o.gate?o.gate:frCard(o.D)+o.stand;},start:vStart,gesund:vGesund,zyklus:vZyklus,konfig:vKonfig,plaene:vPlaene,setup:()=>S.ob&&!S.setupEdit&&S.ob.step!=="form"?vOnboard():vSetup(),check:vCheck,heute:vHeute,log:vLog,plan:vPlan,uebungen:vUebungen,knie:vKnie,kraft:vKraft,ausdauer:vAusdauer,puls:vPuls,cooper:vCooper,sixpack:vSixpack,verlauf:vVerlauf,bibel:vBibel,profil:vProfil,buecher:vBuecher,planwiz:vPlanWiz,programm:vProgramm,mehr:vMehr,buch:vBuch,frei:vFrei,qv:vQuellen,kdaten:vKoerperDaten,training:vTraining};
   const wvX=(v.querySelector(".wvtabs")||{}).scrollLeft||0;
   v.innerHTML='<div class="stack">'+pvBanner()+(S.update&&S.tab!=="log"?'<div class="banner info"><b>Update '+esc(S.update)+(S.updateBeta?' (Beta)':'')+' bereit</b><span class="small">Neue App-Version geladen. Deine Daten bleiben.</span><button class="btn sm primary" data-act="appreload" type="button" style="align-self:flex-start">Jetzt neu starten</button></div>':'')+backBtn()+autoHead(S.tab)+subTabs(S.tab)+(views[S.tab]||vHeute)()+'</div>';
   /* Firmenstempel ganz unten auf jeder Seite */
@@ -3921,7 +3923,7 @@ function dbHrChart(H){if(!H||H.length<5)return '<p class="small muted">Noch kein
   return '<div class="db-hr"><svg viewBox="0 0 '+W+' '+(Ht+14)+'">'+seg+'<text x="6" y="'+(Ht+12)+'" font-size="10" fill="var(--muted)">'+hh(t0)+'</text><text x="'+(W-6)+'" y="'+(Ht+12)+'" font-size="10" fill="var(--muted)" text-anchor="end">'+hh(t1)+'</text></svg></div>';}
 /* Daten-Karten einmal bauen – das Dashboard zeigt eine Kurzfassung (Kacheln), die Seite «Gesundheit» die Details */
 function dbBuild(){const t=todayStr(),P=hcP(),D=dbCache(),o={t,D,ban:"",top:"",erh:"",sleep:"",pulse:"",act:"",weight:"",ex:"",sl:null};let h='';
-  if(!P||!S.cfg.hc){h+='<div class="card stack" style="gap:10px"><h3>⌚ Gesundheitsdaten verbinden</h3><p class="small">Schritte, Schlaf, Puls, HRV und Gewicht kommen über Health Connect – z. B. von Fitbit/Google Health, Oura oder Withings. Gratis, ohne Abo.</p>'+
+  if(!P||!S.cfg.hc){h+='<div class="card stack" style="gap:10px"><h3>⌚ Gesundheitsdaten verbinden</h3><p class="small">Schritte, Schlaf, Puls, HRV und Gewicht kommen über Health Connect – z. B. von Garmin, Fitbit, Samsung, Oura oder Withings. Gratis, ohne Abo.</p>'+
       (P?'<button class="btn primary" data-act="dbconnect" type="button">Health Connect verbinden</button>':'<p class="small muted">Geht nur in der Android-App.</p>')+'<button class="btn" data-tab="heute" type="button">Zum Plan →</button></div>';o.gate=h;return o;}
   if(!D){h+='<div class="card"><p class="muted">'+(S.dbLoading?'Lese Daten aus Health Connect…':'Noch keine Daten – «Aktualisieren» tippen.')+'</p><button class="btn primary" data-act="dbload" type="button" style="margin-top:8px"'+(S.dbLoading?' disabled':'')+'>Aktualisieren</button></div>';o.gate=h;return o;}
   o.ban=hcHistBanner();
@@ -5376,7 +5378,7 @@ function ringEditor(){const L=ringList();
       '<span class="small muted ru">'+esc(d[2]||"")+'</span>'+
       '<button type="button" class="btn sm ghost" data-act="x-ringmv" data-i="'+i+'" data-d="-1"'+(i===0?' disabled':'')+' aria-label="nach links">↑</button>'+
       '<button type="button" class="btn sm ghost" data-act="x-ringdel" data-i="'+i+'"'+(L.length<=1?' disabled':'')+' aria-label="entfernen">✕</button></div>';}).join("")+
-    (L.some(r=>r.m==="floors")?'<p class="small muted" style="margin:0">Etagen braucht die App-Version ab APK v1.31 und die Freigabe «Etagen» in Health Connect. Viele Uhren (z. B. Fitbit) liefern Etagen nur, wenn sie einen Höhenmesser haben.</p>':'')+
+    (L.some(r=>r.m==="floors")?'<p class="small muted" style="margin:0">Etagen braucht die App-Version ab APK v1.31 und die Freigabe «Etagen» in Health Connect. Viele Uhren liefern Etagen nur, wenn sie einen Höhenmesser haben.</p>':'')+
     '<div class="row" style="gap:6px">'+(L.length<RING_MAX?'<button type="button" class="btn sm" data-act="x-ringadd">+ Ring</button>':'')+'<button type="button" class="btn sm ghost" data-act="x-ringreset">Standard</button></div></div>';}
 function ringSave(L,reload){S.cfg.rings=L;save("config","main",0);render();if(reload&&hcOn())dbLoad(false);}
 document.addEventListener("change",ev=>{const t=ev.target;if(!t||!t.dataset||!t.dataset.ring)return;const L=ringList(),i=+t.dataset.i;if(!L[i])return;
@@ -5936,7 +5938,7 @@ function hcTestTable(){const T=S.cfg.hcTest;if(!T)return "";const lab=Object.fro
     '<p class="small muted">❌ = Health Connect hat keine Daten (die Quell-App teilt diesen Wert nicht oder das Teilen ist aus). ⚠️ = Fehler/keine Berechtigung.'+(devOn()?' Das Ergebnis liegt auch auf GitHub – Claude kann es lesen.':'')+'</p>';}
 function hcCard(){const P=hcP(),on=hcOn();
   return '<div class="card stack" style="gap:8px"><div class="row between"><h3>Health Connect</h3><span class="pill">'+(on?'✓ verbunden':P?'nicht verbunden':'nicht verfügbar')+'</span></div>'+
-    (P?'<p class="small">Liest Schritte, Puls, HRV, Schlaf und Gewicht aus Health Connect (Fitbit/Google Health, Oura, Withings …) – für das Dashboard und zum Vorausfüllen des Wochen-Checks. Gratis.</p>'+
+    (P?'<p class="small">Liest Schritte, Puls, HRV, Schlaf und Gewicht aus Health Connect (Garmin, Fitbit, Samsung, Oura, Withings …) – für das Dashboard und zum Vorausfüllen des Wochen-Checks. Gratis.</p>'+
       '<div class="row"><button class="btn sm primary" data-act="hcconnect" type="button">'+(on?'Berechtigungen prüfen':'Verbinden')+'</button><button class="btn sm" data-act="hctest" type="button"'+(S.hcTesting?' disabled':'')+'>'+(S.hcTesting?'teste…':'🔍 Test: welche Daten kommen an?')+'</button><button class="btn sm ghost" data-act="hcsettings" type="button">Health-Connect-Einstellungen</button></div>'+
       (on?'<button type="button" class="btn sm ghost" data-tab="quellen">'+tr("Datenquellen")+' ›</button>':'')+/* 5.67: Datenquellen hier statt unter Gesundheit */
       hcTestTable()+tip("Einrichten","1. In der Google-Health-App (bzw. Oura, Garmin …) das Teilen mit Health Connect einschalten.<br>2. Hier «Verbinden» und Ruhepuls, Schlaf, Gewicht und Herzfrequenz erlauben.<br>3. Im Wochen-Check werden die Felder dann automatisch ausgefüllt (Schnitt der letzten 7 Tage). Fehlt der Ruhepuls, schätzt die App ihn aus den tiefsten Pulswerten jedes Tages.<br>Garmin schreibt nicht alle Werte in Health Connect – das hängt von Garmin ab.")
@@ -5979,12 +5981,15 @@ async function notifSchedule(){const L=capP("LocalNotifications");if(!L||!profId
 try{const Ln=capP("LocalNotifications");if(Ln&&Ln.addListener)Ln.addListener("localNotificationActionPerformed",a=>{const t=a&&a.notification&&a.notification.extra&&a.notification.extra.tab;if(t&&profId())go(t);});}catch(e){}
 document.addEventListener("visibilitychange",()=>{if(document.hidden)notifSchedule();});
 setTimeout(()=>{notifSchedule();natStatusBar();},1500);
+/* 5.77: eigene Seite Profil › Einstellungen › Erinnerungen & Signale – zwei Blöcke: Mitteilungen · Während dem Training */
 function sigCard(){const n=notifCfg(),hasN=!!capP("LocalNotifications");
   const sw=(k,on,lab,sub)=>'<label class="swrow"><span><b>'+lab+'</b>'+(sub?'<br><span class="small muted">'+sub+'</span>':'')+'</span><input type="checkbox" data-nset="'+k+'"'+(on?' checked':'')+'><i class="sw"></i></label>';
-  return '<div class="card stack" style="gap:6px"><h3>Erinnerungen & Signale</h3>'+
-    (hasN?sw("on",n.on,"Erinnerungen","Push-Mitteilungen der App")+(n.on?'<div style="padding-left:10px;border-left:2px solid var(--line)">'+sw("train",n.train,"Trainingstag","an Tagen mit Training")+'<label class="f" style="margin:4px 0 8px">Uhrzeit<input type="time" data-nset="time" value="'+esc(n.time)+'"></label>'+sw("ci",n.ci,"Wochen-Check","Montag 08:00")+sw("phase",n.phase,"Phasenwechsel","z. B. Wechsel Basis → Kraft, Pausenwoche")+'</div>':''):'<p class="small muted">Erinnerungen gibt es in der Android-App.</p>')+
+  return '<div class="card stack" style="gap:6px"><h3>Mitteilungen</h3>'+
+    (hasN?sw("on",n.on,"Erinnerungen","Push-Mitteilungen der App")+(n.on?'<div style="padding-left:10px;border-left:2px solid var(--line)">'+sw("train",n.train,"Trainingstag","an Tagen mit Training")+'<label class="f" style="margin:4px 0 8px">Uhrzeit<input type="time" data-nset="time" value="'+esc(n.time)+'"></label>'+sw("ci",n.ci,"Wochen-Check","Montag 08:00")+sw("phase",n.phase,"Phasenwechsel","z. B. Wechsel Basis → Kraft, Pausenwoche")+'</div>':''):'<p class="small muted">Erinnerungen gibt es in der Android-App.</p>')+'</div>'+
+    '<div class="card stack" style="gap:6px"><h3>Während dem Training</h3>'+
     (hasN?sw("rest",n.rest,"Pausen-Signal bei gesperrtem Handy","Mitteilung mit Vibration, wenn die Pause vorbei ist – auch mit Handy in der Tasche")+raExactHtml(n):'')+
     sw("cueVib",cueOn("cueVib"),"Vibration","bei Intervall-Wechsel im Timer")+sw("cueVoice",cueOn("cueVoice"),"Sprachansage","«Los», «Pause», «Noch 3 Sekunden»")+'</div>';}
+function vSignale(){return sigCard();}
 document.addEventListener("change",async ev=>{const el=ev.target.closest&&ev.target.closest("[data-nset]");if(!el)return;const k=el.dataset.nset;
   if(k==="pip"){S.cfg.pip=el.checked;save("config","main",0);pipSet(!!NAT.fgs);return;}
   if(k==="cueVib"||k==="cueVoice"){S.cfg[k]=el.checked;save("config","main",0);if(el.checked&&k==="cueVoice")cueSay(isEN()?"Voice cues on":"Sprachansage an");if(el.checked&&k==="cueVib")cueVib("work");return;}
@@ -6177,7 +6182,7 @@ function vOnboard(){const st=S.ob.step;let h=obHead();
   else if(st==="name"){h+='<div class="dhead"><div class="eyebrow">Schritt 2</div><h2 class="xl">Wie heisst du?</h2></div><div class="card stack"><label class="f">Vorname<input id="ob-name" value="'+esc(S.ob.name||"")+'" placeholder="z. B. Sandra" autocomplete="given-name"></label><p class="small muted">Für die Begrüssung in der App.</p></div>'+
      nav('<button class="btn primary block cta" data-act="obname" type="button">Weiter</button>');}
   else if(st==="hc"){const p=S.ob.pre||{},L=[];if(p.w!=null)L.push("Gewicht "+fmtKg(p.w)+" kg");if(p.h)L.push("Grösse "+p.h+" cm");if(p.kfa!=null)L.push("Körperfett "+fmtKg(p.kfa)+" %");if(p.rhr)L.push("Ruhepuls "+p.rhr);
-    h+='<div class="dhead"><div class="eyebrow">Schritt 3 · Gesundheitsdaten</div><h2 class="xl">Health Connect</h2></div><div class="card stack" style="gap:10px"><p class="small">Schritte, Puls, Schlaf, HRV, Gewicht und Grösse von deiner Uhr und Waage (Fitbit, Oura, Withings …). Damit füllt die App vieles selbst aus. Tipp: «Alle erlauben».</p>'+
+    h+='<div class="dhead"><div class="eyebrow">Schritt 3 · Gesundheitsdaten</div><h2 class="xl">Health Connect</h2></div><div class="card stack" style="gap:10px"><p class="small">Schritte, Puls, Schlaf, HRV, Gewicht und Grösse von deiner Uhr und Waage (Garmin, Fitbit, Samsung, Oura, Withings …). Damit füllt die App vieles selbst aus. Tipp: «Alle erlauben».</p>'+
       (S.ob.hcOk?'<p>✅ <b>Verbunden.</b> '+(L.length?'Gefunden: '+L.join(" · "):'Noch keine Körperdaten gefunden – kein Problem.')+'</p>':'<button class="btn primary block cta" data-act="obhc" type="button"'+(S.ob.hcBusy?' disabled':'')+'>'+(S.ob.hcBusy?'lese Daten…':'Health Connect erlauben')+'</button>')+'</div>'+
       nav(S.ob.hcOk?'<button class="btn primary block cta" data-act="obnext" type="button">Weiter</button>':'',S.ob.hcOk?'':'Überspringen');}
   else if(st==="bt"){h+='<div class="dhead"><div class="eyebrow">Schritt 3 · Live-Puls</div><h2 class="xl">Bluetooth</h2></div><div class="card stack" style="gap:10px"><p class="small">Für den Live-Puls deiner Uhr oder deines Brustgurts während dem Training. Android fragt nach «Geräte in der Nähe» (und evtl. Standort).</p>'+
@@ -6535,7 +6540,7 @@ function vProfil(){
   let h='<div class="dhead"><div class="eyebrow" data-act="devtap">'+(isMain()?'Profil · Hauptprofil':'Profil')+'</div></div>';
   /* 5.49: Programm in den Tab Training verschoben (vProgramm) – hier nur noch Konto, Verbindungen, Sicherung. */
   if(devOn()&&!isMain())h+='<div class="card stack" style="gap:8px"><h3>Hauptprofil</h3><p class="small">Nur für dich als Entwickler: macht dieses Profil wieder zum Hauptprofil (GitHub-Kopie, Beta-Schalter).</p><button class="btn" data-act="setmain" type="button">Als Hauptprofil markieren</button></div>';
-  h+=sigCard();h+=ggCard();h+=hcCard();h+=ghCard();h+=betaCard();h+=privacyCard();h+=pvCard();h+=resetCard();
+  h+=ggCard();/* 5.77: Erinnerungen & Signale unter Profil › Einstellungen (Olivers Wunsch) */h+=hcCard();h+=ghCard();h+=betaCard();h+=privacyCard();h+=pvCard();h+=resetCard();
   h+='<div class="card stack" style="gap:10px"><h3>Daten</h3><p class="small">'+(S.mode==="cloud"?"Alles wird automatisch beim Artifact gespeichert und ist auf jedem Gerät verfügbar, auf dem du angemeldet bist.":(ggOn()&&ghTok()&&devOn()?"Daten liegen auf dem Handy. Hauptspeicher ist dein Google Drive, GitHub bekommt automatisch eine Kopie zum Auswerten.":ggOn()?"Daten liegen auf dem Handy und werden automatisch in deinem Google Drive gesichert.":ghTok()&&devOn()?"Daten liegen auf dem Handy und werden automatisch auf GitHub gesichert (siehe GitHub-Sync).":"Daten liegen nur auf diesem Gerät – mit Google sichern (oben) oder regelmässig exportieren."))+'</p>'+
     '<div class="row"><button class="btn" data-act="export" type="button">Sicherung (JSON)</button><button class="btn" data-act="exportcsv" type="button">Tabelle (CSV)</button><label class="btn" style="display:inline-flex;align-items:center">Import<input type="file" id="imp" accept=".json,application/json" hidden></label></div>'+
     '</div>';
@@ -7142,9 +7147,14 @@ async function modSet(k,v){
   else{S.cfg.mods=Object.assign({},S.cfg.mods||{});S.cfg.mods[k]=v?1:0;}
   save("config","main",0);render();}
 function modSw(k,on,lab,sub){return '<label class="swrow"><span><b>'+lab+'</b>'+(sub?'<br><span class="small muted">'+sub+'</span>':'')+'</span><input type="checkbox" data-mod="'+k+'"'+(on?' checked':'')+'><i class="sw"></i></label>';}
-function vKonfig(){let h='<p class="small muted keep" style="margin:0 2px">Wie ein Baukasten: schalte ein, was du brauchst. Ausgeschaltete Funktionen verschwinden aus der App – deine Daten bleiben gespeichert.</p>';
-  const en=isEN(),lt=S.cfg.theme==="light";
-  h+='<div class="card stack" style="gap:10px"><h3>'+tr("Sprache & Darstellung")+'</h3>'+
+/* 5.77 (Olivers Wunsch): Einstellungen = kurze Übersicht mit 3 Zeilen, je eine kleine Seite – keine Endlosseite */
+function vKonfig(){const row=(t,ic,l,sub)=>'<button type="button" class="it irow" data-tab="'+t+'"><span class="mi">'+ic+'</span><span style="flex:1;min-width:0"><b style="display:block">'+tr(l)+'</b><span class="src" style="display:block">'+sub+'</span></span><span class="muted">›</span></button>';
+  const n=notifCfg(),fm=MODS.filter(m=>!MOD_SPECIAL.includes(m[0])),fOn=fm.filter(m=>modOn(m[0])).length;
+  return '<div class="card list ilist">'+row("darst","🎨","Darstellung",(isEN()?"English":"Deutsch")+' · '+tr(S.cfg.theme==="light"?"Hell":"Dunkel"))+
+    row("signale","🔔","Erinnerungen & Signale",n.on?tr("an")+(n.train?' · '+tr("Training")+' '+esc(n.time):''):tr("aus"))+
+    row("funkt","🧩","Funktionen",tr("{0} von {1} an").replace("{0}",fOn).replace("{1}",fm.length))+'</div>';}
+function vDarst(){const en=isEN(),lt=S.cfg.theme==="light";
+  let h='<div class="card stack" style="gap:10px"><h3>'+tr("Sprache & Darstellung")+'</h3>'+
     '<div class="seg"><button type="button"'+(en?' data-act="lang"':' class="on"')+'>Deutsch</button><button type="button"'+(en?' class="on"':' data-act="lang"')+'>English</button></div>'+
     '<div class="seg"><button type="button"'+(lt?' class="on"':' data-act="theme"')+'>'+tr("Hell")+'</button><button type="button"'+(lt?' data-act="theme"':' class="on"')+'>'+tr("Dunkel")+'</button></div>'+
     (modOn("dash")?'<button type="button" class="btn block" data-act="x-dashgo">✎ '+tr("Startseite anpassen")+'</button>':'')+
@@ -7153,10 +7163,15 @@ function vKonfig(){let h='<p class="small muted keep" style="margin:0 2px">Wie e
   const nl=navList();h+='<div class="card stack" style="gap:4px"><h3>'+tr("Leiste unten")+'</h3><p class="small muted keep" style="margin:0">'+tr("Höchstens 5 auswählen. Was nicht in der Leiste steht, findest du im Profil oder unter Gesundheit.")+'</p>'+
     NAV_ALL.map(k=>{const on=nl.includes(k),wh=k==="zyklus"&&!whOn(),lock=k==="start",sub=lock?"immer dabei":wh?"zuerst Women’s Health im Profil einschalten":k==="fab"?"erscheint immer, wenn ein Training läuft":"";
       return '<label class="swrow navrow"><span><b>'+tr(k==="fab"?"Start-Knopf ▶":BAR_LBL[k])+'</b>'+(sub?'<br><span class="small muted">'+tr(sub)+'</span>':'')+'</span><input type="checkbox" data-nav="'+k+'"'+(on?' checked':'')+(lock||wh?' disabled':'')+'><i class="sw"></i></label>';}).join("")+'</div>';
-  const grp={};MODS.filter(m=>m[0]!=="wh").forEach(m=>(grp[m[3]]=grp[m[3]]||[]).push(m));
-  /* 5.49: Women’s Health nicht mehr hier – steht als Ziel unter Training › Programm */
-  Object.entries(grp).forEach(([g,L])=>{h+='<div class="card stack" style="gap:2px"><div class="eyebrow">'+g+'</div>'+L.map(m=>'<div class="modit">'+modSw(m[0],modOn(m[0]),m[1],m[2]+(m[0]==="notif"&&!capP("LocalNotifications")?' · nur in der Android-App':'')+(MOD_SRC[m[0]]?' · <i>'+MOD_SRC[m[0]]+'</i>':''))+tip("Wozu?",MOD_WHY[m[0]]||"")+'</div>').join("")+'</div>';});
   return h;}
+/* Funktionen: «Wozu?» als kleines ⓘ im Titel (aufklappen), damit die Seite kurz bleibt; Erinnerungen stehen nur noch unter «Erinnerungen & Signale» */
+function vFunkt(){let h='<p class="small muted keep" style="margin:0 2px">Wie ein Baukasten: schalte ein, was du brauchst. Ausgeschaltete Funktionen verschwinden aus der App – deine Daten bleiben gespeichert.</p>';
+  const grp={};MODS.filter(m=>m[0]!=="wh"&&m[0]!=="notif").forEach(m=>(grp[m[3]]=grp[m[3]]||[]).push(m));
+  Object.entries(grp).forEach(([g,L])=>{h+='<div class="card stack" style="gap:2px"><div class="eyebrow">'+g+'</div>'+L.map(m=>{const why=MOD_WHY[m[0]]||"",op=S.modWhy===m[0];
+    return '<div class="modit"><label class="swrow"><span><b>'+m[1]+'</b>'+(why?' <button type="button" class="modi" data-act="modwhy" data-k="'+m[0]+'" aria-label="'+tr("Wozu?")+'" aria-expanded="'+op+'">ⓘ</button>':'')+'<br><span class="small muted">'+m[2]+'</span></span><input type="checkbox" data-mod="'+m[0]+'"'+(modOn(m[0])?' checked':'')+'><i class="sw"></i></label>'+
+      (op?'<div class="small modwhy">'+why+'</div>':'')+'</div>';}).join("")+'</div>';});
+  return h;}
+document.addEventListener("click",ev=>{const b=ev.target.closest&&ev.target.closest('[data-act="modwhy"]');if(!b)return;ev.preventDefault();ev.stopPropagation();const k=b.dataset.k;S.modWhy=S.modWhy===k?null:k;render();},true);
 function obModsHtml(){const M=S.ob.mods||{},on=k=>M[k]==null?true:!!M[k];
   return '<div class="dhead"><div class="eyebrow">Schritt 4 · Funktionen</div><h2 class="xl">Was willst du sehen?</h2></div><div class="card stack" style="gap:2px"><p class="small muted">Wie ein Baukasten – alles kannst du später unter Profil › Einstellungen ein- und ausschalten.</p>'+
     MODS.filter(m=>!MOD_SPECIAL.includes(m[0])).map(m=>'<div class="modit">'+modSw(m[0],on(m[0]),m[1],m[2])+tip("Wozu?",MOD_WHY[m[0]]||"")+'</div>').join("")+'<p class="small muted" style="margin-top:6px">Knie-Reha und Women’s Health wählst du im nächsten Schritt.</p></div>';}
