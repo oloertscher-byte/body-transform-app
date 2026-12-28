@@ -827,7 +827,7 @@ body.pip #pipz{font-size:min(15vh,9vw);font-weight:700;white-space:nowrap;max-wi
 .tgcurve,.slchart{width:100%;height:auto;display:block}.tgax{font-size:9px;fill:var(--muted)}
 .tggrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.tgm{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:10px 12px;display:flex;flex-direction:column;gap:2px}.tgm span{font-size:.78rem;color:var(--muted)}.tgm b{font-size:1.15rem}
 .tgtr{display:flex;flex-direction:column;padding:6px 0;border-top:1px solid var(--line)}.tgtr:first-of-type{border-top:0}.tgtr span{font-size:.82rem;color:var(--muted)}
-.slbar{cursor:pointer}.modi{background:none;border:0;color:var(--accent);font-size:1rem;padding:0 4px;cursor:pointer;vertical-align:baseline}.modwhy{background:var(--surface-2);border-radius:10px;padding:8px 10px;margin:0 0 8px}.wvtipt{font-size:10px;font-weight:600;fill:var(--bg)}.wvtip rect{opacity:.95}.db-leg i.dash{background:none;border-top:2px dashed var(--fg);height:0;border-radius:0}.tgh4{margin:10px 0 2px;font-size:.95rem}
+.slbar{cursor:pointer}.srcrow{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0}.srcrow select{max-width:55%}.modi{background:none;border:0;color:var(--accent);font-size:1rem;padding:0 4px;cursor:pointer;vertical-align:baseline}.modwhy{background:var(--surface-2);border-radius:10px;padding:8px 10px;margin:0 0 8px}.wvtipt{font-size:10px;font-weight:600;fill:var(--bg)}.wvtip rect{opacity:.95}.db-leg i.dash{background:none;border-top:2px dashed var(--fg);height:0;border-radius:0}.tgh4{margin:10px 0 2px;font-size:.95rem}
 .pill.ok{color:var(--ok);border-color:var(--ok)}
 /* 5.67: Werte & Trends */
 .wvtabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px 0 4px;margin:0 -2px}.wvtabs::-webkit-scrollbar{display:none}
@@ -887,7 +887,7 @@ button.tgm{font:inherit;color:inherit;text-align:left;cursor:pointer}
 <script>
 (function(){
 "use strict";
-const APP_VERSION="5.77";
+const APP_VERSION="5.78";
 /* Netz: normal über fetch; schlägt das fehl, über den Browser-fetch der WebView (CORS-fähige Ziele) */
 function xfetch(u,o){return fetch(u,o).catch(e=>{if(window.CapacitorWebFetch&&window.CapacitorWebFetch!==fetch)return window.CapacitorWebFetch(u,o);throw e;});}
 /* ---------------- Grunddaten aus dem Buch ---------------- */
@@ -1129,6 +1129,8 @@ Object.assign(I18N_EN,{"Mit der Kamera scannen": "Scan with the camera", "Scanne
 Object.assign(I18N_EN,{"Suchen …":"Search …"});
 Object.assign(I18N_EN,{"Darstellung, Erinnerungen, Funktionen": "Display, reminders, features", "Während dem Training": "During training", "Schritte, Schlaf, Puls, HRV und Gewicht kommen über Health Connect – z. B. von Garmin, Fitbit, Samsung, Oura oder Withings. Gratis, ohne Abo.": "Steps, sleep, heart rate, HRV and weight come via Health Connect – e.g. from Garmin, Fitbit, Samsung, Oura or Withings. Free, no subscription.", "Etagen braucht die App-Version ab APK v1.31 und die Freigabe «Etagen» in Health Connect. Viele Uhren liefern Etagen nur, wenn sie einen Höhenmesser haben.": "Floors needs app version APK v1.31 or later and the «Floors climbed» permission in Health Connect. Many watches only provide floors if they have an altimeter.", "Etagen braucht die App-Version ab APK v{0} und die Freigabe «Etagen» in Health Connect. Viele Uhren liefern Etagen nur, wenn sie einen Höhenmesser haben.": "Floors needs app version APK v{0} or later and the «Floors climbed» permission in Health Connect. Many watches only provide floors if they have an altimeter.", "Liest Schritte, Puls, HRV, Schlaf und Gewicht aus Health Connect (Garmin, Fitbit, Samsung, Oura, Withings …) – für das Dashboard und zum Vorausfüllen des Wochen-Checks. Gratis.": "Reads steps, heart rate, HRV, sleep and weight from Health Connect (Garmin, Fitbit, Samsung, Oura, Withings …) – for the dashboard and to pre-fill the weekly check-in. Free.", "Schritte, Puls, Schlaf, HRV, Gewicht und Grösse von deiner Uhr und Waage (Garmin, Fitbit, Samsung, Oura, Withings …). Damit füllt die App vieles selbst aus. Tipp: «Alle erlauben».": "Steps, heart rate, sleep, HRV, weight and height from your watch and scale (Garmin, Fitbit, Samsung, Oura, Withings …). The app fills in a lot by itself. Tip: “Allow all”."});
 Object.assign(I18N_EN,{"Funktionen": "Features", "{0} von {1} an": "{0} of {1} on", "an": "on", "aus": "off", "Google, Health Connect, Sicherung": "Google, Health Connect, backup"});
+Object.assign(I18N_EN,{"Puls & HRV": "Heart rate & HRV", "Gewicht & Körperfett": "Weight & body fat", "Trainings der Uhr": "Watch workouts", "Bevorzugte App": "Preferred app", "Automatisch": "Automatic", "Liefern mehrere Apps dasselbe (z. B. Schlaf von Fitbit und Oura), nimmt die App automatisch eine pro Tag, damit nichts doppelt zählt. Hier kannst du je Bereich eine App festlegen. Liefert sie an einem Tag nichts, gilt wieder die Automatik.": "If several apps deliver the same thing (e.g. sleep from Fitbit and Oura), the app automatically takes one per day so nothing is counted twice. Here you can choose one app per area. If it delivers nothing on a day, automatic applies again.", "Noch keine Daten – zuerst ↻ Aktualisieren.": "No data yet – tap ↻ Refresh first.", "Gespeichert – Daten werden neu geladen": "Saved – reloading data", "Die {0} zeigt die Werte direkt von der Uhr. In Health Connect landen sie in Blöcken, im Hintergrund meist mit etwas Verzögerung. Gibt es mehrere Quellen (z. B. Handy und Uhr), nimmt die App pro Tag die Quelle mit den meisten Schritten, damit nichts doppelt zählt – oder die App, die du unter «Bevorzugte App» festlegst.": "Values in {0} come straight from the watch. In Health Connect they arrive in blocks, usually with some delay in the background. If there are several sources (e.g. phone and watch), the app takes the source with the most steps each day so nothing is counted twice – or the app you choose under “Preferred app”."});
+Object.assign(I18N_EN,{"Startdatum, Wochen & Ziele": "Start date, weeks & goals", "Körperfett eintragen": "Enter body fat"});
 /* ---------------- Übersetzen: tr() für Texte, trDom() nach jedem Rendern ---------------- */
 function isEN(){return S&&S.cfg&&S.cfg.lang==="en";}
 function applyLang(){const L=isEN()?L_EN:L_DE;WD.splice(0,7,...L.WD);WDM.splice(0,7,...L.WDM);MON.splice(0,12,...L.MON);document.documentElement.lang=isEN()?"en":"de";}
@@ -1857,7 +1859,7 @@ function render(){
   if(S.tab==="start"&&!modOn("dash"))S.tab="heute";
   if(S.tab==="setup"&&!S.setupEdit&&profId()&&!S.ob)S.tab="start";
   document.documentElement.classList.toggle("insetup",S.tab==="setup"&&!S.setupEdit);
-  const views={darst:vDarst,signale:vSignale,funkt:vFunkt,essen:vEssen,planed:vPlanEd,orte:()=>placesCard(),werte:vWerte,form:()=>formCard(todayStr()),nacht:()=>nightCard(todayStr()),quellen:()=>{const o=dbBuild();return o.gate?o.gate:frCard(o.D)+o.stand;},start:vStart,gesund:vGesund,zyklus:vZyklus,konfig:vKonfig,plaene:vPlaene,setup:()=>S.ob&&!S.setupEdit&&S.ob.step!=="form"?vOnboard():vSetup(),check:vCheck,heute:vHeute,log:vLog,plan:vPlan,uebungen:vUebungen,knie:vKnie,kraft:vKraft,ausdauer:vAusdauer,puls:vPuls,cooper:vCooper,sixpack:vSixpack,verlauf:vVerlauf,bibel:vBibel,profil:vProfil,buecher:vBuecher,planwiz:vPlanWiz,programm:vProgramm,mehr:vMehr,buch:vBuch,frei:vFrei,qv:vQuellen,kdaten:vKoerperDaten,training:vTraining};
+  const views={darst:vDarst,signale:vSignale,funkt:vFunkt,essen:vEssen,planed:vPlanEd,orte:()=>placesCard(),werte:vWerte,form:()=>formCard(todayStr()),nacht:()=>nightCard(todayStr()),quellen:()=>{const o=dbBuild();return o.gate?o.gate:frCard(o.D)+srcPrefCard()+o.stand;},start:vStart,gesund:vGesund,zyklus:vZyklus,konfig:vKonfig,plaene:vPlaene,setup:()=>S.ob&&!S.setupEdit&&S.ob.step!=="form"?vOnboard():vSetup(),check:vCheck,heute:vHeute,log:vLog,plan:vPlan,uebungen:vUebungen,knie:vKnie,kraft:vKraft,ausdauer:vAusdauer,puls:vPuls,cooper:vCooper,sixpack:vSixpack,verlauf:vVerlauf,bibel:vBibel,profil:vProfil,buecher:vBuecher,planwiz:vPlanWiz,programm:vProgramm,mehr:vMehr,buch:vBuch,frei:vFrei,qv:vQuellen,kdaten:vKoerperDaten,training:vTraining};
   const wvX=(v.querySelector(".wvtabs")||{}).scrollLeft||0;
   v.innerHTML='<div class="stack">'+pvBanner()+(S.update&&S.tab!=="log"?'<div class="banner info"><b>Update '+esc(S.update)+(S.updateBeta?' (Beta)':'')+' bereit</b><span class="small">Neue App-Version geladen. Deine Daten bleiben.</span><button class="btn sm primary" data-act="appreload" type="button" style="align-self:flex-start">Jetzt neu starten</button></div>':'')+backBtn()+autoHead(S.tab)+subTabs(S.tab)+(views[S.tab]||vHeute)()+'</div>';
   /* Firmenstempel ganz unten auf jeder Seite */
@@ -3160,11 +3162,10 @@ function vPlanEd(){if(!planEditable())return '<div class="card stack" style="gap
     h+='</div>';});
   /* Einstellungen */
   const ph=planPhases();
-  h+='<div class="eyebrow pgsec">'+tr("Einstellungen")+'</div><div class="card stack" style="gap:10px"><label class="f">'+tr("Startdatum")+'<input type="date" data-cfg="startDate" min="'+suStartMin(S.cfg.startDate)+'" value="'+esc(S.cfg.startDate)+'"></label>'+
+  h+='<div class="eyebrow pgsec">'+tr("Einstellungen")+'</div><div class="card stack" style="gap:10px">'+/* 5.78: Startdatum und Wochen nur unter «Ziele & Start» (keine doppelten Einstellungen, Olivers Wunsch) */
     '<div class="small"><b>'+tr("Phasen aus Protocols?")+'</b> <span class="muted">'+tr("Basis → Kraft → alle 12–16 Wochen eine Pausenwoche (S. 227, 254, 269).")+'</span></div>'+
     '<div class="seg"><button type="button" data-act="ped-ph" data-v="1"'+(ph?' class="on"':'')+'>'+tr("Mit Phasen")+'</button><button type="button" data-act="ped-ph" data-v="0"'+(!ph?' class="on"':'')+'>'+tr("Immer gleich")+'</button></div>'+
-    (ph?'<div class="grid2"><label class="f">'+tr("Wochen bis zur Pausenwoche (10–16)")+'<input inputmode="numeric" data-cfg="blockWeeks" value="'+esc(S.cfg.blockWeeks)+'"></label><label class="f">'+tr("Wochen Grundlagenphase")+'<input inputmode="numeric" data-cfg="phaseWeeks" value="'+esc(S.cfg.phaseWeeks)+'"></label></div>':'')+
-    '<button class="btn" data-tab="programm" type="button">'+tr("Ziele & Trainingsart")+' ›</button></div>';
+    '<button class="btn" data-tab="programm" type="button">'+tr("Startdatum, Wochen & Ziele")+' ›</button></div>';
   /* Geräte */
   h+='<div class="eyebrow pgsec">'+tr("Geräte")+'</div><button class="btn block" data-tab="orte" type="button">'+tr("Orte & Geräte")+' ›</button>';
   return h;}
@@ -3869,7 +3870,8 @@ async function dbLoad(loud){if(S.dbLoading)return;const P=hcP();if(!P){toast("Br
   if(ringNeeds("akcal")){const ak=await rd("ActiveCaloriesBurned",parseD(t));D.akcal=sumByDay(ak,r=>+(r.energy||{}).value||0,[t])[t];}
   /* 5.55: gegessene Kalorien/Protein (MyFitnessPal, Cronometer, Yazio … via Health Connect) – eigene Berechtigung */
   /* 5.71: 35 Tage lesen und pro Tag ins Tages-Archiv (hc.nk/np), damit Gegessenes nicht mit dem Tag verschwindet (Olivers Wunsch) */
-  try{const nu=await hcRead("Nutrition",parseD(addDays(t,-34)),now),nd={};nu.forEach(r=>{const d=dKey(new Date(r.startTime)),o=nd[d]=nd[d]||{k:0,p:0};o.k+=+((r.energy||{}).value)||0;o.p+=+((r.protein||{}).value)||0;});
+  try{const nu0=await hcRead("Nutrition",parseD(addDays(t,-34)),now),bd={};nu0.forEach(r=>{const d=dKey(new Date(r.startTime));(bd[d]=bd[d]||[]).push(r);});
+    const nu=[].concat(...Object.values(bd).map(srcMost)),nd={};/* 5.78: zwei Ernährungs-Apps → pro Tag nur die mit den meisten Einträgen */nu.forEach(r=>{const d=dKey(new Date(r.startTime)),o=nd[d]=nd[d]||{k:0,p:0};o.k+=+((r.energy||{}).value)||0;o.p+=+((r.protein||{}).value)||0;});
     D.nutD=nd;D.nut=nd[t]||{k:0,p:0};D.nutDay=t;}catch(e){D.nutErr=1;}
   if(ringNeeds("floors")){try{const fl=await hcRead("FloorsClimbed",parseD(t),now);hcFresh(D,"FloorsClimbed",fl);D.floors=sumByDay(fl,r=>+r.floors||0,[t])[t];}catch(e){D.floorsErr=1;}}
   const hz=zones(),hf=hz.hf,cm={},hrT=[];days.forEach(d=>cm[d]={z2:0,z34:0,z5:0});
@@ -3890,7 +3892,7 @@ async function dbLoad(loud){if(S.dbLoading)return;const P=hcP();if(!P){toast("Br
   let ws=[];try{ws=await hcRead("Weight",new Date(now.getTime()-90*864e5),now);hcFresh(D,"Weight",ws);D.wErr="";}catch(e){D.wErr=String(e&&e.message||e).slice(0,80);}D.w=ws.map(r=>{const g=r.weight||{};return [dKey(new Date(r.time)),Math.round((g.unit==="kilogram"?g.value:g.value/1000)*10)/10];}).sort();
   /* 5.67: Körperfett für Werte & Trends */
   try{const bf=await hcRead("BodyFat",new Date(now.getTime()-90*864e5),now);D.kf=bf.map(r=>[dKey(new Date(r.time)),Math.round(+(r.percentage||{}).value*10)/10]).filter(x=>x[1]>2&&x[1]<70).sort();}catch(e){D.kf=[];}
-  const ex=await rd("ExerciseSession",d14);D.exAll=ex.map(r=>({t:r.title||"",type:r.exerciseType,s:r.startTime,e:r.endTime})).sort((a,b)=>a.s<b.s?1:-1);D.ex=D.exAll.slice(0,5);
+  const ex=exDedupe(await rd("ExerciseSession",d14));D.exAll=ex.map(r=>({t:r.title||"",type:r.exerciseType,s:r.startTime,e:r.endTime})).sort((a,b)=>a.s<b.s?1:-1);D.ex=D.exAll.slice(0,5);
   try{localStorage.setItem(LS+"-hcdash-"+(profId()||"x"),JSON.stringify(D));}catch(e){}S.dbLoading=0;try{nightsPut(D);}catch(e){}try{arcFromD(D);}catch(e){}setTimeout(()=>arcBackfill(),3000);if(S.tab==="start"||S.tab==="verlauf"||S.tab==="heute")render();if(loud)toast("Aktualisiert");}
 /* Datenstand: wann hat welche App zuletzt Werte in Health Connect geschrieben (pro Datentyp) */
 const FR_TYPES=[["Steps","Schritte",1],["TotalCaloriesBurned","Kalorien",1],["Distance","Distanz",1],["HeartRateSeries","Puls",1],["SleepSession","Schlaf",0],["RestingHeartRate","Ruhepuls",0],["HeartRateVariabilityRmssd","HRV",0],["OxygenSaturation","SpO₂",0],["RespiratoryRate","Atmung",0],["Weight","Gewicht",0],["ExerciseSession","Trainings",0]];
@@ -3911,7 +3913,7 @@ function frCard(D){const F=(D&&D.fr)||{},now=Date.now(),L=frLive(D||{}),old=L&&(
   return dbCard("var(--muted)","⇄","Datenquellen",'<p class="small muted" style="margin:0">Letzter Eintrag in Health Connect je Datentyp und welche App ihn geschrieben hat. Die App liest nur, was dort liegt.</p>'+
     '<table class="frt"><tbody>'+rows+'</tbody></table>'+
     (old?'<p class="small" style="margin:4px 0 0;color:var(--pause)">'+tr("Die Uhr-Daten sind älter als 30 Min. Die {0} schreibt nur ab und zu in Health Connect – kurz öffnen und nach unten ziehen, dann hier ↻ Aktualisieren.").replace("{0}",app)+'</p>':'')+
-    tip(tr("Warum weicht das von der {0} ab?").replace("{0}",app),tr("Die {0} zeigt die Werte direkt von der Uhr. In Health Connect landen sie in Blöcken, im Hintergrund meist mit etwas Verzögerung. Gibt es mehrere Quellen (z. B. Handy und Uhr), nimmt die App pro Tag die Quelle mit den meisten Schritten, damit nichts doppelt zählt.").replace("{0}",app)));}
+    tip(tr("Warum weicht das von der {0} ab?").replace("{0}",app),tr("Die {0} zeigt die Werte direkt von der Uhr. In Health Connect landen sie in Blöcken, im Hintergrund meist mit etwas Verzögerung. Gibt es mehrere Quellen (z. B. Handy und Uhr), nimmt die App pro Tag die Quelle mit den meisten Schritten, damit nichts doppelt zählt – oder die App, die du unter «Bevorzugte App» festlegst.").replace("{0}",app)));}
 function avgObj(o,from,to){const v=Object.entries(o||{}).filter(([d])=>d>=from&&d<=to).map(x=>x[1]);return v.length?v.reduce((a,b)=>a+b,0)/v.length:null;}
 function lastObj(o){const k=Object.keys(o||{}).sort().pop();return k?[k,o[k]]:null;}
 function hm(ms){const m=Math.round(ms/6e4);return Math.floor(m/60)+" h "+String(m%60).padStart(2,"0");}
@@ -5313,7 +5315,6 @@ function dashEditor(){const L=dashIds(),off=DASH_W.filter(w=>!L.includes(w[0])&&
     '<div class="row" style="gap:6px;margin-top:6px"><button type="button" class="btn sm primary" data-act="x-dashedit">Fertig</button><button type="button" class="btn sm ghost" data-act="x-dashreset">Standard</button></div></div>';}
 document.addEventListener("click",ev=>{const b=ev.target.closest&&ev.target.closest("[data-act]");if(!b)return;const a=b.dataset.act;
   if(a==="x-dashedit"){S.dashEdit=!S.dashEdit;render();window.scrollTo(0,0);}
-  else if(a==="x-dashgo"){S.dashEdit=true;go("start");window.scrollTo(0,0);}
   else if(a==="x-dashtog"){const L=dashIds(),id=b.dataset.id,i=L.indexOf(id);if(i>=0)L.splice(i,1);else{/* neue Kachel hinter die letzte Kachel, sonst ans Ende */let k=-1;L.forEach((x,j)=>{if(dashKind(x)==="tile")k=j;});if(dashKind(id)==="tile"&&k>=0)L.splice(k+1,0,id);else L.push(id);}S.cfg.dash=L;save("config","main",0);render();}
   else if(a==="x-dashmv"){const L=dashIds(),i=L.indexOf(b.dataset.id),j=i+(+b.dataset.d);if(i<0||j<0||j>=L.length)return;[L[i],L[j]]=[L[j],L[i]];S.cfg.dash=L;save("config","main",0);render();}
   else if(a==="x-dashreset"){delete S.cfg.dash;save("config","main",0);render();}});
@@ -5467,7 +5468,7 @@ function vEssen(){const t=todayStr(),d=esDay(),T=nutrTarget(),L=foodDay(d),A=esS
   h+='<div class="esmac"><div><b class="num">'+p+' g</b><span>'+tr("Protein")+(T?' · '+tr("Ziel")+' '+T.prot+' g':'')+'</span></div><div><b class="num">'+Math.round(A.c)+' g</b><span>'+tr("Kohlenhydrate")+'</span></div><div><b class="num">'+Math.round(A.f)+' g</b><span>'+tr("Fett")+'</span></div></div>';
   if(H.k||H.p)h+='<p class="small muted" style="margin:0">'+tr("Davon aus Health Connect: {0} kcal").replace("{0}",Math.round(H.k))+' · '+tr("{0} g Protein").replace("{0}",Math.round(H.p))+'</p>';
   if(!T)h+='<p class="small" style="margin:0">'+tr("Für dein Kalorienziel braucht die App dein Körperfett. Kennst du es ungefähr?")+'</p>'+
-    '<div class="row" style="gap:8px;align-items:flex-end"><label class="f" style="flex:1">'+tr("Körperfett %")+'<input id="food-kfa" inputmode="decimal" placeholder="'+tr("z. B. 22")+'"></label><button class="btn primary" data-act="foodkfa" type="button">'+tr("Speichern")+'</button></div>'+
+    '<button class="btn primary" data-tab="kdaten" type="button">'+tr("Körperfett eintragen")+' ›</button>'+/* 5.78: Körperfett nur unter Profil › Körper & Gesundheit */
     '<button class="btn sm ghost" data-act="foodguess" type="button">'+tr("Weiss ich nicht – Richtwert nehmen")+'</button>';
   h+='</div>';
   ES_M.forEach(([m,lab])=>{const M=L.map((x,i)=>[x,i]).filter(y=>esMeal(y[0])===m),s=esSum(M.map(y=>y[0]));
@@ -5573,7 +5574,6 @@ document.addEventListener("click",ev=>{const b=ev.target.closest&&ev.target.clos
   else if(a==="es-edit"){const i=+b.dataset.i,x=foodDay(d)[i];if(!x)return;const own=x.id&&fx().own.find(f=>f.id===x.id);if(x.h)esOpen({v:"food",only:1,i,m:esMeal(x),food:Object.assign(fOf(x),own?{own:1,code:own.code}:{}),g:x.g});else esOpen({v:"kcal",only:1,i,m:esMeal(x)});}
   else if(a==="es-meal")esOpen({v:"name",only:1,m:b.dataset.m});
   else if(a==="es-copy"){foodPush(d,foodDay(addDays(d,-1)).map(x=>Object.assign({},x)));render();toast("Kopiert");}
-  else if(a==="foodkfa"){const k=num(($("food-kfa")||{}).value);if(!(k>=3&&k<=60)){toast(tr("Bitte Körperfett 3–60 % eintragen"));return;}S.cfg.kfa=String(k);delete S.cfg.kfaGuess;save("config","main",0);render();}
   else if(a==="foodguess"){S.cfg.kfaGuess=1;save("config","main",0);render();}
   else if(a==="foodperm"){foodPerm();}});
 /* ---------- 5.66: Tages-Archiv – Health-Connect-Werte pro Tag in S.diary[datum].hc (synchronisiert mit Drive/GitHub) ----------
@@ -5798,8 +5798,8 @@ async function whSync(loud){const P=hcP();if(!P){toast("Braucht die neue APK");r
   try{(await hcRead("MenstruationPeriod",start,end)).forEach(r=>{hp.push({s:dKey(new Date(r.startTime)),e:dKey(new Date(new Date(r.endTime).getTime()-1))});});}catch(e){}
   try{const days=[...new Set((await hcRead("MenstruationFlow",start,end)).map(r=>dKey(new Date(r.time))))].sort();let cur=null;days.forEach(d=>{if(cur&&dDiff(cur.e,d)<=2)cur.e=d;else{cur={s:d,e:d};hp.push(cur);}});}catch(e){}
   hp.forEach(q=>{const ex=C.periods.find(p=>Math.abs(dDiff(p.s,q.s))<=3);if(ex){if(!ex.e||ex.src==="hc")ex.e=q.e;}else{C.periods.push({s:q.s,e:q.e,src:"hc"});np++;}});
-  for(const ty of ["BasalBodyTemperature","BodyTemperature"]){try{(await hcRead(ty,start,end)).forEach(r=>{const v=+(r.temperature||{}).value,d=dKey(new Date(r.time));if(v>34&&v<39){if(ty==="BodyTemperature"&&D[d]&&D[d].tb)return;if(D[d]&&D[d].t!=null&&D[d].t<=v)return;put(d,"t",v);if(ty==="BasalBodyTemperature")put(d,"tb",1);nt++;}});}catch(e){}}
-  try{const by={};(await hcRead("SkinTemperature",start,end)).forEach(r=>{const v=skinDelta(r);if(v==null)return;const d=dKey(new Date(r.endTime));(by[d]=by[d]||[]).push(v);});
+  for(const ty of ["BasalBodyTemperature","BodyTemperature"]){try{srcMost(await hcRead(ty,start,end)).forEach(r=>{const v=+(r.temperature||{}).value,d=dKey(new Date(r.time));if(v>34&&v<39){if(ty==="BodyTemperature"&&D[d]&&D[d].tb)return;if(D[d]&&D[d].t!=null&&D[d].t<=v)return;put(d,"t",v);if(ty==="BasalBodyTemperature")put(d,"tb",1);nt++;}});}catch(e){}}
+  try{const by={};srcMost(await hcRead("SkinTemperature",start,end)).forEach(r=>{const v=skinDelta(r);if(v==null)return;const d=dKey(new Date(r.endTime));(by[d]=by[d]||[]).push(v);});
     Object.entries(by).forEach(([d,a])=>{put(d,"k",Math.round(a.reduce((x,y)=>x+y,0)/a.length*100)/100);nt++;});}catch(e){}/* 5.70: Hauttemperatur (Nacht) – Fitbit/Pixel liefern keine Basaltemperatur */
   try{const by={};(await hcRead("RestingHeartRate",start,end)).forEach(r=>{const v=+r.beatsPerMinute,d=dKey(new Date(r.time));if(v>25&&v<130)((by[d]=by[d]||{})[hcOrigin(r)]=v);});const P=pickSrc(by,v=>v);Object.entries(P.v).forEach(([d,v])=>{put(d,"r",v);nr++;});}catch(e){}
   try{const by={};(await hcRead("HeartRateVariabilityRmssd",start,end)).forEach(r=>{const v=+r.heartRateVariabilityMillis,d=dKey(new Date(r.time));if(v>0&&v<300)((by[d]=by[d]||{})[hcOrigin(r)]=(by[d][hcOrigin(r)]||[])).push(v);});const P=pickSrc(by,a=>a.reduce((x,y)=>x+y,0)/a.length);Object.entries(P.v).forEach(([d,v])=>put(d,"v",v));}catch(e){}
@@ -5880,7 +5880,21 @@ const HC_READ=["RestingHeartRate","SleepSession","Weight","HeartRateSeries","Ste
 function hcP(){const c=window.Capacitor;return c&&c.Plugins&&c.Plugins.HealthConnect||null;}
 function hcOn(){return !!(hcP()&&S.cfg.hc);}
 function dKey(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
-async function hcRead(type,from,to){const P=hcP();let out=[],tok;for(let i=0;i<10;i++){const q={type,timeRangeFilter:{type:"between",startTime:from.toISOString(),endTime:to.toISOString()},pageSize:1000,failSafe:{mode:"inProcess"}};if(tok)q.pageToken=tok;const r=await P.readRecords(q);out=out.concat(r.records||[]);tok=r.pageToken;if(!tok)break;}return out;}
+/* 5.78 (Olivers Wunsch): mehrere Apps gleichzeitig – pro Bereich «Bevorzugte App» (S.cfg.srcPref, Profil › Konto & Daten › Datenquellen).
+   hcRead merkt sich, welche Apps je Bereich liefern (S.cfg.srcSeen), und nimmt bei gewählter App nur deren Werte – liefert sie nichts, alle (Automatik). */
+const HC_AREA={Steps:"act",Distance:"act",TotalCaloriesBurned:"act",ActiveCaloriesBurned:"act",FloorsClimbed:"act",SleepSession:"sleep",HeartRateSeries:"heart",RestingHeartRate:"heart",HeartRateVariabilityRmssd:"heart",OxygenSaturation:"heart",RespiratoryRate:"heart",Vo2Max:"heart",Weight:"body",BodyFat:"body",Height:"body",Nutrition:"nutr",ExerciseSession:"ex",MenstruationPeriod:"cycle",MenstruationFlow:"cycle",BasalBodyTemperature:"cycle",BodyTemperature:"cycle",SkinTemperature:"cycle"};
+const SRC_AREAS=[["act","Aktivität"],["sleep","Schlaf"],["heart","Puls & HRV"],["body","Gewicht & Körperfett"],["nutr","Ernährung"],["ex","Trainings der Uhr"],["cycle","Zyklus"]];
+function srcPref(a){return (S.cfg.srcPref||{})[a]||null;}
+function srcFilter(type,R){const a=HC_AREA[type];if(!a||!R.length)return R;const os=[...new Set(R.map(hcOrigin))].filter(o=>o&&o!=="?");
+  if(os.length){const sn=S.cfg.srcSeen=S.cfg.srcSeen||{},L=sn[a]=sn[a]||[];let ch=0;os.forEach(o=>{if(!L.includes(o)){L.push(o);ch=1;}});if(L.length>8)L.splice(0,L.length-8);if(ch)try{lsSave();}catch(e){}}
+  const pf=srcPref(a);if(pf&&R.some(r=>hcOrigin(r)===pf))return R.filter(r=>hcOrigin(r)===pf);return R;}
+/* Automatik: pro Gruppe die App mit den meisten Einträgen (Ernährung pro Tag, Temperatur über den Zeitraum) */
+function srcMost(R){const by={};R.forEach(r=>{const o=hcOrigin(r);by[o]=(by[o]||0)+1;});let b=null,n=-1;Object.entries(by).forEach(([o,c])=>{if(c>n){n=c;b=o;}});return b==null?R:R.filter(r=>hcOrigin(r)===b);}
+/* Trainings: dasselbe Training aus zwei Apps nur einmal – überlappt es zu mehr als der Hälfte, bleibt das der App mit den meisten Trainings */
+function exDedupe(R){const cnt={};R.forEach(r=>{const o=hcOrigin(r);cnt[o]=(cnt[o]||0)+1;});const L=R.slice().sort((a,b)=>(cnt[hcOrigin(b)]-cnt[hcOrigin(a)])||(a.startTime<b.startTime?-1:1)),keep=[];
+  L.forEach(r=>{const s=+new Date(r.startTime),e=+new Date(r.endTime);if(!keep.some(k=>{const ks=+new Date(k.startTime),ke=+new Date(k.endTime),ov=Math.min(e,ke)-Math.max(s,ks);return hcOrigin(k)!==hcOrigin(r)&&ov>0.5*Math.min(e-s,ke-ks);}))keep.push(r);});return keep;}
+async function hcRead(type,from,to){return srcFilter(type,await hcReadRaw(type,from,to));}
+async function hcReadRaw(type,from,to){const P=hcP();let out=[],tok;for(let i=0;i<10;i++){const q={type,timeRangeFilter:{type:"between",startTime:from.toISOString(),endTime:to.toISOString()},pageSize:1000,failSafe:{mode:"inProcess"}};if(tok)q.pageToken=tok;const r=await P.readRecords(q);out=out.concat(r.records||[]);tok=r.pageToken;if(!tok)break;}return out;}
 async function hcConnect(){const P=hcP();if(!P){toast("Braucht die neue APK");return false;}
   try{const a=await P.checkAvailability();if(a.availability!=="Available"){toast(a.availability==="NotInstalled"?"Health Connect ist nicht installiert":"Health Connect wird nicht unterstützt");try{await P.openHealthConnectSetting();}catch(e){}return false;}
     const r=await hcAsk();const ok=(r.grantedPermissions||[]).length>0;S.cfg.hc=ok?1:0;save("config","main",0);toast(ok?"Health Connect verbunden":"Keine Berechtigung erteilt");render();return ok;}
@@ -5929,7 +5943,7 @@ function skinDelta(r){const a=(r&&r.deltas||[]).map(x=>+x.delta).filter(v=>isFin
 async function hcTest(){const P=hcP();if(!P){toast("Braucht die neue APK");return;}
   try{await hcAsk();}catch(e){}
   S.hcTesting=1;render();const end=new Date(),start=new Date(end.getTime()-7*864e5),rows=[];
-  for(const [t,l] of HC_TEST.concat(whOn()?HC_TEST_WH:isMain()?HC_TEST_WH.filter(x=>x[0]==="SkinTemperature"):[])){try{const wh=HC_WH.includes(t)&&t!=="SkinTemperature",R=await hcRead(t,wh?new Date(end.getTime()-60*864e5):t==="Weight"?new Date(end.getTime()-90*864e5):start,end);const or=[...new Set(R.map(r=>(r.metadata||{}).dataOrigin).filter(Boolean))];rows.push({t,n:R.length,last:wh?"":hcLast(t,R),src:or.map(srcName).filter(Boolean).join(", ")});}
+  for(const [t,l] of HC_TEST.concat(whOn()?HC_TEST_WH:isMain()?HC_TEST_WH.filter(x=>x[0]==="SkinTemperature"):[])){try{const wh=HC_WH.includes(t)&&t!=="SkinTemperature",R=await hcReadRaw(t,wh?new Date(end.getTime()-60*864e5):t==="Weight"?new Date(end.getTime()-90*864e5):start,end);const or=[...new Set(R.map(r=>(r.metadata||{}).dataOrigin).filter(Boolean))];rows.push({t,n:R.length,last:wh?"":hcLast(t,R),src:or.map(srcName).filter(Boolean).join(", ")});}
     catch(e){rows.push({t,n:-1,last:"",src:String(e&&e.message||e).slice(0,80)});}}
   S.hcTesting=0;S.cfg.hcTest={date:new Date().toISOString(),rows};save("config","main",0);render();toast("Test fertig – Ergebnis gespeichert");}
 function hcTestTable(){const T=S.cfg.hcTest;if(!T)return "";const lab=Object.fromEntries(HC_TEST.concat(HC_TEST_WH));
@@ -5954,6 +5968,16 @@ function hcOrigin(r){return ((r&&r.metadata)||{}).dataOrigin||"?";}
 function srcName(o){if(!o||o==="?")return "";if(/healthconnect\.phone|android\.health\.connect/.test(o))return tr("Handy");return SRC_NAMES[o]||String(o).split(".").filter(x=>!/^(com|android|app|apps|mobile)$/i.test(x)).pop()||o;}
 function pickSrc(by,red){const cnt={};Object.values(by).forEach(O=>Object.keys(O).forEach(o=>cnt[o]=(cnt[o]||0)+1));const v={},src={};
   Object.entries(by).forEach(([d,O])=>{const os=Object.keys(O).sort((a,b)=>(cnt[b]||0)-(cnt[a]||0));const o=os[0];v[d]=red(O[o]);src[d]=o;});return {v,src};}
+
+/* 5.78: Karte «Bevorzugte App» auf der Seite Datenquellen – je Bereich Automatisch oder eine App, die schon geliefert hat */
+function srcPrefCard(){const sn=S.cfg.srcSeen||{},A=SRC_AREAS.filter(([a])=>a!=="cycle"||whOn());
+  const rows=A.map(([a,l])=>{const L=(sn[a]||[]).filter(o=>!/healthconnect\.phone|android\.health\.connect/.test(o)),pf=srcPref(a);if(pf&&!L.includes(pf))L.push(pf);
+    if(!L.length)return '';
+    return '<label class="f srcrow"><span>'+tr(l)+'</span><select data-srcpref="'+a+'"><option value="">'+tr("Automatisch")+'</option>'+L.map(o=>'<option value="'+esc(o)+'"'+(o===pf?' selected':'')+'>'+esc(srcName(o)||o)+'</option>').join("")+'</select></label>';}).join("");
+  return '<div class="card stack" style="gap:8px"><h3>'+tr("Bevorzugte App")+'</h3><p class="small muted keep" style="margin:0">'+tr("Liefern mehrere Apps dasselbe (z. B. Schlaf von Fitbit und Oura), nimmt die App automatisch eine pro Tag, damit nichts doppelt zählt. Hier kannst du je Bereich eine App festlegen. Liefert sie an einem Tag nichts, gilt wieder die Automatik.")+'</p>'+
+    (rows||'<p class="small muted" style="margin:0">'+tr("Noch keine Daten – zuerst ↻ Aktualisieren.")+'</p>')+'</div>';}
+document.addEventListener("change",ev=>{const el=ev.target.closest&&ev.target.closest("[data-srcpref]");if(!el)return;const P=S.cfg.srcPref=S.cfg.srcPref||{};
+  if(el.value)P[el.dataset.srcpref]=el.value;else delete P[el.dataset.srcpref];save("config","main",0);toast(tr("Gespeichert – Daten werden neu geladen"));try{dbLoad(false);}catch(e){}if(whOn())try{whSync(false);}catch(e){}});
 /* ---------------- Native Helfer: Bildschirm an, Vibration, Sprache, Vordergrund-Dienst, Statusleiste, Erinnerungen ---------------- */
 function capP(n){const c=window.Capacitor;return c&&c.Plugins&&c.Plugins[n]||null;}
 const NAT={};
@@ -7157,7 +7181,6 @@ function vDarst(){const en=isEN(),lt=S.cfg.theme==="light";
   let h='<div class="card stack" style="gap:10px"><h3>'+tr("Sprache & Darstellung")+'</h3>'+
     '<div class="seg"><button type="button"'+(en?' data-act="lang"':' class="on"')+'>Deutsch</button><button type="button"'+(en?' class="on"':' data-act="lang"')+'>English</button></div>'+
     '<div class="seg"><button type="button"'+(lt?' class="on"':' data-act="theme"')+'>'+tr("Hell")+'</button><button type="button"'+(lt?' data-act="theme"':' class="on"')+'>'+tr("Dunkel")+'</button></div>'+
-    (modOn("dash")?'<button type="button" class="btn block" data-act="x-dashgo">✎ '+tr("Startseite anpassen")+'</button>':'')+
     '</div>';
   /* 5.73: Leiste unten */
   const nl=navList();h+='<div class="card stack" style="gap:4px"><h3>'+tr("Leiste unten")+'</h3><p class="small muted keep" style="margin:0">'+tr("Höchstens 5 auswählen. Was nicht in der Leiste steht, findest du im Profil oder unter Gesundheit.")+'</p>'+
@@ -7168,7 +7191,7 @@ function vDarst(){const en=isEN(),lt=S.cfg.theme==="light";
 function vFunkt(){let h='<p class="small muted keep" style="margin:0 2px">Wie ein Baukasten: schalte ein, was du brauchst. Ausgeschaltete Funktionen verschwinden aus der App – deine Daten bleiben gespeichert.</p>';
   const grp={};MODS.filter(m=>m[0]!=="wh"&&m[0]!=="notif").forEach(m=>(grp[m[3]]=grp[m[3]]||[]).push(m));
   Object.entries(grp).forEach(([g,L])=>{h+='<div class="card stack" style="gap:2px"><div class="eyebrow">'+g+'</div>'+L.map(m=>{const why=MOD_WHY[m[0]]||"",op=S.modWhy===m[0];
-    return '<div class="modit"><label class="swrow"><span><b>'+m[1]+'</b>'+(why?' <button type="button" class="modi" data-act="modwhy" data-k="'+m[0]+'" aria-label="'+tr("Wozu?")+'" aria-expanded="'+op+'">ⓘ</button>':'')+'<br><span class="small muted">'+m[2]+'</span></span><input type="checkbox" data-mod="'+m[0]+'"'+(modOn(m[0])?' checked':'')+'><i class="sw"></i></label>'+
+    return '<div class="modit"><label class="swrow" for="mod-'+m[0]+'"><span><b>'+m[1]+'</b>'+(why?' <button type="button" class="modi" data-act="modwhy" data-k="'+m[0]+'" aria-label="'+tr("Wozu?")+'" aria-expanded="'+op+'">ⓘ</button>':'')+'<br><span class="small muted">'+m[2]+'</span></span><input type="checkbox" id="mod-'+m[0]+'" data-mod="'+m[0]+'"'+(modOn(m[0])?' checked':'')+'><i class="sw"></i></label>'+
       (op?'<div class="small modwhy">'+why+'</div>':'')+'</div>';}).join("")+'</div>';});
   return h;}
 document.addEventListener("click",ev=>{const b=ev.target.closest&&ev.target.closest('[data-act="modwhy"]');if(!b)return;ev.preventDefault();ev.stopPropagation();const k=b.dataset.k;S.modWhy=S.modWhy===k?null:k;render();},true);
