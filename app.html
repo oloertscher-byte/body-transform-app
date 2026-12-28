@@ -887,7 +887,7 @@ button.tgm{font:inherit;color:inherit;text-align:left;cursor:pointer}
 <script>
 (function(){
 "use strict";
-const APP_VERSION="5.78";
+const APP_VERSION="5.79";
 /* Netz: normal über fetch; schlägt das fehl, über den Browser-fetch der WebView (CORS-fähige Ziele) */
 function xfetch(u,o){return fetch(u,o).catch(e=>{if(window.CapacitorWebFetch&&window.CapacitorWebFetch!==fetch)return window.CapacitorWebFetch(u,o);throw e;});}
 /* ---------------- Grunddaten aus dem Buch ---------------- */
@@ -1131,6 +1131,7 @@ Object.assign(I18N_EN,{"Darstellung, Erinnerungen, Funktionen": "Display, remind
 Object.assign(I18N_EN,{"Funktionen": "Features", "{0} von {1} an": "{0} of {1} on", "an": "on", "aus": "off", "Google, Health Connect, Sicherung": "Google, Health Connect, backup"});
 Object.assign(I18N_EN,{"Puls & HRV": "Heart rate & HRV", "Gewicht & Körperfett": "Weight & body fat", "Trainings der Uhr": "Watch workouts", "Bevorzugte App": "Preferred app", "Automatisch": "Automatic", "Liefern mehrere Apps dasselbe (z. B. Schlaf von Fitbit und Oura), nimmt die App automatisch eine pro Tag, damit nichts doppelt zählt. Hier kannst du je Bereich eine App festlegen. Liefert sie an einem Tag nichts, gilt wieder die Automatik.": "If several apps deliver the same thing (e.g. sleep from Fitbit and Oura), the app automatically takes one per day so nothing is counted twice. Here you can choose one app per area. If it delivers nothing on a day, automatic applies again.", "Noch keine Daten – zuerst ↻ Aktualisieren.": "No data yet – tap ↻ Refresh first.", "Gespeichert – Daten werden neu geladen": "Saved – reloading data", "Die {0} zeigt die Werte direkt von der Uhr. In Health Connect landen sie in Blöcken, im Hintergrund meist mit etwas Verzögerung. Gibt es mehrere Quellen (z. B. Handy und Uhr), nimmt die App pro Tag die Quelle mit den meisten Schritten, damit nichts doppelt zählt – oder die App, die du unter «Bevorzugte App» festlegst.": "Values in {0} come straight from the watch. In Health Connect they arrive in blocks, usually with some delay in the background. If there are several sources (e.g. phone and watch), the app takes the source with the most steps each day so nothing is counted twice – or the app you choose under “Preferred app”."});
 Object.assign(I18N_EN,{"Startdatum, Wochen & Ziele": "Start date, weeks & goals", "Körperfett eintragen": "Enter body fat"});
+Object.assign(I18N_EN,{"Sätze noch nicht gespeichert": "Sets not saved yet", "1 eingetippter Satz ist noch nicht gespeichert.": "1 entered set hasn’t been saved yet.", "{0} eingetippte Sätze sind noch nicht gespeichert.": "{0} entered sets haven’t been saved yet.", "Übernehmen & beenden": "Save them & finish", "Ohne sie beenden": "Finish without them", "Sicherung & Export": "Backup & export", "Testen & Beta": "Testing & beta", "Timer fortsetzen": "Resume timer", "Timer pausieren": "Pause timer", "Timer beenden": "Stop timer", "JSON, Tabelle (CSV), Import": "JSON, spreadsheet (CSV), import", "Ersteinrichtung testen, Beta-Updates": "Test first-run setup, beta updates", "App wie neu ausprobieren": "Try the app as if new", "Was wo gespeichert wird": "What is stored where", "Alle Daten löschen und neu beginnen": "Delete all data and start over", "noch nichts eingetragen": "nothing entered yet", "verbunden – Daten in Google Drive": "connected – data in Google Drive", "verbunden": "connected", "Körperfett eintragen für genaue Werte": "Enter body fat for exact values"});
 /* ---------------- Übersetzen: tr() für Texte, trDom() nach jedem Rendern ---------------- */
 function isEN(){return S&&S.cfg&&S.cfg.lang==="en";}
 function applyLang(){const L=isEN()?L_EN:L_DE;WD.splice(0,7,...L.WD);WDM.splice(0,7,...L.WDM);MON.splice(0,12,...L.MON);document.documentElement.lang=isEN()?"en":"de";}
@@ -1623,8 +1624,8 @@ const BAR_LBL={start:"Heute",training:"Training",verlauf:"Fortschritt",gesund:"G
 /* 5.73 (Olivers Wunsch): Leiste unten wählbar – höchstens 5 von 7, Reihenfolge fest. S.cfg.nav = Liste, fehlt = Standard. «Heute» bleibt immer (Startseite). */
 const NAV_ALL=["start","training","fab","verlauf","gesund","zyklus","essen"],NAV_DEF=["start","training","fab","verlauf","gesund"],NAV_MAX=5;
 function navList(){const c=Array.isArray(S.cfg.nav)?S.cfg.nav:NAV_DEF;return NAV_ALL.filter(k=>(k==="start"||c.includes(k))&&(k!=="zyklus"||whOn())).slice(0,NAV_MAX);}
-const HUB={essen:"gesund",planed:"plaene",orte:"plaene",werte:"gesund",form:"start",nacht:"start",quellen:"profil",heute:"training",plan:"training",frei:"training",plaene:"plan",uebungen:"training",kraft:"training",ausdauer:"training",cooper:"ausdauer",knie:"training",
-  programm:"plaene",planwiz:"programm",check:"gesund",sixpack:"gesund",puls:"training",zyklus:"gesund",konfig:"mehr",darst:"konfig",signale:"konfig",funkt:"konfig",profil:"mehr",kdaten:"mehr",buecher:"mehr",bibel:"buecher",buch:"buecher",qv:"buecher"};
+const HUB={essen:"gesund",planed:"plaene",orte:"plaene",werte:"gesund",form:"start",nacht:"start",quellen:"khc",heute:"training",plan:"training",frei:"training",plaene:"plan",uebungen:"training",kraft:"training",ausdauer:"training",cooper:"ausdauer",knie:"training",
+  programm:"plaene",planwiz:"programm",check:"gesund",sixpack:"gesund",puls:"training",zyklus:"gesund",konfig:"mehr",kwerte:"kdaten",knut:"kdaten",kgoogle:"profil",khc:"profil",ksave:"profil",ktest:"profil",kpriv:"profil",kreset:"profil",darst:"konfig",signale:"konfig",funkt:"konfig",profil:"mehr",kdaten:"mehr",buecher:"mehr",bibel:"buecher",buch:"buecher",qv:"buecher"};
 function barTabs(){return navList().filter(k=>k!=="fab");}
 /* übergeordnete Seite: in der Leiste = keine; Bereich nicht in der Leiste → Profil › Weitere Bereiche */
 function upOf(t){if(barTabs().includes(t)||t==="mehr")return null;return BAR_FIX.includes(t)?"mehr":HUB[t]||null;}
@@ -1640,7 +1641,9 @@ function crumb(){const h=upOf(S.tab);
 function crumbHtml(c){return '<button type="button" class="crumbback" '+c.back+' aria-label="'+esc(tr("Zurück zu")+" "+c.up)+'"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><span class="crumbs"><button type="button" class="crumbup" '+c.back+'>'+esc(c.up)+'</button><span class="crumbsep" aria-hidden="true">›</span><span class="crumbhere">'+esc(c.here)+'</span></span>';}
 function backBtn(){return "";}
 /* Kacheln eines Bereichs (2 Spalten) */
-function hubTiles(L){L=L.filter(Boolean);if(!L.length)return "";return '<div class="mgrid hubgrid">'+L.map(x=>{const hs=x[0].indexOf("hs:")===0;return '<button type="button" class="mtile" '+(hs?'data-act="hsub" data-s="'+x[0].slice(3)+'"':'data-tab="'+x[0]+'"')+'><span class="mi">'+(ICONS[hs?"gesund":x[0]]||ICONS.heute||"")+'</span><b>'+tr(x[1])+'</b><span>'+tr(x[2])+'</span></button>';}).join("")+'</div>';}
+/* 5.79 (Olivers Wunsch «alles einheitlich»): keine Kacheln mehr – überall Zeilen wie im Profil (Symbol · Titel · Kurzinfo · ›) */
+function navRow(attrs,ic,l,sub,right){return '<button type="button" class="it irow" '+attrs+'><span class="mi">'+(ic||"")+'</span><span style="flex:1;min-width:0"><b style="display:block">'+tr(l)+'</b>'+(sub?'<span class="src" style="display:block">'+sub+'</span>':'')+'</span>'+(right||'<span class="muted">›</span>')+'</button>';}
+function hubTiles(L){L=L.filter(Boolean);if(!L.length)return "";return '<div class="card list ilist">'+L.map(x=>{const hs=x[0].indexOf("hs:")===0;return navRow(hs?'data-act="hsub" data-s="'+x[0].slice(3)+'"':'data-tab="'+x[0]+'"',ICONS[hs?"gesund":x[0]]||ICONS.heute||"",x[1],tr(x[2]));}).join("")+'</div>';}
 /* Training: Kacheln oben, darunter Plan (heute & Woche) */
 /* 5.63: 6 Kacheln (Olivers Entwurf) – Programm & Pläne stecken im Wochenplan, Lauftest unter Ausdauer, Puls hier statt unter Gesundheit */
 function vTraining(){return vHeute()+'<div class="eyebrow" style="margin-top:6px">'+tr("Mehr zum Training")+'</div>'+hubTiles([["plan","Wochenplan","Woche & Pläne"],["frei","Freies Training","Ausserhalb des Plans"],["puls","Puls","Uhr verbinden, live"],
@@ -1649,7 +1652,7 @@ document.addEventListener("click",ev=>{const b=ev.target.closest&&ev.target.clos
 /* ---- Menü ☰, Unterseiten, Seitenwechsel ---- */
 const MEHR=["kdaten","konfig","plaene","check","kraft","ausdauer","knie","cooper","buecher","buch","bibel","qv","uebungen","sixpack","profil"];
 function initials(){const n=String(S.cfg.name||"").trim();if(!n)return "";const p=n.split(/\s+/);return (p[0][0]+(p[1]?p[1][0]:"")).toUpperCase();}
-function vMehr(){const row=(t,ic,l,sub)=>'<button type="button" class="it irow" data-tab="'+t+'"><span class="mi">'+(ICONS[ic]||"")+'</span><span style="flex:1;min-width:0"><b style="display:block">'+tr(l)+'</b><span class="src" style="display:block">'+sub+'</span></span><span class="muted">›</span></button>';
+function vMehr(){const row=(t,ic,l,sub)=>navRow('data-tab="'+t+'"',ICONS[ic]||"",l,sub);
   let h='<div class="card row" style="gap:14px;align-items:center"><div class="avatar lg">'+(esc(initials())||ICONS.profil||"")+'</div><div style="min-width:0"><h2 style="margin:0">'+esc(S.cfg.name||tr("Profil"))+'</h2><span class="small muted">'+(ggOn()?"Google Drive":ghTok()&&devOn()?"GitHub":tr("nur auf diesem Handy"))+'</span></div></div>';
   /* 5.73: Bereiche, die nicht in der Leiste stehen, bleiben hier erreichbar */
   const off=BAR_FIX.concat(["essen"]).filter(k=>!barTabs().includes(k)&&(k!=="essen"||!barTabs().includes("gesund")));if(off.length)h+='<div class="card list ilist"><div class="eyebrow">'+tr("Weitere Bereiche")+'</div>'+off.map(k=>row(k,k==="training"?"heute":k,BAR_LBL[k],tr("nicht in der Leiste unten"))).join("")+'</div>';
@@ -1683,8 +1686,8 @@ function fabRunning(){const now=Date.now();return Object.keys(S.sessions).find(i
 /* 5.59: Pause der laufenden Einheit. s.pz = Beginn der Pause, s.pt = Summe früherer Pausen (ms). Puls-Aufzeichnung läuft weiter (Olivers Wunsch). */
 function sessMs(s){if(!s||!s.start)return 0;const end=s.end||Date.now();return Math.max(0,end-s.start-(s.pt||0)-(s.pz?Math.max(0,end-s.pz):0));}
 function sessPaused(s){return !!(s&&s.start&&!s.end&&s.pz);}
-function sessPause(id){const s=S.sessions[id];if(!s||!s.start||s.end||s.pz)return;s.pz=Date.now();save("sessions",id,0);toast(tr("Training pausiert"));render();}
-function sessResume(id){const s=S.sessions[id];if(!s||!s.pz)return;s.pt=(s.pt||0)+Math.max(0,Date.now()-s.pz);delete s.pz;save("sessions",id,0);toast(tr("Weiter geht’s"));render();}
+function sessPause(id){const s=S.sessions[id];if(!s||!s.start||s.end||s.pz)return;s.pz=Date.now();try{pauseTimer();}catch(e){}save("sessions",id,0);toast(tr("Training pausiert"));render();}
+function sessResume(id){const s=S.sessions[id];if(!s||!s.pz)return;s.pt=(s.pt||0)+Math.max(0,Date.now()-s.pz);delete s.pz;try{resumeTimer();}catch(e){}save("sessions",id,0);toast(tr("Weiter geht’s"));render();}
 function sessEnd(s){if(!s)return;const now=Date.now();if(s.pz){s.pt=(s.pt||0)+Math.max(0,now-s.pz);delete s.pz;}if(!s.end)s.end=now;}
 /* Tipp auf den Start-Knopf, während eine Einheit läuft: Pausieren/Weiter · Zur Einheit · Beenden */
 function fabRunSheet(id){fabClose();const s=S.sessions[id];if(!s)return;const pz=sessPaused(s),m=Math.floor(sessMs(s)/60000);
@@ -1735,7 +1738,11 @@ function sessSets(s){return Object.values((s&&s.ex)||{}).reduce((a,e)=>a+(e.sets
 function hrCancel(){if(!HR.rec)return;HR.rec=null;try{HR.wl&&HR.wl.release();}catch(e){}HR.wl=null;fgsStop();natAwake(false);}
 function stopSheet(step){fabClose();const id=S.active,s=S.sessions[id];if(!s)return;const n=sessSets(s),g=sessGoal(s);
   const el=document.createElement("div");el.id="fabsheet";el.className="fabback";
-  el.innerHTML='<div class="fabsheet" role="dialog" aria-modal="true">'+(step==="drop"?
+  const nd=swOpenDrafts(id).length;
+  el.innerHTML='<div class="fabsheet" role="dialog" aria-modal="true">'+(step==="drafts"?
+    '<div class="eyebrow">'+esc(tr(s.title||"Einheit"))+'</div><h2 style="margin:4px 0 6px">'+tr("Sätze noch nicht gespeichert")+'</h2><p class="small muted" style="margin:0 0 14px">'+tr(nd===1?"1 eingetippter Satz ist noch nicht gespeichert.":"{0} eingetippte Sätze sind noch nicht gespeichert.").replace("{0}",nd)+'</p>'+
+    '<button class="btn primary block" data-st="dsave" type="button">✓ '+tr("Übernehmen & beenden")+'</button><button class="btn block" data-st="dskip" type="button" style="margin-top:8px">'+tr("Ohne sie beenden")+'</button><button class="btn ghost block sm" data-st="x" type="button" style="margin-top:10px">‹ '+tr("Zurück zum Training")+'</button>'
+   :step==="drop"?
     '<div class="eyebrow">'+tr("Abbrechen")+'</div><h2 style="margin:4px 0 6px">'+tr("Wirklich verwerfen?")+'</h2><p class="small muted" style="margin:0 0 14px">'+tr(n===1?"1 eingetragener Satz geht verloren.":"{0} eingetragene Sätze gehen verloren.").replace("{0}",n)+'</p>'+
     '<button class="btn danger block" data-st="dropok" type="button">'+tr("Ja, verwerfen")+'</button><button class="btn ghost block" data-st="save" type="button" style="margin-top:8px">'+tr("Doch speichern & beenden")+'</button>'
    :step==="early"?'<div class="eyebrow">'+esc(tr(s.title||"Einheit"))+'</div><h2 style="margin:4px 0 6px">'+tr("Ziel noch nicht erreicht")+'</h2><p style="margin:0 0 4px"><b class="num">'+goalTxt(g)+'</b></p><p class="small muted" style="margin:0 0 14px">'+tr("Wenn du jetzt beendest, steht in der Einheit «Vorzeitig beendet».")+'</p>'+
@@ -1746,17 +1753,18 @@ function stopSheet(step){fabClose();const id=S.active,s=S.sessions[id];if(!s)ret
     '<button class="btn danger block" data-st="drop" type="button" style="margin-top:8px">✕ '+tr("Nicht speichern")+'</button>'+
     '<button class="btn ghost block sm" data-st="x" type="button" style="margin-top:10px">‹ '+tr("Zurück zum Training")+'</button>')+'</div>';
   document.body.appendChild(el);if(isEN())trDom(el);
-  el.addEventListener("click",ev=>{const b=ev.target.closest("[data-st]");if(ev.target===el||(b&&b.dataset.st==="x")){fabClose();return;}if(!b)return;const a=b.dataset.st;
+  el.addEventListener("click",ev=>{const b=ev.target.closest("[data-st]");if(ev.target===el||(b&&b.dataset.st==="x")){fabClose();return;}if(!b)return;let a=b.dataset.st;
     const kn=el.querySelector("#s-knee"),nt=$("s-note");if(kn){const v=num(kn.value);s.knee=v==null?null:Math.max(0,Math.min(10,v));}if(nt)s.note=nt.value;
+    if(a==="dsave"){swCommitDrafts(id);save("sessions",id,0);a="save";}else if(a==="dskip"){swDropDrafts(id);a="save";}else if(a==="save"&&swOpenDrafts(id).length){stopSheet("drafts");return;}
     if(a==="save"||a==="saveok"){const G=sessGoal(s);if(G&&G.n<G.z){if(a==="save"){stopSheet("early");return;}s.early={u:G.u,z:G.z};}else delete s.early;
-      fabClose();if(HR.rec&&HR.rec.sid===id)hrStop();sessEnd(s);
+      fabClose();if(HR.rec&&HR.rec.sid===id)hrStop();try{stopTimer();}catch(e){}sessEnd(s);
       /* 5.75: Ausdauer ohne Pulsaufzeichnung – Minuten aus der Uhr, sonst fehlt die Einheit im Verlauf */
       if(s.kind==="cardio"&&num((s.cardio||{}).min)==null){const m=Math.round(sessMs(s)/60000);if(m>0)s.cardio=Object.assign({},s.cardio||{},{min:String(m)});}
       if(s.kind==="frei"&&num(s.min)==null){const m=Math.round(sessMs(s)/60000);if(m>0)s.min=m;}
       save("sessions",id,0);toast(tr("Einheit gespeichert"));go("heute");}
     else if(a==="drop"){if(sessSets(s))stopSheet("drop");else{fabClose();sessDrop(id);}}
     else if(a==="dropok"){fabClose();sessDrop(id);}});}
-function sessDrop(id){if(HR.rec&&HR.rec.sid===id)hrCancel();delete S.sessions[id];save("sessions",id,0);toast(tr("Einheit abgebrochen – nichts gespeichert"));go("heute");}
+function sessDrop(id){if(HR.rec&&HR.rec.sid===id)hrCancel();try{stopTimer();}catch(e){}delete S.sessions[id];save("sessions",id,0);toast(tr("Einheit abgebrochen – nichts gespeichert"));go("heute");}
 /* 5.61: Beenden läuft nur noch über den Start-Knopf (Menü › Beenden) – kein eigener Knopf mehr in der Einheit */
 function stopBtn(){return '';}
 document.addEventListener("click",ev=>{const b=ev.target.closest&&ev.target.closest('[data-act="sessstop"]');if(b){ev.preventDefault();stopSheet();}});
@@ -1846,7 +1854,7 @@ function appBack(){if($("ci")){ciClose();return;}if(esBack())return;if(S.ob&&S.t
   const t=S.tab==="setup"?"mehr":S.tab==="log"?"training":upOf(S.tab)||"start";
   NAVBACK=1;go(t);}
 try{const A=window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.App;if(A&&A.addListener)A.addListener("backButton",()=>appBack());}catch(e){}
-const PAGE_T={darst:"Darstellung",signale:"Erinnerungen & Signale",funkt:"Funktionen",essen:"Ernährung",planed:"Plan bearbeiten",orte:"Orte & Geräte",werte:"Werte & Trends",form:"Tagesform",nacht:"Nacht-Check",quellen:"Datenquellen",start:"Heute",training:"Training",gesund:"Gesundheit",heute:"Plan",log:"Training",puls:"Puls",verlauf:"Fortschritt",mehr:"Profil",kdaten:"Körper & Gesundheit",plan:"Wochenplan",check:"Wochen-Check",kraft:"Kraft",ausdauer:"Ausdauer",knie:"Reha",cooper:"Ausdauer",buch:"Original",bibel:"Kurzfassung",qv:"Quellen",uebungen:"Übungen",sixpack:"Körperfett-Ziel",profil:"Konto & Daten",buecher:"Buch",planwiz:"Plan einrichten",programm:"Programm",zyklus:"Women’s Health",konfig:"Einstellungen",plaene:"Pläne",frei:"Freies Training"};
+const PAGE_T={kwerte:"Körperwerte",knut:"Kalorien & Protein",kgoogle:"Google-Konto",khc:"Health Connect",ksave:"Sicherung & Export",ktest:"Testen & Beta",kpriv:"Datenschutz",kreset:"Alles zurücksetzen",darst:"Darstellung",signale:"Erinnerungen & Signale",funkt:"Funktionen",essen:"Ernährung",planed:"Plan bearbeiten",orte:"Orte & Geräte",werte:"Werte & Trends",form:"Tagesform",nacht:"Nacht-Check",quellen:"Datenquellen",start:"Heute",training:"Training",gesund:"Gesundheit",heute:"Plan",log:"Training",puls:"Puls",verlauf:"Fortschritt",mehr:"Profil",kdaten:"Körper & Gesundheit",plan:"Wochenplan",check:"Wochen-Check",kraft:"Kraft",ausdauer:"Ausdauer",knie:"Reha",cooper:"Ausdauer",buch:"Original",bibel:"Kurzfassung",qv:"Quellen",uebungen:"Übungen",sixpack:"Körperfett-Ziel",profil:"Konto & Daten",buecher:"Buch",planwiz:"Plan einrichten",programm:"Programm",zyklus:"Women’s Health",konfig:"Einstellungen",plaene:"Pläne",frei:"Freies Training"};
 function autoHead(tab){const i=info(todayStr()),hz=zones(),m=num(S.cfg.hfmax);
   const H={puls:["Max-Puls "+Math.round(hz.hf)+" · "+(m&&m>120?"gemessen":"geschätzt"),"Puls"],verlauf:["Seit "+fmtD(S.cfg.startDate),"Fortschritt"],plan:[i.before?"Start "+fmtD(S.cfg.startDate):(i.pause?"Pausenwoche":phaseName(i.phase))+" · Woche "+i.week,"Plan"]}[tab];
   return H?'<div class="dhead"><div class="eyebrow">'+H[0]+'</div></div>':'';}
@@ -1859,7 +1867,7 @@ function render(){
   if(S.tab==="start"&&!modOn("dash"))S.tab="heute";
   if(S.tab==="setup"&&!S.setupEdit&&profId()&&!S.ob)S.tab="start";
   document.documentElement.classList.toggle("insetup",S.tab==="setup"&&!S.setupEdit);
-  const views={darst:vDarst,signale:vSignale,funkt:vFunkt,essen:vEssen,planed:vPlanEd,orte:()=>placesCard(),werte:vWerte,form:()=>formCard(todayStr()),nacht:()=>nightCard(todayStr()),quellen:()=>{const o=dbBuild();return o.gate?o.gate:frCard(o.D)+srcPrefCard()+o.stand;},start:vStart,gesund:vGesund,zyklus:vZyklus,konfig:vKonfig,plaene:vPlaene,setup:()=>S.ob&&!S.setupEdit&&S.ob.step!=="form"?vOnboard():vSetup(),check:vCheck,heute:vHeute,log:vLog,plan:vPlan,uebungen:vUebungen,knie:vKnie,kraft:vKraft,ausdauer:vAusdauer,puls:vPuls,cooper:vCooper,sixpack:vSixpack,verlauf:vVerlauf,bibel:vBibel,profil:vProfil,buecher:vBuecher,planwiz:vPlanWiz,programm:vProgramm,mehr:vMehr,buch:vBuch,frei:vFrei,qv:vQuellen,kdaten:vKoerperDaten,training:vTraining};
+  const views={kwerte:()=>kdPage("form"),knut:()=>kdPage("nut"),kgoogle:()=>kontoPage("google"),khc:()=>kontoPage("hc"),ksave:()=>kontoPage("save"),ktest:()=>kontoPage("test"),kpriv:()=>kontoPage("priv"),kreset:()=>kontoPage("reset"),darst:vDarst,signale:vSignale,funkt:vFunkt,essen:vEssen,planed:vPlanEd,orte:()=>placesCard(),werte:vWerte,form:()=>formCard(todayStr()),nacht:()=>nightCard(todayStr()),quellen:()=>{const o=dbBuild();return o.gate?o.gate:frCard(o.D)+srcPrefCard()+o.stand;},start:vStart,gesund:vGesund,zyklus:vZyklus,konfig:vKonfig,plaene:vPlaene,setup:()=>S.ob&&!S.setupEdit&&S.ob.step!=="form"?vOnboard():vSetup(),check:vCheck,heute:vHeute,log:vLog,plan:vPlan,uebungen:vUebungen,knie:vKnie,kraft:vKraft,ausdauer:vAusdauer,puls:vPuls,cooper:vCooper,sixpack:vSixpack,verlauf:vVerlauf,bibel:vBibel,profil:vProfil,buecher:vBuecher,planwiz:vPlanWiz,programm:vProgramm,mehr:vMehr,buch:vBuch,frei:vFrei,qv:vQuellen,kdaten:vKoerperDaten,training:vTraining};
   const wvX=(v.querySelector(".wvtabs")||{}).scrollLeft||0;
   v.innerHTML='<div class="stack">'+pvBanner()+(S.update&&S.tab!=="log"?'<div class="banner info"><b>Update '+esc(S.update)+(S.updateBeta?' (Beta)':'')+' bereit</b><span class="small">Neue App-Version geladen. Deine Daten bleiben.</span><button class="btn sm primary" data-act="appreload" type="button" style="align-self:flex-start">Jetzt neu starten</button></div>':'')+backBtn()+autoHead(S.tab)+subTabs(S.tab)+(views[S.tab]||vHeute)()+'</div>';
   /* Firmenstempel ganz unten auf jeder Seite */
@@ -2463,7 +2471,7 @@ function cardioCard(s,d){
   if(!d.ownc&&key==="z34"&&!kneeMode()) h+='<p class="small">🏃 <b>Cooper-Tipp:</b> als Tempolauf auf dem Laufband (1 % Steigung). Tempo so wählen, dass der Puls bei ~'+tgt+' bpm liegt und notieren. Wird das Tempo bei gleichem Puls über die Wochen höher, wirst du schneller. <span class="pg">nicht im Buch</span></p>';
   if(!d.ownc&&key==="z2"&&!kneeMode()) h+='<p class="small muted">Optional fürs Laufen: Teil der Einheit lockerer Lauf oder Gehen mit Steigung – Umfang vor Tempo steigern. <span class="pg">nicht im Buch</span></p>';
   if(key==="z2") h+='<label class="check"><input type="checkbox" data-c="nasal"'+(c.nasal?" checked":"")+'><span>Durchgehend Nasenatmung geschafft</span></label>';
-  if(key==="z5") h+='<div class="row"><label class="f" style="flex:1">Arbeit (s)<input inputmode="numeric" id="hiit-w" value="'+(c.hw||cardioIv(d).w)+'"></label><label class="f" style="flex:1">Erholung (s)<input inputmode="numeric" id="hiit-r" value="'+(c.hr2||cardioIv(d).r)+'"></label><label class="f" style="flex:1">Runden<input inputmode="numeric" id="hiit-n" value="'+(c.hn||cardioIv(d).n)+'"></label></div><button class="btn primary" data-act="hiit" type="button">Intervall-Timer starten</button><p class="small muted">Mit 3 Min Einfahren davor und 3 Min Ausfahren danach.</p>';
+  if(key==="z5") h+='<div class="row"><label class="f" style="flex:1">Arbeit (s)<input inputmode="numeric" id="hiit-w" value="'+(c.hw||cardioIv(d).w)+'"></label><label class="f" style="flex:1">Erholung (s)<input inputmode="numeric" id="hiit-r" value="'+(c.hr2||cardioIv(d).r)+'"></label><label class="f" style="flex:1">Runden<input inputmode="numeric" id="hiit-n" value="'+(c.hn||cardioIv(d).n)+'"></label></div>'+(T.hiit===S.active&&timerLive()?'<div class="row" style="gap:8px"><button class="btn primary" style="flex:1" data-act="hiitpz" type="button">'+(T.paused?'▶ '+tr("Timer fortsetzen"):'⏸ '+tr("Timer pausieren"))+'</button><button class="btn" style="flex:1" data-act="hiitstop" type="button">■ '+tr("Timer beenden")+'</button></div>':'<button class="btn primary" data-act="hiit" type="button">Intervall-Timer starten</button>')+'<p class="small muted">Mit 3 Min Einfahren davor und 3 Min Ausfahren danach.</p>';
   return h+'</div>';
 }
 function lastCardio(key,before){return sessionsSorted().filter(s=>s.kind==="cardio"&&s.date<before&&day(s.dayN).cardio===key&&num(s.cardio&&s.cardio.min)!=null);}
@@ -2506,7 +2514,7 @@ const T={end:0,int:null,label:"Pause",seq:null,step:0,ctx:null};
 function beep(f){try{if(!T.ctx)return;const o=T.ctx.createOscillator(),g=T.ctx.createGain();o.frequency.value=f||880;o.connect(g);g.connect(T.ctx.destination);g.gain.setValueAtTime(.2,T.ctx.currentTime);g.gain.exponentialRampToValueAtTime(.001,T.ctx.currentTime+.35);o.start();o.stop(T.ctx.currentTime+.36);}catch(e){}try{navigator.vibrate&&navigator.vibrate(200);}catch(e){}}
 function audioInit(){try{if(!T.ctx){const A=window.AudioContext||window.webkitAudioContext;if(A)T.ctx=new A();}if(T.ctx&&T.ctx.state==="suspended")T.ctx.resume();}catch(e){}}
 function startTimer(sec,label,seq){
-  audioInit(); T.seq=seq||null; T.step=0; T.c3=-1; T.label=label||"Pause"; T.end=Date.now()+sec*1000;natAwake(true);if(T.seq){cueSay(tr(T.label));cueVib(seq[0]&&seq[0][2]?"work":"rest");}
+  audioInit(); T.paused=0; T.seq=seq||null; T.step=0; T.c3=-1; T.label=label||"Pause"; T.end=Date.now()+sec*1000;natAwake(true);if(T.seq){cueSay(tr(T.label));cueVib(seq[0]&&seq[0][2]?"work":"rest");}
   $("timerbar").hidden=false; $("timerbar").classList.remove("done"); document.querySelector("main").classList.add("has-timer");
   clearInterval(T.int); T.int=setInterval(tickTimer,250); tickTimer();
 }
@@ -2517,10 +2525,15 @@ function tickTimer(){
   if(T.seq&&left===3&&T.c3!==T.step&&T.step<T.seq.length){T.c3=T.step;cueSay(isEN()?"3 seconds":"Noch 3 Sekunden");}
   if(left<=0){
     if(T.seq&&T.step<T.seq.length-1){T.step++;const st=T.seq[T.step];T.label=st[1];T.end=Date.now()+st[0]*1000;beep(st[2]?1200:660);cueVib(st[2]?"work":"rest");cueSay(tr(st[1]));return;}
-    const wasSeq=!!T.seq;clearInterval(T.int); $("timerbar").classList.add("done"); $("tlabel").textContent=tr(T.seq?"Fertig":"Los geht's"); beep(990); T.seq=null;cueVib("end");if(wasSeq)cueSay(tr("Fertig"));natAwake(false);
+    const wasSeq=!!T.seq;clearInterval(T.int);T.int=null; $("timerbar").classList.add("done"); $("tlabel").textContent=tr(T.seq?"Fertig":"Los geht's"); beep(990); T.seq=null;cueVib("end");if(wasSeq)cueSay(tr("Fertig"));natAwake(false);
+    if(T.hiit){T.hiit=null;if(S.active)setTimeout(()=>{try{render();}catch(e){}},0);}
   }
 }
-function stopTimer(){clearInterval(T.int);T.seq=null;natAwake(false);setTimeout(()=>{try{hrPaint();}catch(e){}},0);$("timerbar").hidden=true;document.querySelector("main").classList.remove("has-timer");T.seq=null;}
+/* 5.79 (Olivers Wunsch): Timer pausieren/fortsetzen – auch mit der Einheit (Start-Knopf › Pausieren); beim Beenden der Einheit stoppt er */
+function timerLive(){return !!(T.int||T.paused);}
+function pauseTimer(){if(!T.int)return;T.left=Math.max(0,T.end-Date.now());clearInterval(T.int);T.int=null;T.paused=1;natAwake(false);$("tlabel").textContent="⏸ "+tr(T.label);}
+function resumeTimer(){if(!T.paused)return;T.paused=0;T.end=Date.now()+(T.left||0);natAwake(true);clearInterval(T.int);T.int=setInterval(tickTimer,250);tickTimer();}
+function stopTimer(){clearInterval(T.int);T.int=null;T.paused=0;const wasH=T.hiit;T.hiit=null;if(wasH&&S.active)setTimeout(()=>{try{render();}catch(e){}},0);T.seq=null;natAwake(false);setTimeout(()=>{try{hrPaint();}catch(e){}},0);$("timerbar").hidden=true;document.querySelector("main").classList.remove("has-timer");T.seq=null;}
 
 /* ---------------- Puls live (Bluetooth-Gurt/Uhr): Verbindung, Aufzeichnung, Zonen, Seite «Puls» ---------------- */
 /* Live-Puls per Bluetooth (Standard-Pulsgurt-Profil 0x180D) – Pixel Watch / Fitbit „Puls teilen“ */
@@ -2949,6 +2962,13 @@ document.addEventListener("click",ev=>{const b=ev.target.closest&&ev.target.clos
   else if(a==="swgo")swGo();
   else if(a==="swsel"){const s=S.sessions[S.active];if(!s)return;const key=S.active+"|"+b.dataset.ex,st=swSt(),e=findEx(b.dataset.ex);if(e&&swDone(s,e))return;st.sel[key]=+b.dataset.k;render();}
   else if(a==="swdot")swScroll(b.dataset.for,+b.dataset.i,true);});
+
+/* 5.79 (Olivers Wunsch): eingetippte, noch nicht gespeicherte Sätze gehen beim Beenden nicht mehr still verloren */
+function swOpenDrafts(id){const st=swSt(),pre=id+"|";return Object.keys(st.draft).filter(k=>k.indexOf(pre)===0&&num(st.draft[k].r)!=null);}
+function swCommitDrafts(id){const s=S.sessions[id];if(!s)return 0;const st=swSt();let n=0;
+  swOpenDrafts(id).forEach(key=>{const [,exId,kk]=key.split("|"),k=+kk,dr=st.draft[key],e=findEx(exId);s.ex=s.ex||{};const X=s.ex[exId]||(s.ex[exId]={name:e?e.name:exId,sets:[]});
+    while(X.sets.length<=k)X.sets.push({w:"",r:""});X.sets[k]={w:num(dr.w)?String(num(dr.w)):"",r:String(num(dr.r))};delete st.draft[key];n++;});return n;}
+function swDropDrafts(id){const st=swSt();Object.keys(st.draft).filter(k=>k.indexOf(id+"|")===0).forEach(k=>delete st.draft[k]);}
 /* ---------------- FREIES TRAINING ----------------
    Einheit ausserhalb des Plans: Kategorie wählen → Unterpunkte → Weiter → Zusammenfassung → Starten.
    Die Einheit trägt ihren Tag selbst (s.free), dayN = "F:"+id → day(n) liefert s.free (070).
@@ -3016,7 +3036,7 @@ function frSum(c){const L=[];
 function vFrei(){const z=S.fz=S.fz||{};let h='<div class="dhead"><div class="eyebrow">'+tr("Ausserhalb des Plans")+'</div></div>';
   const back='<button class="btn ghost sm" data-act="fz-back" type="button" style="align-self:flex-start">← '+tr("Zurück")+'</button>';
   if(!z.cat){
-    h+='<div class="mgrid">'+FR_CATS.filter(x=>(x[0]!=="saved"||frSaved().length)&&(x[0]!=="kraft"||hasGoal("kraft"))&&(x[0]!=="cardio"||hasGoal("ausdauer"))).map(x=>'<button type="button" class="mtile frcat" data-act="fz-cat" data-c="'+x[0]+'"><span class="mi frmi">'+x[1]+'</span><b>'+tr(x[2])+'</b><span>'+tr(x[3])+'</span></button>').join("")+'</div>';
+    h+='<div class="card list ilist">'+FR_CATS.filter(x=>(x[0]!=="saved"||frSaved().length)&&(x[0]!=="kraft"||hasGoal("kraft"))&&(x[0]!=="cardio"||hasGoal("ausdauer"))).map(x=>navRow('data-act="fz-cat" data-c="'+x[0]+'"','<span class="frmi">'+x[1]+'</span>',x[2],tr(x[3]))).join("")+'</div>';/* 5.79: Zeilen statt Kacheln */
     h+='<p class="small muted">'+tr("Zählt nicht als Plan-Tag, landet aber im Verlauf – Kraftübungen mit ihrem eigenen Verlauf.")+'</p>';
     return h;}
   const cat=FR_CATS.find(x=>x[0]===z.cat)||FR_CATS[1];
@@ -5468,7 +5488,7 @@ function vEssen(){const t=todayStr(),d=esDay(),T=nutrTarget(),L=foodDay(d),A=esS
   h+='<div class="esmac"><div><b class="num">'+p+' g</b><span>'+tr("Protein")+(T?' · '+tr("Ziel")+' '+T.prot+' g':'')+'</span></div><div><b class="num">'+Math.round(A.c)+' g</b><span>'+tr("Kohlenhydrate")+'</span></div><div><b class="num">'+Math.round(A.f)+' g</b><span>'+tr("Fett")+'</span></div></div>';
   if(H.k||H.p)h+='<p class="small muted" style="margin:0">'+tr("Davon aus Health Connect: {0} kcal").replace("{0}",Math.round(H.k))+' · '+tr("{0} g Protein").replace("{0}",Math.round(H.p))+'</p>';
   if(!T)h+='<p class="small" style="margin:0">'+tr("Für dein Kalorienziel braucht die App dein Körperfett. Kennst du es ungefähr?")+'</p>'+
-    '<button class="btn primary" data-tab="kdaten" type="button">'+tr("Körperfett eintragen")+' ›</button>'+/* 5.78: Körperfett nur unter Profil › Körper & Gesundheit */
+    '<button class="btn primary" data-tab="kwerte" type="button">'+tr("Körperfett eintragen")+' ›</button>'+/* 5.78: Körperfett nur unter Profil › Körper & Gesundheit */
     '<button class="btn sm ghost" data-act="foodguess" type="button">'+tr("Weiss ich nicht – Richtwert nehmen")+'</button>';
   h+='</div>';
   ES_M.forEach(([m,lab])=>{const M=L.map((x,i)=>[x,i]).filter(y=>esMeal(y[0])===m),s=esSum(M.map(y=>y[0]));
@@ -6563,15 +6583,27 @@ function vProfil(){
      Die Zeile «Profil · Hauptprofil» bleibt als Schalter für die Entwickler-Optionen (5× tippen). */
   let h='<div class="dhead"><div class="eyebrow" data-act="devtap">'+(isMain()?'Profil · Hauptprofil':'Profil')+'</div></div>';
   /* 5.49: Programm in den Tab Training verschoben (vProgramm) – hier nur noch Konto, Verbindungen, Sicherung. */
-  if(devOn()&&!isMain())h+='<div class="card stack" style="gap:8px"><h3>Hauptprofil</h3><p class="small">Nur für dich als Entwickler: macht dieses Profil wieder zum Hauptprofil (GitHub-Kopie, Beta-Schalter).</p><button class="btn" data-act="setmain" type="button">Als Hauptprofil markieren</button></div>';
-  h+=ggCard();/* 5.77: Erinnerungen & Signale unter Profil › Einstellungen (Olivers Wunsch) */h+=hcCard();h+=ghCard();h+=betaCard();h+=privacyCard();h+=pvCard();h+=resetCard();
+  /* 5.79 (Olivers Wunsch «alles einheitlich»): Übersicht mit Zeilen, jede öffnet eine eigene Seite */
+  const P=hcP(),hon=hcOn(),gc=ggCard(),rc=resetCard(),dev=devOn()&&!isMain(),tb=betaCard()||ghCard()||dev;
+  h+='<div class="card list ilist">'+(gc?navRow('data-tab="kgoogle"',ICONS.profil||"","Google-Konto",ggOn()?tr("verbunden – Daten in Google Drive"):tr("nicht verbunden")):'')+
+    navRow('data-tab="khc"',ICONS.gesund||"","Health Connect",hon?tr("verbunden")+' · '+tr("Datenquellen"):P?tr("nicht verbunden"):tr("nicht verfügbar"))+
+    navRow('data-tab="ksave"',ICONS.programm||"","Sicherung & Export",tr("JSON, Tabelle (CSV), Import"))+
+    navRow('data-tab="ktest"',ICONS.konfig||"",tb?"Testen & Beta":"Ersteinrichtung testen",tb?tr("Ersteinrichtung testen, Beta-Updates"):tr("App wie neu ausprobieren"))+
+    navRow('data-tab="kpriv"',ICONS.bibel||"","Datenschutz",tr("Was wo gespeichert wird"))+
+    (rc?navRow('data-tab="kreset"','<span style="color:var(--cardio)">⟲</span>',"Alles zurücksetzen",tr("Alle Daten löschen und neu beginnen")):'')+'</div>';
+  return h;
+}
+function kontoPage(k){let h='';
+  if(k==="google")h=ggCard();else if(k==="hc")h=hcCard();else if(k==="priv")h=privacyCard();else if(k==="reset")h=resetCard();
+  else if(k==="test"){if(devOn()&&!isMain())h+='<div class="card stack" style="gap:8px"><h3>Hauptprofil</h3><p class="small">Nur für dich als Entwickler: macht dieses Profil wieder zum Hauptprofil (GitHub-Kopie, Beta-Schalter).</p><button class="btn" data-act="setmain" type="button">Als Hauptprofil markieren</button></div>';h+=pvCard()+betaCard()+ghCard();}
+  else if(k==="save"){const c=S.cfg;
   h+='<div class="card stack" style="gap:10px"><h3>Daten</h3><p class="small">'+(S.mode==="cloud"?"Alles wird automatisch beim Artifact gespeichert und ist auf jedem Gerät verfügbar, auf dem du angemeldet bist.":(ggOn()&&ghTok()&&devOn()?"Daten liegen auf dem Handy. Hauptspeicher ist dein Google Drive, GitHub bekommt automatisch eine Kopie zum Auswerten.":ggOn()?"Daten liegen auf dem Handy und werden automatisch in deinem Google Drive gesichert.":ghTok()&&devOn()?"Daten liegen auf dem Handy und werden automatisch auf GitHub gesichert (siehe GitHub-Sync).":"Daten liegen nur auf diesem Gerät – mit Google sichern (oben) oder regelmässig exportieren."))+'</p>'+
     '<div class="row"><button class="btn" data-act="export" type="button">Sicherung (JSON)</button><button class="btn" data-act="exportcsv" type="button">Tabelle (CSV)</button><label class="btn" style="display:inline-flex;align-items:center">Import<input type="file" id="imp" accept=".json,application/json" hidden></label></div>'+
     '</div>';
-  return h;
-}
+  }
+  return h;}
 /* Körper & Gesundheit (5.28, Olivers Wunsch 18.12.2026): Health Connect, Körperdaten, Ernährung – vorher alles unter «Konto & Daten» */
-function vKoerperDaten(){
+function kdPage(sec){
   const c=S.cfg; const w=num(c.weight), k=num(c.kfa);
   let nut='<p class="small">Körperfett unbekannt? Das Buch empfiehlt eine kostenlose Schätzung über Vergleichsfotos im Internet; genauere Messungen gibt es, sind aber teuer (S. 261–262). Bis dahin als Orientierung:</p>';
   if(w&&k==null){nut+='<div class="tbl"><table><thead><tr><th>Annahme KFA</th><th class="num">Ziel kcal</th><th class="num">Protein</th></tr></thead><tbody>'+[18,22,26].map(kk=>{const ffm=w*(1-kk/100),td=(370+21.6*ffm)*(+c.act||1.55);return '<tr><td>'+kk+' %</td><td class="num">'+Math.round(td-500)+'–'+Math.round(td-300)+'</td><td class="num">'+Math.round(2.2*ffm)+' g</td></tr>';}).join('')+'</tbody></table></div><p class="small muted" style="margin-top:6px">Beispielwerte, nicht dein gemessener Wert. Mit einer Körperfettwaage oder einem DEXA-Scan wird es genauer.</p>'+kfaTabTip(w,c);}
@@ -6587,7 +6619,8 @@ function vKoerperDaten(){
   }
   /* 5.47: Kopf mit Name + Kurzinfo (vorher grüne Kachel unter Konto & Daten). Einzige Stelle für Name und Körperwerte. */
   let h='<div class="dhead"><h2 class="xl">'+esc(c.name||tr("Ohne Name"))+'</h2><div class="small muted">'+esc(c.age)+' '+tr("J.")+' · '+esc(fmtKg(num(c.weight)||0))+' kg · '+tr("Max-Puls")+' '+Math.round(zones().hf)+'</div></div>';
-  h+='<div class="card stack" style="gap:10px"><h3>Körper & Ernährung</h3>'+
+  if(sec==="nut")return '<div class="card stack" style="gap:10px"><h3>'+tr("Kalorien & Protein")+'</h3>'+nut+'</div>';
+  h='<div class="card stack" style="gap:10px"><h3>'+tr("Körperwerte")+'</h3>'+
     '<label class="f">'+tr("Name")+'<input data-cfg="name" autocomplete="given-name" value="'+esc(c.name||"")+'"></label>'+
     '<div class="grid2"><label class="f">Alter<input inputmode="numeric" data-cfg="age" value="'+esc(c.age)+'"></label>'+
     '<label class="f">Geschlecht<select data-cfg="sex"><option value="m"'+(c.sex!=="w"?" selected":"")+'>Mann</option><option value="w"'+(c.sex==="w"?" selected":"")+'>Frau</option></select></label>'+
@@ -6596,10 +6629,15 @@ function vKoerperDaten(){
     '<label class="f">Körperfett %<input inputmode="decimal" data-cfg="kfa" value="'+esc(c.kfa)+'" placeholder="z. B. 22"></label>'+
     '<label class="f">Aktivität<select data-cfg="act">'+[[1.2,"sitzend 1,2"],[1.375,"leicht 1,375"],[1.55,"moderat 1,55"],[1.725,"sehr 1,725"],[1.9,"extrem 1,9"]].map(([v,l])=>'<option value="'+v+'"'+(+c.act===v?" selected":"")+'>'+l+'</option>').join("")+'</select></label>'+
     '<label class="f">Maximalpuls, falls gemessen<input inputmode="numeric" data-cfg="hfmax" value="'+esc(c.hfmax)+'" placeholder="leer = geschätzt"></label>'+'</div>'+
-    nut+'</div>';
+    '</div>';
   h+='<div class="card row" style="gap:10px;align-items:center"><span class="small" style="flex:1"><b>Gewicht & Bauch</b><br><span class="muted">Werden im Wochen-Check erfasst (oder kommen über Health Connect).</span></span><button class="btn sm" data-tab="check" type="button">Wochen-Check</button></div>';
   return h;}
 
+/* 5.79 (Olivers Wunsch «alles einheitlich»): Körper & Gesundheit = Übersicht mit Zeilen → Körperwerte · Kalorien & Protein */
+function vKoerperDaten(){const c=S.cfg,w=num(c.weight),k=num(c.kfa),T=w&&k!=null?nutrTarget():null;
+  const kv=[c.age?esc(c.age)+' '+tr("J."):'',w?fmtKg(w)+' kg':'',c.height?esc(c.height)+' cm':'',k!=null?fmtKg(k)+' %':''].filter(Boolean).join(' · ')||tr("noch nichts eingetragen");
+  return '<div class="dhead"><h2 class="xl">'+esc(c.name||tr("Ohne Name"))+'</h2><div class="small muted">'+tr("Max-Puls")+' '+Math.round(zones().hf)+'</div></div>'+
+    '<div class="card list ilist">'+navRow('data-tab="kwerte"',ICONS.profil||"","Körperwerte",kv)+navRow('data-tab="knut"',ICONS.gesund||"","Kalorien & Protein",T?'≈ '+T.kcal+' kcal · '+T.prot+' g '+tr("Protein"):tr("Körperfett eintragen für genaue Werte"))+'</div>';}
 /* 5.46: Olivers Wunsch – Tabelle «Annahme KFA» in einer Infozeile zum Ausklappen erklären (Buch engl. S. 200–203) */
 function kfaTabTip(w,c){const act=+c.act||1.55,erh=kk=>Math.round((370+21.6*w*(1-kk/100))*act);
   return tip(tr("So liest du die Tabelle"),'<ul class="tight">'+
@@ -7009,7 +7047,7 @@ document.addEventListener("click",ev=>{const mgb=ev.target.closest("#view .mseg 
   else if(a==="addset"){const s=S.sessions[S.active];const id=b.dataset.ex;const e=findEx(id);s.ex=s.ex||{};const ex=s.ex[id]||(s.ex[id]={name:e?e.name:id,sets:[]});const want=(+b.dataset.rows||ex.sets.length)+1;while(ex.sets.length<want)ex.sets.push({w:"",r:""});save("sessions",S.active);render();}
   else if(a==="rest"){startTimer(+b.dataset.sec,"Pause");}
   else if(a==="savecoop"){const pfx=b.dataset.pfx;const r=coopCalc(pfx,"");if(!r||r.dist<300||r.dist>8000){toast("Dauer und Distanz oder Tempo eintragen");return;}
-    const d=$(pfx+"-date").value||todayStr();const o=S.tests[d]||{date:d};o.cdur=r.dur;o.cdist=r.dist;o.ckmh=Math.round(r.kmh*100)/100;o.cooper=Math.round(r.kmh*200);if(r.hr)o.chr=r.hr;else delete o.chr;{const kv=num($(pfx+"-knee").value);if(kv!=null)o.cknee=Math.max(0,Math.min(10,kv));else delete o.cknee;}S.tests[d]=o;save("tests",d,0);
+    const d=$(pfx+"-date").value||todayStr();const o=S.tests[d]||{date:d};o.cdur=r.dur;o.cdist=r.dist;o.ckmh=Math.round(r.kmh*100)/100;o.cooper=Math.round(r.kmh*200);if(r.hr)o.chr=r.hr;else delete o.chr;{const ke=$(pfx+"-knee"),kv=ke?num(ke.value):null;/* 5.79: ohne Knie-Reha gibt es das Feld nicht – Lauftest liess sich nicht speichern */if(kv!=null)o.cknee=Math.max(0,Math.min(10,kv));else delete o.cknee;}S.tests[d]=o;save("tests",d,0);
     const s=S.sessions[S.active];if(s&&s.date===d&&s.kind==="cardio"){s.cardio=s.cardio||{};s.cardio.coop=o.cooper;if(!s.cardio.min)s.cardio.min=String(r.dur);if(!s.cardio.act)s.cardio.act="Laufband (Cooper)";if(r.hr&&!s.cardio.hr)s.cardio.hr=String(r.hr);if(o.cknee!=null&&s.knee==null)s.knee=o.cknee;save("sessions",S.active);}
     S.coopOpen=pfx==="gc";toast("Cooper gespeichert: "+r.dist+" m · "+fmtKmh(r.kmh)+" km/h · "+paceOf(r.kmh)+" min/km");render();}
   else if(a==="coopmode"){S.cfg.coopKnee=!kneeMode();save("config","main",0);toast(kneeMode()?"Knie-Aufbau aktiv":"Lauf-Intervalle aktiv");render();}
@@ -7061,7 +7099,9 @@ document.addEventListener("click",ev=>{const mgb=ev.target.closest("#view .mseg 
   else if(a==="askdelcoop"){S.confirm="dc-"+b.dataset.date;render();}
   else if(a==="delcoop"){const d=b.dataset.date,o=S.tests[d];if(o){["cooper","cdur","cdist","ckmh","chr","cknee"].forEach(k=>delete o[k]);if(num(o.pull)==null&&num(o.push)==null)delete S.tests[d];save("tests",d,0);}S.confirm=null;toast("Eintrag gelöscht");render();}
   else if(a==="hiit"){const w=+$("hiit-w").value||30,r=+$("hiit-r").value||60,n=+$("hiit-n").value||8;const s=S.sessions[S.active];s.cardio=s.cardio||{};s.cardio.hw=w;s.cardio.hr2=r;s.cardio.hn=n;save("sessions",S.active);if(HR.st==="on"&&!HR.rec)hrStart();
-    const seq=[[10,"Bereit",0,"ready"],[180,"Einfahren · locker",0,"warm"]];for(let k=1;k<=n;k++){seq.push([w,"Runde "+k+"/"+n+" – VOLL",1,"work",k,n]);if(k<n)seq.push([r,"Erholung "+k+"/"+n,0,"rest",k,n]);}seq.push([180,"Ausfahren · locker",0,"cool"]);startTimer(seq[0][0],seq[0][1],seq);}
+    const seq=[[10,"Bereit",0,"ready"],[180,"Einfahren · locker",0,"warm"]];for(let k=1;k<=n;k++){seq.push([w,"Runde "+k+"/"+n+" – VOLL",1,"work",k,n]);if(k<n)seq.push([r,"Erholung "+k+"/"+n,0,"rest",k,n]);}seq.push([180,"Ausfahren · locker",0,"cool"]);if(T.hiit===S.active&&timerLive())return;/* 5.79: läuft schon – kein Neustart */startTimer(seq[0][0],seq[0][1],seq);T.hiit=S.active;const sx=S.sessions[S.active];if(sessPaused(sx))pauseTimer();render();}
+  else if(a==="hiitpz"){if(T.paused)resumeTimer();else pauseTimer();render();}
+  else if(a==="hiitstop"){stopTimer();render();}
   else if(a==="editday"){const n=+b.dataset.n;S.pick=null;if(S.editDay===n){S.editDay=null;save("config","plan",0);toast("Plan gespeichert");}else{S.editDay=n;S.editVar="ex";}render();}
   else if(a==="mv"){const d=day(+b.dataset.n),L=varArr(d,b.dataset.v||"ex"),k=+b.dataset.k,j=k+(+b.dataset.dir);if(j<0||j>=L.length)return;const t=L[k];L[k]=L[j];L[j]=t;save("config","plan");render();}
   else if(a==="rmex"){const d=day(+b.dataset.n);varArr(d,b.dataset.v||"ex").splice(+b.dataset.k,1);save("config","plan");render();}
@@ -7142,7 +7182,7 @@ function doImport(file){
   r.readAsText(file);
 }
 $("tplus").addEventListener("click",()=>{T.end=Math.max(T.end,Date.now())+30000;$("timerbar").classList.remove("done");clearInterval(T.int);T.int=setInterval(tickTimer,250);tickTimer();});
-$("tstop").addEventListener("click",stopTimer);
+$("tstop").addEventListener("click",()=>{stopTimer();});
 
 /* ---------------- Konfigurator: Module ein/aus, Navigationsleiste, Sprache & Design ---------------- */
 const MODS=[
@@ -7172,11 +7212,11 @@ async function modSet(k,v){
   save("config","main",0);render();}
 function modSw(k,on,lab,sub){return '<label class="swrow"><span><b>'+lab+'</b>'+(sub?'<br><span class="small muted">'+sub+'</span>':'')+'</span><input type="checkbox" data-mod="'+k+'"'+(on?' checked':'')+'><i class="sw"></i></label>';}
 /* 5.77 (Olivers Wunsch): Einstellungen = kurze Übersicht mit 3 Zeilen, je eine kleine Seite – keine Endlosseite */
-function vKonfig(){const row=(t,ic,l,sub)=>'<button type="button" class="it irow" data-tab="'+t+'"><span class="mi">'+ic+'</span><span style="flex:1;min-width:0"><b style="display:block">'+tr(l)+'</b><span class="src" style="display:block">'+sub+'</span></span><span class="muted">›</span></button>';
+function vKonfig(){const row=(t,ic,l,sub)=>navRow('data-tab="'+t+'"',ic,l,sub);
   const n=notifCfg(),fm=MODS.filter(m=>!MOD_SPECIAL.includes(m[0])),fOn=fm.filter(m=>modOn(m[0])).length;
-  return '<div class="card list ilist">'+row("darst","🎨","Darstellung",(isEN()?"English":"Deutsch")+' · '+tr(S.cfg.theme==="light"?"Hell":"Dunkel"))+
-    row("signale","🔔","Erinnerungen & Signale",n.on?tr("an")+(n.train?' · '+tr("Training")+' '+esc(n.time):''):tr("aus"))+
-    row("funkt","🧩","Funktionen",tr("{0} von {1} an").replace("{0}",fOn).replace("{1}",fm.length))+'</div>';}
+  return '<div class="card list ilist">'+row("darst",ICONS.darst,"Darstellung",(isEN()?"English":"Deutsch")+' · '+tr(S.cfg.theme==="light"?"Hell":"Dunkel"))+
+    row("signale",ICONS.signale,"Erinnerungen & Signale",n.on?tr("an")+(n.train?' · '+tr("Training")+' '+esc(n.time):''):tr("aus"))+
+    row("funkt",ICONS.funkt,"Funktionen",tr("{0} von {1} an").replace("{0}",fOn).replace("{1}",fm.length))+'</div>';}
 function vDarst(){const en=isEN(),lt=S.cfg.theme==="light";
   let h='<div class="card stack" style="gap:10px"><h3>'+tr("Sprache & Darstellung")+'</h3>'+
     '<div class="seg"><button type="button"'+(en?' data-act="lang"':' class="on"')+'>Deutsch</button><button type="button"'+(en?' class="on"':' data-act="lang"')+'>English</button></div>'+
@@ -7204,6 +7244,11 @@ document.addEventListener("change",ev=>{const nv=ev.target.closest&&ev.target.cl
   const el=ev.target.closest&&ev.target.closest("[data-mod]");if(el){const k=el.dataset.mod;
     if(S.ob&&S.ob.step==="mods"&&S.tab==="setup"){S.ob.mods=Object.assign({},S.ob.mods||{});S.ob.mods[k]=el.checked?1:0;obSave();return;}modSet(k,el.checked);return;}
   if(ev.target.id==="cy-hc"){const C=cyc();C.hc=ev.target.value;cycSave(C);render();}});
+
+/* 5.79: Symbole wie im Profil statt Emojis */
+ICONS.darst='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg>';
+ICONS.signale='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>';
+ICONS.funkt='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M17.5 14v7M14 17.5h7"/></svg>';
 /* ---------- Health Connect: Daten älter als 30 Tage (READ_HEALTH_DATA_HISTORY) ---------- */
 const HC_HIST="android.permission.health.READ_HEALTH_DATA_HISTORY";
 async function hcHistCheck(){const P=hcP();if(!P||!S.cfg.hc||S.hcHistChecked||!P.checkHealthPermissions)return;S.hcHistChecked=1;
