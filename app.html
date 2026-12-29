@@ -887,7 +887,7 @@ button.tgm{font:inherit;color:inherit;text-align:left;cursor:pointer}
 <script>
 (function(){
 "use strict";
-const APP_VERSION="5.79";
+const APP_VERSION="5.80";
 /* Netz: normal über fetch; schlägt das fehl, über den Browser-fetch der WebView (CORS-fähige Ziele) */
 function xfetch(u,o){return fetch(u,o).catch(e=>{if(window.CapacitorWebFetch&&window.CapacitorWebFetch!==fetch)return window.CapacitorWebFetch(u,o);throw e;});}
 /* ---------------- Grunddaten aus dem Buch ---------------- */
@@ -1132,6 +1132,7 @@ Object.assign(I18N_EN,{"Funktionen": "Features", "{0} von {1} an": "{0} of {1} o
 Object.assign(I18N_EN,{"Puls & HRV": "Heart rate & HRV", "Gewicht & Körperfett": "Weight & body fat", "Trainings der Uhr": "Watch workouts", "Bevorzugte App": "Preferred app", "Automatisch": "Automatic", "Liefern mehrere Apps dasselbe (z. B. Schlaf von Fitbit und Oura), nimmt die App automatisch eine pro Tag, damit nichts doppelt zählt. Hier kannst du je Bereich eine App festlegen. Liefert sie an einem Tag nichts, gilt wieder die Automatik.": "If several apps deliver the same thing (e.g. sleep from Fitbit and Oura), the app automatically takes one per day so nothing is counted twice. Here you can choose one app per area. If it delivers nothing on a day, automatic applies again.", "Noch keine Daten – zuerst ↻ Aktualisieren.": "No data yet – tap ↻ Refresh first.", "Gespeichert – Daten werden neu geladen": "Saved – reloading data", "Die {0} zeigt die Werte direkt von der Uhr. In Health Connect landen sie in Blöcken, im Hintergrund meist mit etwas Verzögerung. Gibt es mehrere Quellen (z. B. Handy und Uhr), nimmt die App pro Tag die Quelle mit den meisten Schritten, damit nichts doppelt zählt – oder die App, die du unter «Bevorzugte App» festlegst.": "Values in {0} come straight from the watch. In Health Connect they arrive in blocks, usually with some delay in the background. If there are several sources (e.g. phone and watch), the app takes the source with the most steps each day so nothing is counted twice – or the app you choose under “Preferred app”."});
 Object.assign(I18N_EN,{"Startdatum, Wochen & Ziele": "Start date, weeks & goals", "Körperfett eintragen": "Enter body fat"});
 Object.assign(I18N_EN,{"Sätze noch nicht gespeichert": "Sets not saved yet", "1 eingetippter Satz ist noch nicht gespeichert.": "1 entered set hasn’t been saved yet.", "{0} eingetippte Sätze sind noch nicht gespeichert.": "{0} entered sets haven’t been saved yet.", "Übernehmen & beenden": "Save them & finish", "Ohne sie beenden": "Finish without them", "Sicherung & Export": "Backup & export", "Testen & Beta": "Testing & beta", "Timer fortsetzen": "Resume timer", "Timer pausieren": "Pause timer", "Timer beenden": "Stop timer", "JSON, Tabelle (CSV), Import": "JSON, spreadsheet (CSV), import", "Ersteinrichtung testen, Beta-Updates": "Test first-run setup, beta updates", "App wie neu ausprobieren": "Try the app as if new", "Was wo gespeichert wird": "What is stored where", "Alle Daten löschen und neu beginnen": "Delete all data and start over", "noch nichts eingetragen": "nothing entered yet", "verbunden – Daten in Google Drive": "connected – data in Google Drive", "verbunden": "connected", "Körperfett eintragen für genaue Werte": "Enter body fat for exact values"});
+Object.assign(I18N_EN,{"zuerst Women’s Health unter Einstellungen › Funktionen einschalten": "turn on Women’s Health under Settings › Features first", "Mindestens ein Bereich muss in der Leiste bleiben.": "At least one area must stay in the bar."});
 /* ---------------- Übersetzen: tr() für Texte, trDom() nach jedem Rendern ---------------- */
 function isEN(){return S&&S.cfg&&S.cfg.lang==="en";}
 function applyLang(){const L=isEN()?L_EN:L_DE;WD.splice(0,7,...L.WD);WDM.splice(0,7,...L.WDM);MON.splice(0,12,...L.MON);document.documentElement.lang=isEN()?"en":"de";}
@@ -1511,7 +1512,7 @@ async function initStore(){
   let db=null;
   try{ if(window.claude&&window.claude.use) db=await window.claude.use("db"); }catch(e){db=null;}
   try{ if(window.claude&&window.claude.use) window.claude.use("downloads").then(d=>{S.downloads=d;}).catch(()=>{}); window.claude.use("assets").then(a=>{S.assets=a;if(S.tab==="uebungen")render();}).catch(()=>{}); }catch(e){}
-  if(!db){S.mode="local";await lsLoad();cfgRepair();ensureProfile();if(ghTok())S.assets=ghAssets();setSync();render();ghSync();return;}
+  if(!db){S.mode="local";await lsLoad();cfgRepair();ensureProfile();if(S.tab==="start"&&!barTabs().includes("start"))S.tab=barTabs()[0]||"start";/* 5.80: Heute nicht in der Leiste → erster Bereich der Leiste */if(ghTok())S.assets=ghAssets();setSync();render();ghSync();return;}
   S.db=db; S.mode="cloud"; setSync();cfgRepair();render();
   db.doc("config/main").onSnapshot(snap=>{
     if(isPending("config/main")) return;
@@ -1623,7 +1624,8 @@ const BAR_FIX=["start","training","verlauf","gesund"];
 const BAR_LBL={start:"Heute",training:"Training",verlauf:"Fortschritt",gesund:"Gesundheit",mehr:"Profil",zyklus:"Zyklus",essen:"Ernährung"};
 /* 5.73 (Olivers Wunsch): Leiste unten wählbar – höchstens 5 von 7, Reihenfolge fest. S.cfg.nav = Liste, fehlt = Standard. «Heute» bleibt immer (Startseite). */
 const NAV_ALL=["start","training","fab","verlauf","gesund","zyklus","essen"],NAV_DEF=["start","training","fab","verlauf","gesund"],NAV_MAX=5;
-function navList(){const c=Array.isArray(S.cfg.nav)?S.cfg.nav:NAV_DEF;return NAV_ALL.filter(k=>(k==="start"||c.includes(k))&&(k!=="zyklus"||whOn())).slice(0,NAV_MAX);}
+/* 5.80 (Olivers Wunsch): auch Heute lässt sich aus der Leiste nehmen – mindestens ein Bereich bleibt */
+function navList(){const c=Array.isArray(S.cfg.nav)?S.cfg.nav:NAV_DEF;let L=NAV_ALL.filter(k=>c.includes(k)&&(k!=="zyklus"||whOn())).slice(0,NAV_MAX);if(!L.some(k=>k!=="fab"))L=["start"].concat(L).slice(0,NAV_MAX);return L;}
 const HUB={essen:"gesund",planed:"plaene",orte:"plaene",werte:"gesund",form:"start",nacht:"start",quellen:"khc",heute:"training",plan:"training",frei:"training",plaene:"plan",uebungen:"training",kraft:"training",ausdauer:"training",cooper:"ausdauer",knie:"training",
   programm:"plaene",planwiz:"programm",check:"gesund",sixpack:"gesund",puls:"training",zyklus:"gesund",konfig:"mehr",kwerte:"kdaten",knut:"kdaten",kgoogle:"profil",khc:"profil",ksave:"profil",ktest:"profil",kpriv:"profil",kreset:"profil",darst:"konfig",signale:"konfig",funkt:"konfig",profil:"mehr",kdaten:"mehr",buecher:"mehr",bibel:"buecher",buch:"buecher",qv:"buecher"};
 function barTabs(){return navList().filter(k=>k!=="fab");}
@@ -1658,7 +1660,7 @@ function vMehr(){const row=(t,ic,l,sub)=>navRow('data-tab="'+t+'"',ICONS[ic]||""
   const off=BAR_FIX.concat(["essen"]).filter(k=>!barTabs().includes(k)&&(k!=="essen"||!barTabs().includes("gesund")));if(off.length)h+='<div class="card list ilist"><div class="eyebrow">'+tr("Weitere Bereiche")+'</div>'+off.map(k=>row(k,k==="training"?"heute":k,BAR_LBL[k],tr("nicht in der Leiste unten"))).join("")+'</div>';
   h+='<div class="card list ilist">'+row("kdaten","gesund","Körper & Gesundheit",tr("Gewicht, Körperfett, Ernährung, Max-Puls"))+row("profil","profil","Konto & Daten",tr("Google, Health Connect, Sicherung"))+row("konfig","konfig","Einstellungen",tr("Darstellung, Erinnerungen, Funktionen"))+'</div>';
   /* 5.50: Women’s Health als eigener Menüpunkt mit Schalter (Olivers Wunsch) – an = Bereich Körper heisst «Körper & Zyklus» mit Zyklus-Karte oben (5.51) */
-  h+='<div class="card list ilist"><label class="it irow swrow whrow"><span class="mi">'+(ICONS.zyklus||"")+'</span><span style="flex:1;min-width:0"><b style="display:block">Women’s Health</b><span class="src" style="display:block">'+tr("Zyklus, Beschwerden & Hinweise im Training")+'</span></span><input type="checkbox" data-mod="wh"'+(whOn()?' checked':'')+'><i class="sw"></i></label></div>';
+  /* 5.80: Women’s Health an/aus nur noch unter Einstellungen › Funktionen (Olivers Wunsch) */
   /* 5.50: Kurzfassung, Original und Quellen unter einem Menüpunkt «Buch» (Olivers Wunsch) */
   h+='<div class="card list ilist">'+row("buecher","bibel","Buch «Protocols»",tr("Kurzfassung, Original, Quellen"))+'</div>';
   return h+'<p class="small muted" style="text-align:center">Version '+APP_VERSION+(betaOn()?' · <b style="color:var(--pause)">BETA</b>':'')+' · Updates kommen automatisch</p>';}
@@ -7213,7 +7215,7 @@ async function modSet(k,v){
 function modSw(k,on,lab,sub){return '<label class="swrow"><span><b>'+lab+'</b>'+(sub?'<br><span class="small muted">'+sub+'</span>':'')+'</span><input type="checkbox" data-mod="'+k+'"'+(on?' checked':'')+'><i class="sw"></i></label>';}
 /* 5.77 (Olivers Wunsch): Einstellungen = kurze Übersicht mit 3 Zeilen, je eine kleine Seite – keine Endlosseite */
 function vKonfig(){const row=(t,ic,l,sub)=>navRow('data-tab="'+t+'"',ic,l,sub);
-  const n=notifCfg(),fm=MODS.filter(m=>!MOD_SPECIAL.includes(m[0])),fOn=fm.filter(m=>modOn(m[0])).length;
+  const n=notifCfg(),fm=MODS.filter(m=>m[0]!=="notif"),fOn=fm.filter(m=>modOn(m[0])).length;
   return '<div class="card list ilist">'+row("darst",ICONS.darst,"Darstellung",(isEN()?"English":"Deutsch")+' · '+tr(S.cfg.theme==="light"?"Hell":"Dunkel"))+
     row("signale",ICONS.signale,"Erinnerungen & Signale",n.on?tr("an")+(n.train?' · '+tr("Training")+' '+esc(n.time):''):tr("aus"))+
     row("funkt",ICONS.funkt,"Funktionen",tr("{0} von {1} an").replace("{0}",fOn).replace("{1}",fm.length))+'</div>';}
@@ -7224,12 +7226,12 @@ function vDarst(){const en=isEN(),lt=S.cfg.theme==="light";
     '</div>';
   /* 5.73: Leiste unten */
   const nl=navList();h+='<div class="card stack" style="gap:4px"><h3>'+tr("Leiste unten")+'</h3><p class="small muted keep" style="margin:0">'+tr("Höchstens 5 auswählen. Was nicht in der Leiste steht, findest du im Profil oder unter Gesundheit.")+'</p>'+
-    NAV_ALL.map(k=>{const on=nl.includes(k),wh=k==="zyklus"&&!whOn(),lock=k==="start",sub=lock?"immer dabei":wh?"zuerst Women’s Health im Profil einschalten":k==="fab"?"erscheint immer, wenn ein Training läuft":"";
+    NAV_ALL.map(k=>{const on=nl.includes(k),wh=k==="zyklus"&&!whOn(),lock=false,sub=wh?"zuerst Women’s Health unter Einstellungen › Funktionen einschalten":k==="fab"?"erscheint immer, wenn ein Training läuft":"";
       return '<label class="swrow navrow"><span><b>'+tr(k==="fab"?"Start-Knopf ▶":BAR_LBL[k])+'</b>'+(sub?'<br><span class="small muted">'+tr(sub)+'</span>':'')+'</span><input type="checkbox" data-nav="'+k+'"'+(on?' checked':'')+(lock||wh?' disabled':'')+'><i class="sw"></i></label>';}).join("")+'</div>';
   return h;}
 /* Funktionen: «Wozu?» als kleines ⓘ im Titel (aufklappen), damit die Seite kurz bleibt; Erinnerungen stehen nur noch unter «Erinnerungen & Signale» */
 function vFunkt(){let h='<p class="small muted keep" style="margin:0 2px">Wie ein Baukasten: schalte ein, was du brauchst. Ausgeschaltete Funktionen verschwinden aus der App – deine Daten bleiben gespeichert.</p>';
-  const grp={};MODS.filter(m=>m[0]!=="wh"&&m[0]!=="notif").forEach(m=>(grp[m[3]]=grp[m[3]]||[]).push(m));
+  const grp={};MODS.filter(m=>m[0]!=="notif").forEach(m=>(grp[m[3]]=grp[m[3]]||[]).push(m));
   Object.entries(grp).forEach(([g,L])=>{h+='<div class="card stack" style="gap:2px"><div class="eyebrow">'+g+'</div>'+L.map(m=>{const why=MOD_WHY[m[0]]||"",op=S.modWhy===m[0];
     return '<div class="modit"><label class="swrow" for="mod-'+m[0]+'"><span><b>'+m[1]+'</b>'+(why?' <button type="button" class="modi" data-act="modwhy" data-k="'+m[0]+'" aria-label="'+tr("Wozu?")+'" aria-expanded="'+op+'">ⓘ</button>':'')+'<br><span class="small muted">'+m[2]+'</span></span><input type="checkbox" id="mod-'+m[0]+'" data-mod="'+m[0]+'"'+(modOn(m[0])?' checked':'')+'><i class="sw"></i></label>'+
       (op?'<div class="small modwhy">'+why+'</div>':'')+'</div>';}).join("")+'</div>';});
@@ -7239,7 +7241,8 @@ function obModsHtml(){const M=S.ob.mods||{},on=k=>M[k]==null?true:!!M[k];
   return '<div class="dhead"><div class="eyebrow">Schritt 4 · Funktionen</div><h2 class="xl">Was willst du sehen?</h2></div><div class="card stack" style="gap:2px"><p class="small muted">Wie ein Baukasten – alles kannst du später unter Profil › Einstellungen ein- und ausschalten.</p>'+
     MODS.filter(m=>!MOD_SPECIAL.includes(m[0])).map(m=>'<div class="modit">'+modSw(m[0],on(m[0]),m[1],m[2])+tip("Wozu?",MOD_WHY[m[0]]||"")+'</div>').join("")+'<p class="small muted" style="margin-top:6px">Knie-Reha und Women’s Health wählst du im nächsten Schritt.</p></div>';}
 document.addEventListener("change",ev=>{const nv=ev.target.closest&&ev.target.closest("input[data-nav]");if(nv){const k=nv.dataset.nav;let L=navList();
-    if(nv.checked){if(L.length>=NAV_MAX){nv.checked=false;toast("Höchstens 5 – schalte zuerst etwas aus.");return;}L.push(k);}else L=L.filter(x=>x!==k);
+    if(nv.checked){if(L.length>=NAV_MAX){nv.checked=false;toast("Höchstens 5 – schalte zuerst etwas aus.");return;}L.push(k);}
+    else{L=L.filter(x=>x!==k);if(!L.some(x=>x!=="fab")){nv.checked=true;toast(tr("Mindestens ein Bereich muss in der Leiste bleiben."));return;}}
     S.cfg.nav=NAV_ALL.filter(x=>L.includes(x));save("config","main",0);render();return;}
   const el=ev.target.closest&&ev.target.closest("[data-mod]");if(el){const k=el.dataset.mod;
     if(S.ob&&S.ob.step==="mods"&&S.tab==="setup"){S.ob.mods=Object.assign({},S.ob.mods||{});S.ob.mods[k]=el.checked?1:0;obSave();return;}modSet(k,el.checked);return;}
