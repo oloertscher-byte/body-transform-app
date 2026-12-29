@@ -590,7 +590,7 @@ details.tip{max-width:100%;min-width:0}
 .dtile .dtl,.dtile b{max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .db-rings>*{min-width:0}
 .gnr:empty{display:none}
-.stamp{text-align:center;font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);opacity:.55;padding:18px 0 4px;user-select:none}
+.stamp{text-align:center;font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);opacity:.55;padding:10px 0 4px;user-select:none}
 .db-rings.n1{grid-template-columns:minmax(0,140px);justify-content:center}
 .db-rings.n2{grid-template-columns:repeat(2,minmax(0,1fr))}
 .db-rings.n4{grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
@@ -641,7 +641,9 @@ html[data-nav="bottom"] .tabs{overflow:visible}
 .barprev i span{font-size:.62rem;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .barprev .bp-fab{width:42px;height:42px;border-radius:50%;background:var(--accent);color:var(--accent-ink,#fff);display:grid;place-items:center;justify-self:center;margin-top:-14px}
 .barprev .bp-fab svg{width:20px;height:20px;margin-left:2px}
-html[data-nav="bottom"] main{padding-bottom:calc(112px + env(safe-area-inset-bottom,0px))}
+/* 5.86: weniger Leerraum am Seitenende; mit Pausen-Timer oder Vorschau-Leiste bleibt der alte Abstand */
+html[data-nav="bottom"] main{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+html[data-nav="bottom"] main.has-timer,html[data-nav="bottom"] body:has(.pvbar) main{padding-bottom:calc(116px + env(safe-area-inset-bottom,0px))}
 html[data-nav="bottom"] .swcta{bottom:calc(96px + env(safe-area-inset-bottom,0px))}
 .barsel{display:flex;flex-direction:column;gap:8px}
 .barsel label{display:grid;grid-template-columns:110px 1fr;align-items:center;gap:10px;font-size:.85rem;color:var(--muted)}
@@ -787,7 +789,7 @@ html.hascrumb #hdr{display:flex;align-items:center;gap:2px;text-transform:none;l
 /* 5.54: Ringe mit langer Beschriftung versetzt – Text bricht nicht um und wird nicht abgeschnitten */
 .db-rings.stag{overflow:visible;padding-bottom:4px}
 .db-rings.stag .rbl{white-space:nowrap;overflow:visible;letter-spacing:.06em;position:relative;z-index:1}
-.db-rings.stag.n3>.rb:nth-child(2),.db-rings.stag.n4>.rb:nth-child(even){margin-top:24px}
+.db-rings.stag.n3>.rbtn:nth-child(2),.db-rings.stag.n4>.rbtn:nth-child(even){margin-top:24px}
 .exswap{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:2px 0 4px}
 .exswapl{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}
 /* 5.55: Ringe Gegessen/Protein antippbar, Eingabe darunter */
@@ -915,7 +917,7 @@ details.umore>summary b{font-size:1rem}
 <script>
 (function(){
 "use strict";
-const APP_VERSION="5.85";
+const APP_VERSION="5.86";
 /* Netz: normal über fetch; schlägt das fehl, über den Browser-fetch der WebView (CORS-fähige Ziele) */
 function xfetch(u,o){return fetch(u,o).catch(e=>{if(window.CapacitorWebFetch&&window.CapacitorWebFetch!==fetch)return window.CapacitorWebFetch(u,o);throw e;});}
 /* ---------------- Grunddaten aus dem Buch ---------------- */
@@ -1677,7 +1679,7 @@ function hubOf(t){if(t==="log")t="training";for(let i=0;i<5;i++){const h=upOf(t)
 function inMehr(t){return hubOf(t)==="mehr";}
 /* 5.37: Brotkrumen in der Kopfzeile statt «← Bereich»-Knopf im Inhalt (Olivers Wunsch): «‹  Körper › Schlaf».
    Gilt für alle Seiten in HUB und die Unterseiten von «Körper» (S.hsub). */
-function crumb(){const h=upOf(S.tab);
+function crumb(){const h=S.tab==="log"?null:navFrom()||upOf(S.tab);
   if(h)return {back:'data-tab="'+h+'"',up:tr(BAR_LBL[h]||PAGE_T[h]||h),here:tr(PAGE_T[S.tab]||S.tab)};
   if(S.tab==="gesund"&&S.hsub&&S.hsub!=="erholung"&&typeof HSUBS!=="undefined"){const x=HSUBS.find(z=>z[0]===S.hsub);if(x)return {back:'data-act="hsub" data-s="erholung"',up:tr(BAR_LBL.gesund),here:tr(x[1])};}
   return null;}
@@ -1717,8 +1719,16 @@ function renderTabs(){const cur=hubOf(S.tab);
   T.innerHTML=L.map(k=>k==="fab"?fabHtml():btn(k)).join("");
   const mb=$("menubtn");if(mb){mb.hidden=false;mb.classList.add("avatar");mb.classList.toggle("on",cur==="mehr");mb.setAttribute("aria-label",tr("Profil"));const ini=initials();mb.innerHTML=ini?'<span>'+esc(ini)+'</span>':(ICONS.profil||"");}
 }
-let NAVH=[],NAVBACK=0,backHint=0;
-function go(tab){if(tab==="frei"&&sessLocked(null))return;if(!NAVBACK&&S.tab&&S.tab!==tab&&S.tab!=="setup"){NAVH.push(S.tab);if(NAVH.length>30)NAVH.shift();}NAVBACK=0;if(S.tab==="log"&&tab!=="log"&&S.active&&S.sessions[S.active]&&S.sessions[S.active].kind==="cardio")S.hrSid=S.active;if(tab==="log")S.hrSid=null;S.tab=tab;S.confirm=null;if(tab!=="log")S.active=null;try{localStorage.setItem(LS+"-tab",tab==="log"?"heute":tab);}catch(e){}render();window.scrollTo(0,0);}
+/* 5.86 (Olivers Wunsch): Zurück führt dahin, wo man vorher war. NAVS = Weg bis zur aktuellen Seite; nur Tippen im Seiteninhalt verlängert ihn,
+   Leiste, Profil-Kreis und Fenster beginnen neu (dann gilt wieder die übergeordnete Seite aus HUB). */
+let NAVS=[],NAVK="",backHint=0;
+document.addEventListener("click",ev=>{const c=ev.target.closest?s=>ev.target.closest(s):()=>null;NAVK=c("#view")?"view":c(".crumbback")?"back":"";},true);
+function navFrom(){return S.tab==="setup"?null:NAVS[NAVS.length-1]||null;}
+function navTrack(to){const a=S.tab==="heute"?"start":S.tab;if(!a||a===to){if(!NAVK)NAVS=[];return;}
+  const i=NAVS.lastIndexOf(to);if(NAVK!==""&&i>=0){NAVS=NAVS.slice(0,i);return;}
+  if(NAVK!=="view"||a==="setup"||a==="log"||(to==="log"&&a==="frei")||to==="setup"){NAVS=[];return;}
+  NAVS.push(a);if(NAVS.length>20)NAVS.shift();}
+function go(tab){if(tab==="frei"&&sessLocked(null))return;if(tab==="heute")tab="training";/* 5.86: «heute» war die Training-Seite ohne die Liste darunter */navTrack(tab);if(S.tab==="log"&&tab!=="log"&&S.active&&S.sessions[S.active]&&S.sessions[S.active].kind==="cardio")S.hrSid=S.active;if(tab==="log")S.hrSid=null;S.tab=tab;S.confirm=null;if(tab!=="log")S.active=null;try{localStorage.setItem(LS+"-tab",tab==="log"?"training":tab);}catch(e){}render();window.scrollTo(0,0);}
 ICONS.buecher=ICONS.buch=ICONS.qv=ICONS.bibel;
 /* ---------------- Start-Knopf (Mitte), «Einheit starten?», laufende Einheit beenden oder abbrechen ---------------- */
 const FAB_PZ='<svg viewBox="0 0 24 24" aria-hidden="true" style="margin-left:0"><rect x="6.5" y="5" width="4" height="14" rx="1.2" fill="currentColor"/><rect x="13.5" y="5" width="4" height="14" rx="1.2" fill="currentColor"/></svg>';
@@ -1893,9 +1903,10 @@ function appBack(){if($("ci")){ciClose();return;}if(esBack())return;if(S.ob&&S.t
   if(S.tab==="setup"&&!S.setupEdit)return;if(S.tab==="setup"&&S.setupEdit){S.setupEdit=false;}
   /* 5.66 (Olivers Wunsch): Zurück geht eine Ebene hinauf – Unterseite → übergeordnete Seite → Hauptseite des Bereichs (Heute, Training, Fortschritt, Gesundheit, Profil), nie quer in einen anderen Bereich */
   if(S.tab==="gesund"&&S.hsub&&S.hsub!=="erholung"){S.hsub="erholung";render();window.scrollTo(0,0);return;}
-  if(S.tab==="mehr"||barTabs().includes(S.tab)){if(!backHint){backHint=1;toast("Zurück ist gesperrt – App über Home verlassen");}return;}
-  const t=S.tab==="setup"?"mehr":S.tab==="log"?"training":upOf(S.tab)||"start";
-  NAVBACK=1;go(t);}
+  const from=navFrom();/* 5.86: zuerst dahin, wo man herkam (z. B. Kachel auf Heute → Schlaf → zurück auf Heute) */
+  if(!from&&(S.tab==="mehr"||barTabs().includes(S.tab))){if(!backHint){backHint=1;toast("Zurück ist gesperrt – App über Home verlassen");}return;}
+  const t=S.tab==="setup"?"mehr":from?from:S.tab==="log"?"training":upOf(S.tab)||"start";
+  NAVK="back";go(t);}
 try{const A=window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.App;if(A&&A.addListener)A.addListener("backButton",()=>appBack());}catch(e){}
 const PAGE_T={fasz:"Faszien & Yoga",kwerte:"Körperwerte",knut:"Kalorien & Protein",kgoogle:"Google-Konto",khc:"Health Connect",ksave:"Sicherung & Export",ktest:"Testen & Beta",kpriv:"Datenschutz",kreset:"Alles zurücksetzen",darst:"Darstellung",signale:"Erinnerungen & Signale",funkt:"Funktionen",essen:"Ernährung",planed:"Plan bearbeiten",orte:"Orte & Geräte",werte:"Werte & Trends",form:"Tagesform",nacht:"Nacht-Check",quellen:"Datenquellen",start:"Heute",training:"Training",gesund:"Gesundheit",heute:"Plan",log:"Training",puls:"Puls",verlauf:"Fortschritt",mehr:"Profil",kdaten:"Körper & Gesundheit",plan:"Wochenplan",check:"Wochen-Check",kraft:"Kraft",ausdauer:"Ausdauer",knie:"Reha",cooper:"Ausdauer",buch:"Original",bibel:"Kurzfassung",qv:"Quellen",uebungen:"Übungen",sixpack:"Körperfett-Ziel",profil:"Konto & Daten",buecher:"Buch",planwiz:"Plan einrichten",programm:"Programm",zyklus:"Women’s Health",konfig:"Einstellungen",plaene:"Pläne",frei:"Freies Training"};
 function autoHead(tab){const i=info(todayStr()),hz=zones(),m=num(S.cfg.hfmax);
@@ -1907,6 +1918,7 @@ function render(){
   renderTabs();
   try{planEnsure();}catch(e){}
   const v=$("view");
+  if(S.tab==="heute"&&modOn("dash"))S.tab="training";
   if(S.tab==="start"&&!modOn("dash"))S.tab="heute";
   if(S.tab==="setup"&&!S.setupEdit&&profId()&&!S.ob)S.tab="start";
   document.documentElement.classList.toggle("insetup",S.tab==="setup"&&!S.setupEdit);
@@ -5491,6 +5503,8 @@ const RING_DEF0=[{m:"steps",g:10000},{m:"dist",g:8},{m:"prot",g:0},{m:"food",g:0
 const RING_HC=["steps","floors","dist","kcal","akcal","cmt","cmw","sleep"];
 function ringDefs(){return RING_DEF0.filter(r=>hcOn()||!RING_HC.includes(r.m)).map(r=>Object.assign({},r));}
 const RING_MAX=4;
+/* 5.86 (Olivers Wunsch): jeder Ring lässt sich antippen; ohne Eintrag → Gesundheit heute (dort steht z. B. die Distanz) */
+const RING_GO={steps:'data-act="wv" data-m="st"',sleep:'data-act="wv" data-m="sl"',train:'data-tab="verlauf"',cmw:'data-tab="verlauf"',food:'data-act="foodopen"',prot:'data-act="foodopen"'};
 function ringDef(m){return RING_M.find(x=>x[0]===m);}
 function ringList(){const c=S.cfg.rings;const L=Array.isArray(c)?c.filter(r=>r&&ringDef(r.m)):ringDefs();return L.length?L.slice(0,RING_MAX):ringDefs();}
 function ringGoal(m){const r=ringList().find(x=>x.m===m);const g=r?num(r.g):null;return g&&g>0?g:ringDef(m)[3];}
@@ -5520,7 +5534,7 @@ function ringsHtml(D,t){/* 5.54: lange Beschriftung (z. B. «Cardio-Min · Woche
     const nt=(r.m==="food"||r.m==="prot")&&!(num(r.g)>0)?nutrTarget():null;if(nt)g=r.m==="food"?nt.kcal:nt.prot;
     const sub=v==null&&r.m==="floors"&&D.floorsErr?tr("kein Zugriff"):(r.m==="food"||r.m==="prot")&&!(g>0)?tr("Ziel festlegen"):ringGoalTxt(r.m,g);
     const rb=ringBig(v==null?0:v/(g||1),d[4],ringFmt(r.m,v),sub,tr(d[1]));
-    return r.m==="food"||r.m==="prot"?'<button type="button" class="rbtn" data-act="foodopen" aria-label="'+esc(tr("Heute gegessen"))+'">'+rb+'</button>':rb;}).join("")+'</div>';}
+    return '<button type="button" class="rbtn" '+(RING_GO[r.m]||'data-act="tg-open"')+' aria-label="'+esc(tr(d[1]))+'">'+rb+'</button>';}).join("")+'</div>';}
 /* Editor-Teil im «Dashboard anpassen» */
 function ringEditor(){const L=ringList();
   /* 5.39: Werte, die schon ein anderer Ring zeigt, stehen nicht mehr zur Wahl */
@@ -7380,7 +7394,7 @@ document.addEventListener("click",ev=>{const mgb=ev.target.closest("#view .mseg 
   else if(a==="exportcsv"){doExportCsv();}
   else if(a==="obnotif"){notifPerm().then(ok=>{S.ob.notif=ok?1:0;obSave();if(!ok)toast("Mitteilungen sind in Android ausgeschaltet");obNext();});}
   else if(a==="libsec"){S.libSec=b.dataset.sec;render();}
-  else if(a==="howto"){const x=libFor(b.dataset.ex);if(!x)return;if(KNEE_SECS.includes(x.sec))S.tab="knie";else{S.libSec=x.sec;S.tab="uebungen";}render();const el=$("lib-"+x.id);if(el)el.scrollIntoView();}
+  else if(a==="howto"){const x=libFor(b.dataset.ex);if(!x)return;if(KNEE_SECS.includes(x.sec))S.tab="knie";else{S.libSec=x.sec;S.tab="uebungen";}NAVS=[];render();const el=$("lib-"+x.id);if(el)el.scrollIntoView();}
   else if(a==="rmphoto"){const id=b.dataset.ex,old=S.photos[id]&&S.photos[id].asset;delete S.photos[id];save("photos",id,0);if(old&&S.assets)S.assets.delete(old).catch(()=>{});render();}
 });
 document.addEventListener("input",ev=>{
