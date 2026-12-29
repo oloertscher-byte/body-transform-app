@@ -862,6 +862,14 @@ button.tgm{font:inherit;color:inherit;text-align:left;cursor:pointer}
 /* 5.76 Kamera-Scanner */
 .esqr{display:flex;gap:8px;align-items:stretch}.essh .esqr #es-q{flex:1;min-width:0;width:auto}
 .esscan{flex:none;display:flex;align-items:center;gap:7px;padding:0 14px;min-height:46px}.esscan svg{width:22px;height:22px}
+/* 5.81 Schlaf-Auswertung */
+.slnote{background:color-mix(in srgb,var(--accent) 12%,transparent);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:6px}
+.slreg{display:flex;gap:2px;flex-wrap:wrap}.slreg i{flex:1 1 0;min-width:4px;max-width:28px;height:14px;border-radius:3px;background:var(--line)}
+.slreg i.ok{background:var(--ok)}.slreg i.off{background:var(--warn)}
+.slph{display:flex;height:14px;border-radius:7px;overflow:hidden;background:var(--line)}.slph i{display:block;height:100%}
+.sldot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;vertical-align:middle}
+.sltab{width:100%;border-collapse:collapse;font-size:14px}.sltab th{font-weight:600;text-align:right;font-size:13px;color:var(--muted)}.sltab td{padding:4px 0;text-align:right}.sltab td:first-child{text-align:left}
+.tgm[data-act]{cursor:pointer}
 </style>
 
 <header class="top"><div class="wrap">
@@ -887,7 +895,7 @@ button.tgm{font:inherit;color:inherit;text-align:left;cursor:pointer}
 <script>
 (function(){
 "use strict";
-const APP_VERSION="5.80";
+const APP_VERSION="5.81";
 /* Netz: normal über fetch; schlägt das fehl, über den Browser-fetch der WebView (CORS-fähige Ziele) */
 function xfetch(u,o){return fetch(u,o).catch(e=>{if(window.CapacitorWebFetch&&window.CapacitorWebFetch!==fetch)return window.CapacitorWebFetch(u,o);throw e;});}
 /* ---------------- Grunddaten aus dem Buch ---------------- */
@@ -1133,6 +1141,7 @@ Object.assign(I18N_EN,{"Puls & HRV": "Heart rate & HRV", "Gewicht & Körperfett"
 Object.assign(I18N_EN,{"Startdatum, Wochen & Ziele": "Start date, weeks & goals", "Körperfett eintragen": "Enter body fat"});
 Object.assign(I18N_EN,{"Sätze noch nicht gespeichert": "Sets not saved yet", "1 eingetippter Satz ist noch nicht gespeichert.": "1 entered set hasn’t been saved yet.", "{0} eingetippte Sätze sind noch nicht gespeichert.": "{0} entered sets haven’t been saved yet.", "Übernehmen & beenden": "Save them & finish", "Ohne sie beenden": "Finish without them", "Sicherung & Export": "Backup & export", "Testen & Beta": "Testing & beta", "Timer fortsetzen": "Resume timer", "Timer pausieren": "Pause timer", "Timer beenden": "Stop timer", "JSON, Tabelle (CSV), Import": "JSON, spreadsheet (CSV), import", "Ersteinrichtung testen, Beta-Updates": "Test first-run setup, beta updates", "App wie neu ausprobieren": "Try the app as if new", "Was wo gespeichert wird": "What is stored where", "Alle Daten löschen und neu beginnen": "Delete all data and start over", "noch nichts eingetragen": "nothing entered yet", "verbunden – Daten in Google Drive": "connected – data in Google Drive", "verbunden": "connected", "Körperfett eintragen für genaue Werte": "Enter body fat for exact values"});
 Object.assign(I18N_EN,{"zuerst Women’s Health unter Einstellungen › Funktionen einschalten": "turn on Women’s Health under Settings › Features first", "Mindestens ein Bereich muss in der Leiste bleiben.": "At least one area must stay in the bar."});
+Object.assign(I18N_EN,{"Ohne Daten": "No data", "Regelmässige Zeiten und genug Schlaf – weiter so.": "Regular times and enough sleep – keep it up.", "Genug Schlaf – für die Regelmässigkeit braucht es noch mehr Nächte mit Schlafzeiten.": "Enough sleep – regularity needs more nights with sleep times.", "Schlaf-Auswertung": "Sleep analysis", "Nächte innerhalb ±30 Min (Einschlafen und Aufwachen)": "nights within ±30 min (falling asleep and waking up)", "Regelmässigkeit pro Nacht": "Regularity per night", "Dafür braucht es mindestens 3 Nächte mit Schlafzeiten.": "This needs at least 3 nights with sleep times.", "Werktag vs. Wochenende": "Weekday vs weekend", "Wochenende = Nächte auf Samstag und Sonntag.": "Weekend = nights before Saturday and Sunday.", "Wachzeit & Effizienz": "Time awake & efficiency", "Effizienz = geschlafene Zeit geteilt durch Zeit von Einschlafen bis Aufwachen.": "Efficiency = time asleep divided by the time from falling asleep to waking up.", "Ruhepuls & HRV": "Resting HR & HRV", "Werte des Morgens nach der Nacht. Antippen = Verlauf.": "Values from the morning after the night. Tap = history.", "Regelmässigkeit": "Regularity", "Schlafschuld": "Sleep debt", "Schlafphasen": "Sleep stages", "Werktag": "Weekday", "Wochenende": "Weekend", "Ø Dauer": "avg duration", "abweichend": "off schedule", "Ø wach": "avg awake", "Ø Wachphasen": "avg awakenings", "Effizienz": "Efficiency", "Wach": "Awake", "Deine Zeiten schwanken: {0} von {1} Nächten innerhalb ±30 Min. Das Buch rät, an den meisten Tagen etwa zur gleichen Zeit ins Bett zu gehen und aufzustehen (±30 Min, engl. S. 79).": "Your times vary: {0} of {1} nights within ±30 min. The book advises going to bed and getting up at roughly the same time on most days (±30 min, p. 79).", "In den letzten 7 Nächten fehlen dir {0} zu 7 h. Nach einer kurzen Nacht rät das Buch: höchstens 1–2 h länger schlafen, sonst kurzer Mittagsschlaf oder NSDR, und am Abend zur gewohnten Zeit ins Bett (engl. S. 79).": "Over the last 7 nights you are {0} short of 7 h. After a short night the book advises: sleep in no more than 1–2 h, otherwise a short nap or NSDR, and go to bed at your usual time that evening (p. 79).", "Am Wochenende stehst du {0} später auf. Das Buch rät, höchstens 1–2 h nach der gewohnten Zeit aufzustehen (engl. S. 79).": "At weekends you get up {0} later. The book advises getting up no more than 1–2 h after your usual time (p. 79).", "zu 7 h in den 7 Nächten bis {0}": "short of 7 h in the 7 nights up to {0}", "{0} von {1} Nächten unter 7 h": "{0} of {1} nights under 7 h", "Anteil an der Zeit mit Phasen-Daten ({0} Nächte).": "Share of the time with stage data ({0} nights)."});
 /* ---------------- Übersetzen: tr() für Texte, trDom() nach jedem Rendern ---------------- */
 function isEN(){return S&&S.cfg&&S.cfg.lang==="en";}
 function applyLang(){const L=isEN()?L_EN:L_DE;WD.splice(0,7,...L.WD);WDM.splice(0,7,...L.WDM);MON.splice(0,12,...L.MON);document.documentElement.lang=isEN()?"en":"de";}
@@ -3907,8 +3916,9 @@ async function dbLoad(loud){if(S.dbLoading)return;const P=hcP();if(!P){toast("Br
   (await rd("RespiratoryRate",d14)).forEach(r=>{const v=+r.rate;if(v>4&&v<40)rr[dKey(new Date(r.time))]=v;});D.rhr=rhr;D.hrv=hrv;D.rr=rr;
   const sl=await rd("SleepSession",new Date(now.getTime()-35*864e5)),nights={};
   const byO={};/* mehrere Quellen (z. B. Fitbit + Oura) nicht doppelt zählen: pro Nacht die Quelle mit dem meisten Schlaf */
-  sl.forEach(r=>{const en=new Date(r.endTime),stt=new Date(r.startTime),k=dKey(en),o=((r.metadata||{}).dataOrigin)||"?",kk=k+"|"+o;const n=byO[kk]=byO[kk]||{k,o,ms:0,st:{1:0,4:0,5:0,6:0},s:r.startTime,e:r.endTime};let tot=en-stt,awake=0;
-    (r.stages||[]).forEach(g=>{const ms=new Date(g.endTime)-new Date(g.startTime),c=+g.stage;if([1,3,7].includes(c)){n.st[1]+=ms;awake+=ms;}else if(n.st[c]!=null)n.st[c]+=ms;});
+  sl.forEach(r=>{const en=new Date(r.endTime),stt=new Date(r.startTime),k=dKey(en),o=((r.metadata||{}).dataOrigin)||"?",kk=k+"|"+o;const n=byO[kk]=byO[kk]||{k,o,ms:0,st:{1:0,4:0,5:0,6:0},s:r.startTime,e:r.endTime};let tot=en-stt,awake=0,lastW=null;
+    (r.stages||[]).slice().sort((x,y)=>x.startTime<y.startTime?-1:1).forEach(g=>{const ms=new Date(g.endTime)-new Date(g.startTime),c=+g.stage;if([1,3,7].includes(c)){n.st[1]+=ms;awake+=ms;if(lastW!==g.startTime)n.wn=(n.wn||0)+1;lastW=g.endTime;}else if(n.st[c]!=null)n.st[c]+=ms;});/* 5.81: wn = Anzahl Wachphasen */
+    if((r.stages||[]).length&&n.wn==null)n.wn=0;
     n.ms+=tot-awake;if(r.startTime<n.s)n.s=r.startTime;if(r.endTime>n.e)n.e=r.endTime;});
   Object.values(byO).forEach(n=>{const c=nights[n.k];if(!c||n.ms>c.ms)nights[n.k]=n;});D.sleep=nights;
   let ws=[];try{ws=await hcRead("Weight",new Date(now.getTime()-90*864e5),now);hcFresh(D,"Weight",ws);D.wErr="";}catch(e){D.wErr=String(e&&e.message||e).slice(0,80);}D.w=ws.map(r=>{const g=r.weight||{};return [dKey(new Date(r.time)),Math.round((g.unit==="kilogram"?g.value:g.value/1000)*10)/10];}).sort();
@@ -5611,7 +5621,7 @@ function hrDaySum(R,days){const mins={};(R||[]).forEach(r=>(r.samples||[]).forEa
     res[d]={mn:Math.round(o.mn),av:Math.round(o.sum/o.n),mx:Math.round(o.mx),c};});return res;}
 function zoneDays(R,days){const hf=zones().hf,cm={};const mins={};(R||[]).forEach(r=>(r.samples||[]).forEach(x=>{const k=Math.floor(new Date(x.time).getTime()/6e4);(mins[k]=mins[k]||[]).push(+x.beatsPerMinute);}));
   Object.entries(mins).forEach(([k,a])=>{const d=dKey(new Date(k*6e4));if(days&&!days.includes(d))return;const f=a.reduce((x,y)=>x+y,0)/a.length/hf,c=cm[d]=cm[d]||{z2:0,z34:0,z5:0};if(f>=.9)c.z5++;else if(f>=.7)c.z34++;else if(f>=.6)c.z2++;});return cm;}
-function arcSleep(n){if(!n||!n.ms||n.ms<2*36e5)return null;const st=n.st||{},m=x=>Math.round((x||0)/6e4);return {m:m(n.ms),d:m(st[5]),r:m(st[6]),l:m(st[4]),w:m(st[1]),s:n.s,e:n.e,o:n.o?srcName(n.o):""};}
+function arcSleep(n){if(!n||!n.ms||n.ms<2*36e5)return null;const st=n.st||{},m=x=>Math.round((x||0)/6e4);const x={m:m(n.ms),d:m(st[5]),r:m(st[6]),l:m(st[4]),w:m(st[1]),s:n.s,e:n.e,o:n.o?srcName(n.o):""};if(n.wn!=null)x.wn=n.wn;return x;}
 /* Werte eines Abrufs ins Archiv übernehmen – speichert nur Tage, die sich wirklich geändert haben */
 function arcPutAll(M){if(S.wipe||!M)return 0;S.diary=S.diary||{};let n=0;
   Object.entries(M).forEach(([d,v])=>{if(!/^\d{4}-\d\d-\d\d$/.test(d)||d>todayStr())return;const x={};Object.entries(v||{}).forEach(([k,y])=>{if(y!=null&&y!==""&&!(typeof y==="number"&&!isFinite(y)))x[k]=y;});if(!Object.keys(x).length)return;
@@ -5701,7 +5711,8 @@ function slChart(L){const n=L.length,have=L.filter(x=>x.m);if(!have.length)retur
   const lab=(n<=7?[...Array(n).keys()]:[0,Math.floor((n-1)/2),n-1]).map(i=>'<text x="'+Math.min(W-30,pad+i*bw+(n<=7?bw/2-8:0)).toFixed(1)+'" y="'+(H+13)+'" class="tgax">'+(n<=7?tr(WD[parseD(L[i].k).getDay()]):fmtD(L[i].k))+'</text>').join("");
   const yl=[4,6,8,10].filter(hh=>hh*60<=maxM).map(hh=>'<text x="0" y="'+(y(hh*60)+4)+'" class="tgax">'+hh+'h</text><line x1="'+pad+'" x2="'+W+'" y1="'+y(hh*60)+'" y2="'+y(hh*60)+'" stroke="var(--line)" stroke-width=".5"/>').join("");
   const si=L.findIndex(x=>x.k===wvSelD()&&x.m),sx=L[si],tip=sx?'<line x1="'+(pad+si*bw+bw/2).toFixed(1)+'" x2="'+(pad+si*bw+bw/2).toFixed(1)+'" y1="0" y2="'+H+'" stroke="var(--fg)" stroke-width=".8" stroke-dasharray="3 3" pointer-events="none"/>'+wvTip(pad+si*bw+bw/2,y(sx.m),hm(sx.m*6e4)+(sx.d+sx.r+sx.l>0?' · '+tr("Tief")+' '+hm((sx.d||0)*6e4)+' · REM '+hm((sx.r||0)*6e4):'')+' · '+fmtD(sx.k,true),W,H):'';
-  return '<div class="small muted">Ø '+hm(avg*6e4)+' · '+tr("Nächte ≥ 7 h")+': '+ok+' / '+have.length+'</div><svg class="slchart" viewBox="0 -4 '+W+' '+(H+18)+'" role="img" aria-label="'+tr("Schlafdauer pro Nacht")+'">'+yl+g+
+  const miss=n-have.length;if(n<=31)L.forEach((x,i)=>{if(!x.m)g+='<text x="'+(pad+i*bw+bw/2-3).toFixed(1)+'" y="'+(H-3)+'" class="tgax slno">–</text>';});
+  return '<div class="small muted">Ø '+hm(avg*6e4)+' · '+tr("Nächte ≥ 7 h")+': '+ok+' / '+have.length+(miss?' · '+tr("Ohne Daten")+': '+miss:'')+'</div><svg class="slchart" viewBox="0 -4 '+W+' '+(H+18)+'" role="img" aria-label="'+tr("Schlafdauer pro Nacht")+'">'+yl+g+
     '<line x1="'+pad+'" x2="'+W+'" y1="'+y(420)+'" y2="'+y(420)+'" stroke="var(--ok)" stroke-width="1.2"/><line x1="'+pad+'" x2="'+W+'" y1="'+y(avg)+'" y2="'+y(avg)+'" stroke="var(--fg)" stroke-width="1" stroke-dasharray="4 3"/>'+lab+tip+'</svg>'+
     '<div class="db-leg"><span><i style="background:#3b82f6"></i>'+tr("Tief")+'</span><span><i style="background:#a78bfa"></i>REM</span><span><i style="background:#4cc9f0"></i>'+tr("Leicht")+'</span><span><i style="background:var(--ok)"></i>'+tr("Ziel 7 h")+'</span><span><i class="dash"></i>Ø</span></div>';}
 /* Schlafzeiten: Balken von Einschlafen bis Aufwachen auf einer Zeitachse 18:00–14:00 */
@@ -5878,13 +5889,15 @@ function vWerte(){if(!WV_M.some(x=>x[0]===S.wm))S.wm="w";if(!WV_P.some(x=>x[0]==
   h+='<div class="seg" style="margin:0">'+WV_P.map(p=>'<button type="button" data-act="wvp" data-p="'+p[0]+'"'+(p[0]===S.wp?' class="on"':'')+'>'+tr(p[0]==="J"?"J":p[0]==="A"?"Alle":p[0])+'</button>').join("")+'</div>';
   const older=all.length&&all[0][0]<W.s;
   h+='<div class="row between" style="align-items:center;flex-wrap:nowrap"><button type="button" class="btn ghost sm" data-act="wvo" data-n="1" aria-label="'+tr("Zeitraum davor")+'"'+(W.all||!older?' disabled':'')+'>‹</button><b>'+wvRange(W)+'</b><button type="button" class="btn ghost sm" data-act="wvo" data-n="-1" aria-label="'+tr("Zeitraum danach")+'"'+(W.all||!(S.wo>0)?' disabled':'')+'>›</button></div>';
-  if(m==="sl"){const L=[];for(let i=0;i<W.n;i++){const d=addDays(W.s,i),s=arcDay(d).sl,n=nightsGet()[d];L.push(s?Object.assign({k:d},s):n&&n.s?{k:d,m:Math.round(n.s*60)}:{k:d});}h+=slChart(L)+slTimes(L);}
-  else h+=wvLine(m,P,W,goal);
+  let grid='';
   /* 4 Zahlen: Gewicht/Körperfett/VO₂max = Veränderung pro Tag, sonst Schnitt */
   if(P.length){const vs=P.map(x=>x[1]),f=P[0],l=P[P.length-1],days=Math.max(1,dDiff(f[0],l[0])),chg=["w","kf","vo"].includes(m),avg=vs.reduce((a,b)=>a+b,0)/vs.length;
     const K=[[chg?tr("pro Tag"):"Ø",chg?wvFmt(m,(l[1]-f[1])/days,1,1):wvFmt(m,avg)],[tr("Trend"),wvFmt(m,l[1]-f[1],1)],[tr("Höchster"),wvFmt(m,Math.max(...vs))],[tr("Tiefster"),wvFmt(m,Math.min(...vs))]];
-    h+='<div class="tggrid">'+K.map(k=>'<div class="tgm"><span>'+k[0]+'</span><b>'+k[1]+(def[2]&&m!=="sl"&&m!=="st"?' <small class="muted">'+def[2]+'</small>':'')+'</b></div>').join("")+'</div>';}
-  h+='<p class="small muted" style="margin:0">'+tr("Punkt oder Balken antippen = Wert anzeigen.")+'</p></div>';
+    grid='<div class="tggrid">'+K.map(k=>'<div class="tgm"><span>'+k[0]+'</span><b>'+k[1]+(def[2]&&m!=="sl"&&m!=="st"?' <small class="muted">'+def[2]+'</small>':'')+'</b></div>').join("")+'</div>';}
+  const tapHint='<p class="small muted" style="margin:0">'+tr("Punkt oder Balken antippen = Wert anzeigen.")+'</p>';
+  if(m==="sl"){const L=[];for(let i=0;i<W.n;i++){const d=addDays(W.s,i),s=arcDay(d).sl,n=nightsGet()[d];L.push(s?Object.assign({k:d},s):n&&n.s?{k:d,m:Math.round(n.s*60)}:{k:d});}
+    h+=slChart(L)+grid+tapHint+slTimes(L)+'</div>'+slMore(L,W);}/* 5.81: Schlaf-Auswertung darunter */
+  else h+=wvLine(m,P,W,goal)+grid+tapHint+'</div>';
   if(m==="vo")h+=modOn("vo2")?vo2Card():'<p class="small muted">'+tr("VO₂max geschätzt aus Ruhepuls und Max-Puls (Uth et al. 2004).")+'</p>';/* 5.68: ganze VO₂max-Karte (Fitness-Alter, Einordnung) hier */
   return h;}
 /* 5.72: Reiter-Leiste nach dem Neuzeichnen wieder an die alte Stelle, offener Reiter immer ganz sichtbar */
@@ -5897,6 +5910,57 @@ document.addEventListener("click",ev=>{const b=ev.target.closest&&ev.target.clos
   else if(a==="wvp"){S.wp=b.dataset.p;S.wo=0;S.wsel=null;render();}
   else if(a==="wvo"){S.wo=Math.max(0,(S.wo||0)+(+b.dataset.n||0));S.wsel=null;render();}
   else if(a==="wvsel"){const d=b.dataset.d;S.wsel=S.wsel===d?null:d;render();}});
+/* ---------- 5.81: Schlaf-Auswertung unter Werte & Trends › Schlaf (Olivers Wunsch «mehr Details und Analytics»)
+   Regelmässigkeit ±30 Min (Buch engl. S. 79), Schlafschuld zu 7 h, Werktag vs. Wochenende, Phasen in %, Wachzeit & Effizienz,
+   Ruhepuls & HRV, kurze Einordnung. Nächte ohne Daten zählen nirgends mit. ---------- */
+function slT(t,...a){return tr(t).replace(/\{(\d+)\}/g,(m,i)=>a[+i]!=null?a[+i]:m);}
+function slClock(m){const v=((Math.round(m+18*60)%1440)+1440)%1440;return String(Math.floor(v/60)).padStart(2,"0")+":"+String(v%60).padStart(2,"0");}
+function slAv(){return isEN()?'avg ':'Ø ';}
+function slAvg(a){return a.length?a.reduce((p,q)=>p+q,0)/a.length:null;}
+function slStats(L,W){const have=L.filter(x=>x.m),tm=have.filter(x=>x.s&&x.e),o={have,tm};
+  if(tm.length>=3){const ms=slAvg(tm.map(x=>slMin(x.s))),me=slAvg(tm.map(x=>slMin(x.e)));o.ms=ms;o.me=me;
+    o.reg=L.map(x=>x.s&&x.e&&x.m?(Math.abs(slMin(x.s)-ms)<=30&&Math.abs(slMin(x.e)-me)<=30?1:0):null);o.regOk=o.reg.filter(v=>v===1).length;o.regN=o.reg.filter(v=>v!=null).length;}
+  const L7=L.slice(-7),h7=L7.filter(x=>x.m);o.debt=h7.reduce((a,x)=>a+Math.max(0,420-x.m),0);o.d7n=h7.length;o.d7short=h7.filter(x=>x.m<420).length;o.d7miss=L7.length-h7.length;o.d7end=L[L.length-1].k;
+  const isWE=x=>{const g=parseD(x.k).getDay();return g===0||g===6;},grp=f=>{const a=tm.filter(f),b=have.filter(f);return {n:b.length,m:slAvg(b.map(x=>x.m)),s:a.length?slAvg(a.map(x=>slMin(x.s))):null,e:a.length?slAvg(a.map(x=>slMin(x.e))):null};};
+  o.wd=grp(x=>!isWE(x));o.we=grp(isWE);
+  const ph=have.filter(x=>(x.d||0)+(x.r||0)+(x.l||0)>0);o.phN=ph.length;if(ph.length){const S_={d:0,r:0,l:0,w:0};ph.forEach(x=>["d","r","l","w"].forEach(k=>S_[k]+=x[k]||0));o.ph=S_;o.phT=S_.d+S_.r+S_.l+S_.w;}
+  const ef=tm.filter(x=>new Date(x.e)>new Date(x.s));if(ef.length){const bed=ef.reduce((a,x)=>a+(new Date(x.e)-new Date(x.s))/6e4,0);o.eff=Math.min(100,Math.round(ef.reduce((a,x)=>a+x.m,0)/bed*100));}
+  if(ph.length)o.wAvg=slAvg(ph.map(x=>x.w||0));const wn=have.filter(x=>x.wn!=null);if(wn.length)o.wnAvg=slAvg(wn.map(x=>x.wn));
+  const days=[...Array(W.n)].map((_,i)=>addDays(W.s,i)),ser=k=>days.map(d=>arcDay(d)[k]).filter(v=>v!=null&&isFinite(v));
+  o.r=ser("r");o.v=ser("v");return o;}
+function slNotes(o){const N=[];
+  if(o.regN>=3&&o.regOk/o.regN<.6)N.push(slT("Deine Zeiten schwanken: {0} von {1} Nächten innerhalb ±30 Min. Das Buch rät, an den meisten Tagen etwa zur gleichen Zeit ins Bett zu gehen und aufzustehen (±30 Min, engl. S. 79).",o.regOk,o.regN));
+  if(o.debt>=180)N.push(slT("In den letzten 7 Nächten fehlen dir {0} zu 7 h. Nach einer kurzen Nacht rät das Buch: höchstens 1–2 h länger schlafen, sonst kurzer Mittagsschlaf oder NSDR, und am Abend zur gewohnten Zeit ins Bett (engl. S. 79).",hm(o.debt*6e4)));
+  if(N.length<2&&o.wd.e!=null&&o.we.e!=null&&o.we.e-o.wd.e>120)N.push(slT("Am Wochenende stehst du {0} später auf. Das Buch rät, höchstens 1–2 h nach der gewohnten Zeit aufzustehen (engl. S. 79).",hm((o.we.e-o.wd.e)*6e4)));
+  if(!N.length&&o.have.length>=3)N.push(o.regN>=3?tr("Regelmässige Zeiten und genug Schlaf – weiter so."):tr("Genug Schlaf – für die Regelmässigkeit braucht es noch mehr Nächte mit Schlafzeiten."));
+  return N.slice(0,2);}
+function slMore(L,W){const o=slStats(L,W);if(!o.have.length)return '';const H4=t=>'<h4 class="tgh4">'+tr(t)+'</h4>',P=t=>'<p class="small muted" style="margin:0">'+t+'</p>';
+  let h='<div class="card stack slmore" style="gap:8px"><h3>'+tr("Schlaf-Auswertung")+'</h3>';
+  const N=slNotes(o);if(N.length)h+='<div class="slnote">'+N.map(t=>'<p class="small" style="margin:0">'+esc(t)+'</p>').join("")+'</div>';
+  /* Regelmässigkeit */
+  h+=H4("Regelmässigkeit");
+  if(o.regN>=3){h+='<div><b>'+o.regOk+' / '+o.regN+'</b> <span class="small muted">'+tr("Nächte innerhalb ±30 Min (Einschlafen und Aufwachen)")+'</span></div>';
+    if(L.length<=92)h+='<div class="slreg" role="img" aria-label="'+tr("Regelmässigkeit pro Nacht")+'">'+L.map((x,i)=>{const v=o.reg[i];return '<i class="'+(v===1?'ok':v===0?'off':'no')+'" title="'+fmtD(x.k,true)+'"></i>';}).join("")+'</div>'+
+      '<div class="db-leg"><span><i style="background:var(--ok)"></i>±30 Min</span><span><i style="background:var(--warn)"></i>'+tr("abweichend")+'</span><span><i style="background:var(--line)"></i>'+tr("keine Daten")+'</span></div>';
+    h+=P(tr("Einschlafen")+' '+slAv()+slClock(o.ms)+' · '+tr("Aufwachen")+' '+slAv()+slClock(o.me));}
+  else h+=P(tr("Dafür braucht es mindestens 3 Nächte mit Schlafzeiten."));
+  /* Schlafschuld */
+  h+=H4("Schlafschuld");
+  h+=o.d7n?'<div><b>'+(o.debt?hm(o.debt*6e4):'0 h')+'</b> <span class="small muted">'+slT("zu 7 h in den 7 Nächten bis {0}",fmtD(o.d7end))+'</span></div>'+P(slT("{0} von {1} Nächten unter 7 h",o.d7short,o.d7n)+(o.d7miss?' · '+tr("Ohne Daten")+': '+o.d7miss:'')):P(tr("Keine Werte in diesem Zeitraum."));
+  /* Werktag vs. Wochenende */
+  if(o.wd.n&&o.we.n){const cl=v=>v==null?'–':slClock(v),row=(l,a,b)=>'<tr><td class="muted">'+tr(l)+'</td><td>'+a+'</td><td>'+b+'</td></tr>';
+    h+=H4("Werktag vs. Wochenende")+'<table class="sltab"><tr><th></th><th>'+tr("Werktag")+'</th><th>'+tr("Wochenende")+'</th></tr>'+row("Ø Dauer",hm(o.wd.m*6e4),hm(o.we.m*6e4))+row("Einschlafen",cl(o.wd.s),cl(o.we.s))+row("Aufwachen",cl(o.wd.e),cl(o.we.e))+'</table>'+P(tr("Wochenende = Nächte auf Samstag und Sonntag."));}
+  /* Phasen */
+  if(o.ph){const T=o.phT,seg=[["d","Tief","#3b82f6"],["r","REM","#a78bfa"],["l","Leicht","#4cc9f0"],["w","Wach","#ff8a5b"]];
+    h+=H4("Schlafphasen")+'<div class="slph">'+seg.map(([k,,c])=>o.ph[k]?'<i style="width:'+(o.ph[k]/T*100).toFixed(1)+'%;background:'+c+'"></i>':'').join("")+'</div>'+
+      '<div class="tggrid">'+seg.map(([k,l,c])=>'<div class="tgm"><span><i class="sldot" style="background:'+c+'"></i>'+tr(l)+'</span><b>'+Math.round(o.ph[k]/T*100)+' %</b><small class="muted">'+slAv()+hm(o.ph[k]/o.phN*6e4)+'</small></div>').join("")+'</div>'+P(slT("Anteil an der Zeit mit Phasen-Daten ({0} Nächte).",o.phN));}
+  /* Wachzeit & Effizienz */
+  if(o.eff!=null||o.wAvg!=null){const K=[];if(o.wAvg!=null)K.push([tr("Ø wach"),Math.round(o.wAvg)+' '+tr("Min")]);if(o.wnAvg!=null)K.push([tr("Ø Wachphasen"),String(Math.round(o.wnAvg*10)/10).replace(".",isEN()?".":",")]);if(o.eff!=null)K.push([tr("Effizienz"),o.eff+' %']);
+    h+=H4("Wachzeit & Effizienz")+'<div class="tggrid">'+K.map(k=>'<div class="tgm"><span>'+k[0]+'</span><b>'+k[1]+'</b></div>').join("")+'</div>'+P(tr("Effizienz = geschlafene Zeit geteilt durch Zeit von Einschlafen bis Aufwachen."));}
+  /* Ruhepuls & HRV */
+  if(o.r.length||o.v.length){const tx=(a,u)=>a.length?slAv()+Math.round(slAvg(a))+' '+u+'</b>'+(a.length>1?'<small class="muted">'+tr("Trend")+' '+(a[a.length-1]-a[0]>0?'+':'')+Math.round(a[a.length-1]-a[0])+' '+u+'</small>':''):tr("keine Daten")+'</b>';
+    h+=H4("Ruhepuls & HRV")+'<div class="tggrid"><div class="tgm" data-act="wv" data-m="r"><span>'+tr("Ruhepuls")+'</span><b>'+tx(o.r,"bpm")+'</div><div class="tgm" data-act="wv" data-m="v"><span>HRV</span><b>'+tx(o.v,"ms")+'</div></div>'+P(tr("Werte des Morgens nach der Nacht. Antippen = Verlauf."));}
+  return h+'</div>';}
 /* ---------------- Health Connect (Android): Ruhepuls, Schlaf, Gewicht für den Wochen-Check ---------------- */
 const HC_READ=["RestingHeartRate","SleepSession","Weight","HeartRateSeries","Steps","TotalCaloriesBurned","ActiveCaloriesBurned","Distance","HeartRateVariabilityRmssd","ExerciseSession","OxygenSaturation","RespiratoryRate","Height","BodyFat"];
 function hcP(){const c=window.Capacitor;return c&&c.Plugins&&c.Plugins.HealthConnect||null;}
