@@ -1016,7 +1016,7 @@ details.tmehr>summary{min-height:34px}details.tmehr .ilist{border:0;background:n
 <script>
 (function(){
 "use strict";
-const APP_VERSION="5.102";
+const APP_VERSION="5.103";
 /* Netz: normal über fetch; schlägt das fehl, über den Browser-fetch der WebView (CORS-fähige Ziele) */
 function xfetch(u,o){return fetch(u,o).catch(e=>{if(window.CapacitorWebFetch&&window.CapacitorWebFetch!==fetch)return window.CapacitorWebFetch(u,o);throw e;});}
 /* ---------------- Grunddaten aus dem Buch ---------------- */
@@ -1317,6 +1317,8 @@ Object.assign(I18N_EN,Object.fromEntries(Object.entries({"Knie-Reha": "Knee reha
 Object.assign(I18N_EN,Object.fromEntries(Object.entries({"Wähle einen Baustein und tippe auf die Tage, an denen du ihn willst. Hinziehen geht auch.": "Choose a block and tap the days you want it on. You can drag it too.", "Bausteine": "Blocks", "Vorschlag aus dem Buch": "Suggestion from the book", "Leeren": "Clear", "Entfernen": "Remove", "Der Plan nach Huberman, mit Grundlagen- und Kraftphase und Pausenwoche.": "The Huberman plan, with a base and a strength phase and a break week.", "Dein eigener Plan. Passende Übungen schlägt die App vor.": "Your own plan. The app suggests suitable exercises.", "Lege mindestens ein Training auf einen Tag": "Put at least one session on a day", "Tippe an, was du willst. Hier sammeln sich deine Bausteine.": "Tap what you want. Your blocks collect here.", "Mischform 1 + 3": "Mix of 1 + 3", "An welchen Tagen?": "On which days?", "Geplant": "Planned", "geplant": "planned", "Noch keine festen Tage": "No fixed days yet", "Tage wählen": "Choose days", "Andere": "Other", "Schritte, Puls und Gewicht kommen über Health Connect – z. B. von Garmin, Fitbit, Samsung, Oura oder Withings. Gratis, ohne Abo.": "Steps, heart rate and weight come via Health Connect – e.g. from Garmin, Fitbit, Samsung, Oura or Withings. Free, no subscription."}).filter(([k])=>!I18N_EN[k])));
 Object.assign(I18N_EN,Object.fromEntries(Object.entries({"Über Health Connect holt die App {0} selbst.": "The app gets {0} by itself via Health Connect.", "Im nächsten Fenster «Alle zulassen» einschalten und bestätigen, fertig.": "In the next window switch on “Allow all” and confirm, done.", "Liest nur, was deine Bereiche brauchen: {0}.": "Only reads what your areas need: {0}.", "Tippe auf «Verbinden», schalte «Alle zulassen» ein und bestätige.": "Tap “Connect”, switch on “Allow all” and confirm.", "und": "and"}).filter(([k])=>!I18N_EN[k])));
 Object.assign(I18N_EN,{"2. Hier «Verbinden» tippen und «Alle zulassen» einschalten.":"2. Tap “Connect” here and switch on “Allow all”."});
+Object.assign(I18N_EN,{"Angelehnt an das Buch «Protocols» von Andrew D. Huberman. Keine offizielle App zum Buch.": "Inspired by the book “Protocols” by Andrew D. Huberman. Not an official app for the book.", "Vorschlag der App": "Suggested week", "Angelehnt an das Buch «Protocols» von Andrew D. Huberman, mit Grundlagen- und Kraftphase und Pausenwoche.": "Inspired by the book “Protocols” by Andrew D. Huberman, with a base and a strength phase and a break week.", "Die Tage für Faszien und Yoga sind eine Ergänzung der App.": "The days for fascia and yoga are an addition by the app.", "Trainingsplan angelehnt an Huberman": "Training plan inspired by Huberman", "Angelehnt an die Woche im Buch «Protocols» – fertig eingeteilt, du musst nichts planen. Mit Grundlagen- und Kraftphase und einer Pausenwoche alle 10–16 Wochen.": "Inspired by the week in the book “Protocols” – all laid out, nothing to plan. With a base and a strength phase and a break week every 10–16 weeks.", "Standardplan": "Standard plan", "Angelehnt an Andrew Hubermans Buch «Protocols»: pro Woche 3× Kraft, 3× Ausdauer, 1 Ruhetag.": "Inspired by Andrew Huberman’s book “Protocols”: 3× strength, 3× cardio and 1 rest day per week.", "Wie im Buch (Standard)": "As in the book (default)", "Kurzes Intervall unter der Woche, längere Einheit später": "Short intervals midweek, longer session later"});
+Object.assign(I18N_EN,{"Dein Cardio-Plan, angelehnt an das Buch: Zone 2 lang + Zone 3/4 + HIIT. Laut Buch hängt eine höhere VO₂max mit deutlich tieferem Sterberisiko zusammen (engl. S. 219–220). Wie schnell sie steigt, steht dort nicht – typisch sind Wochen bis Monate.": "Your cardio plan, inspired by the book: long Zone 2 + Zone 3/4 + HIIT. According to the book, a higher VO₂max goes with a clearly lower risk of death (Engl. pp. 219–220). It does not say how fast it rises – weeks to months are typical."});
 /* ---------------- Übersetzen: tr() für Texte, trDom() nach jedem Rendern ---------------- */
 function isEN(){return S&&S.cfg&&S.cfg.lang==="en";}
 function applyLang(){const L=isEN()?L_EN:L_DE;WD.splice(0,7,...L.WD);WDM.splice(0,7,...L.WDM);MON.splice(0,12,...L.MON);document.documentElement.lang=isEN()?"en":"de";}
@@ -3581,7 +3583,7 @@ Object.assign(MUSCLES,{deadlift:["Beinbeuger, grosser Gesässmuskel, Rückenstre
 SECONDS.deadhang=1;
 const PLAN_TPL={
   oliver:{get name(){return isMain()?"Olivers Plan":"Gym-Plan (Vorlage)";},get desc(){return isMain()?"Fertiger Plan mit GYM80-Geräten, Hotel- und Körpergewicht-Varianten, Knie-Prävention.":"Fertiger Gym-Plan mit Hotel- und Körpergewicht-Varianten, Knie-Prävention.";},plan:()=>DEFAULT_PLAN},
-  protocols:{name:"Protocols pur",desc:"Der Standardplan nach Andrew Hubermans Buch «Protocols»: pro Woche 3× Kraft, 3× Ausdauer, 1 Ruhetag.",plan:()=>PROTO_PLAN}};
+  protocols:{name:"Standardplan",desc:"Angelehnt an Andrew Hubermans Buch «Protocols»: pro Woche 3× Kraft, 3× Ausdauer, 1 Ruhetag.",plan:()=>PROTO_PLAN}};
 const SLOTS=["s1","s2","s3"];
 ICONS.plaene=ICONS.plan;
 function planDaysEq(a,b){const st=P=>JSON.stringify((P.days||[]).map(d=>({n:d.n,t:d.title,ex:(d.ex||[]).map(e=>[e.id,e.name,e.group,e.kind,e.nr||"",!!e.opt])})));return st(a)===st(b);}
@@ -4170,7 +4172,7 @@ function vo2Card(){const vn=vo2Now(),age=num(S.cfg.age);let h='<div class="card 
     '<div class="card" style="background:var(--surface-2);padding:10px 12px"><div class="small"><b>Nächstes Ziel:</b> '+(vn.v<tgt?'Schnitt deiner Altersgruppe <b class="num">'+fmtKg(Math.round(tgt*10)/10)+'</b> – entspricht einem Ruhepuls von ca. <b class="num">'+rhrT+' bpm</b> (heute '+vn.rhr+').':vn.v<tgt2?'«über Schnitt» ab <b class="num">'+fmtKg(Math.round(tgt2*10)/10)+'</b> – Ruhepuls ca. <b class="num">'+rhrT2+' bpm</b> (heute '+vn.rhr+').':'Halten – du bist deutlich über dem Schnitt.')+'</div></div>'+
     vo2HowTip()+
     tip("Ist das gut? – so liest du es","<b>Farbe/Skala:</b> Vergleich mit gesunden "+(sexW()?"Frauen":"Männern")+" deines Alters (HUNT-Studie, Norwegen). Mitte = Durchschnitt, eine Stufe = ca. 1/3 bzw. 1 Standardabweichung ("+fmtKg(R.sd)+").<br><b>Fitness-Alter:</b> Alter, in dem der Durchschnitt deinen Wert hat. Die HUNT-Leute sind eher fit – gegen US-Daten (Chest 2013) wärst du etwas besser eingestuft.<br><b>Besser wirst du, wenn</b> der Ruhepuls über Wochen sinkt und der Trend ↑ zeigt. Einzelne Wochen schwanken – erst 3–4 Checks in Folge zählen.<br><b>Wichtig:</b> Ruhepuls jede Woche gleich erfassen (gleiche Uhr, Ø der Woche oder morgens im Bett). Ein Quellenwechsel verschiebt die Werte.")+
-    tip("So steigerst du sie","Dein Cardio-Plan aus dem Buch: Zone 2 lang + Zone 3/4 + HIIT. Laut Buch hängt eine höhere VO₂max mit deutlich tieferem Sterberisiko zusammen (engl. S. 219–220). Wie schnell sie steigt, steht dort nicht – typisch sind Wochen bis Monate.")+'</div>';
+    tip("So steigerst du sie","Dein Cardio-Plan, angelehnt an das Buch: Zone 2 lang + Zone 3/4 + HIIT. Laut Buch hängt eine höhere VO₂max mit deutlich tieferem Sterberisiko zusammen (engl. S. 219–220). Wie schnell sie steigt, steht dort nicht – typisch sind Wochen bis Monate.")+'</div>';
   return h;}
 function vo2HowTip(){return tip("Wie gerechnet?","<b>VO₂max</b> = "+(sexW()?"14,5":"15,3")+" × HFmax / Ruhepuls (Uth et al. 2004/2005). Grobe Schätzung, Fehler ca. ±8–15 %. Dein HFmax: "+Math.round(zones().hf)+".<br><b>Fitness-Alter</b> = das Alter, in dem gesunde "+(sexW()?"Frauen":"Männer")+" der norwegischen HUNT-Studie im Schnitt diese VO₂max haben (Ø 20–29 J.: "+(sexW()?"43,0":"54,4")+", 30–39: "+(sexW()?"40,0":"49,1")+", 50–59: "+(sexW()?"34,4":"42,6")+").<br><b>Cooper-Test</b>: zählt erst als Maximalversuch. "+(kneeMode()?"Solange du wegen dem Knie mit konstantem Tempo läufst, unterschätzt er die VO₂max – deshalb gilt hier die Ruhepuls-Schätzung.":"VO₂max = (Meter − 504,9) / 44,73.")+"<br>Formeln und Vergleichswerte: nicht im Buch.");}
 /* ---------------- Rekorde & Kurve pro Übung ----------------
@@ -4498,7 +4500,7 @@ function dbBuild(){const t=todayStr(),P=hcP(),D=dbCache(),o={t,D,ban:"",top:"",e
    o.act=dbCard("var(--accent)","👟","Aktivität · 7 Tage",'<div class="db-bars">'+days.map(d=>'<div class="'+(d===t?'today':'')+'"><span class="num">'+(D.steps[d]>=1000?Math.round(D.steps[d]/1000)+'k':Math.round(D.steps[d]||0))+'</span><u style="height:'+((D.steps[d]||0)/mxS*56)+'px;background:'+(d===t?'var(--accent)':'color-mix(in srgb,var(--accent) 45%,transparent)')+'"></u>'+WD[parseD(d).getDay()]+'</div>').join("")+'</div>'+
      '<div class="small muted" style="margin-top:6px">'+tr("Heute")+' '+fmtKg(Math.round((D.dist||0)*10)/10)+' km · '+tr("Ziel")+' '+fmtKg(ringGoal("steps"))+' '+tr("Schritte")+'</div>'+
      '<div class="db-bars" style="height:80px">'+days.map(d=>{const c=D.cm[d]||{},v=(c.z2||0)+(c.z34||0)+(c.z5||0)*2;return '<div class="'+(d===t?'today':'')+'"><span class="num">'+v+'</span><u style="height:'+(v/mxC*50)+'px;background:var(--cardio);opacity:'+(d===t?1:.55)+'"></u></div>';}).join("")+'</div><div class="small muted">Cardio-Minuten pro Tag (Zone 5 zählt doppelt) · Woche '+cmW+' / 150</div>'+
-     tip("Woher kommen die Cardio-Minuten?","Die App rechnet sie selbst aus deinem Puls (Minuten ab 60 % deiner HFmax "+Math.round(zones().hf)+"). Google zählt seine Cardio-Punkte ähnlich, aber nicht gleich. Ziel 150 Min/Woche = WHO-Mindestempfehlung; dein Ausdauerplan aus dem Buch liegt darüber."));}
+     tip("Woher kommen die Cardio-Minuten?","Die App rechnet sie selbst aus deinem Puls (Minuten ab 60 % deiner HFmax "+Math.round(zones().hf)+"). Google zählt seine Cardio-Punkte ähnlich, aber nicht gleich. Ziel 150 Min/Woche = WHO-Mindestempfehlung; dein Ausdauerplan liegt darüber."));}
   // Gewicht
   {const W=D.w||[],L=W[W.length-1],f=W[0],ci=ciList().filter(b=>num(b.w)!=null).pop();
    o.weight=dbCard("var(--mob)","⚖","Gewicht",L?'<div class="db-big">'+fmtKg(L[1])+'<small>kg · '+fmtD(L[0])+'</small></div>'+(W.length>1?'<div class="small">'+(L[1]-f[1]>0?'+':'')+fmtKg(Math.round((L[1]-f[1])*10)/10)+' kg seit '+fmtD(f[0])+'</div>'+ciSpark(W.slice(-20).map(x=>x[1]),"var(--mob)"):''):
@@ -6988,7 +6990,7 @@ function vObRing(st){
   if(st==="start"){
     return '<div class="obp obcenter">'+obTop()+
       '<div class="obring">'+obRingSvg(OB_AREAS.map((a,i)=>[obArc(i*45-21,i*45+21),a[4]]),"spin")+'<div class="obmid" data-act="devtap">'+obIc(OB_AREAS[0][5],1.8)+'</div></div>'+
-      '<h1>Body Transform</h1><p class="oblead">'+tr("Training, Puls und Gesundheit an einem Ort.")+' '+tr("Nach dem Buch «Protocols» von Andrew D. Huberman.")+'</p>'+
+      '<h1>Body Transform</h1><p class="oblead">'+tr("Training, Puls und Gesundheit an einem Ort.")+' '+tr("Angelehnt an das Buch «Protocols» von Andrew D. Huberman. Keine offizielle App zum Buch.")+'</p>'+
       obLogin()+'</div>';}
   if(st==="wahl"){const P=obPicks();
     return '<div class="obp">'+OB_BACK+'<h1>'+tr("Was gehört zu dir?")+'</h1><p class="oblead">'+tr("Tippe alles an, was du nutzen willst.")+'</p>'+
@@ -7059,7 +7061,7 @@ function owGo(attr,t){return '<button type="button" class="ow-go" '+attr+'>'+tr(
 function vObWoche(st){
   if(st==="start"){const H=[[62,96],[52,80,52],[122,52],[70,52,88],[96,62,52,48],[80,52],[52,112,62]],F=Object.keys(OW_C).map(k=>OW_C[k][0]);
     return '<div class="owp">'+obTop()+'<div class="ow-pat" aria-hidden="true">'+H.map((h,i)=>'<div>'+h.map((x,k)=>'<i style="flex:'+x+' 0 0;background:'+F[(i*3+k*2)%8]+';animation-delay:'+(i*70+(h.length-k)*90)+'ms"></i>').join("")+'<u style="flex:'+(300-h.reduce((a,b)=>a+b,0))+' 0 0"></u></div>').join("")+'</div>'+
-      '<h1 data-act="devtap">Body Transform</h1><p class="ow-lead">'+tr("Bau dir deine Woche: Training, Ernährung und Erholung an einem Ort.")+' '+tr("Nach dem Buch «Protocols» von Andrew D. Huberman.")+'</p>'+obLogin()+'</div>';}
+      '<h1 data-act="devtap">Body Transform</h1><p class="ow-lead">'+tr("Bau dir deine Woche: Training, Ernährung und Erholung an einem Ort.")+' '+tr("Angelehnt an das Buch «Protocols» von Andrew D. Huberman. Keine offizielle App zum Buch.")+'</p>'+obLogin()+'</div>';}
   if(st==="wahl"){const P=obPicks(),nw=S.ob.last;
     return '<div class="owp">'+owHead(tr("Was gehört zu dir?"))+'<div class="ow-tiles">'+OB_AREAS.map(a=>{const on=P.includes(a[0]);return '<button type="button" class="ow-t'+(on?' on':'')+'" style="--c:'+owC(a[0])+'" data-ob="wpick" data-k="'+a[0]+'" aria-pressed="'+on+'"><i>'+obIc(a[5],1.9)+'</i><span><b>'+tr(a[1])+'</b></span></button>';}).join("")+'</div>'+
       '<div class="ow-board">'+(P.length?'<div class="ow-pile">'+P.map(k=>owBrick(k,k===nw?' new':'',1)).join("")+'</div>':'<p>'+tr("Tippe an, was du willst. Hier sammeln sich deine Bausteine.")+'</p>')+'</div>'+owGo('data-ob="wahlok"',"Weiter")+'</div>';}
@@ -7108,7 +7110,7 @@ function obWkBook(){const P=obPicks();S.ob.wk=[[],[],[],[],[],[],[]];if(obTrain(
 function obWkPut(w,k){const d=obWk()[w];if(d.some(b=>b.k===k))return;const tr_=k==="kraft"||k==="ausdauer";
   if(tr_){const o=d.findIndex(b=>b.k==="kraft"||b.k==="ausdauer");if(o>=0)d.splice(o,1);S.ob.wkH=0;d.unshift({k});}else d.push({k});S.ob.sel=null;S.ob.lastP=w+k;obWkSync();}
 function obWkDel(w,k){const d=obWk()[w],i=d.findIndex(b=>b.k===k);if(i<0)return;d.splice(i,1);if(k==="kraft"||k==="ausdauer")S.ob.wkH=0;S.ob.sel=null;obWkSync();}
-function obWkLab(b){const a=OB_AREAS.find(x=>x[0]===b.k);return b.l||(b.k==="kraft"&&b.v?tr(pwName(b.v)):b.k==="ausdauer"&&b.v?tr(pwCName(b.v)):tr(a[1]));}
+function obWkLab(b){const a=OB_AREAS.find(x=>x[0]===b.k);if(b.l)return b.l.replace(/^Cardio (.)/,(m,x)=>x.toUpperCase());return (b.k==="kraft"&&b.v?tr(pwName(b.v)):b.k==="ausdauer"&&b.v?tr(pwCName(b.v)):tr(a[1]));}
 function vObBau(){const W=obWk(),L=obSched(),act=L.includes(S.ob.br)?S.ob.br:(S.ob.br=L[0]),T=obTrain(),any=W.some(d=>d.length),sel=S.ob.sel,H=T&&!S.ob.wkH?pwHints(pwS().week||[]):[];
   const ic=k=>obIc(OB_AREAS.find(x=>x[0]===k)[5],2.1);
   return '<div class="owp">'+owHead(tr("Bau deine Woche"))+'<p class="ow-lead">'+tr("Wähle einen Baustein und tippe auf die Tage, an denen du ihn willst. Hinziehen geht auch.")+'</p>'+
@@ -7117,8 +7119,8 @@ function vObBau(){const W=obWk(),L=obSched(),act=L.includes(S.ob.br)?S.ob.br:(S.
       return '<div class="bw-row" data-wday="'+w+'"><b>'+tr(WDM[w])+'</b>'+d.map(b=>'<button type="button" class="bw-b'+(sel&&sel.w===w&&sel.k===b.k?' on':'')+(S.ob.lastP===w+b.k?' new':'')+'" style="background:'+owC(b.k)+'" data-ob="bbr" data-i="'+w+'" data-k="'+b.k+'">'+ic(b.k)+'<em>'+esc(obWkLab(b))+'</em></button>').join("")+
         (has?(d.length?'':''):'<button type="button" class="bw-add" data-ob="bday" data-i="'+w+'" aria-label="'+tr(OB_AREAS.find(x=>x[0]===act)[1])+' '+tr(WDM[w])+'">＋</button>')+'</div>'+
         (sel&&sel.w===w&&d.some(b=>b.k===sel.k)?'<div class="ow-opt">'+(sel.k==="kraft"?PW_FOCUS:sel.k==="ausdauer"?PW_CARDIO:[]).map(o=>{const b=d.find(x=>x.k===sel.k),on=!S.ob.wkH&&b.v===o[0];return '<button type="button" data-ob="bset" data-v="'+o[0]+'" aria-pressed="'+on+'"'+(on?' class="on"':'')+' style="--c:'+owC(sel.k)+'">'+tr(o[1])+'</button>';}).join("")+'<button type="button" data-ob="bdel" class="del">✕ '+tr("Entfernen")+'</button></div>':'');}).join("")+'</div>'+
-    '<div class="ow-seg"><button type="button" data-ob="bbook"'+(S.ob.wkH?' class="on"':'')+'>'+tr("Vorschlag aus dem Buch")+'</button>'+(any?'<button type="button" data-ob="bclr" style="flex:0 1 auto;padding:0 18px">'+tr("Leeren")+'</button>':'')+'</div>'+
-    (T&&any?'<p class="ow-lead">'+(H.length?esc(H[0]):tr(S.ob.wkH?"Der Plan nach Huberman, mit Grundlagen- und Kraftphase und Pausenwoche.":"Dein eigener Plan. Passende Übungen schlägt die App vor."))+'</p>':'')+
+    '<div class="ow-seg"><button type="button" data-ob="bbook"'+(S.ob.wkH?' class="on"':'')+'>'+tr("Vorschlag der App")+'</button>'+(any?'<button type="button" data-ob="bclr" style="flex:0 1 auto;padding:0 18px">'+tr("Leeren")+'</button>':'')+'</div>'+
+    (T&&any?'<p class="ow-lead">'+(H.length?esc(H[0]):tr(S.ob.wkH?"Angelehnt an das Buch «Protocols» von Andrew D. Huberman, mit Grundlagen- und Kraftphase und Pausenwoche.":"Dein eigener Plan. Passende Übungen schlägt die App vor."))+(S.ob.wkH&&(L.includes("faszien")||L.includes("yoga"))?' '+tr("Die Tage für Faszien und Yoga sind eine Ergänzung der App."):'')+'</p>':'')+
     (T?'<label class="ow-card bw-start">'+tr("Startdatum")+'<input type="date" data-pw="start" min="'+todayStr()+'" value="'+esc(pwS().start||nextMonday())+'"></label>':'')+owGo('data-ob="bok"',"Weiter")+'</div>';}
 /* Mischform */
 function vObMix(st){return st==="start"||st==="wahl"?vObRing(st):vObWoche(st);}
@@ -7178,11 +7180,11 @@ function vSetup(){const ed=!!S.setupEdit,ob=!ed&&!!S.ob,c=ed?S.cfg:ob?obPrefill(
 function suFinish(){const g=id=>($(id)||{}).value||"",name=g("su-name").trim(),age=num(g("su-age")),w=num(g("su-w"));
   if(!name){toast("Bitte Vornamen eintragen");$("su-name").focus();return;}const nb=!!S.ob&&!!S.ob.pick&&!obBody();/* 5.101: Bereiche ohne Alter und Gewicht */if(!nb&&(!age||age<10||age>99)){toast("Bitte Alter eintragen");$("su-age").focus();return;}if(!nb&&(!w||w<30||w>250)){toast("Bitte Gewicht eintragen");$("su-w").focus();return;}
   const ed=!!S.setupEdit;
-  if(!ed){const lg=S.cfg.lang,th=S.cfg.theme,hc=S.cfg.hc;S.cfg=clone(DEFAULT_CFG);S.cfg.lang=lg;if(th)S.cfg.theme=th;if(hc)S.cfg.hc=hc;S.plan=Object.assign(clone(PROTO_PLAN),{active:"protocols",name:"Protocols pur",phases:true,slots:{}});S.sessions={};S.body={};S.tests={};S.photos={};S.diary={};S.tomb={};
+  if(!ed){const lg=S.cfg.lang,th=S.cfg.theme,hc=S.cfg.hc;S.cfg=clone(DEFAULT_CFG);S.cfg.lang=lg;if(th)S.cfg.theme=th;if(hc)S.cfg.hc=hc;S.plan=Object.assign(clone(PROTO_PLAN),{active:"protocols",name:PLAN_TPL.protocols.name,phases:true,slots:{}});S.sessions={};S.body={};S.tests={};S.photos={};S.diary={};S.tomb={};
     const slug=S.ob?(S.ob.name=name,obProfId()):(slugify(name)||"person");try{localStorage.setItem(LS+"-profile",slug);localStorage.removeItem(LS+"-hrdev");}catch(e){}}
   const c=S.cfg,seg=k=>{const b=document.querySelector('.seg[data-seg="'+k+'"] button.on');return b?b.dataset.v:null;};
   c.name=name;c.age=age||"";c.sex=seg("sex")||"m";const h=num(g("su-h"));if(h)c.height=h;else if(!ed)c.height="";c.weight=w||"";c.kfa=g("su-kfa").trim();c.act=+g("su-act")||1.55;c.hfmax=g("su-hf").trim();
-  {const st=g("su-start"),mn=suStartMin(ed?c.startDate:"");c.startDate=st?(st<mn?mn:st):(ed&&c.startDate?c.startDate:nextMonday());}c.cycleOffset=+g("su-off");if(!ed)c.seqMode="";/* Wochenfolge und freie Tage nicht mehr in der Einrichtung (5.30) – verwirrend ohne Buchkenntnis; Einstellung unter Konto & Daten › Programm */c.setup=Object.assign({},c.setup||{},{env:seg("env")||"gym"});
+  {const st=g("su-start"),mn=suStartMin(ed?c.startDate:"");c.startDate=st?(st<mn?mn:st):(ed&&c.startDate?c.startDate:nextMonday());}c.cycleOffset=+g("su-off");if(!ed)c.seqMode="buch";/* Wochenfolge und freie Tage nicht mehr in der Einrichtung (5.30) – verwirrend ohne Buchkenntnis; Einstellung unter Konto & Daten › Programm */c.setup=Object.assign({},c.setup||{},{env:seg("env")||"gym"});
   const kOn=seg("knee")==="1";c.kneeOff=!kOn;c.coopKnee=kOn;c.knee=Object.assign({},ed?c.knee:{start:todayStr(),env:"band"},{stage:+seg("ks")||1});
   const goal=num(g("su-goal"));c.sp=ed?Object.assign({},c.sp||{},goal?{goal}:{}):{start:todayStr(),w0:w,kfa0:num(c.kfa)!=null?num(c.kfa):(c.sex==="w"?28:22),def:400,goal:goal||(c.sex==="w"?20:12),adj:0};
   {const gs=[...document.querySelectorAll("#su-goals button.on")].map(b=>b.dataset.v);c.goals=gs.length?gs:["kraft","ausdauer"];if(!ed)c.offDays="rest";
@@ -7237,7 +7239,7 @@ function pwHints(W){const out=[],cnt={};W.forEach(e=>{if(e.t==="kraft")cnt[e.f]=
   if(!free)out.push(tr("Plane mindestens einen freien Tag ein. Stärker wirst du an den Ruhetagen, vor allem im Schlaf."));
   return out;}
 /* Vorschau Huberman-Plan: gleiche Rechnung wie dayNFor (Reihenfolge Schule, Ruhetag-Verschiebung) */
-function pwHuberWeek(p){const days=PLAN_TPL.protocols.plan().days;return [0,1,2,3,4,5,6].map(w=>{const n=SEQ_SCHOOL[(w+(+p.offset||0))%7],d=days.find(x=>x.n===n)||{};
+function pwHuberWeek(p){const days=PLAN_TPL.protocols.plan().days;return [0,1,2,3,4,5,6].map(w=>{const n=(w+(+p.offset||0))%7+1/* 5.103: genau die Reihenfolge aus dem Buch (engl. S. 211–212) */,d=days.find(x=>x.n===n)||{};
   const off=(d.type==="kraft"&&!p.goals.includes("kraft"))||(d.type==="cardio"&&!p.goals.includes("ausdauer"));
   return off?{type:"rest",title:p.off==="frei"?tr("Frei"):tr("Erholung")}:{type:d.type,title:tr(d.title||"")};});}
 function pwWeekList(rows){return '<div class="pwweek">'+rows.map((r,w)=>'<div class="pwrow pw-'+r.type+'"><b>'+WDM[w]+'</b><span>'+esc(r.title)+'</span></div>').join("")+'</div>';}
@@ -7252,7 +7254,7 @@ function vPwStep(st){const p=pwS();let h='';
     h+='</div>';}
   else if(st==="plan"){
     h+='<div class="dhead"><div class="eyebrow">'+tr("Dein Training")+'</div><h2 class="xl">'+tr("Wie willst du trainieren?")+'</h2></div><div class="stack" style="gap:10px">'+
-      [["huber",tr("Trainingsplan nach Huberman"),tr("Die Woche aus dem Buch – fertig eingeteilt, du musst nichts planen. Mit Grundlagen- und Kraftphase und einer Pausenwoche alle 10–16 Wochen."),tr("Empfohlen")],
+      [["huber",tr("Trainingsplan angelehnt an Huberman"),tr("Angelehnt an die Woche im Buch «Protocols» – fertig eingeteilt, du musst nichts planen. Mit Grundlagen- und Kraftphase und einer Pausenwoche alle 10–16 Wochen."),tr("Empfohlen")],
        ["eigen",tr("Eigener Trainingsplan"),tr("Du legst selbst fest, was an welchem Tag dran ist und wann du frei hast. Die Übungen schlägt die App vor – austauschen kannst du sie später."),""]]
       .map(x=>'<button type="button" class="card pwpick'+(p.mode===x[0]?' on':'')+'" data-act="pwmode" data-v="'+x[0]+'"><b>'+x[1]+(x[3]?' <span class="chip sm">'+x[3]+'</span>':'')+'</b><span class="small muted">'+x[2]+'</span></button>').join("")+'</div>';}
   else if(st==="woche"){
@@ -7291,7 +7293,7 @@ function pwApply(p,ob){const c=S.cfg,wh=hasGoal("wh");c.goals=p.goals.slice().co
   if(p.eqs){c.places=placesCfg();Object.keys(p.eqs).forEach(k=>{if(c.places[k])c.places[k].eq=p.eqs[k].slice();});}
   if(p.start||ob){const mn=todayStr();c.startDate=p.start&&p.start>=mn?p.start:(p.start?mn:nextMonday());}
   planEnsure();const P=S.plan;if(P.active&&!PLAN_TPL[P.active]&&P.slots&&P.slots[P.active])P.slots[P.active].days=clone(P.days);
-  if(p.mode==="huber"){c.cycleOffset=+p.offset;P.days=clone(PLAN_TPL.protocols.plan().days);P.active="protocols";P.name=PLAN_TPL.protocols.name;P.phases=true;P.wk=false;P.wmap=null;}
+  if(p.mode==="huber"){c.cycleOffset=+p.offset;c.seqMode="buch";delete c.seqCustom;P.days=clone(PLAN_TPL.protocols.plan().days);P.active="protocols";P.name=PLAN_TPL.protocols.name;P.phases=true;P.wk=false;P.wmap=null;}
   else{P.slots=P.slots||{};let sid=Object.keys(P.slots).find(k=>P.slots[k]&&P.slots[k].wiz)||["s1","s2","s3"].find(k=>!P.slots[k])||"s3";
     const days=pwBuildDays(p.week);P.slots[sid]={name:tr("Mein Wochenplan"),phases:false,wk:true,wiz:true,days:clone(days),at:todayStr()};
     P.days=days;P.active=sid;P.name=P.slots[sid].name;P.phases=false;P.wk=true;P.wmap=null;P.slots[sid].wmap=null;}
@@ -7565,7 +7567,7 @@ function vProgramm(){const c=S.cfg,env=(c.setup&&c.setup.env)||"gym",wk=!!(S.pla
     '<div class="ci-f"><span class="ci-l">'+tr("Wie trainierst du am liebsten?")+'</span><div class="seg envseg">'+[["gym","Maschinen","z. B. im Gym"],["hotel","Therabänder / Freihanteln","z. B. im Hotel"],["bw","Körpergewicht","z. B. zuhause"]].map(x=>'<button type="button" data-act="penv" data-v="'+x[0]+'"'+(env===x[0]?' class="on"':'')+'><b>'+tr(x[1])+'</b><span>'+tr(x[2])+'</span></button>').join("")+'</div></div>'+
     '<div class="grid2"><label class="f">Startdatum<input type="date" data-cfg="startDate" min="'+suStartMin(c.startDate)+'" value="'+esc(c.startDate)+'"></label>'+
     (wk||wmapOn()?'':'<label class="f">Ruhetag<select data-cfg="cycleOffset"><option value="1"'+(+c.cycleOffset===1?' selected':'')+'>Dienstag (Mo Beine)</option><option value="6"'+(+c.cycleOffset===6?' selected':'')+'>Donnerstag (Mi Beine)</option><option value="0"'+(!+c.cycleOffset?' selected':'')+'>Mittwoch (Di Beine)</option></select></label>')+
-    (wk||wmapOn()?'':'<label class="f">Reihenfolge der Ausdauertage<select data-cfg="seqMode"><option value=""'+(c.seqMode!=="buch"?' selected':'')+'>Kurzes Intervall unter der Woche, längere Einheit später (Standard)</option><option value="buch"'+(c.seqMode==="buch"?' selected':'')+'>Genau wie im Buch</option></select></label>')+
+    (wk||wmapOn()?'':'<label class="f">Reihenfolge der Ausdauertage<select data-cfg="seqMode"><option value=""'+(c.seqMode!=="buch"?' selected':'')+'>Kurzes Intervall unter der Woche, längere Einheit später</option><option value="buch"'+(c.seqMode==="buch"?' selected':'')+'>Wie im Buch (Standard)</option></select></label>')+
     (!(goals().includes("kraft")&&goals().includes("ausdauer"))?'<label class="f">Tage, die du nicht trainierst<select data-cfg="offDays"><option value="rest"'+(c.offDays!=="frei"?' selected':'')+'>Erholung (Ruhetag)</option><option value="frei"'+(c.offDays==="frei"?' selected':'')+'>Frei – trainiere, worauf du Lust hast</option></select></label>':'')+
     (wk?'</div>':'<label class="f">Wochen bis zur Pausenwoche (10–16)<input inputmode="numeric" data-cfg="blockWeeks" value="'+esc(c.blockWeeks)+'"></label>'+
     '<label class="f">Wochen Grundlagenphase<input inputmode="numeric" data-cfg="phaseWeeks" value="'+esc(c.phaseWeeks)+'"></label></div>'+
