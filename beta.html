@@ -1037,6 +1037,9 @@ html[data-look="bunt"] :is(.wkhero,.hero-today) .chip{color:#10202f;background:r
 
 /* 5.117 (Olivers Wunsch): Seite am Rand nicht dehnen; auf Android macht das BtLive.load (OVER_SCROLL_NEVER, neue APK), CSS allein reicht in der WebView nicht */
 html,body{overscroll-behavior:none}
+
+/* 5.118: Zahl und Einheit bleiben zusammen */
+td.num{white-space:nowrap}
 </style>
 
 <header class="top"><div class="wrap">
@@ -1062,7 +1065,7 @@ html,body{overscroll-behavior:none}
 <script>
 (function(){
 "use strict";
-const APP_VERSION="5.117";
+const APP_VERSION="5.118";
 /* Netz: normal über fetch; schlägt das fehl, über den Browser-fetch der WebView (CORS-fähige Ziele) */
 function xfetch(u,o){return fetch(u,o).catch(e=>{if(window.CapacitorWebFetch&&window.CapacitorWebFetch!==fetch)return window.CapacitorWebFetch(u,o);throw e;});}
 /* ---------------- Grunddaten aus dem Buch ---------------- */
@@ -1383,6 +1386,8 @@ Object.assign(I18N_EN,{"Die Datei liegt auf dem Handy im Ordner «Download». Do
 Object.assign(I18N_EN,{"Was möchtest du festlegen?": "What do you want to set?", "Tempo wählen": "Choose pace", "Enddatum wählen": "Choose end date"});
 Object.assign(I18N_EN,{"Woher kommen die Werte?": "Where do the values come from?", "Manche Werte sind schon da, weil du Health Connect verbunden hast. Dort legen deine Uhr und andere Apps ihre Daten ab, auch die der letzten Tage.": "Some values are already here because you connected Health Connect. Your watch and other apps store their data there, including the last few days.", "Das Dashboard füllt sich mit dem, was du einträgst.": "The dashboard fills up with what you enter.", "von {0}": "from {0}", "Schritte, Schlaf und Puls": "Steps, sleep and heart rate", "von deiner Uhr oder deinem Handy": "from your watch or phone", "rechnet die App aus Schlaf, Ruhepuls und HRV": "calculated by the app from sleep, resting heart rate and HRV", "schätzt die App aus Ruhepuls und Maximalpuls": "estimated by the app from resting and maximum heart rate", "trägst du selber ein": "entered by you", "Steht «heute fehlt», siehst du den letzten Wert, den es gibt.": "If it says “missing today”, you see the latest value available.", "Essen": "Food"});
 Object.assign(I18N_EN,{"Erinnerungen sind an": "Reminders are on", "Erinnerungen einschalten": "Turn on reminders", "Der Wochen-Check": "The weekly check-in", "Einmal pro Woche trägst du Gewicht, Bauchumfang und ein paar weitere Werte ein. Das dauert etwa eine Minute. So sieht die App, ob du auf Kurs bist. Am Montag erscheint er auf dem Dashboard, danach im Profil, bis du ihn gemacht hast.": "Once a week you enter your weight, waist and a few other values. It takes about a minute. That way the app can see whether you are on track. On Mondays it appears on the dashboard, after that in your profile until you have done it.", "Die App meldet sich an Trainingstagen und am Montag für den Wochen-Check. Nach einer Pause vibriert das Handy, auch wenn es gesperrt ist. Beim Einschalten fragt Android, ob die App Mitteilungen senden darf.": "The app reminds you on training days and on Mondays for the weekly check-in. After a rest the phone vibrates, even when it is locked. When you turn this on, Android asks whether the app may send notifications.", "Die App meldet sich an Trainingstagen. Nach einer Pause vibriert das Handy, auch wenn es gesperrt ist. Beim Einschalten fragt Android, ob die App Mitteilungen senden darf.": "The app reminds you on training days. After a rest the phone vibrates, even when it is locked. When you turn this on, Android asks whether the app may send notifications.", "Die App meldet sich am Montag für den Wochen-Check. Beim Einschalten fragt Android, ob die App Mitteilungen senden darf.": "The app reminds you on Mondays for the weekly check-in. When you turn this on, Android asks whether the app may send notifications."});
+Object.assign(I18N_EN,{"2,2 g pro kg fettfreie Masse bis 2,2 g pro kg Gewicht": "2.2 g per kg fat-free mass up to 2.2 g per kg body weight"});
+Object.assign(I18N_EN,{"Alltag": "Daily life", "Grundumsatz": "Basal metabolic rate"});
 /* ---------------- Übersetzen: tr() für Texte, trDom() nach jedem Rendern ---------------- */
 function isEN(){return S&&S.cfg&&S.cfg.lang==="en";}
 function applyLang(){const L=isEN()?L_EN:L_DE;WD.splice(0,7,...L.WD);WDM.splice(0,7,...L.WDM);MON.splice(0,12,...L.MON);document.documentElement.lang=isEN()?"en":"de";}
@@ -7681,10 +7686,10 @@ function kdPage(sec){
     const ffm=w*(1-k/100), bmr=370+21.6*ffm, tdee=bmr*(+c.act||1.55);
     nut='<div class="tbl"><table><tbody>'+
       '<tr><td>Fettfreie Masse</td><td class="num">'+fmtKg(ffm)+' kg</td></tr>'+
-      '<tr><td>Grundumsatz</td><td class="num">'+Math.round(bmr)+' kcal</td></tr>'+
-      '<tr><td>Verbrauch (× '+c.act+')</td><td class="num">'+Math.round(tdee)+' kcal</td></tr>'+
+      '<tr><td>'+tr("Grundumsatz")+'</td><td class="num">'+Math.round(bmr)+' kcal</td></tr>'+
+      '<tr><td>'+tr("Verbrauch")+'<br><span class="small muted">'+tr("Alltag")+': '+tr(({"1.2":"sitzend","1.375":"leicht aktiv","1.55":"moderat aktiv","1.725":"sehr aktiv","1.9":"extrem aktiv"})[String(+c.act||1.55)]||"moderat aktiv")+'</span></td><td class="num">'+Math.round(tdee)+' kcal</td></tr>'+
       (T=>!T?'':'<tr><td><b>'+tr("Dein Ziel")+'</b> · '+tr(({ab:"Abnehmen",zu:"Zunehmen",halten:"Halten"})[T.mode]||"ohne Gewichtsziel")+'</td><td class="num"><b>'+T.kcal+' kcal</b></td></tr>')(nutrTarget())+
-      '<tr><td><b>Protein</b> (2,2 g × FFM bis 2,2 g × Gewicht)</td><td class="num"><b>'+protTxt({prot:Math.round(2.2*ffm),protHi:protHi(w,ffm)})+' g</b></td></tr></tbody></table></div>'+
+      '<tr><td><b>Protein</b><br><span class="small muted">'+tr("2,2 g pro kg fettfreie Masse bis 2,2 g pro kg Gewicht")+'</span></td><td class="num"><b>'+protTxt({prot:Math.round(2.2*ffm),protHi:protHi(w,ffm)})+' g</b></td></tr></tbody></table></div>'+
       '<p class="small muted" style="margin-top:6px">Richtwert, nicht jeden Tag zählen. Ab und zu mit einer App prüfen (S. 263–264).</p>';
   }
   /* 5.47: Kopf mit Name + Kurzinfo (vorher grüne Kachel unter Konto & Daten). Einzige Stelle für Name und Körperwerte. */
