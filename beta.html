@@ -1040,6 +1040,9 @@ html,body{overscroll-behavior:none}
 
 /* 5.118: Zahl und Einheit bleiben zusammen */
 td.num{white-space:nowrap}
+
+/* 5.119: verbrannte Kalorien */
+.tkline{display:flex;align-items:center;gap:8px;width:100%;margin-top:10px;padding:10px 12px;border:0;border-radius:12px;background:var(--surface-2);color:var(--fg);font:inherit;text-align:left;cursor:pointer}.tkline span:first-child{flex:1}
 </style>
 
 <header class="top"><div class="wrap">
@@ -1065,7 +1068,7 @@ td.num{white-space:nowrap}
 <script>
 (function(){
 "use strict";
-const APP_VERSION="5.118";
+const APP_VERSION="5.119";
 /* Netz: normal über fetch; schlägt das fehl, über den Browser-fetch der WebView (CORS-fähige Ziele) */
 function xfetch(u,o){return fetch(u,o).catch(e=>{if(window.CapacitorWebFetch&&window.CapacitorWebFetch!==fetch)return window.CapacitorWebFetch(u,o);throw e;});}
 /* ---------------- Grunddaten aus dem Buch ---------------- */
@@ -1388,6 +1391,7 @@ Object.assign(I18N_EN,{"Woher kommen die Werte?": "Where do the values come from
 Object.assign(I18N_EN,{"Erinnerungen sind an": "Reminders are on", "Erinnerungen einschalten": "Turn on reminders", "Der Wochen-Check": "The weekly check-in", "Einmal pro Woche trägst du Gewicht, Bauchumfang und ein paar weitere Werte ein. Das dauert etwa eine Minute. So sieht die App, ob du auf Kurs bist. Am Montag erscheint er auf dem Dashboard, danach im Profil, bis du ihn gemacht hast.": "Once a week you enter your weight, waist and a few other values. It takes about a minute. That way the app can see whether you are on track. On Mondays it appears on the dashboard, after that in your profile until you have done it.", "Die App meldet sich an Trainingstagen und am Montag für den Wochen-Check. Nach einer Pause vibriert das Handy, auch wenn es gesperrt ist. Beim Einschalten fragt Android, ob die App Mitteilungen senden darf.": "The app reminds you on training days and on Mondays for the weekly check-in. After a rest the phone vibrates, even when it is locked. When you turn this on, Android asks whether the app may send notifications.", "Die App meldet sich an Trainingstagen. Nach einer Pause vibriert das Handy, auch wenn es gesperrt ist. Beim Einschalten fragt Android, ob die App Mitteilungen senden darf.": "The app reminds you on training days. After a rest the phone vibrates, even when it is locked. When you turn this on, Android asks whether the app may send notifications.", "Die App meldet sich am Montag für den Wochen-Check. Beim Einschalten fragt Android, ob die App Mitteilungen senden darf.": "The app reminds you on Mondays for the weekly check-in. When you turn this on, Android asks whether the app may send notifications."});
 Object.assign(I18N_EN,{"2,2 g pro kg fettfreie Masse bis 2,2 g pro kg Gewicht": "2.2 g per kg fat-free mass up to 2.2 g per kg body weight"});
 Object.assign(I18N_EN,{"Alltag": "Daily life", "Grundumsatz": "Basal metabolic rate"});
+Object.assign(I18N_EN,{"Vor allem sitzend": "Mostly sitting", "7000 bis 10 000 Schritte am Tag": "7,000 to 10,000 steps a day", "Körperlich strenge Arbeit": "Physically demanding work", "Training enthalten": "training included", "Bisher: {0}": "So far: {0}", "Nur dein Alltag, ohne Training. Trainierst du, rechnet die App die verbrannten Kalorien an diesem Tag dazu.": "Your daily life only, without training. When you train, the app adds the calories burned on that day.", "Schon in deiner Aktivität enthalten": "Already included in your activity level", "zu deinem Tagesziel": "added to your daily goal", "selber eingetragen": "entered by you", "eintragen": "enter", "Aktivität neu wählen": "Choose activity again", "Verbrannt": "Burned", "Verbrannte Kalorien": "Calories burned", "Die App schätzt {0} kcal aus deinem Puls, Gewicht und {1} Minuten.": "The app estimates {0} kcal from your heart rate, weight and {1} minutes.", "Die App schätzt {0} kcal aus der Art des Trainings, deinem Gewicht und {1} Minuten.": "The app estimates {0} kcal from the type of training, your weight and {1} minutes.", "Das ist nur, was du mehr verbraucht hast als sonst in dieser Zeit.": "This is only what you used on top of the usual amount in that time.", "Dafür fehlt der App die Dauer oder die Art des Trainings. Trag den Wert deiner Uhr ein.": "The app does not know the duration or type of training. Enter the value from your watch.", "Eigener Wert: aktive Kalorien von deiner Uhr": "Your own value: active calories from your watch", "Wieder die Schätzung nehmen": "Use the estimate again", "Bitte eine Zahl zwischen 0 und 5000": "Please enter a number between 0 and 5000", "Training kommt an dem Tag dazu, an dem du es machst.": "Training is added on the day you do it.", "Training an Trainingstagen": "training on training days", "Verbrannte Kalorien beim Training": "Calories burned in training", "Die Stufe unter «Aktivität im Alltag» meint nur deinen Alltag. Das Training zählt die App an dem Tag dazu, an dem du es machst. Im Buch steckt das Training dagegen in der Stufe (engl. S. 202).": "The level under “Daily activity” covers your daily life only. The app adds training on the day you do it. In the book, training is part of the level instead (p. 202).", "Ausdauer mit Puls: Formel aus Puls, Gewicht, Alter und Geschlecht (Keytel 2005). Sonst: Durchschnittswert der Sportart × Gewicht × Dauer (Compendium of Physical Activities 2024).": "Cardio with heart rate: formula using heart rate, weight, age and sex (Keytel 2005). Otherwise: average value for the sport × weight × duration (Compendium of Physical Activities 2024).", "Gezählt wird nur, was du mehr verbrauchst als sonst in dieser Zeit. Es bleibt eine Schätzung. Antippen und den Wert deiner Uhr eintragen geht immer.": "Only what you use on top of the usual amount in that time is counted. It remains an estimate. You can always tap it and enter the value from your watch.", "Quellen: <a href=\"https://pubmed.ncbi.nlm.nih.gov/15966347/\" target=\"_blank\" rel=\"noopener\">Keytel 2005</a>, <a href=\"https://pacompendium.com/\" target=\"_blank\" rel=\"noopener\">Compendium 2024</a>": "Sources: <a href=\"https://pubmed.ncbi.nlm.nih.gov/15966347/\" target=\"_blank\" rel=\"noopener\">Keytel 2005</a>, <a href=\"https://pacompendium.com/\" target=\"_blank\" rel=\"noopener\">Compendium 2024</a>"});
 /* ---------------- Übersetzen: tr() für Texte, trDom() nach jedem Rendern ---------------- */
 function isEN(){return S&&S.cfg&&S.cfg.lang==="en";}
 function applyLang(){const L=isEN()?L_EN:L_DE;WD.splice(0,7,...L.WD);WDM.splice(0,7,...L.WDM);MON.splice(0,12,...L.MON);document.documentElement.lang=isEN()?"en":"de";}
@@ -1536,7 +1540,7 @@ function vSixpack(){
 
   // Täglich
   h+='<div class="card stack" style="gap:8px"><div class="row between"><h3>Jeden Tag</h3><span class="pg">S. 260–264</span></div>'+
-    '<div class="grid2"><div class="trbox" style="margin:0"><div class="small muted">Kalorien</div><b class="num" style="font-size:1.4rem">'+c.kcal+'</b> <span class="small">kcal</span><div class="small muted">= '+tr("Verbrauch")+' '+Math.round(c.tdee)+(c.early||!c.def?'':(c.sg<0?' − ':' + ')+c.def)+(p.adj&&!c.early?(p.adj>0?' + ':' − ')+Math.abs(p.adj)+' '+tr("angepasst"):'')+'</div></div>'+
+    '<div class="grid2"><div class="trbox" style="margin:0"><div class="small muted">Kalorien</div><b class="num" style="font-size:1.4rem">'+c.kcal+'</b> <span class="small">kcal</span><div class="small muted">= '+tr("Verbrauch")+' '+Math.round(c.tdee)+(c.early||!c.def?'':(c.sg<0?' − ':' + ')+c.def)+(p.adj&&!c.early?(p.adj>0?' + ':' − ')+Math.abs(p.adj)+' '+tr("angepasst"):'')+(actIncl()?'':'<br>+ '+tr("Training an Trainingstagen"))+'</div></div>'+
     '<div class="trbox" style="margin:0"><div class="small muted">Protein</div><b class="num" style="font-size:1.4rem">'+protTxt(c)+'</b> <span class="small">g</span><div class="small muted">'+tr("pro Mahlzeit 30–50 g")+'</div></div></div>'+
     tip("Jeden Tag",'<ul class="small" style="margin:0;padding-left:18px;display:flex;flex-direction:column;gap:4px">'+
     (c.sg<0?'<li>Fettabbau entsteht nur durch ein Kaloriendefizit von 300–500 kcal – das Training hält dabei die Muskeln. <span class="pg">S. 260–264</span></li>':
@@ -1653,7 +1657,7 @@ document.addEventListener("input",ev=>{const t=ev.target;if(!GW||!t||t.id!=="gw-
 document.addEventListener("change",ev=>{const t=ev.target;if(!GW||!t)return;if(t.id==="gw-end"&&t.value){GW.end=t.value<addDays(todayStr(),7)?addDays(todayStr(),7):t.value;gwDraw();}
   else if(t.id==="gw-w"||t.id==="gw-k"||t.id==="gw-s"){const w=num(($("gw-w")||{}).value),k=num(($("gw-k")||{}).value);if(w>=30&&w<=300)GW.w0=w;GW.kfa=k>=4&&k<=60?k:null;if(($("gw-s")||{}).value)GW.start=$("gw-s").value;gwDraw();}});
 /* ---------- Einrichtung ---------- */
-function vObGew(){const d=obDu(),V=k=>obDialV(OB_DIAL[k]),o=S.ob.gw||{};GW={mode:o.mode||"",tw:o.tw,end:o.end||"",def:o.def,start:todayStr(),w0:V(2),kfa:num(d.kfa),x:{age:V(0),h:V(1),sex:d.sex,act:+d.act||1.55},save(){S.ob.gw={mode:GW.mode,tw:GW.tw,end:GW.end,def:GW.def};obSave();}};
+function vObGew(){const d=obDu(),V=k=>obDialV(OB_DIAL[k]),o=S.ob.gw||{};GW={mode:o.mode||"",tw:o.tw,end:o.end||"",def:o.def,start:todayStr(),w0:V(2),kfa:num(d.kfa),x:{age:V(0),h:V(1),sex:d.sex,act:+d.act||1.375},save(){S.ob.gw={mode:GW.mode,tw:GW.tw,end:GW.end,def:GW.def};obSave();}};
   return '<div class="owp">'+owHead(tr("Was soll dein Gewicht machen?"))+'<div id="gwbox" class="gwbox">'+gwHtml()+'</div>'+owGo('data-act="gwok"',"Weiter")+'</div>';}
 function gwObSp(w){const g=S.ob&&S.ob.gw;if(!g||!g.mode)return null;const D=GW_DEF[g.mode];return {mode:g.mode,start:todayStr(),w0:w,tw:D?num(g.tw):null,end:D&&g.end||"",def:D?g.def||D[1]:0,kfa0:num(S.cfg.kfa),adj:0,adjD:""};}
 /* ---------- Fenster «Ziel ändern» ---------- */
@@ -2784,7 +2788,7 @@ function vLog(){
   h+='<div class="card"><h2>'+esc(d.title)+'</h2><p class="muted small">'+esc(d.type==="cardio"&&cardioCustom(d)?cardioLine(d):(d.sub||""))+'</p>'+
      '<div class="grid2" style="margin-top:10px"><label class="f">Datum<input type="date" id="s-date" value="'+s.date+'"></label>'+
      '<div><div class="small muted">Dauer · Ziel '+(s.kind==="cardio"?cardioDur(d):s.kind==="knee"?"ca. 10":s.kind==="frei"?(d.dur||"–"):(s.free&&d.dur)||"60 ± 20")+' Min</div>'+(s.start?'<div class="row" style="gap:8px;align-items:center"><div class="clock" id="sclock">0:00</div>'+stopBtn(s)+'</div>':'<button class="btn primary" data-act="startsess" type="button">▶ Training starten</button>')+'</div></div>'+
-     (s.kind==="kraft"?'<p class="small muted" style="margin-top:8px">'+phaseName(phase)+' · Grundübungen '+rangeTxt("V",phase)+' · Einzelübungen '+rangeTxt("I",phase)+'. Erst 5 Min Ganzkörper-Warm-up (S. 233).</p>':'')+earlyBox(s)+'</div>';
+     (s.kind==="kraft"?'<p class="small muted" style="margin-top:8px">'+phaseName(phase)+' · Grundübungen '+rangeTxt("V",phase)+' · Einzelübungen '+rangeTxt("I",phase)+'. Erst 5 Min Ganzkörper-Warm-up (S. 233).</p>':'')+earlyBox(s)+tkLine(s)+'</div>';
   h+=whLogCard(s);
   if(s.kind!=="cardio")h+=hrSessBox(s);
   if(s.kind==="kraft"){
@@ -3401,7 +3405,7 @@ function vLogSwipe(s,d){const L=swList(s),st=swSt(),i=Math.min(st.idx[S.active]|
     (s.start?'<div class="swhead-r"><span class="clock swclock" id="sclock">0:00</span></div>':'<button class="btn sm" data-act="startsess" type="button">▶ '+tr("Start")+'</button>')+'</div>';
   if(!s.free&&(s.start||s.end))h+=locChip(s);
   else if(!s.free)h+='<div class="seg swplace">'+PLACE_IDS.map(x=>'<button class="'+(md===x?'on':'')+'" data-act="smode" data-m="'+x+'" type="button">'+esc(placeName(x))+'</button>').join("")+'</div>';
-  h+=earlyBox(s)+whLogCard(s)+hrSessBox(s);
+  h+=earlyBox(s)+tkLine(s)+whLogCard(s)+hrSessBox(s);
   if(!L.length)return h+'<div class="card">'+tr("Keine Übungen für diesen Ort.")+'</div>';
   h+='<div class="swc" data-id="log" data-i="'+i+'">'+L.map((it,k)=>swCard(s,it,k,L.length)).join("")+'</div>'+swDots(L.length,i,"log");
   h+='<div class="swcta"><button type="button" class="btn primary swgo" id="swgo" data-act="swgo">'+swCtaLabel(s)+'</button></div>';
@@ -4017,6 +4021,7 @@ function vVerlauf(){
       else if(s.kind==="mob") sum="Mobilität "+Object.values(s.mob||{}).filter(Boolean).length+"/4";
       else if(s.kind==="frei"&&num(s.min)!=null)sum=s.min+" Min";
       if(s.kind!=="cardio"&&s.hr&&s.hr.hr)sum+=(sum?" · ":"")+"♥ Ø "+s.hr.hr+" · max "+s.hr.hrmax;
+      const kc=tkOf(s);if(kc&&s.kind!=="mob")sum+=(sum?" · ":"")+kc.k+" kcal";/* 5.119 */
       const openable=s.kind!=="mob";
       return '<div class="it"><div><b>'+fmtD(s.date,true)+'</b><div class="small muted">'+esc(s.kind==="mob"?"Mobilität":s.kind==="knee"?(s.ktype?"Knie-Reha · "+RT[s.ktype]:"Knie-Programm"):tr(day(s.dayN).title))+(sum?' · '+esc(tr(sum)):'')+'</div>'+(sessEarly(s)?'<div class="small earlyl">'+tr("Vorzeitig beendet")+' · '+goalTxt(sessEarly(s))+'</div>':'')+'</div>'+(openable?'<button class="btn sm" '+(s.kind==="knee"?'data-act="openknee"':'data-act="open" data-n="'+s.dayN+'"')+' data-date="'+s.date+'" type="button">Öffnen</button>':'')+'</div>';
     }).join("")+'</div>'+moreBtn("vs",Math.min(80,all.length),3);
@@ -6048,7 +6053,7 @@ function ringsHtml(D,t){/* 5.54: lange Beschriftung (z. B. «Cardio-Min · Woche
   const L=ringList();if(!L.length)return "";const long=L.length>2&&L.some(r=>tr(ringDef(r.m)[1]).length>(L.length>3?8:11));
   return '<div class="db-rings n'+L.length+(long?' stag':'')+'">'+ringList().map(r=>{const d=ringDef(r.m),v=ringVal(r.m,D,t);
     let g=num(r.g)>0?num(r.g):d[3];if(r.m==="train"&&!(num(r.g)>0))g=weekStats(t).plan||1;
-    const nt=(r.m==="food"||r.m==="prot")&&!(num(r.g)>0)?nutrTarget():null;if(nt)g=r.m==="food"?nt.kcal:nt.prot;
+    const nt=(r.m==="food"||r.m==="prot")&&!(num(r.g)>0)?nutrTarget():null;if(nt)g=r.m==="food"?kcalGoal(t,nt):nt.prot;
     if(!(num(r.g)>0)){if(r.m==="fib")g=fiberGoal();if(r.m==="ferm")g=FM_GOAL;}
     const sub=v==null&&r.m==="floors"&&D.floorsErr?tr("kein Zugriff"):(r.m==="food"||r.m==="prot")&&!(g>0)?tr("Ziel festlegen"):v==null?tr(r.m==="sleep"?"Nacht fehlt":"heute fehlt"):ringGoalTxt(r.m,g);
     const rb=ringBig(v==null?0:v/(g||1),ringCol(d),ringFmt(r.m,v),sub,tr(d[1]));
@@ -6156,11 +6161,11 @@ function esMeal(x){if(x.m)return x.m;const h=parseInt(x.t,10);return !isFinite(h
 function esSum(L){return L.reduce((a,x)=>({k:a.k+(+x.k||0),p:a.p+(+x.p||0),c:a.c+(+x.c||0),f:a.f+(+x.f||0),fb:a.fb+(esFb(x)||0),nb:a.nb+(esFb(x)==null?1:0)}),{k:0,p:0,c:0,f:0,fb:0,nb:0});}
 function esHc(d){if(d===todayStr()){const x=foodHc(d);if(x.k||x.p)return x;}const a=arcDay(d);return {k:a.nk||0,p:a.np||0,fb:a.nf||0};}
 function protTxt(T){return T.protHi>T.prot?T.prot+'–'+T.protHi:String(T.prot);}
-function vEssen(){const t=todayStr(),d=esDay(),T=nutrTarget(),L=foodDay(d),A=esSum(L),H=esHc(d),k=Math.round(A.k+H.k),p=Math.round(A.p+H.p),r=T?T.kcal-k:0;
+function vEssen(){const t=todayStr(),d=esDay(),T=nutrTarget(),L=foodDay(d),A=esSum(L),H=esHc(d),k=Math.round(A.k+H.k),p=Math.round(A.p+H.p),G=T?kcalGoal(d,T):0,r=T?G-k:0;/* G = Grundziel + Training des Tages (213) */
   let h='<div class="card row between eshead"><button type="button" class="btn ghost sm" data-act="es-nav" data-n="-1" aria-label="'+tr("Tag davor")+'">‹</button><b>'+(d===t?tr("Heute")+' · ':'')+fmtD(d,true)+'</b><button type="button" class="btn ghost sm" data-act="es-nav" data-n="1" aria-label="'+tr("Tag danach")+'"'+(d>=t?' disabled':'')+'>›</button></div>';
   h+='<div class="card stack essum" style="gap:12px">';
-  if(T)h+='<div class="row between" style="align-items:flex-end;flex-wrap:nowrap"><div><span class="esbig num">'+Math.abs(r)+'</span> <span class="muted">'+tr(r>=0?"kcal übrig":"kcal über dem Ziel")+'</span></div><div class="small muted" style="text-align:right"><b class="num" id="es-k">'+k+'</b> '+tr("von")+' '+T.kcal+' kcal</div></div>'+
-    '<div class="esbar"><i style="width:'+Math.min(100,Math.round(k/T.kcal*100))+'%"></i></div>';
+  if(T)h+='<div class="row between" style="align-items:flex-end;flex-wrap:nowrap"><div><span class="esbig num">'+Math.abs(r)+'</span> <span class="muted">'+tr(r>=0?"kcal übrig":"kcal über dem Ziel")+'</span></div><div class="small muted" style="text-align:right"><b class="num" id="es-k">'+k+'</b> '+tr("von")+' '+G+' kcal'+(G>T.kcal?'<br>'+T.kcal+' + '+(G-T.kcal)+' '+tr("Training"):'')+'</div></div>'+
+    '<div class="esbar"><i style="width:'+Math.min(100,Math.round(k/G*100))+'%"></i></div>';
   else h+='<div><span class="esbig num" id="es-k">'+k+'</span> <span class="muted">kcal</span></div>';
   /* 5.88 (Olivers Wunsch): Protein (Blau wie der Ring) und Ballaststoffe (Vollkorn-Braun) als Balken wie die Kalorien */
   const fb=Math.round(A.fb+(+H.fb||0)),bar=(lab,v,goal,txt,col,id)=>'<div class="esgoal"><div class="row between" style="flex-wrap:nowrap;align-items:baseline"><b>'+tr(lab)+'</b><span class="small muted"><b class="num"'+(id?' id="'+id+'"':'')+' style="color:'+col+'">'+v+' g</b>'+(goal?' '+tr("von")+' '+txt+' g':'')+'</span></div>'+(goal?'<div class="esbar"><i style="width:'+Math.min(100,Math.round(v/goal*100))+'%;background:'+col+'"></i></div>':'')+'</div>';
@@ -6178,12 +6183,14 @@ function vEssen(){const t=todayStr(),d=esDay(),T=nutrTarget(),L=foodDay(d),A=esS
     h+='<div class="card esmeal" data-meal="'+m+'"><div class="row between" style="align-items:center;flex-wrap:nowrap"><div><h3 style="margin:0">'+tr(lab)+'</h3>'+(M.length?'<span class="small muted"><b class="num">'+Math.round(s.k)+'</b> kcal · '+Math.round(s.p)+' g '+tr("Protein")+'</span>':'')+'</div><button type="button" class="btn sm primary esadd" data-act="es-add" data-m="'+m+'" aria-label="'+tr("Lebensmittel hinzufügen")+'">＋</button></div>'+
       (M.length?'<div class="list">'+M.map(([x,i])=>'<button type="button" class="it row between esit" data-act="es-edit" data-i="'+i+'"><span class="esn">'+(x.n?esc(x.n):tr("Nur kcal"))+(x.g?'<small>'+fmtKg(x.g)+' '+(x.u||"g")+'</small>':'')+'</span><b class="num">'+Math.round(+x.k||0)+'</b></button>').join("")+'</div>':'')+
       (M.filter(y=>y[0].h).length>1?'<button type="button" class="btn sm ghost" data-act="es-meal" data-m="'+m+'">☆ '+tr("Als Mahlzeit speichern")+'</button>':'')+'</div>';});
+  h+=tkCard(d);
   h+='<div class="card list ilist"><button type="button" class="it irow" data-act="es-favs"><span class="mi">★</span><span style="flex:1;min-width:0"><b style="display:block">'+tr("Favoriten & Gerichte")+'</b><span class="src" style="display:block">'+tr("Lieblingsessen antippen, eigene Gerichte erstellen")+'</span></span><span class="muted">›</span></button></div>';
   const y=addDays(d,-1);if(!L.length&&foodDay(y).length)h+='<button type="button" class="btn block" data-act="es-copy">'+tr("Vom Vortag kopieren")+'</button>';
   nutCheck();if(hcP()&&S.cfg.hc&&!nutOk()&&!(H.k||H.p))h+='<div class="card stack" style="gap:10px"><h3>'+tr("Übernehmen von MyFitnessPal, Cronometer, Yazio usw.")+'</h3>'+tip(tr("Was passiert dabei?"),'<p>'+tr("Du erfasst dein Essen in einer anderen App? Dann musst du es hier nicht nochmals eintragen.")+'</p><p>'+tr("Schalte in der anderen App zuerst Health Connect ein. Tippe dann hier auf «Freigabe erteilen» und erlaube «Ernährung». Beim nächsten Laden holt diese App Kalorien, Protein und Ballaststoffe von dort.")+'</p><p>'+tr("Die App liest nur und ändert in der anderen App nichts.")+'</p>')+'<button class="btn block" data-act="foodperm" type="button">'+tr("Freigabe erteilen")+' · Health Connect</button></div>';
-  if(T)h+='<p class="small muted" style="margin:0 2px">'+(T.mode==="ab"&&T.lo!==T.hi?tr("Ziel: "+T.lo+"–"+T.hi+" kcal (Verbrauch ca. "+T.tdee+" minus 300–500)."):tr("Ziel: {0} kcal, dein Verbrauch ist ca. {1} kcal.").replace("{0}",T.kcal).replace("{1}",T.tdee)+(T.mode?"":" "+tr("Ohne Gewichtsziel rechnet die App mit Halten.")))+(T.guess?' '+tr("Mit Richtwert fürs Körperfett gerechnet – trag deinen Wert unter Profil › Körper & Ernährung ein, dann wird es genauer."):'')+'</p>';
   /* 5.89 (Olivers Wunsch): alles zur Ernährung an einem Ort */
-  h+='<div class="eyebrow" style="margin-top:6px">'+tr("Ziele & Einstellungen")+'</div><div class="card list ilist">'+(modOn("sixpack")?navRow('data-tab="sixpack"',ICONS.sixpack,"Gewichtsziel",tr("Abnehmen, halten oder zunehmen")):'')+(area("schlaf")?'':navRow('data-tab="werte"',ICONS.verlauf,"Werte & Trends",tr("Gewicht, Kalorien, Protein")))+navRow('data-tab="kdaten"',ICONS.konfig,"Körper & Ernährung",tr("Daraus rechnet die App dein Kalorien- und Proteinziel"))+'</div>';
+  h+='<div class="eyebrow" style="margin-top:6px">'+tr("Ziele & Einstellungen")+'</div>';
+  if(T)h+='<p class="small muted" style="margin:0 2px">'+(T.mode==="ab"&&T.lo!==T.hi?tr("Ziel: "+T.lo+"–"+T.hi+" kcal (Verbrauch ca. "+T.tdee+" minus 300–500)."):tr("Ziel: {0} kcal, dein Verbrauch ist ca. {1} kcal.").replace("{0}",T.kcal).replace("{1}",T.tdee)+(actIncl()?"":" "+tr("Training kommt an dem Tag dazu, an dem du es machst."))+(T.mode?"":" "+tr("Ohne Gewichtsziel rechnet die App mit Halten.")))+(T.guess?' '+tr("Mit Richtwert fürs Körperfett gerechnet – trag deinen Wert unter Profil › Körper & Ernährung ein, dann wird es genauer."):'')+'</p>';/* gehört als ⓘ zur Überschrift */
+  h+='<div class="card list ilist">'+(modOn("sixpack")?navRow('data-tab="sixpack"',ICONS.sixpack,"Gewichtsziel",tr("Abnehmen, halten oder zunehmen")):'')+(area("schlaf")?'':navRow('data-tab="werte"',ICONS.verlauf,"Werte & Trends",tr("Gewicht, Kalorien, Protein")))+navRow('data-tab="kdaten"',ICONS.konfig,"Körper & Ernährung",tr("Daraus rechnet die App dein Kalorien- und Proteinziel"))+'</div>';
   return h+'<p class="small muted" style="margin:0 2px">'+tr("Nährwerte: Schweizer Nährwertdatenbank (BLV)")+' V '+BLV_VER+' · Open Food Facts (ODbL)</p>';}
 /* ---------- Fenster «Hinzufügen»: liegt ausserhalb der Seite, damit ein Neuzeichnen im Hintergrund das Tippen nicht stört ---------- */
 let ES=null;
@@ -6769,6 +6776,52 @@ function slPage(all,W){const L=slNightList(W),o=slStats(L,W),have=L.filter(x=>x.
   const inner=grid+slTimes(L)+slMore(L,W,o);
   if(inner)h+=uiMore("slmehr",tr("Mehr Auswertungen"),tr("Schlafzeiten · Regelmässigkeit · Werktag/Wochenende · Phasen · Puls & HRV"),inner);
   return h;}
+/* ---------- 5.119 (Olivers Wunsch): verbrannte Kalorien pro Einheit, zählen am selben Tag zum Kalorienziel ----------
+   Die Stufe «Alltag» (cfg.act) meint darum nur noch den Alltag OHNE Training, sonst zählt Training doppelt. cfg.actV=2 = so gewählt.
+   Alte Stufen über 1,375 enthalten laut Buch (engl. S. 202) schon Training → actIncl(): dort wird nichts dazugezählt, bis man neu wählt.
+   Buch: Huberman isst an Trainingstagen mehr als an Ruhetagen (engl. S. 203). Nicht im Buch (steht in «Ergänzungen»): Ausdauer mit Puls = Keytel 2005,
+   sonst MET × kg × Stunden (Compendium 2024). Gezählt wird nur das Mehr gegenüber dem Alltag (Verbrauch in dieser Zeit abgezogen).
+   Eigener Wert: s.kc. */
+const ACT_L=[[1.2,"Vor allem sitzend"],[1.375,"7000 bis 10 000 Schritte am Tag"],[1.55,"Körperlich strenge Arbeit"]];
+const ACT_OLD={"1.55":"moderat aktiv","1.725":"sehr aktiv","1.9":"extrem aktiv"};
+function actIncl(){const a=+S.cfg.act||1.55;return S.cfg.actV!==2&&a>1.375;}
+function actName(){const a=+S.cfg.act||1.55;return actIncl()?tr(ACT_OLD[String(a)]||"moderat aktiv")+", "+tr("Training enthalten"):tr((ACT_L.find(x=>x[0]===a)||ACT_L[1])[1]);}
+function actOpts(cur,incl){return (incl?'<option value="" selected>'+esc(tr("Bisher: {0}").replace("{0}",tr(ACT_OLD[String(cur)]||"moderat aktiv")))+'</option>':'')+ACT_L.map(x=>'<option value="'+x[0]+'"'+(!incl&&+cur===x[0]?' selected':'')+'>'+tr(x[1])+'</option>').join("");}
+const ACT_NOTE="Nur dein Alltag, ohne Training. Trainierst du, rechnet die App die verbrannten Kalorien an diesem Tag dazu.";
+const TK_ACT=[[/seilspring/i,11],[/stairmaster|treppen/i,9.3],[/rucksack/i,7],[/wander|laufband mit steigung/i,5.3],[/^gehen|spazier/i,3.8],[/laufen|laufband|jog|renn/i,7.5],[/schwimm/i,5.8],[/velo|ergometer|bike/i,6.8],[/ruder|ski/i,7.3],[/cross/i,5]];
+function tkMin(s){let m=null;if(s.kind==="cardio"&&num((s.cardio||{}).min)>0)m=num(s.cardio.min);else if(s.kind==="frei"&&num(s.min)>0)m=num(s.min);else if(s.start&&s.end>s.start)m=sessMs(s)/6e4;return m>=1?Math.min(240,m):null;}
+/* Schätzung: {k:zusätzliche kcal, min, src:"puls"|"met"} oder null (zu wenig bekannt) */
+function tkEst(s){const c=S.cfg,w=num(c.weight),min=tkMin(s);if(!w||!min||!["kraft","cardio","frei","knee"].includes(s.kind)||s.free&&["nsdr","med","sigh"].includes(s.free.opt))return null;
+  const hr=num(s.kind==="cardio"?(s.cardio||{}).hr:(s.hr||{}).hr),age=num(c.age)||35,d=s.kind==="knee"?{}:day(s.dayN)||{};let g=null,src="met";
+  if((s.kind==="cardio"||s.kind==="frei")&&hr>=100&&hr<=210){const kj=sexW()?-20.4022+.4472*hr-.1263*w+.074*age:-55.0969+.6309*hr+.1988*w+.2017*age;if(kj>0){g=kj/4.184*min;src="puls";}}
+  if(g==null){let met=null;if(s.kind==="kraft")met=3.5;else if(s.kind==="knee")met=3;else if(s.kind==="cardio"){const a=String((s.cardio||{}).act||d.dev||""),x=a&&TK_ACT.find(y=>y[0].test(a));met=x?x[1]:d.cardio==="z5"?7:d.cardio==="z34"?7.3:5;}
+    if(met==null)return null;g=met*w*min/60;}
+  const kf=num(c.kfa),ffm=w*(1-(kf!=null?kf:kfaEst(w))/100),rest=(370+21.6*ffm)*Math.min(1.55,+c.act||1.375)/1440*min;
+  return {k:Math.max(0,Math.round((g-rest)/10)*10),min:Math.round(min),src};}
+function tkDone(s){return !!s&&(s.end||!s.start&&tkMin(s)!=null);}
+function tkOf(s){if(!tkDone(s))return null;if(num(s.kc)!=null)return {k:num(s.kc),own:1};return tkEst(s);}
+function tkList(d){return Object.entries(S.sessions||{}).filter(([,s])=>s&&s.date===d&&s.kind!=="mob"&&tkDone(s)).sort((a,b)=>sessT(a[1])-sessT(b[1]));}
+function tkDay(d){return tkList(d).reduce((a,[,s])=>a+((tkOf(s)||{}).k||0),0);}
+/* Kalorienziel eines Tages: Grundziel + Training */
+function kcalGoal(d,T){T=T||nutrTarget();return T?T.kcal+(actIncl()?0:tkDay(d)):null;}
+function tkName(s){return s.kind==="knee"?tr("Knie-Reha"):tr(String((s.free&&s.free.title)||(day(s.dayN)||{}).title||s.title||"Training").replace(/^Frei · /,""));}
+/* Karte auf der Ernährungsseite */
+function tkCard(d){const L=tkList(d);if(!L.length)return "";const sum=tkDay(d),inc=actIncl();
+  return '<div class="card esmeal tkcard"><div><h3 style="margin:0">'+tr("Training")+'</h3><span class="small muted">'+(inc?tr("Schon in deiner Aktivität enthalten"):'<b class="num">+'+sum+'</b> kcal '+tr("zu deinem Tagesziel"))+'</span></div><div class="list">'+
+    L.map(([id,s])=>{const x=tkOf(s),m=tkMin(s);return '<button type="button" class="it row between esit" data-act="tk-edit" data-id="'+esc(id)+'"><span class="esn">'+esc(tkName(s))+'<small>'+[m?Math.round(m)+" Min":"",x?(x.own?tr("selber eingetragen"):tr("geschätzt")):""].filter(Boolean).join(" · ")+'</small></span><b class="num">'+(x?(inc?'':'+')+x.k:tr("eintragen"))+'</b></button>';}).join("")+'</div>'+
+    (inc?'<button type="button" class="btn sm ghost" data-tab="kdaten" style="align-self:flex-start">'+tr("Aktivität neu wählen")+' ›</button>':'')+'</div>';}
+/* Zeile in der beendeten Einheit */
+function tkLine(s){if(!tkDone(s)||S.sessions[S.active]!==s||!num(S.cfg.weight))return "";const x=tkOf(s);return '<button type="button" class="tkline" data-act="tk-edit" data-id="'+esc(S.active)+'"><span>'+tr("Verbrannt")+'</span><b class="num">'+(x?(x.own?'':tr("ca.")+' ')+x.k+' kcal':tr("eintragen"))+'</b><span class="muted">›</span></button>';}
+function tkSheet(id){fabClose();const s=S.sessions[id];if(!s)return;const e=tkEst(s),x=tkOf(s),el=document.createElement("div");el.id="fabsheet";el.className="fabback";
+  el.innerHTML='<div class="fabsheet" role="dialog" aria-modal="true"><div class="eyebrow">'+tr("Verbrannte Kalorien")+'</div><h2 style="margin:4px 0 8px">'+esc(tkName(s))+'</h2><p class="small keep" style="margin:0 0 12px">'+
+    (e?tr(e.src==="puls"?"Die App schätzt {0} kcal aus deinem Puls, Gewicht und {1} Minuten.":"Die App schätzt {0} kcal aus der Art des Trainings, deinem Gewicht und {1} Minuten.").replace("{0}",e.k).replace("{1}",e.min)+' '+tr("Das ist nur, was du mehr verbraucht hast als sonst in dieser Zeit."):tr("Dafür fehlt der App die Dauer oder die Art des Trainings. Trag den Wert deiner Uhr ein."))+'</p>'+
+    '<label class="f">'+tr("Eigener Wert: aktive Kalorien von deiner Uhr")+'<input id="tk-k" inputmode="numeric" value="'+(x&&x.own?x.k:'')+'" placeholder="'+(e?e.k:'')+'"></label><button type="button" class="btn primary block" data-tk="ok" style="margin-top:14px">'+tr("Speichern")+'</button>'+
+    (x&&x.own&&e?'<button type="button" class="btn block" data-tk="est" style="margin-top:8px">'+tr("Wieder die Schätzung nehmen")+'</button>':'')+'<button type="button" class="btn ghost block" data-tk="x" style="margin-top:8px">'+tr("Abbrechen")+'</button></div>';
+  el.addEventListener("click",ev=>{if(ev.target===el){fabClose();return;}const b=ev.target.closest("[data-tk]");if(!b)return;const a=b.dataset.tk;
+    if(a==="ok"){const t=$("tk-k").value.trim(),v=num(t);if(t&&(v==null||v<0||v>5000)){toast(tr("Bitte eine Zahl zwischen 0 und 5000"));return;}if(t)s.kc=Math.round(v);else delete s.kc;save("sessions",id,0);}else if(a==="est"){delete s.kc;save("sessions",id,0);}
+    fabClose();if(a!=="x")render();});
+  document.body.appendChild(el);}
+document.addEventListener("click",ev=>{const b=ev.target.closest&&ev.target.closest('[data-act="tk-edit"]');if(b)tkSheet(b.dataset.id);});
 /* ---------------- Health Connect (Android): Ruhepuls, Schlaf, Gewicht für den Wochen-Check ---------------- */
 const HC_READ=["RestingHeartRate","SleepSession","Weight","HeartRateSeries","Steps","TotalCaloriesBurned","ActiveCaloriesBurned","Distance","HeartRateVariabilityRmssd","ExerciseSession","OxygenSaturation","RespiratoryRate","Height","BodyFat"];
 function hcP(){const c=window.Capacitor;return c&&c.Plugins&&c.Plugins.HealthConnect||null;}
@@ -7133,7 +7186,7 @@ function obDialV(m){const v=obDu()[m[0]];return v==null?m[6]:v;}
 function obLast(){const P=obPicks(),k=S.ob.last&&P.includes(S.ob.last)?S.ob.last:P[P.length-1],a=OB_AREAS.find(x=>x[0]===(S.ob.last||k));
   return a?'<i style="background:'+a[4]+'"></i><div><b>'+tr(a[2])+'</b><span>'+tr(a[3])+'</span></div>':'<i></i><div><b>'+tr("Dein Ring ist noch leer")+'</b><span>'+tr("Jede Farbe steht für einen Bereich der App.")+'</span></div>';}
 function obMoreHtml(d){return '<div class="grid2"><label class="f">'+tr("Körperfett %")+'<input inputmode="decimal" data-obf="kfa" value="'+esc(d.kfa||"")+'" placeholder="'+tr("Schätzung")+'"></label><label class="f">'+tr("Bauch cm")+'<input inputmode="decimal" data-obf="u" value="'+esc(d.u||"")+'" placeholder="'+tr("Nabelhöhe")+'"></label>'+
-        '<label class="f">'+tr("Aktivität im Alltag")+'<select data-obf="act">'+[[1.2,"sitzend"],[1.375,"leicht aktiv"],[1.55,"moderat aktiv"],[1.725,"sehr aktiv"],[1.9,"extrem aktiv"]].map(x=>'<option value="'+x[0]+'"'+(+(d.act||1.55)===x[0]?' selected':'')+'>'+tr(x[1])+'</option>').join("")+'</select></label><label class="f">'+tr("Maximalpuls, falls gemessen")+'<input inputmode="numeric" data-obf="hf" value="'+esc(d.hf||"")+'"></label></div>';}
+        '<label class="f" style="grid-column:1/-1">'+tr("Aktivität im Alltag")+'<select data-obf="act">'+actOpts(+d.act||1.375,false)+'</select><span class="small muted" style="font-weight:400">'+tr(ACT_NOTE)+'</span></label><label class="f">'+tr("Maximalpuls, falls gemessen")+'<input inputmode="numeric" data-obf="hf" value="'+esc(d.hf||"")+'"></label></div>';}
 function obTop(){return '<div class="obtop"><div class="obsw"><button type="button" data-act="setlang" data-l=""'+(isEN()?'':' class="on"')+'>DE</button><button type="button" data-act="setlang" data-l="en"'+(isEN()?' class="on"':'')+'>EN</button></div>'+
         '<div class="obsw">'+themeBtns()+'</div></div>';}
 function obLogin(){const rd=ggReady(),busy=S.gg.state==="login";return '<div class="obfoot">'+(rd?'<button class="btn block gbtn" data-act="gglogin" type="button"'+(busy?' disabled':'')+'>'+(busy?tr("verbinde…"):G_LOGO+'<span>'+tr("Weiter mit Google")+'</span>')+'</button>'+
@@ -7160,7 +7213,7 @@ function vObRing(st){
   return null;}
 /* Felder für suFinish() */
 function obHidden(){const P=obPicks(),d=obDu(),x=S.ob.x||{},i=(id,v)=>'<input id="'+id+'" value="'+esc(v==null?"":String(v))+'">',sg=(k,v)=>'<div class="seg" data-seg="'+k+'"><button type="button" class="on" data-v="'+v+'"></button></div>',V=k=>obDialV(OB_DIAL[k]);
-  return '<div hidden>'+i("su-name",S.ob.name)+i("su-age",obBody()?V(0):"")+i("su-h",obBody()?V(1):"")+i("su-w",obBody()?V(2):"")+i("su-kfa",d.kfa)+i("su-u",d.u)+i("su-act",d.act||1.55)+i("su-hf",d.hf)+i("su-off",1)+i("su-lp",x.lp)+i("su-cl",x.cl)+
+  return '<div hidden>'+i("su-name",S.ob.name)+i("su-age",obBody()?V(0):"")+i("su-h",obBody()?V(1):"")+i("su-w",obBody()?V(2):"")+i("su-kfa",d.kfa)+i("su-u",d.u)+i("su-act",d.act||1.375)+i("su-hf",d.hf)+i("su-off",1)+i("su-lp",x.lp)+i("su-cl",x.cl)+
     sg("sex",d.sex||"m")+sg("knee",P.includes("knie")?1:0)+sg("ks",x.ks||1)+sg("env",(S.ob.pw&&S.ob.pw.env)||"gym")+
     '<div id="su-goals">'+[["kraft","kraft"],["ausdauer","ausdauer"],["zyklus","wh"]].filter(g=>P.includes(g[0])).map(g=>'<button type="button" class="on" data-v="'+g[1]+'"></button>').join("")+'</div></div>';}
 /* nach suFinish: Leiste, Module, Ringe und Startseite nach der Auswahl; ohne Kraft und Ausdauer kein Trainingsplan (Ziel «keins», siehe goals()) */
@@ -7359,7 +7412,7 @@ function suFinish(){const g=id=>($(id)||{}).value||"",name=g("su-name").trim(),a
   if(!ed){const lg=S.cfg.lang,th=S.cfg.theme,hc=S.cfg.hc;S.cfg=clone(DEFAULT_CFG);S.cfg.lang=lg;if(th)S.cfg.theme=th;if(hc)S.cfg.hc=hc;S.plan=Object.assign(clone(PROTO_PLAN),{active:"protocols",name:PLAN_TPL.protocols.name,phases:true,slots:{}});S.sessions={};S.body={};S.tests={};S.photos={};S.diary={};S.tomb={};
     const slug=S.ob?(S.ob.name=name,obProfId()):(slugify(name)||"person");try{localStorage.setItem(LS+"-profile",slug);localStorage.removeItem(LS+"-hrdev");}catch(e){}}
   const c=S.cfg,seg=k=>{const b=document.querySelector('.seg[data-seg="'+k+'"] button.on');return b?b.dataset.v:null;};
-  c.name=name;c.age=age||"";c.sex=seg("sex")||"m";const h=num(g("su-h"));if(h)c.height=h;else if(!ed)c.height="";c.weight=w||"";c.kfa=g("su-kfa").trim();c.act=+g("su-act")||1.55;c.hfmax=g("su-hf").trim();
+  c.name=name;c.age=age||"";c.sex=seg("sex")||"m";const h=num(g("su-h"));if(h)c.height=h;else if(!ed)c.height="";c.weight=w||"";c.kfa=g("su-kfa").trim();c.act=+g("su-act")||1.375;c.actV=2;c.hfmax=g("su-hf").trim();
   {const st=g("su-start"),mn=suStartMin(ed?c.startDate:"");c.startDate=st?(st<mn?mn:st):(ed&&c.startDate?c.startDate:nextMonday());}c.cycleOffset=+g("su-off");if(!ed)c.seqMode="buch";/* Wochenfolge und freie Tage nicht mehr in der Einrichtung (5.30) – verwirrend ohne Buchkenntnis; Einstellung unter Konto & Daten › Programm */c.setup=Object.assign({},c.setup||{},{env:seg("env")||"gym"});
   const kOn=seg("knee")==="1";c.kneeOff=!kOn;c.coopKnee=kOn;c.knee=Object.assign({},ed?c.knee:{start:todayStr(),env:"band"},{stage:+seg("ks")||1},S.ob&&S.ob.x&&S.ob.x.kw?{where:S.ob.x.kw}:{});
   const goal=num(g("su-goal"));c.sp=ed?Object.assign({},c.sp||{},goal?{goal}:{}):{start:todayStr(),w0:w,kfa0:num(c.kfa)!=null?num(c.kfa):(c.sex==="w"?28:22),def:400,goal:goal||(c.sex==="w"?20:12),adj:0};if(!ed&&S.ob){const g=gwObSp(w);c.sp=g||{mode:"",start:todayStr(),w0:w,adj:0};}
@@ -7643,6 +7696,7 @@ function vErg(){let h='<div class="card"><h2 style="margin:0">'+tr("Ergänzungen
     'Quellen: <a href="https://www.runnersworld.de/training-basiswissen/coopertest/" target="_blank" rel="noopener">Runner\'s World</a>, <a href="https://www.topendsports.com/testing/norms/cooper-12minute.htm" target="_blank" rel="noopener">Topend Sports (Normen)</a>, <a href="https://runnersconnect.net/treadmills-vs-outdoor-running-heres-what-the-latest-science-says/" target="_blank" rel="noopener">1 % Steigung (Jones & Doust 1996)</a>']);
     h+=B("Ausdauer steigern","",["Vorschlag der App: die lange Einheit jede Woche 5 Min länger, beim Intervalltraining alle 4 Wochen 1 Runde mehr."]);}
   if(hasGoal("kraft"))h+=B("Klimmzüge & Liegestütze","",["Eine Ziel-Zahl für Klimmzüge oder Liegestütze ist dein eigenes Ziel. Die App zeigt den Fortschritt aus deinen Max.-Tests."]);
+  h+=B("Verbrannte Kalorien beim Training","",["Die Stufe unter «Aktivität im Alltag» meint nur deinen Alltag. Das Training zählt die App an dem Tag dazu, an dem du es machst. Im Buch steckt das Training dagegen in der Stufe (engl. S. 202).","Ausdauer mit Puls: Formel aus Puls, Gewicht, Alter und Geschlecht (Keytel 2005). Sonst: Durchschnittswert der Sportart × Gewicht × Dauer (Compendium of Physical Activities 2024).","Gezählt wird nur, was du mehr verbrauchst als sonst in dieser Zeit. Es bleibt eine Schätzung. Antippen und den Wert deiner Uhr eintragen geht immer.",'Quellen: <a href="https://pubmed.ncbi.nlm.nih.gov/15966347/" target="_blank" rel="noopener">Keytel 2005</a>, <a href="https://pacompendium.com/" target="_blank" rel="noopener">Compendium 2024</a>']);
   h+=B("Wochen-Check","",["Jeden Montag Gewicht und Bauchumfang eintragen – die App passt danach die Kalorien an."]);
   if(kneeOn())h+='<div class="card list ilist">'+navRow('data-tab="knie"',ICONS.knie||ICONS.heute,"Knie-Reha",tr("Programm je nach Schmerzort, mit Studien"))+'</div>';
   const wh=typeof WH_SRC!=="undefined"?WH_SRC:[];
@@ -7687,7 +7741,7 @@ function kdPage(sec){
     nut='<div class="tbl"><table><tbody>'+
       '<tr><td>Fettfreie Masse</td><td class="num">'+fmtKg(ffm)+' kg</td></tr>'+
       '<tr><td>'+tr("Grundumsatz")+'</td><td class="num">'+Math.round(bmr)+' kcal</td></tr>'+
-      '<tr><td>'+tr("Verbrauch")+'<br><span class="small muted">'+tr("Alltag")+': '+tr(({"1.2":"sitzend","1.375":"leicht aktiv","1.55":"moderat aktiv","1.725":"sehr aktiv","1.9":"extrem aktiv"})[String(+c.act||1.55)]||"moderat aktiv")+'</span></td><td class="num">'+Math.round(tdee)+' kcal</td></tr>'+
+      '<tr><td>'+tr("Verbrauch")+'<br><span class="small muted">'+tr("Alltag")+': '+actName()+'</span></td><td class="num">'+Math.round(tdee)+' kcal</td></tr>'+
       (T=>!T?'':'<tr><td><b>'+tr("Dein Ziel")+'</b> · '+tr(({ab:"Abnehmen",zu:"Zunehmen",halten:"Halten"})[T.mode]||"ohne Gewichtsziel")+'</td><td class="num"><b>'+T.kcal+' kcal</b></td></tr>')(nutrTarget())+
       '<tr><td><b>Protein</b><br><span class="small muted">'+tr("2,2 g pro kg fettfreie Masse bis 2,2 g pro kg Gewicht")+'</span></td><td class="num"><b>'+protTxt({prot:Math.round(2.2*ffm),protHi:protHi(w,ffm)})+' g</b></td></tr></tbody></table></div>'+
       '<p class="small muted" style="margin-top:6px">Richtwert, nicht jeden Tag zählen. Ab und zu mit einer App prüfen (S. 263–264).</p>';
@@ -7702,7 +7756,7 @@ function kdPage(sec){
     '<label class="f">'+tr("Grösse cm")+'<input inputmode="numeric" data-cfg="height" value="'+esc(c.height||"")+'"></label>'+
     '<label class="f">Gewicht kg<input inputmode="decimal" data-cfg="weight" value="'+esc(c.weight)+'"></label>'+
     '<label class="f">Körperfett %<input inputmode="decimal" data-cfg="kfa" value="'+esc(c.kfa)+'" placeholder="z. B. 22"></label>'+
-    '<label class="f">Aktivität<select data-cfg="act">'+[[1.2,"sitzend 1,2"],[1.375,"leicht 1,375"],[1.55,"moderat 1,55"],[1.725,"sehr 1,725"],[1.9,"extrem 1,9"]].map(([v,l])=>'<option value="'+v+'"'+(+c.act===v?" selected":"")+'>'+l+'</option>').join("")+'</select></label>'+
+    '<label class="f" style="grid-column:1/-1">'+tr("Aktivität im Alltag")+'<select data-cfg="act">'+actOpts(+c.act||1.55,actIncl())+'</select><span class="small muted" style="font-weight:400">'+tr(ACT_NOTE)+'</span></label>'+
     '<label class="f">Maximalpuls, falls gemessen<input inputmode="numeric" data-cfg="hfmax" value="'+esc(c.hfmax)+'" placeholder="leer = geschätzt"></label>'+'</div>'+
     '</div>';
   return h;}
@@ -8233,7 +8287,7 @@ document.addEventListener("change",ev=>{
   else if(t.dataset.c&&t.type==="checkbox"){const s=S.sessions[S.active];s.cardio=s.cardio||{};s.cardio[t.dataset.c]=t.checked;save("sessions",S.active);}
   else if(t.id==="s-date"){moveSession(t.value);}
   else if(t.dataset.pe&&(t.type==="checkbox"||t.tagName==="SELECT")){const d=day(+t.dataset.n);varArr(d,t.dataset.v||"ex")[+t.dataset.k][t.dataset.pe]=t.type==="checkbox"?t.checked:t.value;save("config","plan");}
-  else if(t.dataset.cfg){const k=t.dataset.cfg;let v=t.value;if(k==="seqMode")delete S.cfg.seqCustom;if(["age","blockWeeks","phaseWeeks","act"].includes(k))v=num(v)||DEFAULT_CFG[k];if(k==="cycleOffset")v=num(v)||0;if(k==="blockWeeks")v=Math.max(10,Math.min(16,v));if(k==="phaseWeeks")v=Math.max(1,Math.min(+S.cfg.blockWeeks-1,v));if(k==="weight")v=num(v)==null?"":num(v);if(k==="kfa")v=num(v)==null?"":num(v);if(k==="hfmax")v=num(v)==null?"":num(v);if(k==="startDate"&&!v)v=S.cfg.startDate||DEFAULT_CFG.startDate;if(k==="startDate"&&v<suStartMin(S.cfg.startDate))v=suStartMin(S.cfg.startDate);if(k==="height")v=num(v)==null?"":num(v);if(k==="name"){v=v.trim();if(!v)v=S.cfg.name||"";}S.cfg[k]=v;save("config","main",300);render();}
+  else if(t.dataset.cfg){const k=t.dataset.cfg;let v=t.value;if(k==="act"){if(!v)return;S.cfg.actV=2;}if(k==="seqMode")delete S.cfg.seqCustom;if(["age","blockWeeks","phaseWeeks","act"].includes(k))v=num(v)||DEFAULT_CFG[k];if(k==="cycleOffset")v=num(v)||0;if(k==="blockWeeks")v=Math.max(10,Math.min(16,v));if(k==="phaseWeeks")v=Math.max(1,Math.min(+S.cfg.blockWeeks-1,v));if(k==="weight")v=num(v)==null?"":num(v);if(k==="kfa")v=num(v)==null?"":num(v);if(k==="hfmax")v=num(v)==null?"":num(v);if(k==="startDate"&&!v)v=S.cfg.startDate||DEFAULT_CFG.startDate;if(k==="startDate"&&v<suStartMin(S.cfg.startDate))v=suStartMin(S.cfg.startDate);if(k==="height")v=num(v)==null?"":num(v);if(k==="name"){v=v.trim();if(!v)v=S.cfg.name||"";}S.cfg[k]=v;save("config","main",300);render();}
   else if(t.id==="histex"){S.histEx=t.value;render();}
   else if(t.id==="imp"||t.id==="obimp"){doImport(t.files&&t.files[0],t.id==="obimp");t.value="";}
   else if(t.dataset.photo){const F=[...(t.files||[])];t.value="";uploadPhoto(t.dataset.photo,F);}
