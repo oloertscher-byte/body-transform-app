@@ -944,25 +944,6 @@ html[data-nav="bottom"] main.has-timer .swcta{bottom:calc(130px + env(safe-area-
 /* 5.96.3: Aufklappen überall mit + und – */
 :is(.swmore,.obmore,.cdet,details:not([class]))>summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px}:is(.swmore,.obmore,.cdet,details:not([class]))>summary::-webkit-details-marker{display:none}
 :is(.swmore,.obmore,.cdet,details:not([class]))>summary::after{content:"+";font:700 1.5rem/1 var(--f-display);color:var(--accent);flex:none;width:28px;text-align:center}:is(.swmore,.obmore,.cdet,details:not([class]))[open]>summary::after{content:"–"}
-/* 5.97 Ersteinrichtung Konzept 2: Farbkarten */
-.okp{position:fixed;inset:0;z-index:4;overflow-y:auto;overscroll-behavior:contain;display:flex;flex-direction:column;background:var(--bg);color:#07090c;font-size:1rem;padding-top:env(safe-area-inset-top,0px)}.insetup:has(.pvbar) .okp{bottom:calc(72px + env(safe-area-inset-bottom,0px))}.insetup .pvbar{z-index:6}
-.ok-dark{background:var(--bg);color:var(--fg)}.okp h1{font:700 3.2rem/.98 var(--f-display);margin:0;text-transform:none}
-.ok-bands{height:34dvh;flex:none;display:flex;flex-direction:column}.ok-bands>div{display:flex;align-items:center;justify-content:flex-end;padding-right:24px;min-height:0;color:#07090c}
-.okp>.ok-dark{flex:1 0 auto;display:flex;flex-direction:column;padding:16px 20px calc(16px + env(safe-area-inset-bottom,0px))}.ok-bands+.ok-dark h1{margin-top:18px}
-.ok-bar{display:flex;align-items:center;gap:6px;flex:none}.ok-bar .obback{margin-left:0}.ok-prog{flex:1;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:5px}.ok-prog i{height:10px;border-radius:5px}
-.ok-wahl{padding:10px 16px calc(16px + env(safe-area-inset-bottom,0px));overflow-x:hidden}.ok-stack{position:relative;flex:1 1 auto;min-height:380px;margin:8px 0 14px}.ok-next,.ok-card{position:absolute;inset:0;border-radius:32px}.ok-next{transform:scale(.95) translateY(12px);opacity:.55}
-.ok-card{overflow:hidden;padding:26px;display:flex;flex-direction:column;touch-action:pan-y;user-select:none;color:#07090c}.ok-disc{position:absolute;right:-90px;top:-70px;width:min(380px,95vw);aspect-ratio:1;border-radius:50%}.ok-card>svg{position:relative;align-self:flex-end;width:min(236px,30dvh);height:min(236px,30dvh);margin-top:6px;flex:none}.ok-card h1{position:relative;margin-top:auto;font-size:clamp(2.6rem,14vw,3.7rem)}.ok-card p{position:relative;margin:10px 0 0;font-size:1.15rem;line-height:1.4;font-weight:500}
-.ok-two{display:grid;grid-template-columns:1fr 1fr;gap:12px;flex:none}.ok-two button,.ok-go{min-height:60px;border:0;border-radius:18px;font:600 1.08rem var(--f-body);cursor:pointer}.ok-no{background:none;border:2px solid var(--muted)!important;color:var(--fg)}.ok-yes{color:#07090c}.ok-go{width:100%;background:var(--fg);color:var(--bg);flex:none}
-.ok-name{background:#ffd23f;padding:8px 20px 16px;flex:none}.ok-name .obback,.ok-fin .obback{color:inherit}.ok-name label{display:block;font:700 2.3rem/1 var(--f-display)}.ok-name input{width:100%;min-height:52px;border:0;border-bottom:3px solid #07090c;border-radius:0;background:none;color:#07090c;font:700 2.2rem var(--f-display);padding:0}.ok-name input::placeholder{color:rgba(7,9,12,.5)}
-.ok-sex{display:grid;grid-template-columns:1fr 1fr;flex:none}.ok-sex button{min-height:58px;border:0;color:#07090c;font:700 1.5rem var(--f-display);cursor:pointer}.ok-sex button[aria-pressed="false"]{opacity:.55}.ok-sex:not(:has([aria-pressed="true"])) button{opacity:1}
-.ok-row{flex:1 0 82px;max-height:170px;display:flex;align-items:center;gap:10px;padding:4px 18px 4px 20px}.ok-row label{flex:1;min-width:0;font-weight:600}.ok-val{display:flex;align-items:baseline;gap:6px}.ok-val input{width:4.2ch;field-sizing:content;min-width:0;padding:0;border:0;background:none;color:#07090c;font:700 clamp(2.8rem,8dvh,4.2rem)/1 var(--f-display)}.ok-val small{font-size:1.05rem;font-weight:500}
-.ok-row button{width:58px;height:58px;flex:none;border:0;border-radius:50%;background:#07090c;color:#f2f5f8;font:600 1.6rem/1 var(--f-body);cursor:pointer;touch-action:manipulation;user-select:none;-webkit-touch-callout:none}
-.ok-end{flex:none!important;padding:10px 20px calc(16px + env(safe-area-inset-bottom,0px))!important}.ok-end .obmore{margin:0 0 8px}
-.ok-sec{padding:20px;color:#07090c;display:flex;flex-direction:column;gap:8px}.ok-sec h1{font-size:2.3rem;margin-bottom:6px}.ok-sec button{text-align:left;padding:12px 14px;border:0;border-radius:14px;background:rgba(255,255,255,.4);color:#07090c;font:400 .95rem/1.35 var(--f-body);cursor:pointer}.ok-sec button b,.ok-sec button span{display:block}.ok-sec .on{background:#07090c;color:#f2f5f8}.ok-sec label{font-weight:600;font-size:.92rem}.ok-sec input{width:100%;margin-top:4px;background:rgba(255,255,255,.6);color:#07090c;border:0;color-scheme:light}.ok-sec p{margin:0}
-.ok-fin>h1{padding:0 20px 18px}.ok-fin>.obback{margin:8px 0 0 8px}.ok-list{flex:1 1 auto;display:flex;flex-direction:column}.ok-list>div{flex:1 1 0;min-height:54px;max-height:170px;padding:0 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;color:#07090c;animation:okin .35s ease-out backwards}.ok-list b{font:700 clamp(1.8rem,5dvh,2.9rem)/1 var(--f-display)}.ok-list svg{width:42px;height:42px;flex:none}@keyframes okin{from{transform:translateX(100%)}}
-@media (prefers-reduced-motion:reduce){.ok-list>div{animation:none}}
-.ok-bands svg{height:66%;width:auto;aspect-ratio:1}.ok-card.fly{transition:transform .22s ease-in,opacity .22s}
-@supports (field-sizing:content){.ok-val input{width:auto;min-width:1.5ch;max-width:5ch}}
 /* 5.98 Übungs-Log + Tastatur */
 .exl-leg{display:flex;gap:16px;justify-content:center}
 .kbopen body{padding-bottom:55vh}
@@ -979,6 +960,26 @@ textarea.setup{min-height:44px;padding:8px 10px;font-size:1rem;line-height:1.4;b
 .tlog{display:flex;flex-direction:column;gap:8px}.tlr{display:grid;grid-template-columns:62px repeat(7,1fr);gap:5px;align-items:center;justify-items:center}.tlr>span:first-child{justify-self:start;line-height:1.2;font-size:.78rem}.tlh{font:600 .75rem var(--f-body);color:var(--muted)}
 .tlr i,.exl-leg i{width:100%;max-width:34px;aspect-ratio:1;border-radius:10px;display:grid;place-items:center;font-style:normal;font-weight:700;font-size:.95rem;box-sizing:border-box}.exl-leg i{width:16px;border-radius:5px;display:inline-block;vertical-align:-3px;margin-right:2px}
 .tly{background:var(--accent);color:var(--accent-ink)}.tln{border:2px solid var(--muted);opacity:.7}.tls{background:color-mix(in srgb,#38bdf8 25%,transparent);color:#38bdf8}.tlo,.tlf{background:var(--surface-2);opacity:.55}.tlt{box-shadow:0 0 0 2px var(--surface),0 0 0 4px var(--accent-soft)}
+.tlhero{display:flex;flex-direction:row-reverse;align-items:flex-end;justify-content:space-between;gap:12px}.tlhero>b{font:700 3rem/1 var(--f-display);white-space:nowrap}
+/* 5.100 Ersteinrichtung Konzept 3: Wochenbauer */
+.owp{--b:#eef3f8;--k:#fff;--i:#10202f;--m:#42566a;position:fixed;inset:0;z-index:4;overflow-y:auto;overscroll-behavior:contain;background:var(--b);color:var(--i);padding:calc(12px + env(safe-area-inset-top,0px)) 20px calc(18px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:12px;font-size:1rem}
+html[data-theme="dark"] .owp{--b:#0c141c;--k:#17222e;--i:#f2f5f8;--m:#b3c1cf}.insetup:has(.pvbar) .owp{bottom:calc(72px + env(safe-area-inset-bottom,0px))}.insetup .pvbar{z-index:6}
+.owp>*{flex-shrink:0}.owp h1{font:700 2.4rem/1 var(--f-display);margin:0;text-transform:none;color:var(--i)}.owp h2{font:600 1rem var(--f-body);margin:6px 0 0;color:var(--i)}.ow-lead{margin:0;color:var(--m);font-size:1.02rem;line-height:1.45}.ow-h{display:flex;align-items:center;gap:2px}.ow-h .obback,.owp>.obback{margin-left:-10px;color:var(--i)}.owp>h1[data-act]{font-size:3.4rem;margin-top:14px}
+.ow-go{min-height:58px;border:0;border-radius:18px;background:var(--i);color:var(--b);font:600 1.08rem var(--f-body);cursor:pointer;margin-top:auto}.ow-alt{min-height:48px;border:0;background:none;color:var(--i);font:600 1rem var(--f-body);cursor:pointer}.owp .obfoot{margin-top:auto}
+.ow-pat{display:grid;grid-template-columns:repeat(7,1fr);gap:7px;height:36dvh;min-height:200px}.ow-pat>div{display:flex;flex-direction:column-reverse;gap:7px;min-height:0}.ow-pat i{border-radius:12px;animation:owdrop .5s cubic-bezier(.3,1.3,.5,1) backwards}@keyframes owdrop{from{transform:translateY(-70vh)}}
+.ow-tiles{display:grid;grid-template-columns:1fr 1fr;gap:9px}.ow-t{min-height:72px;border:0;border-radius:20px;padding:0 12px;display:flex;align-items:center;gap:10px;text-align:left;font:inherit;cursor:pointer;color:var(--i);background:color-mix(in srgb,var(--c) 24%,var(--k));transition:background .15s}.ow-t i{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;flex:none}.ow-t svg{width:28px;height:28px}.ow-t b{display:block;font-weight:600;line-height:1.2}.ow-t small{font-size:.82rem}.ow-t.on{background:var(--c);color:#10202f}.ow-t.on i{background:#fff}
+.ow-board{background:var(--k);border-radius:24px;padding:14px;display:flex;flex-direction:column;justify-content:flex-end;gap:6px;flex:1 0 auto;min-height:170px;box-sizing:border-box}.ow-board p{margin:auto;text-align:center;color:var(--m)}.ow-days{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;align-items:end}.ow-days>div{display:flex;flex-direction:column;gap:4px}.ow-days b{text-align:center;font-size:.82rem;font-weight:600;color:var(--m)}
+.owb{height:36px;border-radius:10px;color:#10202f;display:flex;align-items:center;justify-content:center;gap:6px;min-width:0}.owb svg{width:21px;height:21px;flex:none}.owb em{font-style:normal;font-weight:600;font-size:.88rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ow-strip{border-radius:9px;padding:4px 12px;font-weight:600;font-size:.88rem;color:#10202f}.owb.new,.ow-strip.new{animation:owin .32s cubic-bezier(.3,1.4,.5,1)}@keyframes owin{from{transform:translateY(-60px) scale(.7)}}
+.ow-card{background:var(--k);border-radius:20px;padding:12px 18px;display:block;font-weight:600;font-size:.9rem;color:var(--m)}.ow-card input,.ow-card select{border:0;background:none;color:var(--i);padding:0;min-height:44px;font-size:1.05rem;width:100%}.ow-card option{color:#10202f}.ow-name input{font:700 1.9rem var(--f-display)}
+.ow-seg{display:flex;gap:8px}.ow-seg button{flex:1;min-height:52px;border:0;border-radius:17px;background:var(--k);color:var(--i);font:600 1rem var(--f-body);cursor:pointer}.ow-seg .on{background:var(--i);color:var(--b)}
+.ow-mass{border-radius:22px;padding:12px 16px 10px;color:#10202f}.ow-mh{display:flex;justify-content:space-between;align-items:baseline;font-weight:600}.ow-mh b{font:700 2.7rem/1 var(--f-display)}.ow-sl{display:flex;align-items:center;gap:10px}.ow-sl input{flex:1;min-width:0;accent-color:#10202f;background:none;border:0;padding:0}.ow-sl button{width:46px;height:46px;flex:none;border:0;border-radius:50%;background:#10202f;color:#fff;font:600 1.4rem/1 var(--f-body);cursor:pointer;touch-action:manipulation}
+.ow-x{display:flex;flex-direction:column;gap:8px}.ow-x h2{font:700 1.7rem/1.05 var(--f-display);color:#10202f}.ow-x>button{text-align:left;border:0;border-radius:14px;padding:11px 14px;background:rgba(255,255,255,.45);color:#10202f;font:400 .92rem/1.35 var(--f-body);cursor:pointer}.ow-x>button b,.ow-x>button span{display:block}.ow-x>button.on{background:#10202f;color:#fff}.ow-x label{font-weight:600;font-size:.9rem}.ow-x input{width:100%;margin-top:4px;background:rgba(255,255,255,.65);color:#10202f;border:0;color-scheme:light}.ow-x p{margin:0}
+.ow-hc{display:flex;flex-direction:column;gap:9px;margin:10px 0}.ow-hc>div{border-radius:18px;min-height:64px;padding:0 20px;display:flex;align-items:center;justify-content:space-between;color:#10202f;font-weight:600;font-size:1.05rem;animation:owin .4s cubic-bezier(.3,1.3,.5,1) backwards}.ow-hc b{font:700 1.9rem var(--f-display)}
+.ow-plan{display:flex;flex-direction:column;gap:6px}.ow-plan>div:not(.ow-opt),.ow-plan>button{display:flex;align-items:center;gap:8px;min-height:50px;background:var(--k);border:2px solid transparent;border-radius:16px;padding:4px 6px 4px 14px;color:var(--i);font:inherit;text-align:left;box-sizing:border-box}.ow-plan>button{cursor:pointer}.ow-plan>button.on{border-color:var(--i)}.ow-plan b{width:32px;font:700 1.35rem var(--f-display)}.ow-plan span{flex:1;min-width:0;min-height:38px;border-radius:11px;color:#10202f;display:flex;align-items:center;gap:8px;padding:0 12px;font-weight:600}.ow-plan span.fr{color:var(--m);font-weight:400}.ow-plan svg{width:20px;height:20px;flex:none}.ow-plan em{font-style:normal;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ow-opt{display:flex;flex-wrap:wrap;gap:7px;padding:4px 0 8px}.ow-opt button{min-height:44px;padding:0 14px;border:0;border-radius:14px;background:color-mix(in srgb,var(--c) 34%,var(--k));color:var(--i);font:600 .92rem var(--f-body);cursor:pointer}.ow-opt .on{background:var(--c);color:#10202f;box-shadow:0 0 0 2px var(--i)}.ow-two:has(>:only-child){grid-template-columns:1fr}
+.owp h1.ow-end{font-size:2.9rem}.ow-fin{display:flex;flex-direction:column;gap:7px}.ow-fin>div{min-height:54px;background:var(--k);border-radius:17px;padding:0 8px 0 15px;display:flex;align-items:center;gap:7px;animation:owin .35s ease-out backwards}.ow-fin>div>b{width:32px;font:700 1.35rem var(--f-display)}.ow-fin .owb{flex:1 1 0}.ow-fin small{color:var(--m);font-size:.95rem}.ow-by{display:flex;flex-wrap:wrap;gap:8px}.ow-by .owb{flex:1 1 40%;height:46px;border-radius:14px}.ow-by.big .owb{flex-basis:100%;height:86px;border-radius:22px}.ow-by.big em{font:700 1.9rem var(--f-display)}.ow-by.big svg{width:34px;height:34px}
+@media (prefers-reduced-motion:reduce){.ow-pat i,.owb.new,.ow-strip.new,.ow-hc>div,.ow-fin>div{animation:none}}
+.ow-t small{display:block;line-height:1.25;margin-top:2px}@media (max-width:380px){.ow-t{padding:0 9px;gap:7px}.ow-t i{width:38px;height:38px}.ow-t small{font-size:.76rem}}
 </style>
 
 <header class="top"><div class="wrap">
@@ -1004,7 +1005,7 @@ textarea.setup{min-height:44px;padding:8px 10px;font-size:1rem;line-height:1.4;b
 <script>
 (function(){
 "use strict";
-const APP_VERSION="5.99.2";
+const APP_VERSION="5.100";
 /* Netz: normal über fetch; schlägt das fehl, über den Browser-fetch der WebView (CORS-fähige Ziele) */
 function xfetch(u,o){return fetch(u,o).catch(e=>{if(window.CapacitorWebFetch&&window.CapacitorWebFetch!==fetch)return window.CapacitorWebFetch(u,o);throw e;});}
 /* ---------------- Grunddaten aus dem Buch ---------------- */
@@ -1297,6 +1298,9 @@ Object.assign(I18N_EN,{"5–10 Min einwärmen, dann 30 s bei ~95 % / 60 s Erholu
 /* 5.99.1 */
 Object.assign(I18N_EN,{"Trainings-Log": "Training log", "Trainings erledigt": "Sessions done", "letzte 4 Wochen": "last 4 weeks", "von {0} Trainings erledigt": "of {0} sessions done", "1 Woche dabei": "1 week on track", "{0} Wochen in Folge dabei": "{0} weeks in a row", "1 Tag krank": "1 sick day", "{0} Tage krank": "{0} sick days", "trainiert": "trained", "ausgefallen": "missed", "nichts geplant": "nothing planned", "An welchen Tagen du trainiert hast": "The days you trained", "Heute kein Training und kein kaltes Bad. Dein Plan ruht, nichts zählt als ausgefallen.": "No training and no cold plunge today. Your plan is resting, nothing counts as missed.", "An diesen Tagen gilt kein Training als ausgefallen.": "No session counts as missed on these days."});
 Object.assign(I18N_EN,{"{0} von {1} · 4 Wochen":"{0} of {1} · 4 weeks"});
+/* 5.100 */
+Object.assign(I18N_EN,{"Bau dir deine Woche: Training, Ernährung und Erholung an einem Ort.": "Build your week: training, nutrition and recovery in one place.", "Bau deine Woche": "Build your week", "2–4× pro Woche": "2–4× per week", "3× pro Woche": "3× per week", "wann du magst": "whenever you like", "jeden Tag": "every day", "jede Nacht": "every night", "kurz, nach Stufe": "short, by stage", "Tippe oben etwas an, hier wächst deine Woche.": "Tap something above and your week grows here.", "Passt so": "Looks good", "Erzähl von dir": "Tell us about you", "Dein Trainingsplan": "Your training plan", "Nach Huberman": "By Huberman", "Selber bauen": "Build my own", "Die Woche aus dem Buch. Du musst nichts planen.": "The week from the book. Nothing to plan.", "Tippe einen Tag an und wähle, was dann dran ist.": "Tap a day and choose what’s on.", "Wo trainierst du meistens?": "Where do you mostly train?", "{0}, das ist deine Woche": "{0}, this is your week", "Läuft nebenbei mit": "Runs alongside", "Faszien und Yoga sind Vorschläge. Du hakst sie ab, wann es dir passt.": "Fascia and yoga are suggestions. Tick them off whenever it suits you.", "Konzept 3: Wochenbauer": "Concept 3: week builder"});
+Object.assign(I18N_EN,{"Krank seit heute": "Ill since today", "Tag {0}": "day {0}", "Dein Plan ruht, bis du wieder gesund bist. Nichts zählt als ausgefallen. Kein Training und kein kaltes Bad.": "Your plan rests until you are well again. Nothing counts as missed. No training and no cold plunge.", "Schon früher krank geworden?": "Ill since earlier?", "Ich bin krank": "I’m ill"});
 /* ---------------- Übersetzen: tr() für Texte, trDom() nach jedem Rendern ---------------- */
 function isEN(){return S&&S.cfg&&S.cfg.lang==="en";}
 function applyLang(){const L=isEN()?L_EN:L_DE;WD.splice(0,7,...L.WD);WDM.splice(0,7,...L.WDM);MON.splice(0,12,...L.MON);document.documentElement.lang=isEN()?"en":"de";}
@@ -1972,14 +1976,14 @@ function stopSheet(step){fabClose();const id=S.active,s=S.sessions[id];if(!s)ret
     const kn=el.querySelector("#s-knee"),nt=$("s-note");if(kn){const v=num(kn.value);s.knee=v==null?null:Math.max(0,Math.min(10,v));}if(nt)s.note=nt.value;
     if(a==="dsave"){swCommitDrafts(id);save("sessions",id,0);a="save";}else if(a==="dskip"){swDropDrafts(id);a="save";}else if(a==="save"&&swOpenDrafts(id).length){stopSheet("drafts");return;}
     if(a==="save"||a==="saveok"){const G=sessGoal(s);if(G&&G.n<G.z){if(a==="save"){stopSheet("early");return;}s.early={u:G.u,z:G.z};}else delete s.early;
-      fabClose();if(HR.rec&&HR.rec.sid===id)hrStop();try{stopTimer();}catch(e){}sessEnd(s);
+      fabClose();if(HR.rec)hrStop();else liveReset();/* 5.99.3: Training beendet = keine Aufzeichnung mehr, egal wie sie begonnen hat */try{stopTimer();}catch(e){}sessEnd(s);
       /* 5.75: Ausdauer ohne Pulsaufzeichnung – Minuten aus der Uhr, sonst fehlt die Einheit im Verlauf */
       if(s.kind==="cardio"&&num((s.cardio||{}).min)==null){const m=Math.round(sessMs(s)/60000);if(m>0)s.cardio=Object.assign({},s.cardio||{},{min:String(m)});}
       if(s.kind==="frei"&&num(s.min)==null){const m=Math.round(sessMs(s)/60000);if(m>0)s.min=m;}
       save("sessions",id,0);toast(tr("Einheit gespeichert"));go("heute");}
     else if(a==="drop"){if(sessSets(s))stopSheet("drop");else{fabClose();sessDrop(id);}}
     else if(a==="dropok"){fabClose();sessDrop(id);}});}
-function sessDrop(id){if(HR.rec&&HR.rec.sid===id)hrCancel();try{stopTimer();}catch(e){}delete S.sessions[id];save("sessions",id,0);toast(tr("Einheit abgebrochen – nichts gespeichert"));go("heute");}
+function sessDrop(id){if(HR.rec&&HR.rec.sid===id)hrCancel();else if(HR.rec)hrStop();else liveReset();try{stopTimer();}catch(e){}delete S.sessions[id];save("sessions",id,0);toast(tr("Einheit abgebrochen – nichts gespeichert"));go("heute");}
 /* 5.61: Beenden läuft nur noch über den Start-Knopf (Menü › Beenden) – kein eigener Knopf mehr in der Einheit */
 function stopBtn(){return '';}
 document.addEventListener("click",ev=>{const b=ev.target.closest&&ev.target.closest('[data-act="sessstop"]');if(b){ev.preventDefault();stopSheet();}});
@@ -2478,7 +2482,7 @@ function vHeute(){
   /* 5.63: aufgeräumt (Olivers Entwurf) – keine Ringe/Banner mehr; Woche, Phase und Hinweise stehen in der Heute-Karte */
   void w;void kt;void kT;
   const wk=i.pause?tr("Pausenwoche"):i.free?tr("Woche")+' '+i.week:tr("Woche {0} von {1}").replace("{0}",Math.min(i.wib,bw)).replace("{1}",bw)+' · '+tr(phaseName(i.phase).replace("phase","").trim());
-  const sk=!i.before&&!fabRunning()&&!hasData(S.sessions[sessId(t,dayNFor(t))])?sickCard():"";
+  const sk=!fabRunning()?sickCard():"";
   if(sk)h+=sk;
   else if(i.before){
     h+='<div class="card today"><div class="eyebrow">'+tr("Programmstart")+'</div><h2 class="xl" style="margin-top:4px">'+fmtD(S.cfg.startDate,true)+'</h2><p class="small muted">'+tr(i.daysTo===1?"Start morgen":"Start in {0} Tagen").replace("{0}",i.daysTo)+'</p></div>';
@@ -2498,7 +2502,7 @@ function vHeute(){
   if(!modOn("dash"))h+=formMini(t)+(whOn()?whMini(t):"")+(modOn("night")?nightCard(t):"")+(modOn("load")?loadCard(t):"");
   if(kneeOn())h+=gapBanner(t);
   if(devOn()&&(ghRelogin()||S.ghNoAccess))h+='<div class="card row" style="gap:10px;align-items:center;border:2px solid var(--pause)"><span style="font-size:1.3rem">🔑</span><span class="small" style="flex:1"><b>GitHub neu anmelden</b><br><span class="muted">Das Repo wird privat – einmal neu anmelden, damit die Sicherung weiterläuft.</span></span><button class="btn sm primary" data-act="ghrelogin" type="button">Anmelden</button></div>';
-  h+='<div class="card" style="padding-bottom:10px"><div class="row between"><h3>Diese Woche</h3><button class="btn sm ghost" data-tab="plan" type="button">Plan ›</button></div><div style="margin-top:8px">'+weekStrip(t)+'</div>'+(i.before?'':sickBtn())+'</div>';
+  h+='<div class="card" style="padding-bottom:10px"><div class="row between"><h3>Diese Woche</h3><button class="btn sm ghost" data-tab="plan" type="button">Plan ›</button></div><div style="margin-top:8px">'+weekStrip(t)+'</div>'+sickBtn()+'</div>';
   if(kneeOn())h+=kneeMini(t);
   h+=dashList(t);
   return h;
@@ -3095,7 +3099,7 @@ function raExactHtml(n){if(!n.rest)return '';if(NAT.exact===undefined){NAT.exact
   return '<div class="hint" style="margin:2px 0 6px">'+tr("Android darf das Pausen-Signal noch um bis zu einige Minuten verschieben. Für die genaue Sekunde «Wecker & Erinnerungen» erlauben.")+' <button class="btn sm" data-act="raexact" type="button">'+tr("Erlauben")+'</button></div>';}
 /* ---------------- Puls ausserhalb der App (Plugin «BtLive», neue APK): Zahl in der Statusleiste, Text in der Mitteilung,
    Bild-in-Bild beim Verlassen der App während der Aufzeichnung ---------------- */
-const LIVE={t:0,k:"",pip:false};
+const LIVE={t:0,k:"",pip:false,auto:null};
 function liveTxt(){const b=HR.bpm,r=HR.rec,bd=b?HR_BANDS[hrBand(hrPct(b))]:null;
   const title=HR.st==="lost"?tr("Verbindung weg – verbinde neu…"):bd?"♥ "+b+" bpm · "+bd[2]+" "+tr(bd[3]):tr("warte auf Puls…");
   let body=tr("Puls-Aufzeichnung läuft");
@@ -3104,10 +3108,16 @@ function liveTxt(){const b=HR.bpm,r=HR.rec,bd=b?HR_BANDS[hrBand(hrPct(b))]:null;
 function liveNote(force){const L=capP("BtLive");if(!L||!NAT.fgs)return;const now=Date.now();if(!force&&now-LIVE.t<2000)return;
   const t=liveTxt(),k=(HR.bpm||0)+"|"+t.title+"|"+t.body;if(!force&&k===LIVE.k)return;LIVE.t=now;LIVE.k=k;
   try{L.update(Object.assign({bpm:HR.st==="lost"?0:(HR.bpm||0)},t)).catch(()=>{});}catch(e){}}
-async function liveBegin(){const L=capP("BtLive");if(!L)return;LIVE.k="";try{await L.begin();}catch(e){}liveNote(true);pipSet(true);}
+async function liveBegin(){const L=capP("BtLive");if(!L)return;LIVE.k="";try{await L.begin();}catch(e){}if(!HR.rec){liveEnd();return;}liveNote(true);pipSet(true);}
 async function liveEnd(){const L=capP("BtLive");if(!L)return;pipSet(false);try{await L.end();}catch(e){}}
 function pipOn(){return S.cfg.pip!==false;}
-function pipSet(on){const L=capP("BtLive");if(!L)return;try{L.setPip({auto:!!on&&pipOn()}).catch(()=>{});}catch(e){}}
+function pipSet(on){const L=capP("BtLive");if(!L)return;LIVE.auto=!!on&&pipOn();try{L.setPip({auto:LIVE.auto}).catch(()=>{});}catch(e){}}
+/* 5.99.3: Fenster nur, solange wirklich aufgezeichnet wird. Android behält Schalter und Dienst auch, wenn die Seite neu lädt (Update, App weggewischt) –
+   HR.rec ist dann leer und «Beenden» griff ins Leere. Darum: beim Start aufräumen (liveReset) und jede Sekunde abgleichen (pipSync). */
+function pipWant(){return !!HR.rec&&(HR.st==="on"||HR.st==="lost")&&pipOn();}
+function pipSync(){if(capP("BtLive")&&LIVE.auto!==pipWant())pipSet(pipWant());}
+async function liveReset(){if(HR.rec||NAT.fgs)return;pipSet(false);const L=capP("BtLive"),F=capP("ForegroundService");try{if(L)await L.end();}catch(e){}if(HR.rec||NAT.fgs)return;try{if(F)await F.stopForegroundService();}catch(e){}}
+setTimeout(liveReset,300);
 /* Kleines Fenster (5.75, Olivers Wunsch): Puls gross, darunter nur «im Zielbereich» oder Pfeil mit Abstand; Zone und Zeit stehen in der App.
    Ohne Ziel (z. B. Kraft) steht dort weiter die Zone. */
 function pipState(){const b=HR.bpm;if(HR.st==="lost")return ["",tr("Verbindung weg")];if(!b)return ["",tr("warte auf Puls…")];
@@ -3118,7 +3128,7 @@ function pipPaint(){const v=$("pipv");if(!v||!LIVE.pip)return;const b=HR.bpm,bd=
   v.style.setProperty("--zc",bd?bd[4]:"#8d99a6");$("pipn").textContent=HR.st==="lost"||!b?"–":b;$("pipz").textContent=st[1];$("pipz").className=st[0];}
 function pipMode(on){LIVE.pip=!!on;document.body.classList.toggle("pip",LIVE.pip);pipPaint();}
 window.addEventListener("btpip",e=>pipMode(e&&e.on));
-setInterval(()=>{if(LIVE.pip)pipPaint();if(NAT.fgs&&HR.rec)liveNote();},1000);
+setInterval(()=>{pipSync();if(LIVE.pip)pipPaint();if(NAT.fgs&&HR.rec)liveNote();},1000);
 function pipCard(){if(!bleP())return"";
   if(!capP("BtLive"))return '<div class="card"><p class="small muted" style="margin:0">'+tr("Puls in der Statusleiste und als kleines Fenster über anderen Apps: braucht die neue App-Version (APK).")+'</p></div>';
   return '<div class="card list ilist"><label class="it irow swrow whrow"><span style="flex:1;min-width:0"><b style="display:block">'+tr("Puls als kleines Fenster")+'</b><span class="src" style="display:block">'+tr("Läuft die Aufzeichnung und du verlässt die App, bleibt der Puls in einem kleinen Fenster sichtbar – z. B. über einem Film. In der Statusleiste steht er immer.")+'</span></span><input type="checkbox" data-nset="pip"'+(pipOn()?' checked':'')+'><i class="sw"></i></label></div>';}
@@ -3892,7 +3902,7 @@ function exlTile(){const D=tlData(4),n=D.ok+D.no;if(!n)return dashTile("t:exlog"
 function sickCount(from){const t=todayStr();return sickList().reduce((a,x)=>{const s=x[0]<from?from:x[0],e=!x[1]||x[1]>t?t:x[1];return a+(e<s?0:Math.round((parseD(e)-parseD(s))/DAY)+1);},0);}
 function vExlog(){const k=S.exlP||"4",D=tlData((EXL_P.find(x=>x[0]===k)||EXL_P[0])[2]),n=D.ok+D.no,st=tlStreak(),sk=sickCount(D.W.length?D.W[D.W.length-1].mo:todayStr()),cut=moreN("exl",16);
   let h='<div class="seg">'+EXL_P.map(p=>'<button type="button" class="'+(p[0]===k?"on":"")+'" data-act="exlp" data-k="'+p[0]+'">'+tr(p[1])+'</button>').join("")+'</div>';
-  h+='<div class="card uhero stack" style="gap:10px"><div><span class="num" style="font:700 3rem/1 var(--f-display)">'+D.ok+'</span> <span class="muted">'+(n?tr("von {0} Trainings erledigt").replace("{0}",n):tr("Noch kein Training im Log"))+'</span></div>'+
+  h+='<div class="card uhero stack" style="gap:10px"><div class="tlhero">'+(n?'<b class="num" style="color:'+(D.ok/n>=.6?"var(--ok)":"var(--pause)")+'">'+Math.round(D.ok/n*100)+' %</b>':'')+'<div><span class="num" style="font:700 3rem/1 var(--f-display)">'+D.ok+'</span> <span class="muted">'+(n?tr("von {0} Trainings erledigt").replace("{0}",n):tr("Noch kein Training im Log"))+'</span></div></div>'+
     (st||sk?'<div class="uchips">'+(st?uiChip(tr(st===1?"1 Woche dabei":"{0} Wochen in Folge dabei").replace("{0}",st),"ok"):"")+(sk?uiChip(tr(sk===1?"1 Tag krank":"{0} Tage krank").replace("{0}",sk)):"")+'</div>':'')+'</div>';
   h+='<div class="card tlog"><div class="tlr tlh"><span></span>'+WDM.map(w=>'<span>'+tr(w)+'</span>').join("")+'</div>'+D.W.slice(0,cut).map((w,i)=>'<div class="tlr"><span class="small muted">'+(i===0?tr("Diese Woche"):fmtD(w.mo))+'</span>'+w.d.map((x,j)=>'<i class="tl'+(x||"o")+(addDays(w.mo,j)===todayStr()?" tlt":"")+'" role="img" aria-label="'+fmtD(addDays(w.mo,j))+": "+tr(x==="y"?"trainiert":x==="n"?"ausgefallen":x==="s"?"krank":"nichts geplant")+'">'+(x==="y"?"✓":x==="s"?"✚":"")+'</i>').join("")+'</div>').join("")+moreBtn("exl",D.W.length,16)+'</div>'+
     '<div class="exl-leg small muted"><span><i class="tly"></i> '+tr("trainiert")+'</span><span><i class="tln"></i> '+tr("ausgefallen")+'</span>'+(sk?'<span><i class="tls"></i> '+tr("krank")+'</span>':'')+'</div>'+
@@ -3903,7 +3913,7 @@ document.addEventListener("click",ev=>{const b=ev.target.closest&&ev.target.clos
 /* ---------------- Tastatur (5.98): das Feld, in das man schreibt, bleibt sichtbar ----------------
    Je nach Handy meldet Android die Tastaturhöhe zu klein (Vorschlagsleiste) oder gar nicht. Darum: Feld in die obere Bildschirmhälfte rollen, unten Platz schaffen. */
 function kbField(t){return !!t&&(t.tagName==="TEXTAREA"||(t.tagName==="INPUT"&&!/^(checkbox|radio|range|date|time|month|file|button|submit|color)$/.test(t.type)));}
-function kbShow(){const t=document.activeElement;if(!kbField(t))return;const box=t.closest("#fabsheet,.okp,.ob-sheet,[role=dialog]");if(box){t.scrollIntoView({block:"center"});return;}
+function kbShow(){const t=document.activeElement;if(!kbField(t))return;const box=t.closest("#fabsheet,.owp,.ob-sheet,[role=dialog]");if(box){t.scrollIntoView({block:"center"});return;}
   const top=((document.querySelector("header.top")||{getBoundingClientRect:()=>({bottom:0})}).getBoundingClientRect().bottom||0)+14,r=t.getBoundingClientRect(),H=Math.max(screen.height*.9,innerHeight),lim=Math.min(innerHeight-24,H*.5);
   if(r.bottom>lim||r.top<top)window.scrollBy(0,r.bottom-r.top>lim-top?r.bottom-lim:r.top-top-Math.max(0,Math.min(70,lim-top-r.height)));}
 let kbT=0;
@@ -3916,12 +3926,15 @@ document.addEventListener("input",ev=>{if(ev.target&&ev.target.tagName==="TEXTAR
    Buch engl. S. 207–208: krank nicht trainieren, danach normal wieder einsteigen, kein Rückschlag. Der Plan läuft nach Datum weiter. */
 function sickList(){return (Array.isArray(S.cfg.sick)?S.cfg.sick:[]).filter(x=>Array.isArray(x)&&x[0]);}
 function sickAt(d){return sickList().find(x=>d>=x[0]&&d<=(x[1]||todayStr()))||null;}
-function sickNow(){return sickList().find(x=>!x[1]||x[1]>=todayStr())&&sickAt(todayStr());}
 function sickSave(L){S.cfg.sick=L.slice().sort((a,b)=>a[0]<b[0]?-1:1);save("config","main",0);try{notifSchedule();}catch(e){}render();}
+/* 5.100: ein Tipp genügt – «Ich bin krank» gilt ab heute, ohne Ende (Olivers Rückmeldung: man weiss nicht, wie lange). Die Karte steht auf Dashboard und Training,
+   bis man «wieder gesund» tippt – auch wenn heute schon trainiert wurde (vorher war dann alles weg). */
 function sickCard(){const x=sickAt(todayStr());if(!x)return "";const n=Math.round((parseD(todayStr())-parseD(x[0]))/DAY)+1;
-  return '<div class="card stack sickc" style="gap:12px"><div><div class="eyebrow">'+tr("Krank seit")+' '+fmtD(x[0],true)+' · '+tr(n===1?"1 Tag":"{0} Tage").replace("{0}",n)+'</div><h2 class="xl" style="margin:4px 0 6px">'+tr("Gute Besserung!")+'</h2><p style="margin:0">'+tr("Heute kein Training und kein kaltes Bad. Dein Plan ruht, nichts zählt als ausgefallen.")+'</p></div>'+
-    '<button type="button" class="btn primary block" data-act="sickend">'+tr("Ich bin wieder gesund")+'</button><button type="button" class="btn ghost sm block" data-act="sick">'+tr("Krankheitstage ändern")+'</button></div>';}
-function sickBtn(){return sickNow()?"":'<button type="button" class="btn sm ghost block" data-act="sick">'+tr("Krank? Plan ruhen lassen")+'</button>';}
+  return '<div class="card stack sickc" style="gap:12px"><div><div class="eyebrow">'+(n===1?tr("Krank seit heute"):tr("Krank seit")+' '+fmtD(x[0],true)+' · '+tr("Tag {0}").replace("{0}",n))+'</div><h2 class="xl" style="margin:4px 0 6px">'+tr("Gute Besserung!")+'</h2><p style="margin:0">'+tr("Dein Plan ruht, bis du wieder gesund bist. Nichts zählt als ausgefallen. Kein Training und kein kaltes Bad.")+'</p></div>'+
+    '<button type="button" class="btn primary block" data-act="sickend">'+tr("Ich bin wieder gesund")+'</button><button type="button" class="btn ghost sm block" data-act="sick">'+tr("Schon früher krank geworden?")+'</button></div>';}
+function sickBtn(){return sickAt(todayStr())?"":'<button type="button" class="btn sm ghost block" data-act="sicknow">✚ '+tr("Ich bin krank")+'</button>';}
+/* eintragen; überlappende oder anschliessende Einträge werden zu einem */
+function sickAdd(a,e){const M=[];sickList().forEach(x=>{const xe=x[1]||"9999-12-31",ee=e||"9999-12-31";if(x[0]<=(e?addDays(e,1):ee)&&(x[1]?addDays(x[1],1):xe)>=a){if(x[0]<a)a=x[0];if(x[1]&&xe>ee)e=x[1];/* offener Eintrag + neues Ende = Ende setzen */}else M.push(x);});M.push([a,e]);sickSave(M);}
 function sickSheet(){fabClose();const t=todayStr(),L=sickList(),op=L.find(x=>!x[1]),el=document.createElement("div");el.id="fabsheet";el.className="fabback";
   el.innerHTML='<div class="fabsheet" role="dialog" aria-modal="true"><h2 style="margin:0 0 6px">'+tr("Krankheitstage")+'</h2><p class="small muted" style="margin:0 0 12px">'+tr("An diesen Tagen gilt kein Training als ausgefallen.")+'</p>'+
     (L.length?'<div class="sickl">'+L.map((x,i)=>'<div><span>'+fmtD(x[0],true)+' – '+(x[1]?fmtD(x[1],true):tr("noch krank"))+'</span><button type="button" class="btn sm ghost" data-sk="del" data-i="'+i+'" aria-label="'+tr("Löschen")+'">✕</button></div>').join("")+'</div>':'')+
@@ -3931,11 +3944,10 @@ function sickSheet(){fabClose();const t=todayStr(),L=sickList(),op=L.find(x=>!x[
   el.addEventListener("click",ev=>{const b=ev.target.closest("[data-sk]");if(ev.target===el||(b&&b.dataset.sk==="x")){fabClose();return;}if(!b)return;
     if(b.dataset.sk==="del"){const M=sickList();M.splice(+b.dataset.i,1);sickSave(M);sickSheet();return;}
     let a=$("sk-a").value,e=$("sk-b").value;if(!a||a>t){toast(tr("Bitte ein Datum bis heute wählen"));return;}if(e&&e<a){toast(tr("Das Ende liegt vor dem Anfang"));return;}
-    /* überlappende oder anschliessende Einträge zu einem zusammenfassen */
-    const M=[];sickList().forEach(x=>{const xe=x[1]||"9999-12-31",ee=e||"9999-12-31";if(x[0]<=(e?addDays(e,1):ee)&&(x[1]?addDays(x[1],1):xe)>=a){if(x[0]<a)a=x[0];if(x[1]&&xe>ee)e=x[1];/* offener Eintrag + neues Ende = Ende setzen */}else M.push(x);});
-    M.push([a,e]);sickSave(M);fabClose();toast(tr("Krankheitstage gespeichert"));});}
+    sickAdd(a,e);fabClose();window.scrollTo(0,0);toast(tr("Krankheitstage gespeichert"));});}
 document.addEventListener("click",ev=>{const b=ev.target.closest&&ev.target.closest("[data-act]");if(!b)return;const a=b.dataset.act;
   if(a==="sick")sickSheet();
+  else if(a==="sicknow"){sickAdd(todayStr(),"");window.scrollTo(0,0);}
   else if(a==="sickend"){const t=todayStr(),y=addDays(t,-1);sickSave(sickList().map(x=>t>=x[0]&&(!x[1]||x[1]>=t)?(x[0]>y?null:[x[0],y]):x).filter(Boolean));toast(tr("Schön, dass du wieder fit bist!"));}});
 /* ---------------- Lauf / Cooper-Test: Test, Bewertung, Intervalle, Verlauf ---------------- */
 /* Cooper-Test (nicht im Buch) */
@@ -4429,10 +4441,11 @@ function dbBuild(){const t=todayStr(),P=hcP(),D=dbCache(),o={t,D,ban:"",top:"",e
   return o;}
 /* Grosse Karte «Training heute» oben auf der Startseite (5.27): Titel, Umfang, Start-Knopf */
 function wkHero(t){const i=info(t);if(i.before)return '<div class="card wkhero" style="--pc:var(--accent)"><span class="eyebrow">'+tr("Plan")+'</span><b class="wkt">'+tr("Start")+' '+fmtD(S.cfg.startDate)+'</b><button type="button" class="btn sm ghost" data-tab="heute">'+tr("Plan ansehen")+' ›</button></div>';
-  const d=dayF(i.cday),s=S.sessions[sessId(t,d.n)],pz=i.pause&&d.type==="kraft",rest=pz||d.type==="rest",done=hasData(s)&&!!s.end,run=!!fabRunning(),sk=!run&&!hasData(s)?sickCard():"",
+  const d=dayF(i.cday),s=S.sessions[sessId(t,d.n)],pz=i.pause&&d.type==="kraft",rest=pz||d.type==="rest",done=hasData(s)&&!!s.end,run=!!fabRunning(),sk=!run?sickCard():"",
     col=rest?"var(--muted)":d.type==="cardio"?"var(--cardio)":"var(--accent)",nx=(d.ex||[]).length,
     meta=rest?tr("Erholung gehört zum Plan"):d.type==="cardio"?tr((/ca\./.test(cardioDur(d))?"":"ca. ")+cardioDur(d)+" Min"):d.type==="kraft"?(nx?tr(nx+" Übungen")+' · ':'')+tr("ca. 60 Min"):esc(tr(d.sub||""));
   if(sk)return sk;
+  if(done&&!run)return "";/* 5.99.3 (Olivers Wunsch): erledigt = weg vom Dashboard, steht unter Training */
   const btn=run?'<button type="button" class="btn primary block" data-act="fabgo">▶ '+tr("Training fortsetzen")+'</button>':
     done?'<button type="button" class="btn block" data-tab="heute">✓ '+tr("Erledigt – ansehen")+'</button>':
     rest?'<button type="button" class="btn block" data-act="fabgo">'+tr("Nächstes Training vorziehen")+'</button>':
@@ -6624,7 +6637,7 @@ function cueVib(kind){if(!cueOn("cueVib"))return;const H=capP("Haptics");try{if(
 function cueSay(txt){if(!cueOn("cueVoice")||!txt)return;const V=capP("TextToSpeech"),lang=isEN()?"en-US":"de-DE";
   try{if(V){V.speak({text:txt,lang,rate:1.05,queueStrategy:0}).catch(()=>{});}else if(window.speechSynthesis){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(txt);u.lang=lang;speechSynthesis.speak(u);}}catch(e){}}
 async function fgsStart(){const F=capP("ForegroundService");if(!F)return;try{if(!NAT.ch){await F.createNotificationChannel({id:"live",name:tr("Live-Puls"),importance:2});NAT.ch=1;}
-  await F.startForegroundService({id:4711,title:"Body Transform",body:tr("Puls-Aufzeichnung läuft"),smallIcon:"ic_stat_bt",serviceType:16,silent:true,notificationChannelId:"live"});NAT.fgs=1;liveBegin();}catch(e){}}
+  await F.startForegroundService({id:4711,title:"Body Transform",body:tr("Puls-Aufzeichnung läuft"),smallIcon:"ic_stat_bt",serviceType:16,silent:true,notificationChannelId:"live"});NAT.fgs=1;if(!HR.rec){fgsStop();return;}liveBegin();}catch(e){}}
 async function fgsStop(){const F=capP("ForegroundService");if(!F||!NAT.fgs)return;NAT.fgs=0;await liveEnd();try{await F.stopForegroundService();}catch(e){}await liveEnd();}
 function natStatusBar(){const SB=capP("StatusBar");if(!SB)return;try{const light=document.documentElement.getAttribute("data-theme")==="light",bg=(getComputedStyle(document.documentElement).getPropertyValue("--bg")||"").trim()||(light?"#f4f5f7":"#07090c");
   SB.setStyle({style:light?"LIGHT":"DARK"}).catch(()=>{});if(/^#[0-9a-f]{3,8}$/i.test(bg))SB.setBackgroundColor({color:bg}).catch(()=>{});
@@ -6795,10 +6808,10 @@ function newProfId(){const a=new Uint8Array(4);try{crypto.getRandomValues(a);}ca
 /* 5.65: Nach «Alles zurücksetzen» auf Olivers Handy (Merker -mainkeep) bekommt die neue Einrichtung wieder die Kennung «oliver» statt einer zufälligen */
 function obProfId(){let k="";try{k=localStorage.getItem(LS+"-mainkeep")||"";localStorage.removeItem(LS+"-mainkeep");}catch(e){}return k?"oliver":newProfId();}
 function obSkip(st){if(st==="konto")return !ggOn();if(st==="hc")return !hcP();if(S.ob.found)return st!=="fertig";const P=obPicks();
-  if(st==="extra")return !P.includes("knie")&&!P.includes("zyklus");if(st==="plan"||st==="woche")return !obTrain();return false;}
+  if(st==="extra")return !P.includes("knie")&&!P.includes("zyklus");if(st==="plan"&&obK()===3)return true;/* Wochenbauer: Plan und Woche auf einer Seite */if(st==="plan"||st==="woche")return !obTrain();return false;}
 function obNext(){let i=OB_STEPS.indexOf(S.ob.step)+1;while(i<OB_STEPS.length-1&&obSkip(OB_STEPS[i]))i++;const st=OB_STEPS[i];
   if(st==="fertig"&&S.ob.found){obFinishExisting();return;}obGo(st);}
-function obBack(){if(S.ob.step==="wahl"&&obK()===2&&S.ob.ci>0){S.ob.ci--;obSave();render();return;}let i=OB_STEPS.indexOf(S.ob.step)-1;while(i>0&&obSkip(OB_STEPS[i]))i--;if(i<0)return;obGo(OB_STEPS[i]);}
+function obBack(){let i=OB_STEPS.indexOf(S.ob.step)-1;while(i>0&&obSkip(OB_STEPS[i]))i--;if(i<0)return;obGo(OB_STEPS[i]);}
 const G_LOGO='<svg class="glogo" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.6 13.3l7.9 6.1C12.4 13.7 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.4c-.5 2.9-2.2 5.3-4.6 6.9l7.4 5.7c4.3-4 6.9-9.9 6.9-17.1z"/><path fill="#FBBC05" d="M10.5 28.6c-.5-1.4-.8-3-.8-4.6s.3-3.2.8-4.6l-7.9-6.1C1 16.6 0 20.2 0 24s1 7.4 2.6 10.7l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.8-5.8l-7.4-5.7c-2.1 1.4-4.8 2.3-8.4 2.3-6.3 0-11.6-4.2-13.5-9.9l-7.9 6.1C6.6 42.6 14.6 48 24 48z"/></svg>';
 function obHead(){const L=OB_STEPS.filter(x=>x!=="start"&&x!=="konto"&&!obSkip(x)),i=L.indexOf(S.ob.step);if(i<0||S.ob.found)return "";return '<div class="obdots">'+L.map((x,k)=>'<i style="background:'+(k<=i?OB_AREAS[k%8][4]:'var(--surface-2)')+'"'+(k===i?' class="now"':'')+'></i>').join("")+'</div>';}
 function obPrefill(){const p=S.ob.pre||{};return {name:S.ob.name,weight:p.w!=null?String(p.w).replace(".",isEN()?".":","):"",height:p.h||"",kfa:p.kfa!=null?String(p.kfa).replace(".",isEN()?".":","):""};}
@@ -6817,8 +6830,9 @@ async function obFinishExisting(){const keep={lang:S.cfg.lang,theme:S.cfg.theme,
   if(keep.hc&&!S.cfg.hc){S.cfg.hc=1;save("config","main",0);}if(keep.notif){S.cfg.notif=Object.assign(notifCfg(),{on:1});save("config","main",0);notifQueue();}if(keep.theme&&!S.cfg.theme){S.cfg.theme=keep.theme;}render();}
 function vOnboard(){const st=S.ob.step;let h=obHead();
   /* 5.48: Sprache und Design als erste Seite, noch vor der Anmeldung (Olivers Wunsch) – vorher versteckt hinter dem Zahnrad */
+  if(obK()===3&&!S.ob.theme){S.ob.theme=S.cfg.theme||"light";}/* der Wochenbauer beginnt hell */
   if(S.ob.lang!=null&&S.cfg.lang!==S.ob.lang)S.cfg.lang=S.ob.lang;if(S.ob.theme&&S.cfg.theme!==S.ob.theme){S.cfg.theme=S.ob.theme;applyTheme();}
-  if(obK()===2){const C=vObCards(st);if(C!=null)return C;}
+  if(obK()===3){const C=vObWoche(st);if(C!=null)return C;}
   {const R=vObRing(st);if(R!=null)return (st==="start"||st==="fertig"?"":h)+R;}
   const nav=(next,skip)=>'<div class="obfoot">'+next+(skip?'<button class="btn block obalt" data-act="obskip" type="button">'+tr(skip)+'</button>':'')+'</div></div>';h+='<div class="obp">'+OB_BACK;
   if(st==="konto"&&ggOn()){const a=ggAcc(),c=S.ob.gcheck;h+='<div class="dhead"><div class="eyebrow">Konto</div><h2 class="xl">'+(S.ob.found?'Willkommen zurück':'Konto')+'</h2></div><div class="card stack" style="gap:10px"><p>✅ <b>Angemeldet als '+esc(a.email||a.name)+'</b></p>'+
@@ -6848,7 +6862,7 @@ async function pvEnd(){let P=null;try{const m=localStorage.getItem(LS+"-park");P
   if(P.d[LS]){await kvPut(LS,P.d[LS]);try{localStorage.setItem(LS,P.d[LS]);}catch(e){}}
   await kvDel(LS+"-park");localStorage.removeItem(LS+"-park");location.reload();}
 function pvBanner(){return pvOn()?'<div class="pvbar" role="status"><span>🧪 <b>Testmodus</b> · nichts wird gesichert</span><button class="btn sm primary" data-act="pvend" type="button">Beenden</button></div>':'';}
-function pvCard(){return '<div class="card stack" style="gap:12px"><div><span class="small"><b>Ersteinrichtung testen</b><br><span class="muted">Die App startet wie bei einer neuen Person. Deine Daten werden geparkt und mit «Beenden» zurückgeholt.</span></span></div><div class="row" style="gap:8px">'+[[1,"Konzept 1: Farbring"],[2,"Konzept 2: Farbkarten"]].map(k=>'<button class="btn sm" data-act="pvk" data-k="'+k[0]+'" type="button"'+(pvOn()?' disabled':'')+'>▶ '+tr(k[1])+'</button>').join("")+'</div></div>';}
+function pvCard(){return '<div class="card stack" style="gap:12px"><div><span class="small"><b>Ersteinrichtung testen</b><br><span class="muted">Die App startet wie bei einer neuen Person. Deine Daten werden geparkt und mit «Beenden» zurückgeholt.</span></span></div><div class="row" style="gap:8px">'+[[1,"Konzept 1: Farbring"],[3,"Konzept 3: Wochenbauer"]].map(k=>'<button class="btn sm" data-act="pvk" data-k="'+k[0]+'" type="button"'+(pvOn()?' disabled':'')+'>▶ '+tr(k[1])+'</button>').join("")+'</div></div>';}
 document.addEventListener("click",ev=>{const b=ev.target.closest&&ev.target.closest('[data-act="pvk"]');if(!b)return;try{localStorage.setItem(LS+"-obk",b.dataset.k);}catch(e){}pvStart();});/* ---------------- Ersteinrichtung mit Farbring (5.96, Olivers Wahl: Konzept 1 «Farbring», Entwurf im Design-Artefakt GAzQLxue53E5c1iHZiZmev) ----------------
    Schritte: start (Ring + Anmeldung) → konto (nur mit Google) → wahl (Ring mit 8 Bereichen) → hc → du (Name, Geschlecht, Alter/Grösse/Gewicht am Ring)
    → extra (nur Knie/Zyklus) → plan + woche (Plan-Assistent, nur mit Kraft/Ausdauer) → fertig. Gespeichert wird am Schluss über suFinish() (260), das die
@@ -6857,7 +6871,7 @@ const OB_AREAS=[
   ["kraft","Kraft","Krafttraining","Plan mit Übungen, Gewichten und Pausen","#ff5a4f","M3 10v4M6 7v10M18 7v10M21 10v4M6 12h12"],
   ["ausdauer","Ausdauer","Ausdauer","Zone 2, Intervalle und Live-Puls","#ff9f1c","M12 20s-7.500-4.600-9-9.200C1.900 7.300 4.300 5 7 5c2 0 3.800 1.100 5 3 1.200-1.900 3-3 5-3 2.700 0 5.100 2.300 4 5.800C19.500 15.400 12 20 12 20zM6.500 12h3l1.500-3 2 5 1.200-2h3.300"],
   ["faszien","Faszien","Faszien","Kurze Übungen für bewegliche Gelenke","#ffd23f","M4 4c5 4 11 4 16 0M4 20c5-4 11-4 16 0M4 4c4 5 4 11 0 16M20 4c-4 5-4 11 0 16M7.500 7.500l9 9M16.500 7.500l-9 9"],
-  ["yoga","Yoga","Yoga","Geführte Videos für ruhige Tage","#8be04e","M12 3.500a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM12 10v5M12 10.500L6 14M12 10.500l6 3.500M4 19.500c3-3 5-4.500 8-4.500s5 1.500 8 4.500z"],
+  ["yoga","Yoga","Yoga","Geführte Videos für ruhige Tage","#8be04e","M12 2.500a2.200 2.200 0 1 0 0 4.400 2.200 2.200 0 0 0 0-4.400zM9.500 16.500V11a2.500 2.500 0 0 1 5 0v5.500M9.500 11.500L7 15l-3 1.500M14.500 11.500L17 15l3 1.500M9.500 16.500c-3 .3-5 1.200-5 2.500 0 1.400 2 2 4 1.500l7-2M14.500 16.500c3 .3 5 1.200 5 2.500 0 1.400-2 2-4 1.500l-2-.6"],
   ["essen","Ernährung","Ernährung","Kalorien, Protein und Ballaststoffe","#2ee59d","M12 8c-1.500-1.500-7-1.800-7 4 0 4.500 3 8 5 8 .9 0 1.300-.5 2-.5s1.100.5 2 .5c2 0 5-3.500 5-8 0-5.800-5.500-5.500-7-4zM12 8c0-2.500 1-4.500 3-5"],
   ["schlaf","Schlaf","Schlaf & Erholung","Wie fit du heute bist, aus Schlaf und Puls","#38bdf8","M20 14.500A8.500 8.500 0 1 1 9.500 4a7 7 0 0 0 10.500 10.500z"],
   ["knie","Knie","Knie-Reha","Schritt für Schritt bei Schmerzen am Knie","#a78bfa","M7 3l1 7 5 3-1 8M12 3l1 5 4 4-1 9"],
@@ -6879,17 +6893,22 @@ function obLast(){const P=obPicks(),k=S.ob.last&&P.includes(S.ob.last)?S.ob.last
   return a?'<i style="background:'+a[4]+'"></i><div><b>'+tr(a[2])+'</b><span>'+tr(a[3])+'</span></div>':'<i></i><div><b>'+tr("Dein Ring ist noch leer")+'</b><span>'+tr("Jede Farbe steht für einen Bereich der App.")+'</span></div>';}
 function obMoreHtml(d){return '<div class="grid2"><label class="f">'+tr("Körperfett %")+'<input inputmode="decimal" data-obf="kfa" value="'+esc(d.kfa||"")+'" placeholder="'+tr("Schätzung")+'"></label><label class="f">'+tr("Bauch cm")+'<input inputmode="decimal" data-obf="u" value="'+esc(d.u||"")+'" placeholder="'+tr("Nabelhöhe")+'"></label>'+
         '<label class="f">'+tr("Aktivität im Alltag")+'<select data-obf="act">'+[[1.2,"sitzend"],[1.375,"leicht aktiv"],[1.55,"moderat aktiv"],[1.725,"sehr aktiv"],[1.9,"extrem aktiv"]].map(x=>'<option value="'+x[0]+'"'+(+(d.act||1.55)===x[0]?' selected':'')+'>'+tr(x[1])+'</option>').join("")+'</select></label><label class="f">'+tr("Maximalpuls, falls gemessen")+'<input inputmode="numeric" data-obf="hf" value="'+esc(d.hf||"")+'"></label></div>';}
-function vObRing(st){const lt=S.cfg.theme==="light";
-  if(st==="start"){const rd=ggReady(),busy=S.gg.state==="login";
-    return '<div class="obp obcenter"><div class="obtop"><div class="obsw"><button type="button" data-act="setlang" data-l=""'+(isEN()?'':' class="on"')+'>DE</button><button type="button" data-act="setlang" data-l="en"'+(isEN()?' class="on"':'')+'>EN</button></div>'+
-        '<div class="obsw"><button type="button" data-act="settheme" data-t="dark"'+(lt?'':' class="on"')+'>'+tr("Dunkel")+'</button><button type="button" data-act="settheme" data-t="light"'+(lt?' class="on"':'')+'>'+tr("Hell")+'</button></div></div>'+
-      '<div class="obring">'+obRingSvg(OB_AREAS.map((a,i)=>[obArc(i*45-21,i*45+21),a[4]]),"spin")+'<div class="obmid" data-act="devtap">'+obIc(OB_AREAS[0][5],1.8)+'</div></div>'+
-      '<h1>Body Transform</h1><p class="oblead">'+tr("Training, Puls und Gesundheit an einem Ort.")+' '+tr("Nach dem Buch «Protocols» von Andrew D. Huberman.")+'</p>'+
-      '<div class="obfoot">'+(rd?'<button class="btn block gbtn" data-act="gglogin" type="button"'+(busy?' disabled':'')+'>'+(busy?tr("verbinde…"):G_LOGO+'<span>'+tr("Weiter mit Google")+'</span>')+'</button>'+
+function obTop(){const lt=S.cfg.theme==="light";return '<div class="obtop"><div class="obsw"><button type="button" data-act="setlang" data-l=""'+(isEN()?'':' class="on"')+'>DE</button><button type="button" data-act="setlang" data-l="en"'+(isEN()?' class="on"':'')+'>EN</button></div>'+
+        '<div class="obsw"><button type="button" data-act="settheme" data-t="dark"'+(lt?'':' class="on"')+'>'+tr("Dunkel")+'</button><button type="button" data-act="settheme" data-t="light"'+(lt?' class="on"':'')+'>'+tr("Hell")+'</button></div></div>';}
+function obLogin(){const rd=ggReady(),busy=S.gg.state==="login";return '<div class="obfoot">'+(rd?'<button class="btn block gbtn" data-act="gglogin" type="button"'+(busy?' disabled':'')+'>'+(busy?tr("verbinde…"):G_LOGO+'<span>'+tr("Weiter mit Google")+'</span>')+'</button>'+
           (S.gg.state==="err"?'<p class="small" style="color:var(--cardio);margin:0">'+esc(S.gg.msg)+'</p>':'')+'<p class="signnote">'+tr("Neu oder schon dabei – derselbe Knopf. Deine Daten liegen in deinem eigenen Google Drive.")+'</p>':
           '<p class="signnote">'+tr("Die Anmeldung mit Google braucht die neueste Version der App.")+'</p>')+
         '<button class="btn block obalt" data-ob="local" type="button">'+tr("Ohne Konto starten")+'</button>'+
-        '<p class="signnote">🔒 '+tr("Kein eigener Server, keine Werbung.")+' <a href="'+PRIVACY_URL+'" target="_blank" rel="noopener">'+tr("Datenschutz")+'</a></p></div></div>';}
+        '<p class="signnote">🔒 '+tr("Kein eigener Server, keine Werbung.")+' <a href="'+PRIVACY_URL+'" target="_blank" rel="noopener">'+tr("Datenschutz")+'</a></p></div>';}
+/* Plan-Assistent an die Auswahl anpassen; ohne Kraft und Ausdauer kein Plan */
+function obPwSync(){const P=obPicks();if(!obTrain()){delete S.ob.pw;return;}const G=["kraft","ausdauer"].filter(k=>P.includes(k)),p=pwS();if(p.goals.join()!==G.join()){p.goals=G;p.week=pwPreset("buch",G);}}
+function obWahlOk(){if(!obPicks().length){toast(tr("Wähle mindestens einen Bereich"));return false;}obPwSync();obNext();return true;}
+function vObRing(st){
+  if(st==="start"){
+    return '<div class="obp obcenter">'+obTop()+
+      '<div class="obring">'+obRingSvg(OB_AREAS.map((a,i)=>[obArc(i*45-21,i*45+21),a[4]]),"spin")+'<div class="obmid" data-act="devtap">'+obIc(OB_AREAS[0][5],1.8)+'</div></div>'+
+      '<h1>Body Transform</h1><p class="oblead">'+tr("Training, Puls und Gesundheit an einem Ort.")+' '+tr("Nach dem Buch «Protocols» von Andrew D. Huberman.")+'</p>'+
+      obLogin()+'</div>';}
   if(st==="wahl"){const P=obPicks();
     return '<div class="obp">'+OB_BACK+'<h1>'+tr("Was gehört zu dir?")+'</h1><p class="oblead">'+tr("Tippe alles an, was du nutzen willst.")+'</p>'+
       '<div class="obring">'+obRingSvg(OB_AREAS.map((a,i)=>[obArc(i*45-21,i*45+21),a[4],a[0],P.includes(a[0])]),"pick")+
@@ -6935,7 +6954,7 @@ document.addEventListener("input",ev=>{const t=ev.target;if(!t||!S.ob)return;if(
   else if(t.dataset&&t.dataset.obf){obDu()[t.dataset.obf]=t.value.trim();obSave();}else if(t.dataset&&t.dataset.obx){(S.ob.x=S.ob.x||{ks:1})[t.dataset.obx]=t.value;obSave();}});
 document.addEventListener("toggle",ev=>{if(S.ob&&ev.target.classList&&ev.target.classList.contains("obmore"))S.ob.more=ev.target.open;},true);
 document.addEventListener("click",ev=>{const b=ev.target.closest&&ev.target.closest("[data-ob]");if(!b||!S.ob)return;const a=b.dataset.ob,P=obPicks();
-  if(a==="local"){S.ob.ci=0;obGo("wahl");}
+  if(a==="local"){obGo("wahl");}
   else if(a==="pick"){const k=b.dataset.k,i=P.indexOf(k),on=i<0;if(on)P.push(k);else P.splice(i,1);S.ob.last=k;obSave();
     b.classList.toggle("on",on);b.setAttribute("aria-pressed",on);const p=document.querySelector('[data-obarc="'+k+'"]');if(p)p.classList.toggle("on",on);$("ob-n").textContent=P.length;$("ob-last").innerHTML=obLast();}
   else if(a==="wahlok"){obWahlOk();}
@@ -6945,66 +6964,67 @@ document.addEventListener("click",ev=>{const b=ev.target.closest&&ev.target.clos
   else if(a==="duok"){const d=obDu();if(!String(S.ob.name||"").trim()){toast("Bitte Vornamen eintragen");$("ob-vn").focus();return;}if(!d.sex){toast(tr("Bitte Frau oder Mann wählen"));return;}
     d["ok"+(d.i||0)]=1;OB_DIAL.forEach(m=>{if(d["ok"+OB_DIAL.indexOf(m)]&&d[m[0]]==null)d[m[0]]=m[6];});const nx=OB_DIAL.findIndex((m,i)=>!d["ok"+i]);if(nx>=0){d.i=nx;obSave();render();return;}obSave();obNext();}
   else if(a==="ks"){(S.ob.x=S.ob.x||{}).ks=+b.dataset.i;obSave();render();}});
-/* ---------------- Ersteinrichtung mit Farbkarten (5.97, Konzept 2, Olivers Vergleich) ----------------
-   Gleiche Schritte und gleicher Zustand wie 252 (S.ob.pick/du/x, obHidden, suFinish), nur andere Seiten: Auswahl = 8 Karten nacheinander
-   (S.ob.ci), «Will ich» / «Brauch ich nicht» antippen oder wischen. Welches Konzept gilt: obK() – Merker LS-obk (Testen & Beta), sonst OB_K. */
-const OB_K=2;
-function obK(){let k="";try{k=localStorage.getItem(LS+"-obk")||"";}catch(e){}return +k||OB_K;}
-const OB_CARD={kraft:["Ein Plan mit Übungen, Gewichten und Pausen. Du hakst nur noch ab.","#f0483d",74],ausdauer:["Zone 2 und Intervalle. Dein Puls läuft live mit.","#f58f05",62],faszien:["Kurze Übungen für bewegliche Gelenke, jede mit Video.","#f5c41f",46],
-  yoga:["Geführte Videos für ruhige Tage.","#78cf3a",40],essen:["Kalorien, Protein und Ballaststoffe. Mit Scanner für Packungen.","#1fd28b",34],schlaf:["Die App sagt dir am Morgen, wie fit du heute bist.","#22abe8",28],
-  knie:["Schritt für Schritt bei Schmerzen unter der Kniescheibe.","#9677f2",22],zyklus:["Training und Erholung passend zu deinem Zyklus.","#ea5ca6",18]};
-function obWahlOk(){const P=obPicks();if(!P.length){toast(tr("Wähle mindestens einen Bereich"));return false;}
-  if(obTrain()){const G=["kraft","ausdauer"].filter(k=>P.includes(k)),p=pwS();if(p.goals.join()!==G.join()){p.goals=G;p.week=pwPreset("buch",G);}}else delete S.ob.pw;obNext();return true;}
-function vObCards(st){const lt=S.cfg.theme==="light",go=(attr,t)=>'<button type="button" class="ok-go" '+attr+'>'+tr(t)+'</button>';
-  if(st==="start"){const rd=ggReady(),busy=S.gg.state==="login";
-    return '<div class="okp"><div class="ok-bands" aria-hidden="true">'+OB_AREAS.map(a=>{const h=OB_CARD[a[0]][2];return '<div style="flex:'+h+' 0 0;background:'+a[4]+'">'+obIc(a[5],1.8)+'</div>';}).join("")+'</div>'+
-      '<div class="ok-dark"><div class="obtop"><div class="obsw"><button type="button" data-act="setlang" data-l=""'+(isEN()?'':' class="on"')+'>DE</button><button type="button" data-act="setlang" data-l="en"'+(isEN()?' class="on"':'')+'>EN</button></div>'+
-        '<div class="obsw"><button type="button" data-act="settheme" data-t="dark"'+(lt?'':' class="on"')+'>'+tr("Dunkel")+'</button><button type="button" data-act="settheme" data-t="light"'+(lt?' class="on"':'')+'>'+tr("Hell")+'</button></div></div>'+
-      '<h1 data-act="devtap">Body Transform</h1><p class="oblead">'+tr("Acht kurze Fragen, dann steht dein Programm.")+' '+tr("Nach dem Buch «Protocols» von Andrew D. Huberman.")+'</p>'+
-      '<div class="obfoot">'+(rd?'<button class="btn block gbtn" data-act="gglogin" type="button"'+(busy?' disabled':'')+'>'+(busy?tr("verbinde…"):G_LOGO+'<span>'+tr("Weiter mit Google")+'</span>')+'</button>'+
-          (S.gg.state==="err"?'<p class="small" style="color:var(--cardio);margin:0">'+esc(S.gg.msg)+'</p>':'')+'<p class="signnote">'+tr("Neu oder schon dabei – derselbe Knopf. Deine Daten liegen in deinem eigenen Google Drive.")+'</p>':
-          '<p class="signnote">'+tr("Die Anmeldung mit Google braucht die neueste Version der App.")+'</p>')+
-        '<button class="btn block obalt" data-ob="local" type="button">'+tr("Ohne Konto starten")+'</button>'+
-        '<p class="signnote">🔒 '+tr("Kein eigener Server, keine Werbung.")+' <a href="'+PRIVACY_URL+'" target="_blank" rel="noopener">'+tr("Datenschutz")+'</a></p></div></div></div>';}
-  if(st==="wahl"){const i=Math.min(7,S.ob.ci||0),a=OB_AREAS[i],P=obPicks(),nx=OB_AREAS[i+1];
-    return '<div class="okp ok-dark ok-wahl"><div class="ok-bar">'+OB_BACK+'<div class="ok-prog" aria-hidden="true">'+OB_AREAS.map((x,k)=>'<i style="background:'+(k<i?(P.includes(x[0])?x[4]:'var(--line)'):k===i?'var(--fg)':'var(--surface-2)')+'"></i>').join("")+'</div></div>'+
-      '<div class="ok-stack">'+(nx?'<div class="ok-next" style="background:'+nx[4]+'"></div>':'')+'<div class="ok-card" id="ok-card" style="background:'+a[4]+'"><div class="ok-disc" style="background:'+OB_CARD[a[0]][1]+'"></div>'+obIc(a[5],1.25)+'<h1>'+tr(a[2])+'</h1><p>'+tr(OB_CARD[a[0]][0])+'</p></div></div>'+
-      '<div class="ok-two"><button type="button" class="ok-no" data-ob="cno">'+tr("Brauch ich nicht")+'</button><button type="button" class="ok-yes" data-ob="cyes" style="background:'+a[4]+'">'+tr("Will ich")+'</button></div></div>';}
-  if(st==="hc"){const p=S.ob.pre||{},L=[];if(p.w!=null)L.push(tr("Gewicht")+" "+fmtKg(p.w)+" kg");if(p.h)L.push(tr("Grösse")+" "+p.h+" cm");if(p.kfa!=null)L.push(tr("Körperfett")+" "+fmtKg(p.kfa)+" %");if(p.rhr)L.push(tr("Ruhepuls")+" "+p.rhr);
-    return '<div class="okp ok-dark ok-wahl"><div class="ok-bar">'+OB_BACK+'</div><div class="ok-stack"><div class="ok-card" style="background:#38bdf8"><div class="ok-disc" style="background:#22abe8"></div>'+(S.ob.hcOk?obIc("M5 12.500l4.500 4.500L19 7.500",1.6):obIc("M8 7V3h8v4M8 17v4h8v-4M7 7h10a1.500 1.500 0 0 1 1.500 1.500v7a1.500 1.500 0 0 1-1.500 1.500H7a1.500 1.500 0 0 1-1.500-1.500v-7A1.500 1.500 0 0 1 7 7zM12 9.500V12l2 1.500",1.25))+
-      '<h1>'+tr(S.ob.hcOk?"Verbunden":"Hast du eine Uhr oder Waage?")+'</h1><p>'+(S.ob.hcOk?(L.length?tr("Das hat die App gefunden:")+' '+L.join(", "):tr("Noch keine Körperdaten gefunden – kein Problem.")):tr("Über Health Connect holt die App Schritte, Puls, Schlaf und Gewicht selbst.")+' '+tr("Tipp: «Alle erlauben»."))+'</p></div></div>'+
-      (S.ob.hcOk?go('data-act="obnext"',"Weiter"):'<div class="ok-two"><button type="button" class="ok-no" data-act="obskip">'+tr("Überspringen")+'</button><button type="button" class="ok-yes" data-act="obhc" style="background:#38bdf8"'+(S.ob.hcBusy?' disabled':'')+'>'+tr(S.ob.hcBusy?"lese Daten…":"Daten verbinden")+'</button></div>')+'</div>';}
+/* ---------------- Ersteinrichtung «Wochenbauer» (5.100, Konzept 3, Olivers Vergleich mit Konzept 1 «Farbring») ----------------
+   Gleiche Schritte und gleicher Zustand wie 252 (S.ob.pick/du/x/pw, obHidden, suFinish), andere Seiten: man tippt Bereiche an und sieht die Woche aus Bausteinen wachsen.
+   Kraft und Ausdauer stehen an den Tagen, an denen sie im Plan wirklich liegen (obWeek). Die Schritte plan + woche sind hier eine Seite. Merker obK(): 1 = Farbring, 3 = Wochenbauer. */
+const OB_K=3;
+function obK(){let k="";try{k=localStorage.getItem(LS+"-obk")||"";}catch(e){}return +k===1?1:OB_K;}
+const OW_C={kraft:["#ff7a70","3× pro Woche"],ausdauer:["#ffab3d","3× pro Woche"],faszien:["#ffd54d","2–4× pro Woche"],yoga:["#93dd5c","wann du magst"],essen:["#45dca0","jeden Tag"],schlaf:["#5cc6f7","jede Nacht"],knie:["#b7a1fa","kurz, nach Stufe"],zyklus:["#f68cc3","jeden Tag"]};
+const OW_MASS=["#ffab3d","#5cc6f7","#f68cc3"];
+/* Woche Mo–So: Liste der Bereiche je Tag; Faszien und Yoga sind Vorschläge (freie Tage zuerst) */
+function obWeek(){const P=obPicks(),W=[[],[],[],[],[],[],[]];
+  if(obTrain()){const p=pwS();(p.mode==="huber"?pwHuberWeek(p).map(x=>x.type):p.week.map(e=>e.t)).forEach((t,w)=>{if(t==="kraft"&&P.includes("kraft"))W[w].push("kraft");else if(t==="cardio"&&P.includes("ausdauer"))W[w].push("ausdauer");});}
+  const put=(k,pref,n)=>{if(!P.includes(k))return;const L=pref.slice().sort((a,b)=>W[a].length-W[b].length).slice(0,n);L.forEach(w=>W[w].push(k));};
+  put("faszien",[1,4,2,6,0],2);put("yoga",[6,1,3,5,2],2);return W;}
+function owBrick(k,cls,lab){const a=OB_AREAS.find(x=>x[0]===k);return '<span class="owb'+(cls||'')+'" style="background:'+OW_C[k][0]+'">'+obIc(a[5],2.1)+(lab?'<em>'+tr(a[1])+'</em>':'')+'</span>';}
+function owHead(t){return '<div class="ow-h">'+OB_BACK+'<h1>'+t+'</h1></div>';}
+function owGo(attr,t){return '<button type="button" class="ow-go" '+attr+'>'+tr(t)+'</button>';}
+function vObWoche(st){
+  if(st==="start"){const H=[[62,96],[52,80,52],[122,52],[70,52,88],[96,62,52,48],[80,52],[52,112,62]],F=Object.keys(OW_C).map(k=>OW_C[k][0]);
+    return '<div class="owp">'+obTop()+'<div class="ow-pat" aria-hidden="true">'+H.map((h,i)=>'<div>'+h.map((x,k)=>'<i style="flex:'+x+' 0 0;background:'+F[(i*3+k*2)%8]+';animation-delay:'+(i*70+(h.length-k)*90)+'ms"></i>').join("")+'<u style="flex:'+(300-h.reduce((a,b)=>a+b,0))+' 0 0"></u></div>').join("")+'</div>'+
+      '<h1 data-act="devtap">Body Transform</h1><p class="ow-lead">'+tr("Bau dir deine Woche: Training, Ernährung und Erholung an einem Ort.")+' '+tr("Nach dem Buch «Protocols» von Andrew D. Huberman.")+'</p>'+obLogin()+'</div>';}
+  if(st==="wahl"){const P=obPicks(),W=obWeek(),day1=P.filter(k=>["essen","schlaf","knie","zyklus"].includes(k)),nw=S.ob.last;
+    return '<div class="owp">'+owHead(tr("Bau deine Woche"))+'<div class="ow-tiles">'+OB_AREAS.map(a=>{const on=P.includes(a[0]);return '<button type="button" class="ow-t'+(on?' on':'')+'" style="--c:'+OW_C[a[0]][0]+'" data-ob="wpick" data-k="'+a[0]+'" aria-pressed="'+on+'"><i>'+obIc(a[5],1.9)+'</i><span><b>'+tr(a[1])+'</b><small>'+tr(OW_C[a[0]][1])+'</small></span></button>';}).join("")+'</div>'+
+      '<div class="ow-board">'+(P.length?'':'<p>'+tr("Tippe oben etwas an, hier wächst deine Woche.")+'</p>')+'<div class="ow-days">'+W.map((d,w)=>'<div>'+d.slice().reverse().map(k=>owBrick(k,k===nw?' new':'')).join("")+'<b>'+tr(WDM[w])+'</b></div>').join("")+'</div>'+
+      day1.map(k=>'<div class="ow-strip'+(k===nw?' new':'')+'" style="background:'+OW_C[k][0]+'">'+tr(OB_AREAS.find(x=>x[0]===k)[1])+'</div>').join("")+'</div>'+owGo('data-ob="wahlok"',"Passt so")+'</div>';}
+  if(st==="hc"){const p=S.ob.pre||{},L=[];if(p.w!=null)L.push([tr("Gewicht"),fmtKg(p.w)+" kg","#f68cc3"]);if(p.h)L.push([tr("Grösse"),p.h+" cm","#5cc6f7"]);if(p.kfa!=null)L.push([tr("Körperfett"),fmtKg(p.kfa)+" %","#ffab3d"]);if(p.rhr)L.push([tr("Ruhepuls"),p.rhr,"#ff7a70"]);
+    return '<div class="owp">'+owHead(tr(S.ob.hcOk?"Verbunden":"Hast du eine Uhr oder Waage?"))+'<p class="ow-lead">'+tr(S.ob.hcOk?(L.length?"Das hat die App gefunden:":"Noch keine Körperdaten gefunden – kein Problem."):"Über Health Connect holt die App Schritte, Puls, Schlaf und Gewicht selbst.")+'</p>'+
+      '<div class="ow-hc">'+(S.ob.hcOk&&L.length?L:[[tr("Schritte"),"","#93dd5c"],[tr("Puls"),"","#ff7a70"],[tr("Schlaf"),"","#5cc6f7"],[tr("Gewicht"),"","#f68cc3"]]).map((x,i)=>'<div style="background:'+x[2]+';animation-delay:'+i*80+'ms"><span>'+x[0]+'</span><b>'+x[1]+'</b></div>').join("")+'</div>'+
+      (S.ob.hcOk?'':'<p class="ow-lead">'+tr("Tipp: «Alle erlauben».")+'</p>')+(S.ob.hcOk?owGo('data-act="obnext"',"Weiter"):owGo('data-act="obhc"'+(S.ob.hcBusy?' disabled':''),S.ob.hcBusy?"lese Daten…":"Daten verbinden")+'<button type="button" class="ow-alt" data-act="obskip">'+tr("Überspringen")+'</button>')+'</div>';}
   if(st==="du"){const d=obDu();
-    return '<div class="okp"><div class="ok-name">'+OB_BACK+'<label for="ob-vn">'+tr("Ich heisse")+'</label><input id="ob-vn" value="'+esc(S.ob.name||"")+'" placeholder="'+tr("Vorname")+'" autocomplete="given-name"></div>'+
-      '<div class="ok-sex">'+[["w","Frau","#a78bfa"],["m","Mann","#2ee59d"]].map(x=>'<button type="button" data-ob="sex" data-k="'+x[0]+'" aria-pressed="'+(d.sex===x[0])+'" style="background:'+x[2]+'">'+tr(x[1])+(d.sex===x[0]?' ✓':'')+'</button>').join("")+'</div>'+
-      OB_DIAL.map((m,i)=>'<div class="ok-row" style="background:'+m[7]+'"><label><span>'+tr(m[1])+'</span><span class="ok-val"><input inputmode="decimal" data-okv="'+i+'" value="'+fmtKg(obDialV(m))+'"><small>'+tr(m[2])+'</small></span></label><button type="button" data-oks="'+i+'" data-d="-1" aria-label="'+tr(m[1])+' −">−</button><button type="button" data-oks="'+i+'" data-d="1" aria-label="'+tr(m[1])+' +">＋</button></div>').join("")+
-      '<div class="ok-dark ok-end"><details class="obmore"'+(S.ob.more?' open':'')+'><summary>'+tr("Genauer (freiwillig)")+'</summary>'+obMoreHtml(d)+'</details>'+go('data-ob="cduok"',"Weiter")+'</div></div>';}
+    return '<div class="owp">'+owHead(tr("Erzähl von dir"))+'<label class="ow-card ow-name">'+tr("Vorname")+'<input id="ob-vn" value="'+esc(S.ob.name||"")+'" placeholder="'+tr("z. B. Sandra")+'" autocomplete="given-name"></label>'+
+      '<div class="ow-seg">'+[["w","Frau"],["m","Mann"]].map(x=>'<button type="button" data-ob="sex" data-k="'+x[0]+'" aria-pressed="'+(d.sex===x[0])+'"'+(d.sex===x[0]?' class="on"':'')+'>'+tr(x[1])+'</button>').join("")+'</div>'+
+      OB_DIAL.map((m,i)=>'<div class="ow-mass" style="background:'+OW_MASS[i]+'"><div class="ow-mh"><label for="ow-r'+i+'">'+tr(m[1])+'</label><span><b id="ow-v'+i+'">'+fmtKg(obDialV(m))+'</b> '+tr(m[2])+'</span></div><div class="ow-sl"><button type="button" data-ob="wstep" data-i="'+i+'" data-d="-1" aria-label="'+tr(m[1])+' −">−</button><input type="range" id="ow-r'+i+'" data-owr="'+i+'" min="'+m[3]+'" max="'+m[4]+'" step="'+m[5]+'" value="'+obDialV(m)+'"><button type="button" data-ob="wstep" data-i="'+i+'" data-d="1" aria-label="'+tr(m[1])+' +">＋</button></div></div>').join("")+
+      '<details class="obmore"'+(S.ob.more?' open':'')+'><summary>'+tr("Genauer (freiwillig)")+'</summary>'+obMoreHtml(d)+'</details>'+owGo('data-ob="wduok"',"Weiter")+'</div>';}
   if(st==="extra"){const P=obPicks(),x=S.ob.x||(S.ob.x={ks:1});
-    return '<div class="okp ok-dark"><div class="ok-bar">'+OB_BACK+'</div>'+
-      (P.includes("knie")?'<div class="ok-sec" style="background:#a78bfa"><h1>'+tr("Wie geht es deinem Knie gerade?")+'</h1>'+KNEE_CHOICES.map((k,i)=>'<button type="button" data-ob="ks" data-i="'+(i+1)+'" aria-pressed="'+(x.ks===i+1)+'"'+(x.ks===i+1?' class="on"':'')+'><b>'+tr(k[0])+'</b><span>'+tr(k[1])+'</span></button>').join("")+'</div>':'')+
-      (P.includes("zyklus")?'<div class="ok-sec" style="background:#f472b6"><h1>'+tr("Dein Zyklus")+'</h1><div class="grid2"><label>'+tr("Letzte Periode (Start)")+'<input type="date" data-obx="lp" max="'+todayStr()+'" value="'+esc(x.lp||"")+'"></label><label>'+tr("Zykluslänge Tage")+'<input inputmode="numeric" data-obx="cl" value="'+esc(x.cl||"")+'" placeholder="'+tr("z. B. 28")+'"></label></div><p>'+tr("Beides kannst du auch später eintragen.")+'</p></div>':'')+
-      '<div class="ok-end">'+go('data-act="obnext"',"Weiter")+'</div></div>';}
-  if(st==="fertig"){const L=OB_AREAS.filter(a=>obPicks().includes(a[0]));
-    return '<div class="okp ok-dark ok-fin">'+OB_BACK+'<h1>'+tr("Los geht’s, {0}!").replace("{0}",esc(String(S.ob.name||"").trim().split(/\s+/)[0]))+'</h1><div class="ok-list">'+L.map((a,i)=>'<div style="background:'+a[4]+';animation-delay:'+i*60+'ms"><b>'+tr(a[2])+'</b>'+obIc(a[5],1.8)+'</div>').join("")+'</div>'+obHidden()+
-      '<div class="ok-end">'+go('data-act="sufinish"',"App öffnen")+'</div></div>';}
+    return '<div class="owp">'+owHead(tr("Noch kurz dazu"))+
+      (P.includes("knie")?'<div class="ow-mass ow-x" style="background:'+OW_C.knie[0]+'"><h2>'+tr("Wie geht es deinem Knie gerade?")+'</h2>'+KNEE_CHOICES.map((k,i)=>'<button type="button" data-ob="ks" data-i="'+(i+1)+'" aria-pressed="'+(x.ks===i+1)+'"'+(x.ks===i+1?' class="on"':'')+'><b>'+tr(k[0])+'</b><span>'+tr(k[1])+'</span></button>').join("")+'</div>':'')+
+      (P.includes("zyklus")?'<div class="ow-mass ow-x" style="background:'+OW_C.zyklus[0]+'"><h2>'+tr("Dein Zyklus")+'</h2><div class="grid2"><label>'+tr("Letzte Periode (Start)")+'<input type="date" data-obx="lp" max="'+todayStr()+'" value="'+esc(x.lp||"")+'"></label><label>'+tr("Zykluslänge Tage")+'<input inputmode="numeric" data-obx="cl" value="'+esc(x.cl||"")+'" placeholder="'+tr("z. B. 28")+'"></label></div><p>'+tr("Beides kannst du auch später eintragen.")+'</p></div>':'')+owGo('data-act="obnext"',"Weiter")+'</div>';}
+  if(st==="woche"){const p=pwS(),hu=p.mode==="huber",K=p.goals.includes("kraft"),A=p.goals.includes("ausdauer"),R=hu?pwHuberWeek(p):p.week.map(e=>e.t==="kraft"?{type:"kraft",title:tr(pwName(e.f))}:e.t==="cardio"?{type:"cardio",title:tr(pwCName(e.c))}:{type:"rest",title:tr("Frei")}),sel=S.ob.wd==null?0:S.ob.wd,e=p.week[sel]||{t:"frei"};
+    const opt=[["frei","",tr("Frei")]].concat(K?PW_FOCUS.map(f=>["kraft",f[0],tr(f[1])]):[],A?PW_CARDIO.map(c=>["cardio",c[0],tr(c[1])]):[]),H=hu?[]:pwHints(p.week);
+    return '<div class="owp">'+owHead(tr("Dein Trainingsplan"))+'<div class="ow-seg">'+[["huber","Nach Huberman"],["eigen","Selber bauen"]].map(x=>'<button type="button" data-ob="wmode" data-k="'+x[0]+'" aria-pressed="'+(p.mode===x[0])+'"'+(p.mode===x[0]?' class="on"':'')+'>'+tr(x[1])+'</button>').join("")+'</div>'+
+      '<p class="ow-lead">'+tr(hu?"Die Woche aus dem Buch. Du musst nichts planen.":"Tippe einen Tag an und wähle, was dann dran ist.")+'</p>'+
+      '<div class="ow-plan">'+R.map((r,w)=>{const k=r.type==="kraft"?"kraft":r.type==="cardio"?"ausdauer":"",in_='<b>'+tr(WDM[w])+'</b><span'+(k?' style="background:'+OW_C[k][0]+'"':' class="fr"')+'>'+(k?obIc(OB_AREAS.find(x=>x[0]===k)[5],2):'')+'<em>'+esc(r.title)+'</em></span>';
+        return hu?'<div>'+in_+'</div>':'<button type="button" data-ob="wday" data-i="'+w+'" aria-pressed="'+(w===sel)+'"'+(w===sel?' class="on"':'')+'>'+in_+'</button>'+(w===sel?'<div class="ow-opt">'+opt.map(o=>{const on=e.t===o[0]&&(o[0]==="frei"||(o[0]==="kraft"?e.f:e.c)===o[1]);return '<button type="button" data-ob="wset" data-t="'+o[0]+'" data-v="'+o[1]+'" aria-pressed="'+on+'"'+(on?' class="on"':'')+' style="--c:'+(o[0]==="kraft"?OW_C.kraft[0]:o[0]==="cardio"?OW_C.ausdauer[0]:'#c3ced9')+'">'+o[2]+'</button>';}).join("")+'</div>':'');}).join("")+'</div>'+
+      (H.length?'<p class="ow-lead">'+esc(H[0])+'</p>':'')+
+      (K?'<h2>'+tr("Wo trainierst du meistens?")+'</h2><div class="ow-seg">'+[["gym","Gym"],["hotel","Hotel"],["bw","Zuhause"]].map(x=>'<button type="button" data-ob="wenv" data-k="'+x[0]+'" aria-pressed="'+(p.env===x[0])+'"'+(p.env===x[0]?' class="on"':'')+'>'+tr(x[1])+'</button>').join("")+'</div>':'')+
+      '<div class="grid2 ow-two"><label class="ow-card">'+tr("Startdatum")+'<input type="date" data-pw="start" min="'+todayStr()+'" value="'+esc(p.start||nextMonday())+'"></label>'+(hu?'<label class="ow-card">'+tr("Ruhetag")+'<select data-pw="offset">'+[[1,"Dienstag"],[0,"Mittwoch"],[6,"Donnerstag"]].map(o=>'<option value="'+o[0]+'"'+(+p.offset===o[0]?' selected':'')+'>'+tr(o[1])+'</option>').join("")+'</select></label>':'')+'</div>'+owGo('data-act="obnext"',"Weiter")+'</div>';}
+  if(st==="fertig"){const P=obPicks(),W=obWeek(),any=W.some(d=>d.length),by=P.filter(k=>["essen","schlaf","knie","zyklus"].includes(k)),sug=P.includes("faszien")||P.includes("yoga");
+    return '<div class="owp">'+OB_BACK+'<h1 class="ow-end">'+tr("{0}, das ist deine Woche").replace("{0}",esc(String(S.ob.name||"").trim().split(/\s+/)[0]))+'</h1>'+
+      (any?'<div class="ow-fin">'+W.map((d,w)=>'<div style="animation-delay:'+w*60+'ms"><b>'+tr(WDM[w])+'</b>'+(d.length?d.map(k=>owBrick(k,"",d.length<3)).join(""):'<small>'+tr(obTrain()?"Ruhetag":"Frei")+'</small>')+'</div>').join("")+'</div>':'')+
+      (by.length?(any?'<h2>'+tr("Läuft nebenbei mit")+'</h2>':'')+'<div class="ow-by'+(any?'':' big')+'">'+by.map(k=>owBrick(k,"",1)).join("")+'</div>':'')+
+      (sug?'<p class="ow-lead">'+tr("Faszien und Yoga sind Vorschläge. Du hakst sie ab, wann es dir passt.")+'</p>':'')+obHidden()+owGo('data-act="sufinish"',"App öffnen")+'</div>';}
   return null;}
-/* Karte entscheiden: fliegt nach rechts (ja) oder links (nein), dann die nächste */
-let okBusy=0;
-function okDecide(yes){if(okBusy||!S.ob||S.ob.step!=="wahl")return;const i=Math.min(7,S.ob.ci||0),k=OB_AREAS[i][0],P=obPicks(),j=P.indexOf(k);if(yes&&j<0)P.push(k);if(!yes&&j>=0)P.splice(j,1);
-  const c=$("ok-card"),still=matchMedia("(prefers-reduced-motion: reduce)").matches,done=()=>{okBusy=0;if(!S.ob||S.ob.step!=="wahl")return;if(i<7){S.ob.ci=i+1;obSave();render();}else{S.ob.ci=7;if(!P.length)S.ob.ci=0;obSave();if(!obWahlOk())render();}};
-  if(!c||still){done();return;}okBusy=1;c.style.transition="";c.classList.add("fly");c.style.transform="translateX("+(yes?120:-120)+"%) rotate("+(yes?14:-14)+"deg)";c.style.opacity=".4";setTimeout(done,210);}
-let okX=null;
-document.addEventListener("pointerdown",ev=>{const c=ev.target.closest&&ev.target.closest("#ok-card");if(c&&!okBusy){okX={x:ev.clientX,d:0};c.style.transition="none";try{c.setPointerCapture(ev.pointerId);}catch(e){}}
-  const b=ev.target.closest&&ev.target.closest("[data-oks]");if(b){okStep(b);clearTimeout(okRep);okRep=setTimeout(function f(){okStep(b);okRep=setTimeout(f,70);},420);}});
-document.addEventListener("pointermove",ev=>{if(!okX)return;const c=$("ok-card");okX.d=ev.clientX-okX.x;if(c)c.style.transform="translateX("+okX.d+"px) rotate("+okX.d/26+"deg)";});
-["pointerup","pointercancel"].forEach(t=>document.addEventListener(t,()=>{clearTimeout(okRep);if(!okX)return;const d=okX.d,c=$("ok-card");okX=null;if(t==="pointerup"&&Math.abs(d)>80){okDecide(d>0);return;}if(c){c.style.transition="transform .2s";c.style.transform="";}}));
-let okRep=0;
-function okSet(i,v){const m=OB_DIAL[i];v=Math.min(m[4],Math.max(m[3],Math.round(v/m[5])*m[5]));obDu()[m[0]]=v;obSave();return v;}
-function okStep(b){if(!b.isConnected||!S.ob){clearTimeout(okRep);return;}const i=+b.dataset.oks,v=okSet(i,obDialV(OB_DIAL[i])+(+b.dataset.d)*OB_DIAL[i][5]),f=document.querySelector('[data-okv="'+i+'"]');if(f)f.value=fmtKg(v);}
-document.addEventListener("change",ev=>{const t=ev.target;if(!t||!t.dataset||t.dataset.okv==null||!S.ob)return;const i=+t.dataset.okv,v=num(t.value);t.value=fmtKg(v==null?obDialV(OB_DIAL[i]):okSet(i,v));});
+document.addEventListener("input",ev=>{const t=ev.target;if(!t||!t.dataset||t.dataset.owr==null||!S.ob)return;owSet(+t.dataset.owr,+t.value);});
+function owSet(i,v){const m=OB_DIAL[i];v=Math.min(m[4],Math.max(m[3],Math.round(v/m[5])*m[5]));obDu()[m[0]]=v;obSave();const n=$("ow-v"+i),r=$("ow-r"+i);if(n)n.textContent=fmtKg(v);if(r&&+r.value!==v)r.value=v;}
 document.addEventListener("click",ev=>{const b=ev.target.closest&&ev.target.closest("[data-ob]");if(!b||!S.ob)return;const a=b.dataset.ob;
-  if(a==="cyes")okDecide(true);else if(a==="cno")okDecide(false);
-  else if(a==="cduok"){const d=obDu();if(!String(S.ob.name||"").trim()){toast("Bitte Vornamen eintragen");$("ob-vn").focus();return;}if(!d.sex){toast(tr("Bitte Frau oder Mann wählen"));return;}OB_DIAL.forEach(m=>{if(d[m[0]]==null)d[m[0]]=m[6];});obSave();obNext();}});
+  if(a==="wpick"){const P=obPicks(),k=b.dataset.k,i=P.indexOf(k);if(i<0)P.push(k);else P.splice(i,1);S.ob.last=i<0?k:"";obPwSync();obSave();const y=(document.querySelector(".owp")||{}).scrollTop||0;render();const o=document.querySelector(".owp");if(o)o.scrollTop=y;S.ob.last="";return;}
+  if(a==="wstep"){const i=+b.dataset.i,m=OB_DIAL[i];owSet(i,obDialV(m)+(+b.dataset.d)*m[5]);return;}
+  if(a==="wduok"){const d=obDu();if(!String(S.ob.name||"").trim()){toast("Bitte Vornamen eintragen");$("ob-vn").focus();return;}if(!d.sex){toast(tr("Bitte Frau oder Mann wählen"));return;}OB_DIAL.forEach(m=>{if(d[m[0]]==null)d[m[0]]=m[6];});obSave();obNext();return;}
+  if(!/^(wmode|wday|wset|wenv)$/.test(a))return;const p=pwS();
+  if(a==="wmode")p.mode=b.dataset.k;else if(a==="wday")S.ob.wd=+b.dataset.i;else if(a==="wenv")p.env=b.dataset.k;
+  else p.week[S.ob.wd||0]=b.dataset.t==="kraft"?{t:"kraft",f:b.dataset.v}:b.dataset.t==="cardio"?{t:"cardio",c:b.dataset.v}:{t:"frei"};
+  obSave();const y=(document.querySelector(".owp")||{}).scrollTop||0;render();const o=document.querySelector(".owp");if(o)o.scrollTop=y;});
 /* ---------------- Einrichtung (neue Person) ---------------- */
 const KNEE_CHOICES=[["Es schmerzt schon bei Treppen oder Kniebeugen","Start mit ruhigen Halteübungen, täglich"],["Halten geht ohne Schmerz","Dazu langsame Kniebeugen-Bewegungen"],["Kniebeugen gehen gut","Springen und Laufen vorsichtig aufbauen"],["Springen geht wieder","Zurück zum normalen Sport, Knie-Übungen dazwischen"],["Keine Beschwerden mehr","Nur noch vorbeugen, 2× pro Woche"]];
 function nextMonday(){const t=todayStr(),m=mondayOf(t);return m===t?t:addDays(m,7);}
