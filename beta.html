@@ -910,6 +910,34 @@ details.umore>summary b{font-size:1rem}
 .umore .card{background:none;border:0;padding:0;margin:0;box-shadow:none}
 /* 5.84 Faszien-Videos */
 .fzrow{display:flex;flex-direction:column;gap:2px}.fzrow .fzvid{align-self:flex-start;margin-left:34px;margin-bottom:4px}
+
+/* 5.96 Ersteinrichtung mit Farbring */
+html.insetup header{display:none}html.insetup main{padding-top:calc(14px + env(safe-area-inset-top,0px))}
+.obp{display:flex;flex-direction:column;min-height:calc(100dvh - 64px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));font-size:1rem}.obp h1{font-size:2.6rem;line-height:1.05;margin:4px 0 0}.obcenter{align-items:center;text-align:center}.obcenter h1{font-size:3rem;margin-top:14px}
+.obdots i{transition:background .2s}.oblead{margin:6px 0 0;color:var(--muted);font-size:1.05rem}
+.obback{width:44px;height:44px;margin-left:-10px;padding:10px;border:0;background:none;color:var(--fg);cursor:pointer}.obback svg{width:24px;height:24px;display:block}
+.obtop{align-self:stretch;display:flex;justify-content:space-between}.obsw{display:flex;gap:3px;background:var(--surface);border-radius:22px;padding:3px}.obsw button{min-width:46px;height:38px;padding:0 12px;border:0;border-radius:19px;background:none;color:var(--fg);font:600 .88rem var(--f-body);cursor:pointer}.obsw .on{background:var(--fg);color:var(--bg)}
+.obring{--rs:min(88vw,342px,44dvh);position:relative;width:var(--rs);height:var(--rs);margin:18px auto 0;flex:none}.obring>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}.obring>svg path{fill:none;stroke-width:58}
+.obring .spin{animation:obspin 48s linear infinite}@keyframes obspin{to{transform:rotate(360deg)}}
+.obring .pick path{stroke-width:64;opacity:.24;transition:stroke-width .22s,opacity .22s}.obring .pick path.on{stroke-width:80;opacity:1}
+:root[data-theme="light"] .obring .pick path:not(.on){opacity:.38}
+.obmid{position:absolute;inset:25%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;pointer-events:none}.spin+.obmid{pointer-events:auto}.obmid svg{width:52%;height:52%}.obmid b{font:700 calc(var(--rs)*.22)/.9 var(--f-display)}.obmid span{color:var(--muted);font-size:.95rem}
+.obseg{position:absolute;width:25%;height:21.5%;transform:translate(-50%,-50%);padding:0;border:0;background:none;color:var(--fg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font:600 clamp(.7rem,3.3vw,.82rem) var(--f-body);cursor:pointer;-webkit-tap-highlight-color:transparent}.obseg svg{width:26px;height:26px}.obseg.on{color:#07090c}.obseg:active{transform:translate(-50%,-50%) scale(.94)}
+.oblast{display:flex;gap:14px;align-items:center;min-height:64px;margin-top:20px}.oblast i{width:12px;height:52px;border-radius:6px;background:var(--line);flex:none}.oblast b{display:block;font:700 1.45rem/1.1 var(--f-display)}.oblast span{color:var(--muted)}
+.obfoot{margin-top:auto;padding-top:18px;align-self:stretch;display:flex;flex-direction:column;gap:10px}.obgo,.obfoot .gbtn,.obalt{min-height:54px;border-radius:27px;font-size:1.05rem}.obalt{background:none;border:1px solid var(--line);color:var(--fg)}
+.obname{margin-top:10px}.obname input{font-size:1.1rem;min-height:48px;border-radius:14px}
+.obtabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}.obtabs.two{grid-template-columns:1fr 1fr}.obtabs button{min-height:44px;border:0;border-radius:22px;background:var(--surface-2);color:var(--fg);font:600 .95rem var(--f-body);cursor:pointer}.obtabs .on{color:#07090c}.obtabs.two .on{background:var(--fg);color:var(--bg)}
+.obring.dial{--rs:min(66vw,260px,32dvh);margin-top:16px}.dial circle{fill:none;stroke-width:32;stroke-linecap:round}.dial .bg{stroke:var(--surface-2)}.dial .obmid b{font-size:calc(var(--rs)*.3)}
+.obslide{display:flex;align-items:center;gap:10px;margin-top:10px}.obslide input{flex:1;height:44px;margin:0;min-width:0}.obslide button{width:46px;height:46px;flex:none;border:0;border-radius:50%;background:var(--surface-2);color:var(--fg);font:600 1.3rem/1 var(--f-body);cursor:pointer}
+.obmore{margin-top:10px}.obmore summary{min-height:44px;display:flex;align-items:center;color:var(--muted);font-weight:600;cursor:pointer}
+.obbox{margin-top:16px;padding:16px;border-radius:22px;background:var(--surface);border-top:8px solid var(--c);display:flex;flex-direction:column;gap:12px}.obopts{display:flex;flex-direction:column;gap:8px}.obopts button{text-align:left;padding:12px 14px;border:0;border-radius:14px;background:var(--surface-2);color:var(--fg);font:400 .95rem/1.35 var(--f-body);cursor:pointer}.obopts b,.obopts span{display:block}.obopts .on{background:var(--c);color:#07090c}
+.obchips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:18px}.obchips span{display:inline-flex;align-items:center;gap:7px;height:40px;padding:0 14px 0 10px;border-radius:20px;color:#07090c;font-weight:600}.obchips svg{width:20px;height:20px}
+.obring.done{--rs:min(74vw,290px,36dvh)}.obring .grow{animation:obgrow .5s ease-out}@keyframes obgrow{from{transform:rotate(-90deg) scale(.7)}}
+@media (prefers-reduced-motion:reduce){.obring>svg{animation:none!important}.obring path{transition:none!important}}
+.insetup #view{padding-bottom:0}html.insetup main{padding-bottom:calc(14px + env(safe-area-inset-bottom,0px))}.insetup .obp{min-height:calc(100dvh - 28px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))}.obdots+.obp{min-height:calc(100dvh - 55px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))}
+.insetup:has(.pvbar) #view{padding-bottom:76px}.insetup:has(.pvbar) .obp{min-height:calc(100dvh - 118px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))}
+.obp .dhead{margin:0 0 12px;padding:0}.obp .dhead .eyebrow{display:none}.obp h2.xl{font-size:2.6rem;line-height:1.05;text-transform:none;letter-spacing:0}.obring .spinf{animation:obspin 2.5s linear infinite}
+@media (max-height:780px){.obp h1,.obp h2.xl{font-size:2.2rem}.obcenter h1{font-size:2.6rem}.obring.dial{--rs:min(56vw,27dvh)}.obname{margin-top:4px}.obtabs{margin-top:8px}.obring.dial{margin-top:10px}.obslide{margin-top:4px}.obmore{margin-top:2px}.obfoot{padding-top:10px}}
 </style>
 
 <header class="top"><div class="wrap">
@@ -935,7 +963,7 @@ details.umore>summary b{font-size:1rem}
 <script>
 (function(){
 "use strict";
-const APP_VERSION="5.95";
+const APP_VERSION="5.96";
 /* Netz: normal über fetch; schlägt das fehl, über den Browser-fetch der WebView (CORS-fähige Ziele) */
 function xfetch(u,o){return fetch(u,o).catch(e=>{if(window.CapacitorWebFetch&&window.CapacitorWebFetch!==fetch)return window.CapacitorWebFetch(u,o);throw e;});}
 /* ---------------- Grunddaten aus dem Buch ---------------- */
@@ -1211,6 +1239,9 @@ Object.assign(I18N_EN,{"Gewicht sinkt kaum ({0} kg/Woche) und der Bauchumfang au
 Object.assign(I18N_EN,{"Neu starten": "Start again", "Ab heute zählt neu. Tempo, Fortschritt und Kalorien-Anpassung beginnen bei null, deine Gewichte bleiben gespeichert.": "Counting starts again today. Pace, progress and calorie adjustment begin at zero; your weights stay saved.", "Defizit pro Tag": "Deficit per day", "Heute neu starten": "Start again today", "Bitte Gewicht und Körperfett prüfen": "Please check weight and body fat", "Neu gestartet": "Started again"});
 /* 5.95 */
 Object.assign(I18N_EN,{"Eigene Fotos": "Your photos", "Aus der Galerie": "From the gallery", "Foto wird geladen…": "Loading photo…", "Du kannst so viele Fotos speichern, wie du willst.": "You can save as many photos as you like.", "{0} Fotos gespeichert": "{0} photos saved", "Entfernen?": "Remove?"});
+/* 5.96 */
+Object.assign(I18N_EN,{"Plan mit Übungen, Gewichten und Pausen": "Plan with exercises, weights and rests", "Zone 2, Intervalle und Live-Puls": "Zone 2, intervals and live heart rate", "Kurze Übungen für bewegliche Gelenke": "Short exercises for mobile joints", "Geführte Videos für ruhige Tage": "Guided videos for calm days", "Kalorien, Protein und Ballaststoffe": "Calories, protein and fibre", "Schlaf & Erholung": "Sleep & recovery", "Wie fit du heute bist, aus Schlaf und Puls": "How fit you are today, from sleep and heart rate", "Schritt für Schritt bei Schmerzen am Knie": "Step by step with knee pain", "Training passend zu deinem Zyklus": "Training that fits your cycle", "Dein Ring ist noch leer": "Your ring is still empty", "Jede Farbe steht für einen Bereich der App.": "Each colour stands for one area of the app.", "Nach dem Buch «Protocols» von Andrew D. Huberman.": "Based on the book “Protocols” by Andrew D. Huberman.", "Kein eigener Server, keine Werbung.": "No server of our own, no ads.", "Was gehört zu dir?": "What’s part of you?", "Tippe alles an, was du nutzen willst.": "Tap everything you want to use.", "von 8 gewählt": "of 8 selected", "Und wer bist du?": "And who are you?", "Genauer (freiwillig)": "More detail (optional)", "Noch kurz dazu": "Just a little more", "Beides kannst du auch später eintragen.": "You can add both later too.", "Das ist dein Ring. Du kannst ihn jederzeit ändern.": "This is your ring. You can change it at any time.", "App öffnen": "Open the app", "Wähle mindestens einen Bereich": "Choose at least one area", "Bitte Frau oder Mann wählen": "Please choose woman or man", "Bereit, {0}.": "Ready, {0}.", "weniger": "less", "mehr": "more", "Dein Zyklus": "Your cycle", "Knie": "Knee", "Kraft": "Strength", "Faszien": "Fascia", "Frau": "Woman", "Mann": "Man", "Grösse": "Height", "Gewicht": "Weight", "Alter": "Age", "Jahre": "years"});
+Object.assign(I18N_EN,{"Verbunden": "Connected", "Hast du eine Uhr oder Waage?": "Do you have a watch or scales?", "Das hat die App gefunden:": "The app found this:", "Noch keine Körperdaten gefunden – kein Problem.": "No body data found yet – no problem.", "Über Health Connect holt die App Schritte, Puls, Schlaf und Gewicht selbst.": "Through Health Connect the app gets steps, heart rate, sleep and weight by itself.", "Zum Beispiel von Garmin, Fitbit, Samsung, Oura oder Withings.": "For example from Garmin, Fitbit, Samsung, Oura or Withings.", "Tipp: «Alle erlauben».": "Tip: “Allow all”.", "Daten verbinden": "Connect data", "lese Daten…": "reading data…"});
 /* ---------------- Übersetzen: tr() für Texte, trDom() nach jedem Rendern ---------------- */
 function isEN(){return S&&S.cfg&&S.cfg.lang==="en";}
 function applyLang(){const L=isEN()?L_EN:L_DE;WD.splice(0,7,...L.WD);WDM.splice(0,7,...L.WDM);MON.splice(0,12,...L.MON);document.documentElement.lang=isEN()?"en":"de";}
@@ -3649,7 +3680,7 @@ document.addEventListener("click",ev=>{const b=ev.target.closest&&ev.target.clos
    Persönliche Ziele (Klimmzüge, Liegestütze, Cooper-Meter) liegen in S.cfg.targets – nicht mehr fest im Code.
    Hauptprofil (Oliver) ohne Eintrag: seine bisherigen Ziele 10 / 50 / 3000 m. Andere: keine Ziele, bis sie selbst welche setzen. */
 /* Ziele: Kraft und/oder Ausdauer (mind. eines, sonst beides) + optional Women's Health */
-function goals(){const g=Array.isArray(S.cfg.goals)?S.cfg.goals.slice():[];if(!g.includes("kraft")&&!g.includes("ausdauer"))g.push("kraft","ausdauer");return g;}
+function goals(){const g=Array.isArray(S.cfg.goals)?S.cfg.goals.slice():[];if(!g.includes("keins")/* 5.96: ohne Trainingsplan eingerichtet */&&!g.includes("kraft")&&!g.includes("ausdauer"))g.push("kraft","ausdauer");return g;}
 function hasGoal(k){return goals().includes(k);}
 const TGT_FIELDS=[["cooper","Cooper-Test (Meter in 12 Min)","m"]];
 function tgtAll(){const t=S.cfg.targets;if(t&&typeof t==="object")return t;return isMain()?{pull:10,push:50,cooper:3000}:{};}
@@ -4198,7 +4229,7 @@ function dbHrChart(H){if(!H||H.length<5)return '<p class="small muted">Noch kein
 /* Daten-Karten einmal bauen – das Dashboard zeigt eine Kurzfassung (Kacheln), die Seite «Gesundheit» die Details */
 function dbBuild(){const t=todayStr(),P=hcP(),D=dbCache(),o={t,D,ban:"",top:"",erh:"",sleep:"",pulse:"",act:"",weight:"",ex:"",sl:null};let h='';
   if(!P||!S.cfg.hc){h+='<div class="card stack" style="gap:10px"><h3>⌚ Gesundheitsdaten verbinden</h3><p class="small">Schritte, Schlaf, Puls, HRV und Gewicht kommen über Health Connect – z. B. von Garmin, Fitbit, Samsung, Oura oder Withings. Gratis, ohne Abo.</p>'+
-      (P?'<button class="btn primary" data-act="dbconnect" type="button">Health Connect verbinden</button>':'<p class="small muted">Geht nur in der Android-App.</p>')+'<button class="btn" data-tab="heute" type="button">Zum Plan →</button></div>';o.gate=h;return o;}
+      (P?'<button class="btn primary" data-act="dbconnect" type="button">Health Connect verbinden</button>':'<p class="small muted">Geht nur in der Android-App.</p>')+(hasGoal("kraft")||hasGoal("ausdauer")?'<button class="btn" data-tab="heute" type="button">Zum Plan →</button>':'')+'</div>';o.gate=h;return o;}
   if(!D){h+='<div class="card"><p class="muted">'+(S.dbLoading?'Lese Daten aus Health Connect…':'Noch keine Daten – «Aktualisieren» tippen.')+'</p><button class="btn primary" data-act="dbload" type="button" style="margin-top:8px"'+(S.dbLoading?' disabled':'')+'>Aktualisieren</button></div>';o.gate=h;return o;}
   o.ban=hcHistBanner();
   if(D.err)o.ban+='<div class="card row" style="gap:10px;align-items:center;border:2px solid var(--pause)"><span class="small" style="flex:1"><b>Health Connect: '+D.err+' Werte ohne Zugriff</b><br><span class="muted">Z. B. nach einer Neuinstallation fehlen die Berechtigungen.</span></span><button class="btn sm primary" data-act="dbconnect" type="button">Erlauben</button></div>';
@@ -6582,11 +6613,12 @@ document.addEventListener("click",ev=>{const b=ev.target.closest&&ev.target.clos
 /* ---------------- Erster Start: Onboarding (Konto → Name → Health Connect → Bluetooth → Mitteilungen → Funktionen → Daten) ----------------
    Anmeldung/Registrierung nur mit Google (Daten im eigenen Google Drive) oder ohne Konto – kein GitHub (Olivers Entscheid 15.12.2026).
    Entwickler-Optionen (5× aufs Logo oder auf «Profil» tippen) zeigen nur im Profil die GitHub-Kopie. */
-const OB_STEPS=["start","konto","name","hc","bt","notify","mods","ziel","plan","woche","form"];/* 5.53: Plan-Assistent vor dem Körper-Formular */
+/* 5.96: neue Ersteinrichtung mit Farbring, Seiten in 252-einrichtung-ring.js */
+const OB_STEPS=["start","konto","wahl","hc","du","extra","plan","woche","fertig"];
 function devOn(){try{return localStorage.getItem(LS+"-dev")==="1";}catch(e){return false;}}
 let devTaps=0,devTapT=0;
 function devTap(){const n=Date.now();devTaps=n-devTapT<1500?devTaps+1:1;devTapT=n;if(devTaps<5)return;devTaps=0;const on=!devOn();try{on?localStorage.setItem(LS+"-dev","1"):localStorage.removeItem(LS+"-dev");}catch(e){}toast(on?"Entwickler-Optionen an":"Entwickler-Optionen aus");render();}
-function obLoad(){try{const o=JSON.parse(localStorage.getItem(LS+"-ob")||"null");if(o&&(o.step==="github"||o.step==="welcome"))o.step="start";return o;}catch(e){return null;}}
+function obLoad(){try{const o=JSON.parse(localStorage.getItem(LS+"-ob")||"null");if(o&&!OB_STEPS.includes(o.step))o.step="start";return o;}catch(e){return null;}}
 function obSave(){try{localStorage.setItem(LS+"-ob",JSON.stringify(S.ob));}catch(e){}}
 function obClear(){S.ob=null;try{localStorage.removeItem(LS+"-ob");}catch(e){}}
 function obStart(){if(!S.ob){S.ob={step:"start",name:"",pre:{}};obSave();}}
@@ -6595,23 +6627,23 @@ function obGo(st){S.ob.step=st;obSave();render();window.scrollTo(0,0);}
 function newProfId(){const a=new Uint8Array(4);try{crypto.getRandomValues(a);}catch(e){a.forEach((_,i)=>a[i]=Math.random()*256|0);}return "u-"+[...a].map(x=>x.toString(16).padStart(2,"0")).join("");}
 /* 5.65: Nach «Alles zurücksetzen» auf Olivers Handy (Merker -mainkeep) bekommt die neue Einrichtung wieder die Kennung «oliver» statt einer zufälligen */
 function obProfId(){let k="";try{k=localStorage.getItem(LS+"-mainkeep")||"";localStorage.removeItem(LS+"-mainkeep");}catch(e){}return k?"oliver":newProfId();}
-function obSkip(st){return (st==="name"&&S.ob.found)||(st==="hc"&&!hcP())||(st==="bt"&&!bleP())||(st==="notify"&&!capP("LocalNotifications"));}
+function obSkip(st){if(st==="konto")return !ggOn();if(st==="hc")return !hcP();if(S.ob.found)return st!=="fertig";const P=obPicks();
+  if(st==="extra")return !P.includes("knie")&&!P.includes("zyklus");if(st==="plan"||st==="woche")return !obTrain();return false;}
 function obNext(){let i=OB_STEPS.indexOf(S.ob.step)+1;while(i<OB_STEPS.length-1&&obSkip(OB_STEPS[i]))i++;const st=OB_STEPS[i];
-  if(["mods","ziel","plan","woche","form"].includes(st)&&S.ob.found){obFinishExisting();return;}obGo(st);}
+  if(st==="fertig"&&S.ob.found){obFinishExisting();return;}obGo(st);}
 function obBack(){let i=OB_STEPS.indexOf(S.ob.step)-1;while(i>0&&obSkip(OB_STEPS[i]))i--;if(i<0)return;obGo(OB_STEPS[i]);}
 const G_LOGO='<svg class="glogo" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.6 13.3l7.9 6.1C12.4 13.7 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.4c-.5 2.9-2.2 5.3-4.6 6.9l7.4 5.7c4.3-4 6.9-9.9 6.9-17.1z"/><path fill="#FBBC05" d="M10.5 28.6c-.5-1.4-.8-3-.8-4.6s.3-3.2.8-4.6l-7.9-6.1C1 16.6 0 20.2 0 24s1 7.4 2.6 10.7l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.8-5.8l-7.4-5.7c-2.1 1.4-4.8 2.3-8.4 2.3-6.3 0-11.6-4.2-13.5-9.9l-7.9 6.1C6.6 42.6 14.6 48 24 48z"/></svg>';
-function obHead(){const i=OB_STEPS.indexOf(S.ob.step);if(i<=1)return "";return '<div class="obdots">'+OB_STEPS.map((x,k)=>'<i class="'+(k<i?'done':k===i?'now':'')+'"></i>').join("")+'</div>';}
+function obHead(){const L=OB_STEPS.filter(x=>x!=="start"&&x!=="konto"&&!obSkip(x)),i=L.indexOf(S.ob.step);if(i<0||S.ob.found)return "";return '<div class="obdots">'+L.map((x,k)=>'<i style="background:'+(k<=i?OB_AREAS[k%8][4]:'var(--surface-2)')+'"'+(k===i?' class="now"':'')+'></i>').join("")+'</div>';}
 function obPrefill(){const p=S.ob.pre||{};return {name:S.ob.name,weight:p.w!=null?String(p.w).replace(".",isEN()?".":","):"",height:p.h||"",kfa:p.kfa!=null?String(p.kfa).replace(".",isEN()?".":","):""};}
 function obPreCard(){const p=S.ob.pre||{},L=[];if(p.w!=null)L.push("Gewicht "+fmtKg(p.w)+" kg");if(p.h)L.push("Grösse "+p.h+" cm");if(p.kfa!=null)L.push("Körperfett "+fmtKg(p.kfa)+" %");if(p.rhr)L.push("Ruhepuls "+p.rhr);
   return '<div class="dhead"><div class="eyebrow">Letzter Schritt</div><h2 class="xl">Deine Daten</h2></div>'+(L.length?'<div class="card stack" style="gap:6px;border:2px solid var(--accent)"><b>⌚ Aus Health Connect übernommen</b><span class="small">'+L.join(" · ")+'</span><span class="small muted">Bitte prüfen. Ergänzen musst du nur, was fehlt – mindestens Alter und Geschlecht.</span></div>':'<p class="small muted">Alter und Gewicht sind Pflicht, der Rest hilft beim Plan.</p>');}
-async function obAfterGoogle(acc){if(!S.ob)return;if(!S.ob.name&&acc&&(acc.given||acc.name))S.ob.name=acc.given||String(acc.name).split(" ")[0];S.ob.gcheck="busy";obSave();render();const has=await gdHasData();S.ob.found=!!has;S.ob.gcheck=has===null?"err":"ok";obSave();render();}
+async function obAfterGoogle(acc){if(!S.ob)return;if(!S.ob.name&&acc&&(acc.given||acc.name))S.ob.name=acc.given||String(acc.name).split(" ")[0];S.ob.gcheck="busy";if(S.ob.step==="start")S.ob.step="konto";obSave();render();const has=await gdHasData();S.ob.found=!!has;S.ob.gcheck=has===null?"err":"ok";obSave();render();}
 async function obHc(){const ok=await hcConnect();if(!ok){render();return;}S.ob.hcBusy=1;render();const now=new Date(),P={},rd=async(t,days)=>{try{return await hcRead(t,new Date(now.getTime()-days*864e5),now);}catch(e){return [];}},last=R=>R.slice().sort((a,b)=>String(a.time)<String(b.time)?1:-1)[0];
   const W=last(await rd("Weight",365));if(W){const g=W.weight||{};P.w=Math.round((g.unit==="kilogram"?g.value:g.value/1000)*10)/10;}
   const Hh=last(await rd("Height",3650));if(Hh){const v=+(Hh.height||{}).value;if(v>1&&v<2.5)P.h=Math.round(v*100);}
   const F=last(await rd("BodyFat",365));if(F){const v=+(F.percentage||{}).value;if(v>2&&v<70)P.kfa=Math.round(v*10)/10;}
   const RH=(await rd("RestingHeartRate",14)).map(r=>+r.beatsPerMinute).filter(x=>x>25&&x<130);if(RH.length)P.rhr=Math.round(RH.reduce((a,b)=>a+b,0)/RH.length);
   S.ob.pre=P;S.ob.hcOk=1;S.ob.hcBusy=0;obSave();render();}
-async function obBt(){try{await bleEnsure();S.ob.btOk=1;obSave();toast("Bluetooth erlaubt");}catch(e){toast("Bluetooth: "+(e&&e.message||e));}render();}
 async function obFinishExisting(){const keep={lang:S.cfg.lang,theme:S.cfg.theme,hc:S.cfg.hc,notif:S.ob.notif};
   try{localStorage.setItem(LS+"-profile",obProfId());}catch(e){}S.cfg=Object.assign(clone(DEFAULT_CFG),{name:S.ob.name,setupDone:1,_t:0});S.sessions={};S.body={};S.tests={};S.photos={};S.diary={};S.tomb={};
   obClear();go("start");toast(isEN()?"Loading your data from Google Drive…":"Lade deine Daten aus Google Drive…");await ghSync();
@@ -6619,44 +6651,17 @@ async function obFinishExisting(){const keep={lang:S.cfg.lang,theme:S.cfg.theme,
 function vOnboard(){const st=S.ob.step;let h=obHead();
   /* 5.48: Sprache und Design als erste Seite, noch vor der Anmeldung (Olivers Wunsch) – vorher versteckt hinter dem Zahnrad */
   if(S.ob.lang!=null&&S.cfg.lang!==S.ob.lang)S.cfg.lang=S.ob.lang;if(S.ob.theme&&S.cfg.theme!==S.ob.theme){S.cfg.theme=S.ob.theme;applyTheme();}
-  if(st==="start"){const lt=S.cfg.theme==="light";
-    return '<div class="signin obfirst"><div class="obhero signhero"><div class="oblogo" data-act="devtap">'+ICONS.start+'</div><h2 class="xxl">Body Transform</h2></div>'+
-      '<div class="card stack" style="gap:16px"><div class="ci-f"><span class="ci-l">Sprache / Language</span><div class="seg"><button type="button" data-act="setlang" data-l=""'+(isEN()?'':' class="on"')+'>Deutsch</button><button type="button" data-act="setlang" data-l="en"'+(isEN()?' class="on"':'')+'>English</button></div></div>'+
-      '<div class="ci-f"><span class="ci-l">'+tr("Design")+'</span><div class="seg"><button type="button" data-act="settheme" data-t="dark"'+(lt?'':' class="on"')+'>◐ '+tr("Dunkel")+'</button><button type="button" data-act="settheme" data-t="light"'+(lt?' class="on"':'')+'>☀ '+tr("Hell")+'</button></div></div>'+
-      '<p class="small muted" style="margin:0">'+tr("Beides kannst du später unter Einstellungen ändern.")+'</p></div>'+
-      '<div class="signbtns"><button class="btn primary block cta" data-act="obfirst" type="button">'+tr("Weiter")+'</button></div></div>';}
-  const nav=(next,skip)=>'<div class="stack" style="gap:8px;margin-top:6px">'+next+(skip?'<button class="btn block ghost" data-act="obskip" type="button">'+skip+'</button>':'')+(st!=="konto"?'<button class="btn block ghost" data-act="obback" type="button">← Zurück</button>':'')+'</div>';
-  if(st==="konto"&&ggOn()){const a=ggAcc(),c=S.ob.gcheck;h+='<div class="dhead"><div class="eyebrow">Schritt 1 · Konto</div><h2 class="xl">'+(S.ob.found?'Willkommen zurück':'Konto')+'</h2></div><div class="card stack" style="gap:10px"><p>✅ <b>Angemeldet als '+esc(a.email||a.name)+'</b></p>'+
+  {const R=vObRing(st);if(R!=null)return (st==="start"||st==="fertig"?"":h)+R;}
+  const nav=(next,skip)=>'<div class="obfoot">'+next+(skip?'<button class="btn block obalt" data-act="obskip" type="button">'+tr(skip)+'</button>':'')+'</div></div>';h+='<div class="obp">'+OB_BACK;
+  if(st==="konto"&&ggOn()){const a=ggAcc(),c=S.ob.gcheck;h+='<div class="dhead"><div class="eyebrow">Konto</div><h2 class="xl">'+(S.ob.found?'Willkommen zurück':'Konto')+'</h2></div><div class="card stack" style="gap:10px"><p>✅ <b>Angemeldet als '+esc(a.email||a.name)+'</b></p>'+
       (c==="busy"?'<p class="small">Suche deine Daten in Google Drive…</p>':S.ob.found?'<p class="small"><b>Gesicherte Daten gefunden.</b> Sie werden gleich geladen – du musst nichts neu eintragen.</p>':c==="ok"?'<p class="small">Neues Konto angelegt. Ab jetzt wird alles automatisch in deinem Google Drive gesichert.</p>':c==="err"?'<p class="small" style="color:var(--cardio)">Google Drive nicht erreichbar.</p><button class="btn" data-act="obgcheck" type="button">Nochmals prüfen</button>':'')+
-      '<button class="btn sm ghost" data-act="obggout" type="button" style="align-self:flex-start">Anderes Konto</button></div>'+nav(c==="ok"?'<button class="btn primary block cta" data-act="obnext" type="button">Weiter</button>':'');}
-  else if(st==="konto"){/* Anmeldeseite (5.29, wie grosse Apps): Logo, «Weiter mit Google», «oder», «Ohne Konto starten» – kein E-Mail/Passwort */
-    const rd=ggReady(),busy=S.gg.state==="login";
-    h='<div class="signin">'+
-      '<div class="obhero signhero"><div class="oblogo" data-act="devtap">'+ICONS.start+'</div><h2 class="xxl">Body Transform</h2><p class="muted">Training, Puls und Gesundheit an einem Ort.</p></div>'+
-      /* 5.42: Olivers Wunsch – das Buch gleich auf der ersten Seite nennen */
-      '<div class="signbook"><div class="eyebrow">'+tr("Nach dem Buch «Protocols» von Andrew D. Huberman")+'</div><p>'+tr("Das Buch erklärt, wie du Schlaf, Training, Ernährung und Stress mit einfachen, wissenschaftlich begründeten Routinen verbesserst.")+' '+tr("Jedes Protokoll ist so gebaut, dass es mit wenig Zeit möglichst viel bringt.")+' '+tr("Die App nutzt das Buch als Vorlage, damit dein Training einem klaren Plan folgt und du – wie im Buch empfohlen – deine Ergebnisse festhältst und Schritt für Schritt anpasst.")+'</p></div>'+
-      '<div class="signbtns">'+
-      (rd?'<button class="btn block gbtn" data-act="gglogin" type="button"'+(busy?' disabled':'')+'>'+(busy?tr("verbinde…"):G_LOGO+'<span>'+tr("Weiter mit Google")+'</span>')+'</button>'+
-        (S.gg.state==="err"?'<p class="small" style="color:var(--cardio);text-align:center">'+esc(S.gg.msg)+'</p>':'')+
-        '<p class="signnote">Neu oder schon dabei – derselbe Knopf. Deine Daten liegen in deinem eigenen Google Drive.</p>':
-        '<p class="signnote">Die Anmeldung mit Google braucht die neueste Version der App.</p>')+
-      '<div class="signor"><span>'+tr("oder")+'</span></div>'+
-      '<button class="btn block signlocal" data-act="obskip" type="button">'+tr("Ohne Konto starten")+'</button>'+
-      '<p class="signnote">Die Daten bleiben nur auf diesem Handy. Anmelden geht jederzeit später.</p></div>'+
-      '<p class="signpriv">🔒 Kein eigener Server, keine Werbung. <a href="'+PRIVACY_URL+'" target="_blank" rel="noopener">Datenschutz</a></p></div>';}
-  else if(st==="name"){h+='<div class="dhead"><div class="eyebrow">Schritt 2</div><h2 class="xl">Wie heisst du?</h2></div><div class="card stack"><label class="f">Vorname<input id="ob-name" value="'+esc(S.ob.name||"")+'" placeholder="z. B. Sandra" autocomplete="given-name"></label><p class="small muted">Für die Begrüssung in der App.</p></div>'+
-     nav('<button class="btn primary block cta" data-act="obname" type="button">Weiter</button>');}
-  else if(st==="hc"){const p=S.ob.pre||{},L=[];if(p.w!=null)L.push("Gewicht "+fmtKg(p.w)+" kg");if(p.h)L.push("Grösse "+p.h+" cm");if(p.kfa!=null)L.push("Körperfett "+fmtKg(p.kfa)+" %");if(p.rhr)L.push("Ruhepuls "+p.rhr);
-    h+='<div class="dhead"><div class="eyebrow">Schritt 3 · Gesundheitsdaten</div><h2 class="xl">Health Connect</h2></div><div class="card stack" style="gap:10px"><p class="small">Schritte, Puls, Schlaf, HRV, Gewicht und Grösse von deiner Uhr und Waage (Garmin, Fitbit, Samsung, Oura, Withings …). Damit füllt die App vieles selbst aus. Tipp: «Alle erlauben».</p>'+
-      (S.ob.hcOk?'<p>✅ <b>Verbunden.</b> '+(L.length?'Gefunden: '+L.join(" · "):'Noch keine Körperdaten gefunden – kein Problem.')+'</p>':'<button class="btn primary block cta" data-act="obhc" type="button"'+(S.ob.hcBusy?' disabled':'')+'>'+(S.ob.hcBusy?'lese Daten…':'Health Connect erlauben')+'</button>')+'</div>'+
-      nav(S.ob.hcOk?'<button class="btn primary block cta" data-act="obnext" type="button">Weiter</button>':'',S.ob.hcOk?'':'Überspringen');}
-  else if(st==="bt"){h+='<div class="dhead"><div class="eyebrow">Schritt 3 · Live-Puls</div><h2 class="xl">Bluetooth</h2></div><div class="card stack" style="gap:10px"><p class="small">Für den Live-Puls deiner Uhr oder deines Brustgurts während dem Training. Android fragt nach «Geräte in der Nähe» (und evtl. Standort).</p>'+
-      (S.ob.btOk?'<p>✅ <b>Erlaubt.</b> Die Uhr koppelst du später auf der Puls-Seite.</p>':'<button class="btn primary block cta" data-act="obbt" type="button">Bluetooth erlauben</button>')+'</div>'+
-      nav(S.ob.btOk?'<button class="btn primary block cta" data-act="obnext" type="button">Weiter</button>':'',S.ob.btOk?'':'Später');}
-  else if(st==="notify"){h+='<div class="dhead"><div class="eyebrow">Schritt 3 · Erinnerungen</div><h2 class="xl">Mitteilungen</h2></div><div class="card stack" style="gap:8px"><p class="small">Soll dich die App erinnern?</p><ul class="small" style="margin:0;padding-left:18px"><li>an Trainingstagen (Uhrzeit wählbar)</li><li>Montag: Wochen-Check</li><li>bei Phasenwechsel im Plan</li></ul><p class="small muted">Jederzeit änderbar unter Profil › Konto & Daten.</p></div>'+
-      nav('<button class="btn primary block cta" data-act="obnotif" type="button">Ja, einschalten</button>','Nein danke');}
-  else if(st==="mods"){h+=obModsHtml()+nav('<button class="btn primary block cta" data-act="obnext" type="button">Weiter</button>');}
-  else if(PW_STEPS.includes(st)){h+=vPwStep(st)+nav('<button class="btn primary block cta" data-act="obnext" type="button">Weiter</button>');}
+      '<button class="btn sm ghost" data-act="obggout" type="button" style="align-self:flex-start">Anderes Konto</button></div>'+nav(c==="ok"?'<button class="btn primary block obgo" data-act="obnext" type="button">Weiter</button>':'');}
+  else if(st==="hc"){const p=S.ob.pre||{},L=[];if(p.w!=null)L.push(["Gewicht",fmtKg(p.w)+" kg","#f472b6"]);if(p.h)L.push(["Grösse",p.h+" cm","#38bdf8"]);if(p.kfa!=null)L.push(["Körperfett",fmtKg(p.kfa)+" %","#ff9f1c"]);if(p.rhr)L.push(["Ruhepuls",p.rhr,"#ff5a4f"]);
+    h+='<h1>'+tr(S.ob.hcOk?"Verbunden":"Hast du eine Uhr oder Waage?")+'</h1><p class="oblead">'+tr(S.ob.hcOk?(L.length?"Das hat die App gefunden:":"Noch keine Körperdaten gefunden – kein Problem."):"Über Health Connect holt die App Schritte, Puls, Schlaf und Gewicht selbst.")+'</p>'+
+      '<div class="obring done">'+obRingSvg([["#38bdf8"],["#ff5a4f"],["#ff9f1c"],["#f472b6"]].map((c,k)=>[obArc(k*90+3,k*90+87),c[0]]),S.ob.hcBusy?"spinf":"")+'<div class="obmid">'+(S.ob.hcOk?obIc("M5 12.500l4.500 4.500L19 7.500",2.2):obIc("M8 7V3h8v4M8 17v4h8v-4M7 7h10a1.500 1.500 0 0 1 1.500 1.500v7a1.500 1.500 0 0 1-1.500 1.500H7a1.500 1.500 0 0 1-1.500-1.500v-7A1.500 1.500 0 0 1 7 7zM12 9.500V12l2 1.500",1.6))+'</div></div>'+
+      (S.ob.hcOk?'<div class="obchips">'+L.map(x=>'<span style="background:'+x[2]+';padding-left:14px">'+tr(x[0])+' '+x[1]+'</span>').join("")+'</div>':'<p class="oblead" style="text-align:center;margin-top:18px">'+tr("Zum Beispiel von Garmin, Fitbit, Samsung, Oura oder Withings.")+' '+tr("Tipp: «Alle erlauben».")+'</p>')+
+      nav(S.ob.hcOk?'<button class="btn primary block obgo" data-act="obnext" type="button">'+tr("Weiter")+'</button>':'<button class="btn primary block obgo" data-act="obhc" type="button"'+(S.ob.hcBusy?' disabled':'')+'>'+tr(S.ob.hcBusy?"lese Daten…":"Daten verbinden")+'</button>',S.ob.hcOk?'':'Überspringen');}
+  else if(PW_STEPS.includes(st)){h+=vPwStep(st)+nav('<button class="btn primary block obgo" data-act="obnext" type="button">Weiter</button>');}
   return h;}
 /* Testmodus «Ersteinrichtung testen»: eigene Daten werden auf dem Handy geparkt, die App startet wie neu.
    Während der Vorschau: kein Hochladen zu Google Drive/GitHub, keine Erinnerungen. «Beenden» stellt alles wieder her. */
@@ -6675,7 +6680,103 @@ async function pvEnd(){let P=null;try{const m=localStorage.getItem(LS+"-park");P
   if(P.d[LS]){await kvPut(LS,P.d[LS]);try{localStorage.setItem(LS,P.d[LS]);}catch(e){}}
   await kvDel(LS+"-park");localStorage.removeItem(LS+"-park");location.reload();}
 function pvBanner(){return pvOn()?'<div class="pvbar" role="status"><span>🧪 <b>Testmodus</b> · nichts wird gesichert</span><button class="btn sm primary" data-act="pvend" type="button">Beenden</button></div>':'';}
-function pvCard(){return '<div class="card row" style="gap:10px;align-items:center"><span class="small" style="flex:1"><b>Ersteinrichtung testen</b><br><span class="muted">Die App startet wie bei einer neuen Person. Deine Daten werden geparkt und mit «Beenden» zurückgeholt.</span></span><button class="btn sm" data-act="pvstart" type="button"'+(pvOn()?' disabled':'')+'>Testen</button></div>';}/* ---------------- Einrichtung (neue Person) ---------------- */
+function pvCard(){return '<div class="card row" style="gap:10px;align-items:center"><span class="small" style="flex:1"><b>Ersteinrichtung testen</b><br><span class="muted">Die App startet wie bei einer neuen Person. Deine Daten werden geparkt und mit «Beenden» zurückgeholt.</span></span><button class="btn sm" data-act="pvstart" type="button"'+(pvOn()?' disabled':'')+'>Testen</button></div>';}/* ---------------- Ersteinrichtung mit Farbring (5.96, Olivers Wahl: Konzept 1 «Farbring», Entwurf im Design-Artefakt GAzQLxue53E5c1iHZiZmev) ----------------
+   Schritte: start (Ring + Anmeldung) → konto (nur mit Google) → wahl (Ring mit 8 Bereichen) → hc → du (Name, Geschlecht, Alter/Grösse/Gewicht am Ring)
+   → extra (nur Knie/Zyklus) → plan + woche (Plan-Assistent, nur mit Kraft/Ausdauer) → fertig. Gespeichert wird am Schluss über suFinish() (260), das die
+   versteckten Felder aus obHidden() liest; obPickApply() setzt danach Leiste, Module und Ringe passend zur Auswahl. Bluetooth und Mitteilungen fragt die App erst, wenn man sie braucht. */
+const OB_AREAS=[
+  ["kraft","Kraft","Krafttraining","Plan mit Übungen, Gewichten und Pausen","#ff5a4f","M3 10v4M6 7v10M18 7v10M21 10v4M6 12h12"],
+  ["ausdauer","Ausdauer","Ausdauer","Zone 2, Intervalle und Live-Puls","#ff9f1c","M12 20s-7.500-4.600-9-9.200C1.900 7.300 4.300 5 7 5c2 0 3.800 1.100 5 3 1.200-1.900 3-3 5-3 2.700 0 5.100 2.300 4 5.800C19.500 15.400 12 20 12 20zM6.500 12h3l1.500-3 2 5 1.200-2h3.300"],
+  ["faszien","Faszien","Faszien","Kurze Übungen für bewegliche Gelenke","#ffd23f","M4 4c5 4 11 4 16 0M4 20c5-4 11-4 16 0M4 4c4 5 4 11 0 16M20 4c-4 5-4 11 0 16M7.500 7.500l9 9M16.500 7.500l-9 9"],
+  ["yoga","Yoga","Yoga","Geführte Videos für ruhige Tage","#8be04e","M12 3.500a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM12 10v5M12 10.500L6 14M12 10.500l6 3.500M4 19.500c3-3 5-4.500 8-4.500s5 1.500 8 4.500z"],
+  ["essen","Ernährung","Ernährung","Kalorien, Protein und Ballaststoffe","#2ee59d","M12 8c-1.500-1.500-7-1.800-7 4 0 4.500 3 8 5 8 .9 0 1.300-.5 2-.5s1.100.5 2 .5c2 0 5-3.500 5-8 0-5.800-5.500-5.500-7-4zM12 8c0-2.500 1-4.500 3-5"],
+  ["schlaf","Schlaf","Schlaf & Erholung","Wie fit du heute bist, aus Schlaf und Puls","#38bdf8","M20 14.500A8.500 8.500 0 1 1 9.500 4a7 7 0 0 0 10.500 10.500z"],
+  ["knie","Knie","Knie-Reha","Schritt für Schritt bei Schmerzen am Knie","#a78bfa","M7 3l1 7 5 3-1 8M12 3l1 5 4 4-1 9"],
+  ["zyklus","Zyklus","Women’s Health","Training passend zu deinem Zyklus","#f472b6","M19 8a8 8 0 1 0 1 4M20 4v4h-4M12 8.500c1.500 2 2.500 3 2.500 4.500a2.500 2.500 0 0 1-5 0c0-1.500 1-2.500 2.500-4.500z"]];
+const OB_DIAL=[["alter","Alter","Jahre",14,90,1,34,"#ff9f1c"],["groesse","Grösse","cm",130,215,1,174,"#38bdf8"],["gewicht","Gewicht","kg",35,200,.5,72,"#f472b6"]];
+const OB_BACK='<button type="button" class="obback" data-act="obback" aria-label="Zurück"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>';
+function obPicks(){return S.ob.pick||(S.ob.pick=[]);}
+function obTrain(){return obPicks().some(k=>k==="kraft"||k==="ausdauer");}
+function obIc(d,w){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="'+(w||1.9)+'" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+d+'"/></svg>';}
+/* Bogen von/bis in Grad, 0 = oben; Radius 128 in einem Feld von 342 */
+function obArc(a,b){const p=g=>{const r=(g-90)*Math.PI/180;return (171+128*Math.cos(r)).toFixed(1)+" "+(171+128*Math.sin(r)).toFixed(1);};
+  if(b-a>=359)return "M"+p(0)+"A128 128 0 1 1 "+p(180)+"A128 128 0 1 1 "+p(360);return "M"+p(a)+"A128 128 0 "+(b-a>180?1:0)+" 1 "+p(b);}
+function obRingSvg(L,cls){return '<svg class="'+(cls||"")+'" viewBox="0 0 342 342" aria-hidden="true">'+L.map(x=>'<path d="'+x[0]+'" stroke="'+x[1]+'"'+(x[2]?' data-obarc="'+x[2]+'" class="'+(x[3]?"on":"")+'"':'')+'/>').join("")+'</svg>';}
+function obDu(){const p=S.ob.pre||{},d=S.ob.du||(S.ob.du={i:0});if(d.groesse==null&&p.h)d.groesse=p.h;if(d.gewicht==null&&p.w!=null)d.gewicht=p.w;if(d.kfa==null&&p.kfa!=null)d.kfa=fmtKg(p.kfa);
+  if(!d.sex&&obPicks().includes("zyklus"))d.sex="w";return d;}
+function obDialV(m){const v=obDu()[m[0]];return v==null?m[6]:v;}
+function obDialDash(m,v){const u=2*Math.PI*124;return Math.max(1,(v-m[3])/(m[4]-m[3])*u).toFixed(0)+" "+u.toFixed(0);}
+function obLast(){const P=obPicks(),k=S.ob.last&&P.includes(S.ob.last)?S.ob.last:P[P.length-1],a=OB_AREAS.find(x=>x[0]===(S.ob.last||k));
+  return a?'<i style="background:'+a[4]+'"></i><div><b>'+tr(a[2])+'</b><span>'+tr(a[3])+'</span></div>':'<i></i><div><b>'+tr("Dein Ring ist noch leer")+'</b><span>'+tr("Jede Farbe steht für einen Bereich der App.")+'</span></div>';}
+function vObRing(st){const lt=S.cfg.theme==="light";
+  if(st==="start"){const rd=ggReady(),busy=S.gg.state==="login";
+    return '<div class="obp obcenter"><div class="obtop"><div class="obsw"><button type="button" data-act="setlang" data-l=""'+(isEN()?'':' class="on"')+'>DE</button><button type="button" data-act="setlang" data-l="en"'+(isEN()?' class="on"':'')+'>EN</button></div>'+
+        '<div class="obsw"><button type="button" data-act="settheme" data-t="dark"'+(lt?'':' class="on"')+'>'+tr("Dunkel")+'</button><button type="button" data-act="settheme" data-t="light"'+(lt?' class="on"':'')+'>'+tr("Hell")+'</button></div></div>'+
+      '<div class="obring">'+obRingSvg(OB_AREAS.map((a,i)=>[obArc(i*45-21,i*45+21),a[4]]),"spin")+'<div class="obmid" data-act="devtap">'+obIc(OB_AREAS[0][5],1.8)+'</div></div>'+
+      '<h1>Body Transform</h1><p class="oblead">'+tr("Training, Puls und Gesundheit an einem Ort.")+' '+tr("Nach dem Buch «Protocols» von Andrew D. Huberman.")+'</p>'+
+      '<div class="obfoot">'+(rd?'<button class="btn block gbtn" data-act="gglogin" type="button"'+(busy?' disabled':'')+'>'+(busy?tr("verbinde…"):G_LOGO+'<span>'+tr("Weiter mit Google")+'</span>')+'</button>'+
+          (S.gg.state==="err"?'<p class="small" style="color:var(--cardio);margin:0">'+esc(S.gg.msg)+'</p>':'')+'<p class="signnote">'+tr("Neu oder schon dabei – derselbe Knopf. Deine Daten liegen in deinem eigenen Google Drive.")+'</p>':
+          '<p class="signnote">'+tr("Die Anmeldung mit Google braucht die neueste Version der App.")+'</p>')+
+        '<button class="btn block obalt" data-ob="local" type="button">'+tr("Ohne Konto starten")+'</button>'+
+        '<p class="signnote">🔒 '+tr("Kein eigener Server, keine Werbung.")+' <a href="'+PRIVACY_URL+'" target="_blank" rel="noopener">'+tr("Datenschutz")+'</a></p></div></div>';}
+  if(st==="wahl"){const P=obPicks();
+    return '<div class="obp">'+OB_BACK+'<h1>'+tr("Was gehört zu dir?")+'</h1><p class="oblead">'+tr("Tippe alles an, was du nutzen willst.")+'</p>'+
+      '<div class="obring">'+obRingSvg(OB_AREAS.map((a,i)=>[obArc(i*45-21,i*45+21),a[4],a[0],P.includes(a[0])]),"pick")+
+        OB_AREAS.map((a,i)=>{const w=(i*45-90)*Math.PI/180;return '<button type="button" class="obseg'+(P.includes(a[0])?' on':'')+'" data-ob="pick" data-k="'+a[0]+'" aria-pressed="'+P.includes(a[0])+'" style="left:'+(50+37.4*Math.cos(w)).toFixed(1)+'%;top:'+(50+37.4*Math.sin(w)).toFixed(1)+'%">'+obIc(a[5])+'<span>'+tr(a[1])+'</span></button>';}).join("")+
+        '<div class="obmid"><b id="ob-n">'+P.length+'</b><span>'+tr("von 8 gewählt")+'</span></div></div>'+
+      '<div class="oblast" id="ob-last">'+obLast()+'</div><div class="obfoot"><button type="button" class="btn primary block obgo" data-ob="wahlok">'+tr("Weiter")+'</button></div></div>';}
+  if(st==="du"){const d=obDu(),m=OB_DIAL[d.i||0],v=obDialV(m);
+    return '<div class="obp">'+OB_BACK+'<h1>'+tr("Und wer bist du?")+'</h1>'+
+      '<label class="f obname">'+tr("Vorname")+'<input id="ob-vn" value="'+esc(S.ob.name||"")+'" placeholder="'+tr("z. B. Sandra")+'" autocomplete="given-name"></label>'+
+      '<div class="obtabs two">'+[["w","Frau"],["m","Mann"]].map(x=>'<button type="button" data-ob="sex" data-k="'+x[0]+'" aria-pressed="'+(d.sex===x[0])+'"'+(d.sex===x[0]?' class="on"':'')+'>'+tr(x[1])+'</button>').join("")+'</div>'+
+      '<div class="obtabs">'+OB_DIAL.map((x,i)=>'<button type="button" data-ob="mi" data-i="'+i+'" aria-pressed="'+(x===m)+'"'+(x===m?' class="on" style="background:'+x[7]+'"':'')+'>'+tr(x[1])+(d["ok"+i]&&x!==m?' ✓':'')+'</button>').join("")+'</div>'+
+      '<div class="obring dial"><svg viewBox="0 0 290 290" aria-hidden="true"><circle cx="145" cy="145" r="124" class="bg"/><circle id="ob-arc" cx="145" cy="145" r="124" stroke="'+m[7]+'" stroke-dasharray="'+obDialDash(m,v)+'" transform="rotate(-90 145 145)"/></svg><div class="obmid"><b id="ob-v">'+fmtKg(v)+'</b><span>'+tr(m[2])+'</span></div></div>'+
+      '<div class="obslide"><button type="button" data-ob="step" data-d="-1" aria-label="'+tr("weniger")+'">−</button><input type="range" id="ob-r" min="'+m[3]+'" max="'+m[4]+'" step="'+m[5]+'" value="'+v+'" aria-label="'+tr(m[1])+'" style="accent-color:'+m[7]+'"><button type="button" data-ob="step" data-d="1" aria-label="'+tr("mehr")+'">＋</button></div>'+
+      '<details class="obmore"'+(S.ob.more?' open':'')+'><summary>'+tr("Genauer (freiwillig)")+'</summary><div class="grid2"><label class="f">'+tr("Körperfett %")+'<input inputmode="decimal" data-obf="kfa" value="'+esc(d.kfa||"")+'" placeholder="'+tr("Schätzung")+'"></label><label class="f">'+tr("Bauch cm")+'<input inputmode="decimal" data-obf="u" value="'+esc(d.u||"")+'" placeholder="'+tr("Nabelhöhe")+'"></label>'+
+        '<label class="f">'+tr("Aktivität im Alltag")+'<select data-obf="act">'+[[1.2,"sitzend"],[1.375,"leicht aktiv"],[1.55,"moderat aktiv"],[1.725,"sehr aktiv"],[1.9,"extrem aktiv"]].map(x=>'<option value="'+x[0]+'"'+(+(d.act||1.55)===x[0]?' selected':'')+'>'+tr(x[1])+'</option>').join("")+'</select></label><label class="f">'+tr("Maximalpuls, falls gemessen")+'<input inputmode="numeric" data-obf="hf" value="'+esc(d.hf||"")+'"></label></div></details>'+
+      '<div class="obfoot"><button type="button" class="btn primary block obgo" data-ob="duok">'+tr("Weiter")+'</button></div></div>';}
+  if(st==="extra"){const P=obPicks(),x=S.ob.x||(S.ob.x={ks:1});
+    return '<div class="obp">'+OB_BACK+'<h1>'+tr("Noch kurz dazu")+'</h1>'+
+      (P.includes("knie")?'<div class="obbox" style="--c:'+OB_AREAS[6][4]+'"><h2>'+tr("Wie geht es deinem Knie gerade?")+'</h2><div class="obopts">'+KNEE_CHOICES.map((k,i)=>'<button type="button" data-ob="ks" data-i="'+(i+1)+'" aria-pressed="'+(x.ks===i+1)+'"'+(x.ks===i+1?' class="on"':'')+'><b>'+tr(k[0])+'</b><span>'+tr(k[1])+'</span></button>').join("")+'</div></div>':'')+
+      (P.includes("zyklus")?'<div class="obbox" style="--c:'+OB_AREAS[7][4]+'"><h2>'+tr("Dein Zyklus")+'</h2><div class="grid2"><label class="f">'+tr("Letzte Periode (Start)")+'<input type="date" data-obx="lp" max="'+todayStr()+'" value="'+esc(x.lp||"")+'"></label><label class="f">'+tr("Zykluslänge Tage")+'<input inputmode="numeric" data-obx="cl" value="'+esc(x.cl||"")+'" placeholder="'+tr("z. B. 28")+'"></label></div><p class="small keep" style="margin:0">'+tr("Beides kannst du auch später eintragen.")+'</p></div>':'')+
+      '<div class="obfoot"><button type="button" class="btn primary block obgo" data-act="obnext">'+tr("Weiter")+'</button></div></div>';}
+  if(st==="fertig"){const L=OB_AREAS.filter(a=>obPicks().includes(a[0])),n=L.length||1;
+    return '<div class="obp obcenter">'+OB_BACK.replace('class="obback"','class="obback" style="align-self:flex-start"')+'<div class="obring done">'+obRingSvg(L.map((a,i)=>[n===1?obArc(0,360):obArc(i*360/n+2,(i+1)*360/n-2),a[4]]),"grow")+'<div class="obmid">'+obIc("M5 12.500l4.500 4.500L19 7.500",2.2)+'</div></div>'+
+      '<h1>'+tr("Bereit, {0}.").replace("{0}",esc(String(S.ob.name||"").trim().split(/\s+/)[0]))+'</h1><p class="oblead">'+tr("Das ist dein Ring. Du kannst ihn jederzeit ändern.")+'</p>'+
+      '<div class="obchips">'+L.map(a=>'<span style="background:'+a[4]+'">'+obIc(a[5],2)+tr(a[1])+'</span>').join("")+'</div>'+obHidden()+
+      '<div class="obfoot"><button type="button" class="btn primary block obgo" data-act="sufinish">'+tr("App öffnen")+'</button></div></div>';}
+  return null;}
+/* Felder für suFinish() */
+function obHidden(){const P=obPicks(),d=obDu(),x=S.ob.x||{},i=(id,v)=>'<input id="'+id+'" value="'+esc(v==null?"":String(v))+'">',sg=(k,v)=>'<div class="seg" data-seg="'+k+'"><button type="button" class="on" data-v="'+v+'"></button></div>',V=k=>obDialV(OB_DIAL[k]);
+  return '<div hidden>'+i("su-name",S.ob.name)+i("su-age",V(0))+i("su-h",V(1))+i("su-w",V(2))+i("su-kfa",d.kfa)+i("su-u",d.u)+i("su-act",d.act||1.55)+i("su-hf",d.hf)+i("su-off",1)+i("su-lp",x.lp)+i("su-cl",x.cl)+
+    sg("sex",d.sex||"m")+sg("knee",P.includes("knie")?1:0)+sg("ks",x.ks||1)+sg("env",(S.ob.pw&&S.ob.pw.env)||"gym")+
+    '<div id="su-goals">'+[["kraft","kraft"],["ausdauer","ausdauer"],["zyklus","wh"]].filter(g=>P.includes(g[0])).map(g=>'<button type="button" class="on" data-v="'+g[1]+'"></button>').join("")+'</div></div>';}
+/* nach suFinish: Leiste, Module, Ringe und Startseite nach der Auswahl; ohne Kraft und Ausdauer kein Trainingsplan (Ziel «keins», siehe goals()) */
+function obPickApply(P){const c=S.cfg,has=k=>P.includes(k),T=has("kraft")||has("ausdauer"),wh=has("zyklus");
+  if(!T){c.goals=["keins"].concat(wh?["wh"]:[]);c.offDays="frei";}
+  const want=["start"].concat(T?["training","fab"]:[],wh?["zyklus"]:[],has("essen")?["essen"]:[],has("faszien")||has("yoga")?["fasz"]:[],has("schlaf")||!T?["gesund"]:[],["verlauf","gesund"]);
+  c.nav=NAV_ALL.filter(k=>[...new Set(want)].slice(0,NAV_MAX).includes(k));
+  if(!has("schlaf"))c.mods=Object.assign({},c.mods||{},{form:0,night:0});
+  const R=(c.hc?["steps"]:[]).concat(has("schlaf")&&c.hc?["sleep"]:[],T?["train"]:[],has("essen")?["prot","food"]:[]);if(!R.length)R.push(c.hc?"dist":"ferm");
+  c.rings=R.slice(0,RING_MAX).map(m=>({m,g:ringDef(m)[3]||0}));
+  if(!T)c.dash=DASH_DEF.filter(k=>k!=="workout"&&(k!=="cyclecard"||wh));}
+function obDialSet(v){const d=obDu(),m=OB_DIAL[d.i||0];v=Math.min(m[4],Math.max(m[3],Math.round(v/m[5])*m[5]));d[m[0]]=v;obSave();$("ob-v").textContent=fmtKg(v);$("ob-arc").setAttribute("stroke-dasharray",obDialDash(m,v));const r=$("ob-r");if(r&&+r.value!==v)r.value=v;}
+document.addEventListener("input",ev=>{const t=ev.target;if(!t||!S.ob)return;if(t.id==="ob-r")obDialSet(+t.value);else if(t.id==="ob-vn"){S.ob.name=t.value;obSave();}
+  else if(t.dataset&&t.dataset.obf){obDu()[t.dataset.obf]=t.value.trim();obSave();}else if(t.dataset&&t.dataset.obx){(S.ob.x=S.ob.x||{ks:1})[t.dataset.obx]=t.value;obSave();}});
+document.addEventListener("toggle",ev=>{if(S.ob&&ev.target.classList&&ev.target.classList.contains("obmore"))S.ob.more=ev.target.open;},true);
+document.addEventListener("click",ev=>{const b=ev.target.closest&&ev.target.closest("[data-ob]");if(!b||!S.ob)return;const a=b.dataset.ob,P=obPicks();
+  if(a==="local"){obGo("wahl");}
+  else if(a==="pick"){const k=b.dataset.k,i=P.indexOf(k),on=i<0;if(on)P.push(k);else P.splice(i,1);S.ob.last=k;obSave();
+    b.classList.toggle("on",on);b.setAttribute("aria-pressed",on);const p=document.querySelector('[data-obarc="'+k+'"]');if(p)p.classList.toggle("on",on);$("ob-n").textContent=P.length;$("ob-last").innerHTML=obLast();}
+  else if(a==="wahlok"){if(!P.length){toast(tr("Wähle mindestens einen Bereich"));return;}
+    if(obTrain()){const G=["kraft","ausdauer"].filter(k=>P.includes(k)),p=pwS();if(p.goals.join()!==G.join()){p.goals=G;p.week=pwPreset("buch",G);}}else delete S.ob.pw;obNext();}
+  else if(a==="sex"){obDu().sex=b.dataset.k;obSave();render();}
+  else if(a==="mi"){const d=obDu();d["ok"+(d.i||0)]=1;d.i=+b.dataset.i;obSave();render();}
+  else if(a==="step"){const m=OB_DIAL[obDu().i||0];obDialSet(obDialV(m)+(+b.dataset.d)*m[5]);}
+  else if(a==="duok"){const d=obDu();if(!String(S.ob.name||"").trim()){toast("Bitte Vornamen eintragen");$("ob-vn").focus();return;}if(!d.sex){toast(tr("Bitte Frau oder Mann wählen"));return;}
+    d["ok"+(d.i||0)]=1;OB_DIAL.forEach(m=>{if(d["ok"+OB_DIAL.indexOf(m)]&&d[m[0]]==null)d[m[0]]=m[6];});const nx=OB_DIAL.findIndex((m,i)=>!d["ok"+i]);if(nx>=0){d.i=nx;obSave();render();return;}obSave();obNext();}
+  else if(a==="ks"){(S.ob.x=S.ob.x||{}).ks=+b.dataset.i;obSave();render();}});
+/* ---------------- Einrichtung (neue Person) ---------------- */
 const KNEE_CHOICES=[["Es schmerzt schon bei Treppen oder Kniebeugen","Start mit ruhigen Halteübungen, täglich"],["Halten geht ohne Schmerz","Dazu langsame Kniebeugen-Bewegungen"],["Kniebeugen gehen gut","Springen und Laufen vorsichtig aufbauen"],["Springen geht wieder","Zurück zum normalen Sport, Knie-Übungen dazwischen"],["Keine Beschwerden mehr","Nur noch vorbeugen, 2× pro Woche"]];
 function nextMonday(){const t=todayStr(),m=mondayOf(t);return m===t?t:addDays(m,7);}
 function vSetup(){const ed=!!S.setupEdit,ob=!ed&&!!S.ob,c=ed?S.cfg:ob?obPrefill():{},sp=ed?spCfg():{},k=ed?(S.cfg.knee||{}):{},kOn=ed?kneeOn():false,hfF=Math.round(208-0.7*(num(c.age)||35));
@@ -6713,7 +6814,7 @@ function suFinish(){const g=id=>($(id)||{}).value||"",name=g("su-name").trim(),a
   {const gs=[...document.querySelectorAll("#su-goals button.on")].map(b=>b.dataset.v);c.goals=gs.length?gs:["kraft","ausdauer"];if(!ed)c.offDays="rest";
    if(gs.includes("wh")){const C=cyc(),lp=g("su-lp"),cl=num(g("su-cl"));if(cl&&cl>=20&&cl<=45)C.len=Math.round(cl);if(lp&&!cycStarts(C).includes(lp))C.periods.push({s:lp,e:"",src:"m"});cycSave(C);}}
   if(!ed&&S.ob&&S.ob.pw)pwApply(S.ob.pw,true);/* 5.53: Ziele, Ort, Start, Plan aus dem Assistenten */
-  if(!ed&&S.ob&&S.ob.mods)c.mods=Object.assign({},S.ob.mods);c.setupDone=1;save("config","main",0);
+  if(!ed&&S.ob&&S.ob.mods)c.mods=Object.assign({},S.ob.mods);if(!ed&&S.ob&&S.ob.pick)obPickApply(S.ob.pick);c.setupDone=1;save("config","main",0);
   if(!ed){save("config","plan",0);const u=num(g("su-u")),d=todayStr();S.body[d]={date:d,w,k:"Start",ci:1};if(u)S.body[d].u=u;if(S.ob&&S.ob.pre&&S.ob.pre.rhr)S.body[d].rhr=S.ob.pre.rhr;save("body",d,0);}
   if(S.ob){if(S.ob.notif){S.cfg.notif=Object.assign(notifCfg(),{on:1});save("config","main",0);notifQueue();}obClear();if(ghTok()||ggOn()){S.setupEdit=false;toast((isEN()?"Welcome, ":"Willkommen, ")+name.split(/\s+/)[0]+"!");go("start");ghSync();return;}}
   const wantSync=!ed&&$("su-sync")&&$("su-sync").checked;S.setupEdit=false;
@@ -6739,7 +6840,7 @@ function suStartMin(cur){const t=todayStr();return cur&&cur<t?cur:t;}
 const PW_STEPS=["ziel","plan","woche"];
 const PW_FOCUS=[["beine","Beine",2],["brust","Brust & Rücken",4],["schulter","Schultern & Arme",7],["ganz","Ganzkörper",0]];
 const PW_CARDIO=[["z2","Locker & lang",1],["z34","Zügig",5],["z5","Intervalle",6]];
-function pwNew(){const c=S.cfg||{},G=(c.goals||["kraft","ausdauer"]).filter(x=>x!=="wh");
+function pwNew(){const c=S.cfg||{},G=(c.goals||["kraft","ausdauer"]).filter(x=>x!=="wh"&&x!=="keins");
   return {goals:G.length?G:["kraft","ausdauer"],off:c.offDays==="frei"?"frei":"rest",mode:S.plan&&S.plan.wk?"eigen":"huber",env:(c.setup&&c.setup.env)||"gym",
     start:"",offset:!S.ob&&c.cycleOffset!=null&&c.cycleOffset!==""?+c.cycleOffset:1,week:pwWeekFromPlan()||pwPreset("buch",G)};}
 function pwS(){if(S.tab==="planwiz")return S.pwz||(S.pwz=pwNew());if(!S.ob)return S.pwz||(S.pwz=pwNew());if(!S.ob.pw)S.ob.pw=pwNew();return S.ob.pw;}
@@ -7528,9 +7629,7 @@ document.addEventListener("click",ev=>{const mgb=ev.target.closest("#view .mseg 
   else if(a==="ggcid"){const v=(($("gg-cid")||{}).value||"").trim();try{if(v)localStorage.setItem(LS+"-ggcid",v);else localStorage.removeItem(LS+"-ggcid");}catch(e){}ggInitDone=false;toast("Gespeichert");render();}
   else if(a==="obnext"){obNext();}
   else if(a==="obskip"){obNext();}
-  else if(a==="obfirst"){obGo("konto");}
   else if(a==="obback"){obBack();}
-  else if(a==="obname"){const n=(($("ob-name")||{}).value||"").trim();if(!n){toast("Bitte Vornamen eintragen");return;}S.ob.name=n;obSave();obNext();}
   else if(a==="devtap"){devTap();}
   else if(a==="raexact"){raExactAsk();}
   else if(a==="exhist"){exHistSheet(b.dataset.ex);}
@@ -7541,7 +7640,6 @@ document.addEventListener("click",ev=>{const mgb=ev.target.closest("#view .mseg 
   else if(a==="obggout"){S.ob.gcheck=null;S.ob.found=null;obSave();ggLogout();}
   else if(a==="obgcheck"){obAfterGoogle(ggAcc());}
   else if(a==="obhc"){obHc();}
-  else if(a==="obbt"){obBt();}
   else if(a==="dbconnect"){hcConnect().then(ok=>{if(ok)dbLoad(true);});}
   else if(a==="lang"){S.cfg.lang=isEN()?"de":"en";save("config","main",0);render();toast(isEN()?"Language: English":"Sprache: Deutsch");}
   else if(a==="hcconnect"){hcConnect();}
@@ -7567,7 +7665,6 @@ document.addEventListener("click",ev=>{const mgb=ev.target.closest("#view .mseg 
   else if(a==="rmex"){const d=day(+b.dataset.n);varArr(d,b.dataset.v||"ex").splice(+b.dataset.k,1);save("config","plan");render();}
   else if(a==="export"){doExport();}
   else if(a==="exportcsv"){doExportCsv();}
-  else if(a==="obnotif"){notifPerm().then(ok=>{S.ob.notif=ok?1:0;obSave();if(!ok)toast("Mitteilungen sind in Android ausgeschaltet");obNext();});}
   else if(a==="libsec"){S.libSec=b.dataset.sec;render();}
   else if(a==="howto"){const x=libFor(b.dataset.ex);if(!x)return;if(KNEE_SECS.includes(x.sec))S.tab="knie";else{S.libSec=x.sec;S.tab="uebungen";}NAVS=[];render();const el=$("lib-"+x.id);if(el)el.scrollIntoView();}
 });
@@ -7695,15 +7792,12 @@ function vFunkt(){let h='<p class="small muted keep" style="margin:0 2px">Wie ei
       (op?'<div class="small modwhy">'+why+'</div>':'')+'</div>';}).join("")+'</div>';});
   return h;}
 document.addEventListener("click",ev=>{const b=ev.target.closest&&ev.target.closest('[data-act="modwhy"]');if(!b)return;ev.preventDefault();ev.stopPropagation();const k=b.dataset.k;S.modWhy=S.modWhy===k?null:k;render();},true);
-function obModsHtml(){const M=S.ob.mods||{},on=k=>M[k]==null?true:!!M[k];
-  return '<div class="dhead"><div class="eyebrow">Schritt 4 · Funktionen</div><h2 class="xl">Was willst du sehen?</h2></div><div class="card stack" style="gap:2px"><p class="small muted">Wie ein Baukasten – alles kannst du später unter Profil › Einstellungen ein- und ausschalten.</p>'+
-    MODS.filter(m=>!MOD_SPECIAL.includes(m[0])).map(m=>'<div class="modit">'+modSw(m[0],on(m[0]),m[1],m[2])+tip("Wozu?",MOD_WHY[m[0]]||"")+'</div>').join("")+'<p class="small muted" style="margin-top:6px">Knie-Reha und Women’s Health wählst du im nächsten Schritt.</p></div>';}
 document.addEventListener("change",ev=>{const nv=ev.target.closest&&ev.target.closest("input[data-nav]");if(nv){const k=nv.dataset.nav;let L=navList();
     if(nv.checked){if(L.length>=NAV_MAX){nv.checked=false;toast("Höchstens 5 – schalte zuerst etwas aus.");return;}L.push(k);}
     else{L=L.filter(x=>x!==k);if(!L.some(x=>x!=="fab")){nv.checked=true;toast(tr("Mindestens ein Bereich muss in der Leiste bleiben."));return;}}
     S.cfg.nav=NAV_ALL.filter(x=>L.includes(x));if(k==="zyklus"&&nv.checked&&!whOn()){modSet("wh",true);return;}save("config","main",0);render();return;}
   const el=ev.target.closest&&ev.target.closest("[data-mod]");if(el){const k=el.dataset.mod;
-    if(S.ob&&S.ob.step==="mods"&&S.tab==="setup"){S.ob.mods=Object.assign({},S.ob.mods||{});S.ob.mods[k]=el.checked?1:0;obSave();return;}modSet(k,el.checked);return;}
+    modSet(k,el.checked);return;}
   if(ev.target.id==="cy-hc"){const C=cyc();C.hc=ev.target.value;cycSave(C);render();}});
 
 /* 5.79: Symbole wie im Profil statt Emojis */
