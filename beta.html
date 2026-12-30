@@ -991,6 +991,7 @@ html[data-obk="4"] .owp{--b:var(--bg);--k:var(--surface-2);--i:var(--fg);--m:var
 .ow-pile{display:flex;flex-wrap:wrap;gap:7px;align-content:flex-end}.ow-pile .owb{height:44px;padding:0 14px;flex:0 0 auto}.ow-endh{display:flex;align-items:center;gap:14px}.ow-endh .obring{width:92px;height:92px;flex:none;margin:0}.ow-endh .obring svg{width:100%;height:100%}
 .fzwd{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:8px 0 16px}.fzwd button{min-height:46px;border:0;border-radius:12px;background:var(--surface-2);color:var(--fg);font:600 .92rem var(--f-body);cursor:pointer}.fzwd .on{background:var(--accent);color:var(--accent-ink)}
 details.tmehr>summary{min-height:34px}details.tmehr .ilist{border:0;background:none;box-shadow:none;padding:0;margin:0}
+.bw-ms{display:flex;flex-direction:column;gap:14px;flex:1;justify-content:center}.bw-m{flex:0 1 240px;min-height:170px;border:0;border-radius:26px;background:var(--c);color:#10202f;padding:22px;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;gap:18px;text-align:left;font:inherit;cursor:pointer}.bw-m>svg{width:44px;height:44px}.bw-m b{display:block;font:700 1.7rem/1.1 var(--f-display)}.bw-m small{display:block;margin-top:6px;font-size:1rem;line-height:1.4}
 </style>
 
 <header class="top"><div class="wrap">
@@ -1016,7 +1017,7 @@ details.tmehr>summary{min-height:34px}details.tmehr .ilist{border:0;background:n
 <script>
 (function(){
 "use strict";
-const APP_VERSION="5.104";
+const APP_VERSION="5.105";
 /* Netz: normal über fetch; schlägt das fehl, über den Browser-fetch der WebView (CORS-fähige Ziele) */
 function xfetch(u,o){return fetch(u,o).catch(e=>{if(window.CapacitorWebFetch&&window.CapacitorWebFetch!==fetch)return window.CapacitorWebFetch(u,o);throw e;});}
 /* ---------------- Grunddaten aus dem Buch ---------------- */
@@ -1320,6 +1321,7 @@ Object.assign(I18N_EN,{"2. Hier «Verbinden» tippen und «Alle zulassen» einsc
 Object.assign(I18N_EN,{"Angelehnt an das Buch «Protocols» von Andrew D. Huberman. Keine offizielle App zum Buch.": "Inspired by the book “Protocols” by Andrew D. Huberman. Not an official app for the book.", "Vorschlag der App": "Suggested week", "Angelehnt an das Buch «Protocols» von Andrew D. Huberman, mit Grundlagen- und Kraftphase und Pausenwoche.": "Inspired by the book “Protocols” by Andrew D. Huberman, with a base and a strength phase and a break week.", "Die Tage für Faszien und Yoga sind eine Ergänzung der App.": "The days for fascia and yoga are an addition by the app.", "Trainingsplan angelehnt an Huberman": "Training plan inspired by Huberman", "Angelehnt an die Woche im Buch «Protocols» – fertig eingeteilt, du musst nichts planen. Mit Grundlagen- und Kraftphase und einer Pausenwoche alle 10–16 Wochen.": "Inspired by the week in the book “Protocols” – all laid out, nothing to plan. With a base and a strength phase and a break week every 10–16 weeks.", "Standardplan": "Standard plan", "Angelehnt an Andrew Hubermans Buch «Protocols»: pro Woche 3× Kraft, 3× Ausdauer, 1 Ruhetag.": "Inspired by Andrew Huberman’s book “Protocols”: 3× strength, 3× cardio and 1 rest day per week.", "Wie im Buch (Standard)": "As in the book (default)", "Kurzes Intervall unter der Woche, längere Einheit später": "Short intervals midweek, longer session later"});
 Object.assign(I18N_EN,{"Dein Cardio-Plan, angelehnt an das Buch: Zone 2 lang + Zone 3/4 + HIIT. Laut Buch hängt eine höhere VO₂max mit deutlich tieferem Sterberisiko zusammen (engl. S. 219–220). Wie schnell sie steigt, steht dort nicht – typisch sind Wochen bis Monate.": "Your cardio plan, inspired by the book: long Zone 2 + Zone 3/4 + HIIT. According to the book, a higher VO₂max goes with a clearly lower risk of death (Engl. pp. 219–220). It does not say how fast it rises – weeks to months are typical."});
 Object.assign(I18N_EN,{"So geht’s":"How to"});
+Object.assign(I18N_EN,{"Wie willst du planen?": "How do you want to plan?", "Angelehnt an das Buch": "Inspired by the book", "Die Woche ist fertig eingeteilt, angelehnt an «Protocols» von Andrew D. Huberman. Du kannst sie danach anpassen.": "The week is all laid out, inspired by “Protocols” by Andrew D. Huberman. You can adjust it afterwards.", "Selber zusammenstellen": "Build it yourself", "Du legst fest, was an welchem Tag dran ist. Die Woche ist am Anfang leer.": "You decide what goes on which day. The week starts empty.", "Angelehnt ans Buch": "Inspired by the book", "Selber": "My own", "Woche leeren": "Clear week"});
 /* ---------------- Übersetzen: tr() für Texte, trDom() nach jedem Rendern ---------------- */
 function isEN(){return S&&S.cfg&&S.cfg.lang==="en";}
 function applyLang(){const L=isEN()?L_EN:L_DE;WD.splice(0,7,...L.WD);WDM.splice(0,7,...L.WDM);MON.splice(0,12,...L.MON);document.documentElement.lang=isEN()?"en":"de";}
@@ -7117,21 +7119,27 @@ function obWkPut(w,k){const d=obWk()[w];if(d.some(b=>b.k===k))return;const tr_=k
   if(tr_){const o=d.findIndex(b=>b.k==="kraft"||b.k==="ausdauer");if(o>=0)d.splice(o,1);S.ob.wkH=0;d.unshift({k});}else d.push({k});S.ob.sel=null;S.ob.lastP=w+k;obWkSync();}
 function obWkDel(w,k){const d=obWk()[w],i=d.findIndex(b=>b.k===k);if(i<0)return;d.splice(i,1);if(k==="kraft"||k==="ausdauer")S.ob.wkH=0;S.ob.sel=null;obWkSync();}
 function obWkLab(b){const a=OB_AREAS.find(x=>x[0]===b.k);if(b.l)return b.l.replace(/^Cardio (.)/,(m,x)=>x.toUpperCase());return (b.k==="kraft"&&b.v?tr(pwName(b.v)):b.k==="ausdauer"&&b.v?tr(pwCName(b.v)):tr(a[1]));}
-function vObBau(){const W=obWk(),L=obSched(),act=L.includes(S.ob.br)?S.ob.br:(S.ob.br=L[0]),T=obTrain(),any=W.some(d=>d.length),sel=S.ob.sel,H=T&&!S.ob.wkH?pwHints(pwS().week||[]):[];
+/* 5.105 (Olivers Wunsch): zuerst wählen – angelehnt ans Buch oder selber zusammenstellen (S.ob.wkM); ohne Kraft/Ausdauer gibt es keinen Buch-Plan */
+function vObWahlPlan(){const c=(v,col,ic,t,sub)=>'<button type="button" class="bw-m" style="--c:'+col+'" data-ob="bmode" data-v="'+v+'">'+ic+'<span><b>'+tr(t)+'</b><small>'+tr(sub)+'</small></span></button>';
+  return '<div class="owp">'+owHead(tr("Wie willst du planen?"))+'<div class="bw-ms">'+
+    c("buch",owC(obPicks().includes("kraft")?"kraft":"ausdauer"),obIc("M4 5.500A2.500 2.500 0 0 1 6.500 3H20v15H6.500A2.500 2.500 0 0 0 4 20.500zM4 20.500A2.500 2.500 0 0 0 6.500 21H20v-3M8 8h8",2),"Angelehnt an das Buch","Die Woche ist fertig eingeteilt, angelehnt an «Protocols» von Andrew D. Huberman. Du kannst sie danach anpassen.")+
+    c("selbst","#5cc6f7",obIc("M4 4h7v7H4zM13 13h7v7h-7zM16.500 4v7M13 7.500h7M4 13h7v7H4z",2),"Selber zusammenstellen","Du legst fest, was an welchem Tag dran ist. Die Woche ist am Anfang leer.")+'</div></div>';}
+function vObBau(){if(obTrain()&&!S.ob.wkM)return vObWahlPlan();const W=obWk(),L=obSched(),act=L.includes(S.ob.br)?S.ob.br:(S.ob.br=L[0]),T=obTrain(),any=W.some(d=>d.length),sel=S.ob.sel,H=T&&!S.ob.wkH?pwHints(pwS().week||[]):[];
   const ic=k=>obIc(OB_AREAS.find(x=>x[0]===k)[5],2.1);
   return '<div class="owp">'+owHead(tr("Bau deine Woche"))+'<p class="ow-lead">'+tr("Wähle einen Baustein und tippe auf die Tage, an denen du ihn willst. Hinziehen geht auch.")+'</p>'+
+    (T?'<div class="ow-seg">'+[["buch","Angelehnt ans Buch"],["selbst","Selber"]].map(o=>'<button type="button" data-ob="bmode" data-v="'+o[0]+'"'+((S.ob.wkH?"buch":"selbst")===o[0]?' class="on"':'')+'>'+tr(o[1])+'</button>').join("")+'</div>':'')+
     '<div class="bw-pal" role="group" aria-label="'+tr("Bausteine")+'">'+L.map(k=>{const n=W.filter(d=>d.some(b=>b.k===k)).length;return '<button type="button" class="bw-p'+(k===act?' on':'')+'" style="--c:'+owC(k)+'" data-ob="bpal" data-k="'+k+'" aria-pressed="'+(k===act)+'">'+ic(k)+'<b>'+tr(OB_AREAS.find(x=>x[0]===k)[1])+'</b>'+(n?'<small>'+n+'×</small>':'')+'</button>';}).join("")+'</div>'+
     '<div class="bw-days" style="--c:'+owC(act)+'">'+W.map((d,w)=>{const has=d.some(b=>b.k===act);
       return '<div class="bw-row" data-wday="'+w+'"><b>'+tr(WDM[w])+'</b>'+d.map(b=>'<button type="button" class="bw-b'+(sel&&sel.w===w&&sel.k===b.k?' on':'')+(S.ob.lastP===w+b.k?' new':'')+'" style="background:'+owC(b.k)+'" data-ob="bbr" data-i="'+w+'" data-k="'+b.k+'">'+ic(b.k)+'<em>'+esc(obWkLab(b))+'</em></button>').join("")+
         (has?(d.length?'':''):'<button type="button" class="bw-add" data-ob="bday" data-i="'+w+'" aria-label="'+tr(OB_AREAS.find(x=>x[0]===act)[1])+' '+tr(WDM[w])+'">＋</button>')+'</div>'+
         (sel&&sel.w===w&&d.some(b=>b.k===sel.k)?'<div class="ow-opt">'+(sel.k==="kraft"?PW_FOCUS:sel.k==="ausdauer"?PW_CARDIO:[]).map(o=>{const b=d.find(x=>x.k===sel.k),on=!S.ob.wkH&&b.v===o[0];return '<button type="button" data-ob="bset" data-v="'+o[0]+'" aria-pressed="'+on+'"'+(on?' class="on"':'')+' style="--c:'+owC(sel.k)+'">'+tr(o[1])+'</button>';}).join("")+'<button type="button" data-ob="bdel" class="del">✕ '+tr("Entfernen")+'</button></div>':'');}).join("")+'</div>'+
-    '<div class="ow-seg"><button type="button" data-ob="bbook"'+(S.ob.wkH?' class="on"':'')+'>'+tr("Vorschlag der App")+'</button>'+(any?'<button type="button" data-ob="bclr" style="flex:0 1 auto;padding:0 18px">'+tr("Leeren")+'</button>':'')+'</div>'+
+    (any?'<button type="button" class="ow-alt" data-ob="bclr">'+tr("Woche leeren")+'</button>':'')+
     (T&&any?'<p class="ow-lead">'+(H.length?esc(H[0]):tr(S.ob.wkH?"Angelehnt an das Buch «Protocols» von Andrew D. Huberman, mit Grundlagen- und Kraftphase und Pausenwoche.":"Dein eigener Plan. Passende Übungen schlägt die App vor."))+(S.ob.wkH&&(L.includes("faszien")||L.includes("yoga"))?' '+tr("Die Tage für Faszien und Yoga sind eine Ergänzung der App."):'')+'</p>':'')+
     (T?'<label class="ow-card bw-start">'+tr("Startdatum")+'<input type="date" data-pw="start" min="'+todayStr()+'" value="'+esc(pwS().start||nextMonday())+'"></label>':'')+owGo('data-ob="bok"',"Weiter")+'</div>';}
 /* Mischform */
 function vObMix(st){return st==="start"||st==="wahl"?vObRing(st):vObWoche(st);}
 function obBauR(){obSave();const y=(document.querySelector(".owp")||{}).scrollTop||0;render();const o=document.querySelector(".owp");if(o)o.scrollTop=y;if(S.ob)S.ob.lastP="";}
-document.addEventListener("click",ev=>{const b=ev.target.closest&&ev.target.closest("[data-ob]");if(!b||!S.ob||!/^b(pal|day|br|br|set|del|book|clr|ok)$|^bbr$/.test(b.dataset.ob))return;const a=b.dataset.ob,w=+b.dataset.i,k=b.dataset.k;
+document.addEventListener("click",ev=>{const b=ev.target.closest&&ev.target.closest("[data-ob]");if(!b||!S.ob||!/^b(pal|day|set|del|mode|clr|ok)$|^bbr$/.test(b.dataset.ob))return;const a=b.dataset.ob,w=+b.dataset.i,k=b.dataset.k;
   if(a==="bpal"){if(BWD.moved)return;S.ob.br=k;S.ob.sel=null;}
   else if(a==="bday")obWkPut(w,S.ob.br);
   else if(a==="bbr"){if(k==="faszien"||k==="yoga")obWkDel(w,k);else S.ob.sel=S.ob.sel&&S.ob.sel.w===w&&S.ob.sel.k===k?null:{w,k};}
@@ -7139,7 +7147,7 @@ document.addEventListener("click",ev=>{const b=ev.target.closest&&ev.target.clos
   else if(a==="bset"){const x=S.ob.sel,W=obWk(),e=W[x.w].find(z=>z.k===x.k);
     if(S.ob.wkH){/* aus dem Buch-Vorschlag wird ein eigener Plan: Schwerpunkte so übernehmen, wie sie dort liegen */const F={kraft:["beine","brust","schulter"],ausdauer:["z34","z5","z2"]},n={kraft:0,ausdauer:0};W.forEach(d=>d.forEach(z=>{if(F[z.k]){z.v=F[z.k][n[z.k]++%3];z.x=1;}}));S.ob.wkH=0;}
     e.v=b.dataset.v;e.x=1;S.ob.sel=null;obWkSync();}
-  else if(a==="bbook"){S.ob.sel=null;obWkBook();}
+  else if(a==="bmode"){const v=b.dataset.v,first=!S.ob.wkM;S.ob.wkM=v;S.ob.sel=null;if(v==="buch")obWkBook();else if(S.ob.wkH||first){S.ob.wk=null;S.ob.wkH=0;obWkSync();}if(first)window.scrollTo(0,0);}
   else if(a==="bclr"){S.ob.wk=null;S.ob.wkH=0;S.ob.sel=null;obWkSync();}
   else if(a==="bok"){const W=obWk();if(obTrain()&&!W.some(d=>d.some(z=>z.k==="kraft"||z.k==="ausdauer"))){toast(tr("Lege mindestens ein Training auf einen Tag"));return;}S.ob.sel=null;obWkSync();obSave();obNext();return;}
   obBauR();});
