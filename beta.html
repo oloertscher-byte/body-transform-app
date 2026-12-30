@@ -933,7 +933,7 @@ details.umore>summary b{font-size:1rem}
 <script>
 (function(){
 "use strict";
-const APP_VERSION="5.94";
+const APP_VERSION="5.94.1";
 /* Netz: normal über fetch; schlägt das fehl, über den Browser-fetch der WebView (CORS-fähige Ziele) */
 function xfetch(u,o){return fetch(u,o).catch(e=>{if(window.CapacitorWebFetch&&window.CapacitorWebFetch!==fetch)return window.CapacitorWebFetch(u,o);throw e;});}
 /* ---------------- Grunddaten aus dem Buch ---------------- */
@@ -1353,12 +1353,12 @@ function vSixpack(){
   h+='<div class="card stack" style="gap:8px"><div class="row between"><h3>Jeden Tag</h3><span class="pg">S. 260–264</span></div>'+
     '<div class="grid2"><div class="trbox" style="margin:0"><div class="small muted">Kalorien</div><b class="num" style="font-size:1.4rem">'+c.kcal+'</b> <span class="small">kcal</span><div class="small muted">= Verbrauch '+Math.round(c.tdee)+' − '+p.def+(p.adj?(p.adj>0?' + ':' − ')+Math.abs(p.adj)+' angepasst':'')+'</div></div>'+
     '<div class="trbox" style="margin:0"><div class="small muted">Protein</div><b class="num" style="font-size:1.4rem">'+protTxt(c)+'</b> <span class="small">g</span><div class="small muted">'+tr("pro Mahlzeit 30–50 g")+'</div></div></div>'+
-    '<ul class="small" style="margin:0;padding-left:18px;display:flex;flex-direction:column;gap:4px">'+
+    tip("Jeden Tag",'<ul class="small" style="margin:0;padding-left:18px;display:flex;flex-direction:column;gap:4px">'+
     '<li>Fettabbau entsteht nur durch ein Kaloriendefizit von 300–500 kcal – das Training hält dabei die Muskeln. <span class="pg">S. 260–264</span></li>'+
     '<li>Viel Gemüse, etwas Obst, unverarbeitete Kohlenhydrate, gesunde Fette. <span class="pg">S. 260–264</span></li>'+
     '<li>Tracken per App ist gut; nicht jeden Tag perfekt, aber regelmässig prüfen. <span class="pg">S. 263–264</span></li>'+
     '<li>Schlaf: Fortschritt passiert in der Erholung, v. a. im Schlaf. <span class="pg">S. 228</span></li>'+
-    '<li>Supplemente braucht es nicht. <span class="pg">S. 269</span></li></ul></div>';
+    '<li>Supplemente braucht es nicht. <span class="pg">S. 269</span></li></ul>')+'</div>';
 
   // Protein-Spickzettel
   {const P=[["Skyr nature / Magerquark","250 g","27–30"],["Hüttenkäse","200 g","24"],["Pouletbrust","150 g","34"],["Lachs / Thunfisch","150 g","30–35"],["mageres Rindfleisch","150 g","32"],["Eier","3 Stück","19"],["Tofu","200 g","25–30"],["Linsen (gekocht)","200 g","18"],["Proteinpulver","30 g","24"]];
@@ -1387,14 +1387,14 @@ function vSixpack(){
     '</tbody></table></div><p class="small muted">Annahme: Muskeln bleiben gleich. Wie viel man bei welchem Prozent sieht, ist individuell. Bauchumfang und Fotos im gleichen Licht sagen mehr als die Waage.</p></div>';
 
   // Training
-  h+='<div class="card stack" style="gap:8px"><div class="row between"><h3>Training für den Bauch</h3><span class="pg">S. 271–274</span></div><ul class="small" style="margin:0;padding-left:18px;display:flex;flex-direction:column;gap:4px">'+
+  h+='<div class="card stack" style="gap:8px"><div class="row between"><h3>Training für den Bauch</h3><span class="pg">S. 271–274</span></div>'+tip("Training für den Bauch",'<ul class="small" style="margin:0;padding-left:18px;display:flex;flex-direction:column;gap:4px">'+
     '<li><b>Ein flacher, trainierter Bauch ist das Resultat eines niedrigen Körperfettanteils – Training allein reicht nicht.</b></li>'+
     '<li>Bauch 1–2× pro Woche, 10–30 Wdh. – steht in deinem Plan bei den Rumpf-Übungen. <span class="pg">S. 272</span></li>'+
     '<li>Kein direktes Training der schrägen Bauchmuskeln – für eine schmale Taille. <span class="pg">S. 272</span></li>'+
     '<li>Love Handles: lokal „wegtrainieren“ geht nicht. Sie verschwinden mit dem Körperfett, oft als Letztes. <span class="pg">nicht im Buch</span></li>'+
     '<li>Cardio 3× pro Woche bleibt wie im Plan (Zone 2, Zone 3/4, HIIT). <span class="pg">S. 276–283</span></li>'+
     '<li>Krafttraining nicht reduzieren: Es ist das Signal, die Muskeln im Defizit zu behalten. <span class="pg">S. 260–264</span></li>'+
-    '<li>Pausenwoche (alle 13 Wochen): Essen auf Erhaltung ('+Math.round(c.tdee/10)*10+' kcal) – Kopf und Körper erholen sich. <span class="pg">nicht im Buch</span></li></ul></div>';
+    '<li>Pausenwoche (alle 13 Wochen): Essen auf Erhaltung ('+Math.round(c.tdee/10)*10+' kcal) – Kopf und Körper erholen sich. <span class="pg">nicht im Buch</span></li></ul>')+'</div>';
 
   /* 5.55: gegessene Kalorien (Ring «Gegessen», von Hand oder Health Connect) neben dem Ziel – hält das Defizit? */
   {const t=todayStr(),D7n=7,D7=[1,2,3,4,5,6,7].map(k=>foodTotal(addDays(t,-k)).k).filter(v=>v>0),avg7=D7.length?Math.round(D7.reduce((a,b)=>a+b,0)/D7.length):0;
