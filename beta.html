@@ -933,7 +933,7 @@ details.umore>summary b{font-size:1rem}
 <script>
 (function(){
 "use strict";
-const APP_VERSION="5.90";
+const APP_VERSION="5.91";
 /* Netz: normal über fetch; schlägt das fehl, über den Browser-fetch der WebView (CORS-fähige Ziele) */
 function xfetch(u,o){return fetch(u,o).catch(e=>{if(window.CapacitorWebFetch&&window.CapacitorWebFetch!==fetch)return window.CapacitorWebFetch(u,o);throw e;});}
 /* ---------------- Grunddaten aus dem Buch ---------------- */
@@ -5543,44 +5543,46 @@ document.addEventListener("click",ev=>{const b=ev.target.closest&&ev.target.clos
 /* ---------------- Ringe anpassen ----------------
    Dashboard-Ringe frei wählbar: 1–4 Ringe, je Wert + Ziel. Gespeichert in S.cfg.rings = [{m:"steps",g:10000},…].
    Etagen (FloorsClimbed) braucht eine eigene Health-Connect-Berechtigung (ab APK v1.31). */
+/* 5.91 (Olivers Wahl nach Vergleich mit Apple Watch und Fitbit): 4 Gruppen; raus: Kalorien gesamt (mit Grundumsatz) und Cardio-Min pro Tag */
 const RING_M=[
-  ["steps","Schritte","",10000,"var(--accent)","heute"],
-  ["floors","Etagen","",10,"var(--mob)","heute"],
-  ["dist","Distanz","km",8,"var(--ok)","heute"],
-  ["kcal","Kalorien","kcal",3000,"var(--pause)","heute"],
-  ["akcal","Aktive Kalorien","kcal",600,"#c084fc","heute"],
-  ["cmt","Cardio-Min","",30,"var(--cardio)","heute"],
-  ["cmw","Cardio-Min · Woche","",150,"var(--cardio)","Woche"],
-  ["sleep","Schlaf","h",8,"var(--accent)","letzte Nacht"],
-  ["train","Einheiten · Woche","",0,"var(--ok)","Woche"],
-  ["food","Gegessen","kcal",0,"#f97316","heute"],
-  ["prot","Protein","g",0,"#38bdf8","heute"]];/* 5.55: Ziel = Kalorien-/Proteinziel (208-ernaehrung.js), Tipp öffnet Eingabe */
+  ["steps","Schritte","",10000,"var(--accent)","heute","Bewegung"],
+  ["dist","Distanz","km",8,"var(--ok)","heute","Bewegung"],
+  ["floors","Etagen","",10,"var(--mob)","heute","Bewegung"],
+  ["akcal","Aktive Kalorien","kcal",600,"#c084fc","heute","Bewegung"],
+  ["cmw","Cardio-Min · Woche","",150,"var(--cardio)","Woche","Training"],
+  ["train","Einheiten · Woche","",0,"var(--ok)","Woche","Training"],
+  ["sleep","Schlaf","h",8,"var(--accent)","letzte Nacht","Erholung"],
+  ["food","Gegessen","kcal",0,"#f97316","heute","Ernährung"],
+  ["prot","Protein","g",0,"#38bdf8","heute","Ernährung"],/* 5.55: Ziel = Kalorien-/Proteinziel (208-ernaehrung.js), Tipp öffnet Eingabe */
+  ["fib","Ballaststoffe","g",0,"#c98f4e","heute","Ernährung"],/* Ziel fiberGoal() */
+  ["ferm","Fermentiertes","",0,"#a3b86c","heute","Ernährung"]];/* Portionen, Ziel FM_GOAL */
+const RING_OLD={kcal:["akcal",600],cmt:["cmw",150]};/* alte Ringe → Nachfolger mit dessen Standardziel */
 /* 5.59: Standard Schritte · Distanz · Protein · Gegessen; ohne Health Connect nur Protein · Gegessen (die übrigen Werte kommen von der Uhr) */
 const RING_DEF0=[{m:"steps",g:10000},{m:"dist",g:8},{m:"prot",g:0},{m:"food",g:0}];
-const RING_HC=["steps","floors","dist","kcal","akcal","cmt","cmw","sleep"];
+const RING_HC=["steps","floors","dist","akcal","cmw","sleep"];
 function ringDefs(){return RING_DEF0.filter(r=>hcOn()||!RING_HC.includes(r.m)).map(r=>Object.assign({},r));}
 const RING_MAX=4;
 /* 5.86 (Olivers Wunsch): jeder Ring lässt sich antippen; ohne Eintrag → Gesundheit heute (dort steht z. B. die Distanz) */
-const RING_GO={steps:'data-act="wv" data-m="st"',sleep:'data-act="wv" data-m="sl"',train:'data-tab="verlauf"',cmw:'data-tab="verlauf"',food:'data-act="foodopen"',prot:'data-act="foodopen"'};
+const RING_GO={steps:'data-act="wv" data-m="st"',sleep:'data-act="wv" data-m="sl"',train:'data-tab="verlauf"',cmw:'data-tab="verlauf"',food:'data-act="foodopen"',prot:'data-act="foodopen"',fib:'data-act="foodopen"',ferm:'data-act="foodopen"'};
 function ringDef(m){return RING_M.find(x=>x[0]===m);}
-function ringList(){const c=S.cfg.rings;const L=Array.isArray(c)?c.filter(r=>r&&ringDef(r.m)):ringDefs();return L.length?L.slice(0,RING_MAX):ringDefs();}
+function ringList(){const c=S.cfg.rings;const seen={},L=Array.isArray(c)?c.map(r=>r&&RING_OLD[r.m]?{m:RING_OLD[r.m][0],g:RING_OLD[r.m][1]}:r).filter(r=>r&&ringDef(r.m)&&!seen[r.m]&&(seen[r.m]=1)):ringDefs();return L.length?L.slice(0,RING_MAX):ringDefs();}
 function ringGoal(m){const r=ringList().find(x=>x.m===m);const g=r?num(r.g):null;return g&&g>0?g:ringDef(m)[3];}
 function ringNeeds(m){return ringList().some(r=>r.m===m);}
 /* Wert aus den Health-Connect-Daten bzw. dem Plan */
-function ringVal(m,D,t){const c=(D.cm||{})[t]||{},cmDay=x=>(x.z2||0)+(x.z34||0)+(x.z5||0)*2;
+function ringVal(m,D,t){const cmDay=x=>(x.z2||0)+(x.z34||0)+(x.z5||0)*2;
   if(m==="steps")return Math.round((D.steps||{})[t]||0)||null;
   if(m==="floors")return D.floors==null?null:Math.round(D.floors);
   if(m==="dist")return D.dist==null?null:Math.round(D.dist*10)/10;
-  if(m==="kcal")return D.kcal||0;
   if(m==="akcal")return D.akcal==null?null:Math.round(D.akcal);
-  if(m==="cmt")return cmDay(c);
   if(m==="cmw")return Object.values(D.cm||{}).reduce((a,x)=>a+cmDay(x),0);
   if(m==="sleep"){const n=(D.sleep||{})[t];return n?Math.round(n.ms/36e5*10)/10:null;}
   if(m==="train"){const w=weekStats(t);return w.done;}
   if(m==="food")return foodTotal(t).k;
   if(m==="prot")return foodTotal(t).p;
+  if(m==="fib")return Math.round(esSum(foodDay(t)).fb+(+esHc(t).fb||0));
+  if(m==="ferm")return fmDay(t);
   return null;}
-function ringFmt(m,v){if(v==null)return "–";if((m==="steps"||m==="kcal"||m==="akcal"||m==="food")&&v>=1000)return fmtKg(Math.round(v/100)/10)+'<small>k</small>';
+function ringFmt(m,v){if(v==null)return "–";if((m==="steps"||m==="akcal"||m==="food")&&v>=1000)return fmtKg(Math.round(v/100)/10)+'<small>k</small>';
   if(m==="sleep"){const h=Math.floor(v),mi=Math.round((v-h)*60);return h+':'+String(mi).padStart(2,"0");}
   return m==="dist"?fmtKg(v):String(v);}
 function ringGoalTxt(m,g){const u=ringDef(m)[2];return tr("von")+" "+(g>=1000&&g%100===0?fmtKg(g/1000)+"k":fmtKg(g))+(u&&u!=="kcal"?" "+u:"");}
@@ -5589,17 +5591,19 @@ function ringsHtml(D,t){/* 5.54: lange Beschriftung (z. B. «Cardio-Min · Woche
   return '<div class="db-rings n'+L.length+(long?' stag':'')+'">'+ringList().map(r=>{const d=ringDef(r.m),v=ringVal(r.m,D,t);
     let g=num(r.g)>0?num(r.g):d[3];if(r.m==="train"&&!(num(r.g)>0))g=weekStats(t).plan||1;
     const nt=(r.m==="food"||r.m==="prot")&&!(num(r.g)>0)?nutrTarget():null;if(nt)g=r.m==="food"?nt.kcal:nt.prot;
+    if(!(num(r.g)>0)){if(r.m==="fib")g=fiberGoal();if(r.m==="ferm")g=FM_GOAL;}
     const sub=v==null&&r.m==="floors"&&D.floorsErr?tr("kein Zugriff"):(r.m==="food"||r.m==="prot")&&!(g>0)?tr("Ziel festlegen"):v==null?tr(r.m==="sleep"?"Nacht fehlt":"heute fehlt"):ringGoalTxt(r.m,g);
     const rb=ringBig(v==null?0:v/(g||1),d[4],ringFmt(r.m,v),sub,tr(d[1]));
     return '<button type="button" class="rbtn" '+(RING_GO[r.m]||'data-act="tg-open"')+' aria-label="'+esc(tr(d[1]))+'">'+rb+'</button>';}).join("")+'</div>';}
 /* Editor-Teil im «Dashboard anpassen» */
 function ringEditor(){const L=ringList();
   /* 5.39: Werte, die schon ein anderer Ring zeigt, stehen nicht mehr zur Wahl */
-  const opt=(cur,i)=>RING_M.filter(x=>x[0]===cur||!L.some((r,k)=>k!==i&&r.m===x[0])).map(x=>'<option value="'+x[0]+'"'+(x[0]===cur?' selected':'')+'>'+esc(tr(x[1]))+(x[5]==="heute"||x[1].includes(x[5])?'':' · '+esc(tr(x[5])))+'</option>').join("");
+  const optOf=(cur,i,gr)=>RING_M.filter(x=>x[6]===gr).filter(x=>x[0]===cur||!L.some((r,k)=>k!==i&&r.m===x[0])).map(x=>'<option value="'+x[0]+'"'+(x[0]===cur?' selected':'')+'>'+esc(tr(x[1]))+(x[5]==="heute"||x[1].includes(x[5])?'':' · '+esc(tr(x[5])))+'</option>').join("");
+  const opt=(cur,i)=>[...new Set(RING_M.map(x=>x[6]))].map(gr=>{const o=optOf(cur,i,gr);return o?'<optgroup label="'+esc(tr(gr))+'">'+o+'</optgroup>':'';}).join("");
   return '<div class="card stack" style="gap:8px"><h3>Ringe</h3><p class="small muted" style="margin:0">Bis '+RING_MAX+' Ringe. Wert wählen und eigenes Ziel setzen (leer = Standard).</p>'+
     L.map((r,i)=>{const d=ringDef(r.m);return '<div class="ringed"><span class="rdot" style="background:'+d[4]+'"></span>'+
       '<select data-ring="m" data-i="'+i+'" aria-label="Wert">'+opt(r.m,i)+'</select>'+
-      '<input inputmode="decimal" data-ring="g" data-i="'+i+'" value="'+esc(num(r.g)>0?String(r.g):"")+'" placeholder="'+(r.m==="train"?tr("Plan"):r.m==="food"||r.m==="prot"?tr("automatisch"):fmtKg(d[3]))+'" aria-label="Ziel">'+
+      '<input inputmode="decimal" data-ring="g" data-i="'+i+'" value="'+esc(num(r.g)>0?String(r.g):"")+'" placeholder="'+(r.m==="train"?tr("Plan"):r.m==="food"||r.m==="prot"?tr("automatisch"):r.m==="fib"?fiberGoal():r.m==="ferm"?FM_GOAL:fmtKg(d[3]))+'" aria-label="Ziel">'+
       '<span class="small muted ru">'+esc(d[2]||"")+'</span>'+
       '<button type="button" class="btn sm ghost" data-act="x-ringmv" data-i="'+i+'" data-d="-1"'+(i===0?' disabled':'')+' aria-label="nach links">↑</button>'+
       '<button type="button" class="btn sm ghost" data-act="x-ringdel" data-i="'+i+'"'+(L.length<=1?' disabled':'')+' aria-label="entfernen">✕</button></div>';}).join("")+
