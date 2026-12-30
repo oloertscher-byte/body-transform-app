@@ -931,7 +931,7 @@ html.insetup header{display:none}html.insetup main{padding-top:calc(14px + env(s
 .obslide{display:flex;align-items:center;gap:10px;margin-top:10px}.obslide input{flex:1;height:44px;margin:0;min-width:0}.obslide button{width:46px;height:46px;flex:none;border:0;border-radius:50%;background:var(--surface-2);color:var(--fg);font:600 1.3rem/1 var(--f-body);cursor:pointer}
 .obmore{margin-top:10px}.obmore summary{min-height:44px;display:flex;align-items:center;color:var(--muted);font-weight:600;cursor:pointer}
 .obbox{margin-top:16px;padding:16px;border-radius:22px;background:var(--surface);border-top:8px solid var(--c);display:flex;flex-direction:column;gap:12px}.obopts{display:flex;flex-direction:column;gap:8px}.obopts button{text-align:left;padding:12px 14px;border:0;border-radius:14px;background:var(--surface-2);color:var(--fg);font:400 .95rem/1.35 var(--f-body);cursor:pointer}.obopts b,.obopts span{display:block}.obopts .on{background:var(--c);color:#07090c}
-.obchips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:18px}.obchips span{display:inline-flex;align-items:center;gap:7px;height:40px;padding:0 14px 0 10px;border-radius:20px;color:#07090c;font-weight:600}.obchips svg{width:20px;height:20px}
+.obchips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:18px}.obchips span{background:var(--c);display:inline-flex;align-items:center;gap:7px;height:40px;padding:0 14px 0 10px;border-radius:20px;color:#07090c;font-weight:600}.obchips svg{width:20px;height:20px}
 .obring.done{--rs:min(74vw,290px,36dvh)}.obring .grow{animation:obgrow .5s ease-out}@keyframes obgrow{from{transform:rotate(-90deg) scale(.7)}}
 @media (prefers-reduced-motion:reduce){.obring>svg{animation:none!important}.obring path{transition:none!important}}
 .insetup #view{padding-bottom:0}html.insetup main{padding-bottom:calc(14px + env(safe-area-inset-bottom,0px))}.insetup .obp{min-height:calc(100dvh - 28px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))}.obdots+.obp{min-height:calc(100dvh - 55px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))}
@@ -946,7 +946,6 @@ html[data-nav="bottom"] main.has-timer .swcta{bottom:calc(130px + env(safe-area-
 :is(.swmore,.obmore,.cdet,details:not([class]))>summary::after{content:"+";font:700 1.5rem/1 var(--f-display);color:var(--accent);flex:none;width:28px;text-align:center}:is(.swmore,.obmore,.cdet,details:not([class]))[open]>summary::after{content:"–"}
 /* 5.98 Übungs-Log + Tastatur */
 .exl-leg{display:flex;gap:16px;justify-content:center}
-.kbopen body{padding-bottom:55vh}
 textarea.setup{min-height:44px;padding:8px 10px;font-size:1rem;line-height:1.4;border:1px dashed var(--line);resize:none;field-sizing:content;overflow-wrap:anywhere}
 /* 5.98.1 Krank */
 .sickc{background:linear-gradient(160deg,color-mix(in srgb,#38bdf8 20%,var(--surface)),var(--surface) 70%)}
@@ -969,12 +968,12 @@ html[data-theme="dark"] .owp{--b:#0c141c;--k:#17222e;--i:#f2f5f8;--m:#b3c1cf}.in
 .ow-pat{display:grid;grid-template-columns:repeat(7,1fr);gap:7px;height:36dvh;min-height:200px}.ow-pat>div{display:flex;flex-direction:column-reverse;gap:7px;min-height:0}.ow-pat i{border-radius:12px;animation:owdrop .5s cubic-bezier(.3,1.3,.5,1) backwards}@keyframes owdrop{from{transform:translateY(-70vh)}}
 .ow-tiles{display:grid;grid-template-columns:1fr 1fr;gap:9px}.ow-t{min-height:72px;border:0;border-radius:20px;padding:0 12px;display:flex;align-items:center;gap:10px;text-align:left;font:inherit;cursor:pointer;color:var(--i);background:color-mix(in srgb,var(--c) 24%,var(--k));transition:background .15s}.ow-t i{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;flex:none}.ow-t svg{width:28px;height:28px}.ow-t b{display:block;font-weight:600;line-height:1.2}.ow-t small{font-size:.82rem}.ow-t.on{background:var(--c);color:#10202f}.ow-t.on i{background:#fff}
 .ow-board{background:var(--k);border-radius:24px;padding:14px;display:flex;flex-direction:column;justify-content:flex-end;gap:6px;flex:1 0 auto;min-height:170px;box-sizing:border-box}.ow-board p{margin:auto;text-align:center;color:var(--m)}.ow-days{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;align-items:end}.ow-days>div{display:flex;flex-direction:column;gap:4px}.ow-days b{text-align:center;font-size:.82rem;font-weight:600;color:var(--m)}
-.owb{height:36px;border-radius:10px;color:#10202f;display:flex;align-items:center;justify-content:center;gap:6px;min-width:0}.owb svg{width:21px;height:21px;flex:none}.owb em{font-style:normal;font-weight:600;font-size:.88rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ow-strip{border-radius:9px;padding:4px 12px;font-weight:600;font-size:.88rem;color:#10202f}.owb.new,.ow-strip.new{animation:owin .32s cubic-bezier(.3,1.4,.5,1)}@keyframes owin{from{transform:translateY(-60px) scale(.7)}}
+.owb{background:var(--c);height:36px;border-radius:10px;color:#10202f;display:flex;align-items:center;justify-content:center;gap:6px;min-width:0}.owb svg{width:21px;height:21px;flex:none}.owb em{font-style:normal;font-weight:600;font-size:.88rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ow-strip{border-radius:9px;padding:4px 12px;font-weight:600;font-size:.88rem;color:#10202f}.owb.new,.ow-strip.new{animation:owin .32s cubic-bezier(.3,1.4,.5,1)}@keyframes owin{from{transform:translateY(-60px) scale(.7)}}
 .ow-card{background:var(--k);border-radius:20px;padding:12px 18px;display:block;font-weight:600;font-size:.9rem;color:var(--m)}.ow-card input,.ow-card select{border:0;background:none;color:var(--i);padding:0;min-height:44px;font-size:1.05rem;width:100%}.ow-card option{color:#10202f}.ow-name input{font:700 1.9rem var(--f-display)}
 .ow-seg{display:flex;gap:8px}.ow-seg button{flex:1;min-height:52px;border:0;border-radius:17px;background:var(--k);color:var(--i);font:600 1rem var(--f-body);cursor:pointer}.ow-seg .on{background:var(--i);color:var(--b)}
-.ow-mass{border-radius:22px;padding:12px 16px 10px;color:#10202f}.ow-mh{display:flex;justify-content:space-between;align-items:baseline;font-weight:600}.ow-mh b{font:700 2.7rem/1 var(--f-display)}.ow-sl{display:flex;align-items:center;gap:10px}.ow-sl input{flex:1;min-width:0;accent-color:#10202f;background:none;border:0;padding:0}.ow-sl button{width:46px;height:46px;flex:none;border:0;border-radius:50%;background:#10202f;color:#fff;font:600 1.4rem/1 var(--f-body);cursor:pointer;touch-action:manipulation}
+.ow-mass{background:var(--c);border-radius:22px;padding:12px 16px 10px;color:#10202f}.ow-mh{display:flex;justify-content:space-between;align-items:baseline;font-weight:600}.ow-mh b{font:700 2.7rem/1 var(--f-display)}.ow-sl{display:flex;align-items:center;gap:10px}.ow-sl input{flex:1;min-width:0;accent-color:#10202f;background:none;border:0;padding:0}.ow-sl button{width:46px;height:46px;flex:none;border:0;border-radius:50%;background:#10202f;color:#fff;font:600 1.4rem/1 var(--f-body);cursor:pointer;touch-action:manipulation}
 .ow-x{display:flex;flex-direction:column;gap:8px}.ow-x h2{font:700 1.7rem/1.05 var(--f-display);color:#10202f}.ow-x>button{text-align:left;border:0;border-radius:14px;padding:11px 14px;background:rgba(255,255,255,.45);color:#10202f;font:400 .92rem/1.35 var(--f-body);cursor:pointer}.ow-x>button b,.ow-x>button span{display:block}.ow-x>button.on{background:#10202f;color:#fff}.ow-x label{font-weight:600;font-size:.9rem}.ow-x input{width:100%;margin-top:4px;background:rgba(255,255,255,.65);color:#10202f;border:0;color-scheme:light}.ow-x p{margin:0}
-.ow-hc{display:flex;flex-direction:column;gap:9px;margin:10px 0}.ow-hc>div{border-radius:18px;min-height:64px;padding:0 20px;display:flex;align-items:center;justify-content:space-between;color:#10202f;font-weight:600;font-size:1.05rem;animation:owin .4s cubic-bezier(.3,1.3,.5,1) backwards}.ow-hc b{font:700 1.9rem var(--f-display)}
+.ow-hc{display:flex;flex-direction:column;gap:9px;margin:10px 0}.ow-hc>div{background:var(--c);border-radius:18px;min-height:64px;padding:0 20px;display:flex;align-items:center;justify-content:space-between;color:#10202f;font-weight:600;font-size:1.05rem;animation:owin .4s cubic-bezier(.3,1.3,.5,1) backwards}.ow-hc b{font:700 1.9rem var(--f-display)}
 .ow-plan{display:flex;flex-direction:column;gap:6px}.ow-plan>div:not(.ow-opt),.ow-plan>button{display:flex;align-items:center;gap:8px;min-height:50px;background:var(--k);border:2px solid transparent;border-radius:16px;padding:4px 6px 4px 14px;color:var(--i);font:inherit;text-align:left;box-sizing:border-box}.ow-plan>button{cursor:pointer}.ow-plan>button.on{border-color:var(--i)}.ow-plan b{width:32px;font:700 1.35rem var(--f-display)}.ow-plan span{flex:1;min-width:0;min-height:38px;border-radius:11px;color:#10202f;display:flex;align-items:center;gap:8px;padding:0 12px;font-weight:600}.ow-plan span.fr{color:var(--m);font-weight:400}.ow-plan svg{width:20px;height:20px;flex:none}.ow-plan em{font-style:normal;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .ow-opt{display:flex;flex-wrap:wrap;gap:7px;padding:4px 0 8px}.ow-opt button{min-height:44px;padding:0 14px;border:0;border-radius:14px;background:color-mix(in srgb,var(--c) 34%,var(--k));color:var(--i);font:600 .92rem var(--f-body);cursor:pointer}.ow-opt .on{background:var(--c);color:#10202f;box-shadow:0 0 0 2px var(--i)}.ow-two:has(>:only-child){grid-template-columns:1fr}
 .owp h1.ow-end{font-size:2.9rem}.ow-fin{display:flex;flex-direction:column;gap:7px}.ow-fin>div{min-height:54px;background:var(--k);border-radius:17px;padding:0 8px 0 15px;display:flex;align-items:center;gap:7px;animation:owin .35s ease-out backwards}.ow-fin>div>b{width:32px;font:700 1.35rem var(--f-display)}.ow-fin .owb{flex:1 1 0}.ow-fin small{color:var(--m);font-size:.95rem}.ow-by{display:flex;flex-wrap:wrap;gap:8px}.ow-by .owb{flex:1 1 40%;height:46px;border-radius:14px}.ow-by.big .owb{flex-basis:100%;height:86px;border-radius:22px}.ow-by.big em{font:700 1.9rem var(--f-display)}.ow-by.big svg{width:34px;height:34px}
@@ -985,10 +984,10 @@ html[data-obk="4"] .owp{--b:var(--bg);--k:var(--surface-2);--i:var(--fg);--m:var
 .bw-pal{display:flex;gap:8px;flex-wrap:wrap}.bw-p{flex:1 1 calc(50% - 4px);min-height:54px;border:0;border-radius:16px;padding:0 12px;display:flex;align-items:center;gap:9px;background:color-mix(in srgb,var(--c) 26%,var(--k));color:var(--i);font:inherit;cursor:grab;touch-action:none;user-select:none;-webkit-touch-callout:none}.bw-p svg{width:24px;height:24px;flex:none}.bw-p b{font-weight:600}.bw-p small{margin-left:auto;font-weight:600}.bw-p.on{background:var(--c);color:#10202f;box-shadow:0 0 0 3px var(--b),0 0 0 5px var(--c)}
 .bw-ghost{position:fixed;z-index:80;transform:translate(-50%,-70%) rotate(-3deg);pointer-events:none;width:150px;flex:none;background:var(--c)!important;color:#10202f!important;box-shadow:0 12px 28px rgba(0,0,0,.4)!important}
 .bw-days{display:flex;flex-direction:column;gap:6px;margin-top:4px}.bw-row{display:flex;align-items:center;gap:6px;min-height:52px;background:var(--k);border-radius:16px;padding:5px 6px 5px 14px;box-sizing:border-box}.bw-row>b{width:32px;flex:none;font:700 1.35rem var(--f-display)}.bw-row.over{box-shadow:0 0 0 3px var(--c)}
-.bw-b{flex:1 1 0;min-width:0;height:44px;border:0;border-radius:12px;color:#10202f;display:flex;align-items:center;gap:7px;padding:0 10px;font:600 .92rem var(--f-body);cursor:pointer}.bw-b svg{width:20px;height:20px;flex:none}.bw-b em{font-style:normal;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.bw-b.on{box-shadow:0 0 0 2px var(--i)}.bw-b.new{animation:owin .3s cubic-bezier(.3,1.4,.5,1)}
+.bw-b{background:var(--c);flex:1 1 0;min-width:0;height:44px;border:0;border-radius:12px;color:#10202f;display:flex;align-items:center;gap:7px;padding:0 10px;font:600 .92rem var(--f-body);cursor:pointer}.bw-b svg{width:20px;height:20px;flex:none}.bw-b em{font-style:normal;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.bw-b.on{box-shadow:0 0 0 2px var(--i)}.bw-b.new{animation:owin .3s cubic-bezier(.3,1.4,.5,1)}
 .bw-add{flex:1 1 0;min-width:44px;max-width:none;height:44px;border:2px dashed color-mix(in srgb,var(--c) 60%,transparent);border-radius:12px;background:none;color:var(--i);font:600 1.2rem var(--f-body);cursor:pointer}.bw-b~.bw-add{flex:0 0 48px}.ow-opt .del{background:none;box-shadow:inset 0 0 0 2px var(--m)}
 .bw-start{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:6px 18px}.bw-start input{width:auto;text-align:right}
-.ow-pile{display:flex;flex-wrap:wrap;gap:7px;align-content:flex-end}.ow-pile .owb{height:44px;padding:0 14px;flex:0 0 auto}.ow-endh{display:flex;align-items:center;gap:14px}.ow-endh .obring{width:92px;height:92px;flex:none;margin:0}.ow-endh .obring svg{width:100%;height:100%}
+.ow-pile{display:flex;flex-wrap:wrap;gap:7px;align-content:flex-end}.ow-pile .owb{background:var(--c);height:44px;padding:0 14px;flex:0 0 auto}.ow-endh{display:flex;align-items:center;gap:14px}.ow-endh .obring{width:92px;height:92px;flex:none;margin:0}.ow-endh .obring svg{width:100%;height:100%}
 .fzwd{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:8px 0 16px}.fzwd button{min-height:46px;border:0;border-radius:12px;background:var(--surface-2);color:var(--fg);font:600 .92rem var(--f-body);cursor:pointer}.fzwd .on{background:var(--accent);color:var(--accent-ink)}
 details.tmehr>summary{min-height:34px}details.tmehr .ilist{border:0;background:none;box-shadow:none;padding:0;margin:0}
 .bw-ms{display:flex;flex-direction:column;gap:14px;flex:1;justify-content:center}.bw-m{flex:0 1 240px;min-height:170px;border:0;border-radius:26px;background:var(--c);color:#10202f;padding:22px;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;gap:18px;text-align:left;font:inherit;cursor:pointer}.bw-m>svg{width:44px;height:44px}.bw-m b{display:block;font:700 1.7rem/1.1 var(--f-display)}.bw-m small{display:block;margin-top:6px;font-size:1rem;line-height:1.4}
@@ -1005,6 +1004,29 @@ details.tmehr>summary{min-height:34px}details.tmehr .ilist{border:0;background:n
 .gwsh{--b:var(--bg);--k:var(--surface-2);--i:var(--fg);--m:var(--muted);max-height:92dvh;overflow-y:auto;box-sizing:border-box}.gwsh .ow-seg button,.gwsh .ow-card{border-radius:14px}
 .gwband{position:relative;height:12px;border-radius:9px;background:var(--surface-2);margin:16px 0 14px}.gwband i{position:absolute;left:25%;right:25%;top:0;bottom:0;border-radius:9px;background:color-mix(in srgb,var(--ok) 55%,transparent)}.gwband b{position:absolute;top:-5px;width:8px;height:22px;margin-left:-4px;border-radius:5px;background:var(--fg)}
 .esacts{gap:8px;margin:10px 0;flex-wrap:nowrap}.esacts .btn{flex:1 1 auto;padding-left:8px;padding-right:8px;white-space:nowrap}.eslr{flex-wrap:nowrap;gap:4px;padding-top:2px;padding-bottom:2px}.eslr .esmb{min-width:0;gap:10px;min-height:48px}.esstar{flex:none;width:46px;height:46px;margin-right:-8px;border:0;background:none;color:var(--muted);font-size:1.45rem;line-height:1;cursor:pointer}.esstar.on{color:#ffc53d}
+/* 5.108 Tastatur */
+.kbopen body{padding-bottom:calc(var(--kb,45vh) + 24px)}.kbbox{padding-bottom:calc(var(--kb,45vh) + 16px)!important;box-sizing:border-box}:is(.fabback,.ci-back).kbbox>*{max-height:calc(100dvh - var(--kb,45vh) - 44px - env(safe-area-inset-top,0px))!important;overflow-y:auto}
+.kbopen :is(.tabs,.timerbar,.pvbar){display:none}.kbopen .swcta{position:static!important}
+/* 5.108 Farben: --kraft, --prot, --fib; Design «Bunt» */
+:root{--kraft:var(--accent);--prot:#38bdf8;--fib:#c98f4e}
+:root[data-look="bunt"]{--accent:#f2f5f8;--accent-ink:#10202f;--accent-soft:rgba(242,245,248,.13);--kraft:#ff7a70;--cardio:#ffab3d;--cardio-soft:rgba(255,171,61,.16);--mob:#5cc6f7;--ok:#45dca0;--prot:#9af0cf;--fib:#22a873}
+html[data-look="bunt"] .btn.danger{--cardio:#ff6b6b}html[data-look="bunt"] .btn.primary{box-shadow:none}
+html[data-look="bunt"] .fab:not(.run){--accent:#ff7a70}html[data-look="bunt"] .fab:not(.run) .fabc{background:var(--accent)}
+html[data-look="bunt"] :is(.dtile,.wkhero,.hero-today){--fg:#10202f;--muted:rgba(16,32,47,.78);--line:rgba(16,32,47,.2);--surface-2:rgba(255,255,255,.38);--accent:#10202f;--accent-ink:#fff;--accent-soft:rgba(16,32,47,.12);--ok:#10202f;--warn:#10202f;--pause:#10202f;color:#10202f;border:0;border-radius:20px}
+html[data-look="bunt"] .dtile{background:var(--c)}html[data-look="bunt"] .dtile>*{--c:#10202f}
+html[data-look="bunt"] .wkhero{background:var(--pc)}html[data-look="bunt"] .wkhero>*{--pc:#10202f}
+html[data-look="bunt"] .hero-today{background:var(--tc)}html[data-look="bunt"] .hero-today>*{--tc:#10202f}html[data-look="bunt"] .hero-today::after{display:none}
+html[data-look="bunt"] .irow .mi[style]{background:var(--c);color:#10202f;width:38px;height:38px;border-radius:12px}
+/* Einrichtung in Hell und Dunkel ruhig wie die App: Flächen neutral, Bereichsfarbe nur am Symbol */
+html:not([data-look="bunt"]) :is(.ow-mass,.ow-hc>div,.bw-m){background:var(--k);color:var(--i)}
+html:not([data-look="bunt"]) .ow-hc>div{border-left:5px solid var(--c)}html:not([data-look="bunt"]) .ow-sl input{accent-color:var(--accent)}html:not([data-look="bunt"]) .ow-sl button{background:var(--accent-soft);color:var(--accent)}
+html:not([data-look="bunt"]) .ow-x h2{color:var(--i)}html:not([data-look="bunt"]) .ow-x>button{background:var(--b);color:var(--i)}html:not([data-look="bunt"]) .ow-x>button.on{background:var(--accent);color:var(--accent-ink)}html:not([data-look="bunt"]) .ow-x input{background:var(--b);color:var(--i);color-scheme:inherit}
+html:not([data-look="bunt"]) :is(.owb,.bw-b,.bw-p,.bw-p.on,.ow-t,.ow-t.on,.ow-opt button,.ow-opt .on){background:color-mix(in srgb,var(--c) 15%,var(--k));color:var(--i)}
+html:not([data-look="bunt"]) :is(.owb,.bw-b,.bw-p,.ow-t,.bw-m) svg{color:color-mix(in srgb,var(--c) var(--icm,100%),#000)}html[data-theme="light"]{--icm:68%}
+html:not([data-look="bunt"]) :is(.ow-t,.bw-p,.ow-opt button){background:var(--k)}html:not([data-look="bunt"]) :is(.ow-t.on,.bw-p.on,.ow-opt .on){background:var(--accent-soft);box-shadow:inset 0 0 0 2px var(--accent)}html:not([data-look="bunt"]) .ow-t.on i{background:none}
+html:not([data-look="bunt"]) .ow-go{background:var(--accent);color:var(--accent-ink)}html:not([data-look="bunt"]) :is(.ow-seg .on,.obtabs.two .on){background:var(--accent);color:var(--accent-ink)}
+@media (max-width:360px){.obsw button{min-width:38px;padding:0 9px}}
+html[data-look="bunt"] :is(.wkhero,.hero-today) .chip{color:#10202f;background:rgba(255,255,255,.38)}
 </style>
 
 <header class="top"><div class="wrap">
@@ -1030,7 +1052,7 @@ details.tmehr>summary{min-height:34px}details.tmehr .ilist{border:0;background:n
 <script>
 (function(){
 "use strict";
-const APP_VERSION="5.107";
+const APP_VERSION="5.108";
 /* Netz: normal über fetch; schlägt das fehl, über den Browser-fetch der WebView (CORS-fähige Ziele) */
 function xfetch(u,o){return fetch(u,o).catch(e=>{if(window.CapacitorWebFetch&&window.CapacitorWebFetch!==fetch)return window.CapacitorWebFetch(u,o);throw e;});}
 /* ---------------- Grunddaten aus dem Buch ---------------- */
@@ -1340,6 +1362,7 @@ Object.assign(I18N_EN,{"Tippe auf ＋ und suche ein Lebensmittel oder scanne den
 Object.assign(I18N_EN,Object.fromEntries(Object.entries({"Das Gewicht sinkt kaum. Weniger als {0} kcal schlägt die App nicht vor. Beweg dich im Alltag mehr.": "Your weight is hardly dropping. The app does not suggest less than {0} kcal. Move more in daily life.", "Du liegst über deinem Bereich → 150 kcal weniger pro Tag.": "You are above your range → 150 kcal less per day.", "Du liegst unter deinem Bereich → 150 kcal mehr pro Tag.": "You are below your range → 150 kcal more per day.", "Dein Gewicht bleibt stabil. Kalorien so lassen.": "Your weight is stable. Keep the calories as they are.", "Du verlierst mehr als 1 % pro Woche ({0} kg) → 150 kcal mehr, damit die Muskeln bleiben.": "You are losing more than 1 % per week ({0} kg) → 150 kcal more so you keep your muscles.", "Tempo passt ({0} kg/Woche). Kalorien so lassen.": "The pace is right ({0} kg/week). Keep the calories as they are.", "Du nimmst kaum zu ({0} kg/Woche) → 150 kcal mehr pro Tag.": "You are hardly gaining ({0} kg/week) → 150 kcal more per day.", "Du nimmst schnell zu ({0} kg/Woche). Das ist eher Fett als Muskeln → 150 kcal weniger pro Tag.": "You are gaining fast ({0} kg/week). That is more fat than muscle → 150 kcal less per day.", "Gewichtsziel": "Weight goal", "Abnehmen": "Lose weight", "Halten": "Maintain", "Zunehmen": "Gain weight", "Kein Gewichtsziel": "No weight goal", "Was soll dein Gewicht machen?": "What should your weight do?", "Abnehmen, halten oder zunehmen: Die App rechnet daraus deine Kalorien, die Etappen und das Datum.": "Lose, maintain or gain: the app works out your calories, the stages and the date.", "Bis dahin rechnet sie mit Halten: {0} kcal pro Tag.": "Until then it assumes maintaining: {0} kcal per day.", "Ziel festlegen": "Set a goal", "Dein Bereich": "Your range", "Im Bereich": "In range", "Über dem Bereich": "Above the range", "Unter dem Bereich": "Below the range", "{0} Wochen": "{0} weeks", "Ende": "End", "Dein Ziel startet am {0}. Bis dahin rechnet die App mit Halten.": "Your goal starts on {0}. Until then the app assumes maintaining.", "Dein Enddatum ist vorbei. Wähle ein neues oder lass es weg.": "Your end date has passed. Choose a new one or leave it out.", "Bis zum Enddatum wird es zu knapp. Verschiebe es oder wähle ein näheres Ziel.": "The end date is too soon. Move it or choose a closer goal.", "Ziel erreicht: jetzt halten": "Goal reached: maintain now", "Ziel ändern": "Change goal", "Heute neu starten": "Restart today", "Du isst im Schnitt {0} kcal bei einem Ziel von {1} kcal. Prüfe die Mengen, vor allem beim Schätzen.": "You eat {0} kcal on average with a goal of {1} kcal. Check the amounts, especially when estimating.", "Iss öfter: eine zusätzliche Mahlzeit oder ein Snack mit Protein ist einfacher als grössere Teller.": "Eat more often: an extra meal or a protein snack is easier than bigger plates.", "Krafttraining und Protein beibehalten, damit vor allem Muskeln dazukommen.": "Keep up strength training and protein so that you mainly gain muscle.", "Verbrauch": "Expenditure", "angepasst": "adjusted", "Für Muskeln reichen 200–400 kcal über dem Verbrauch, zum Zunehmen 300–500. Viel mehr bringt vor allem Fett.": "For muscle, 200–400 kcal above expenditure is enough, to gain weight 300–500. Much more mainly adds fat.", "Iss etwa so viel, wie du verbrauchst. Mit Krafttraining baust du dabei eher Muskeln auf und verlierst etwas Fett.": "Eat about as much as you burn. With strength training you are likely to build muscle and lose some fat.", "Dein Trainingsplan bleibt bei jedem Ziel gleich. Nur das Essen ändert sich.": "Your training plan stays the same for every goal. Only the food changes.", "Schwanger, in der Stillzeit, krank oder mit einer Essstörung: Kalorienziele zuerst mit einer Ärztin oder einem Arzt besprechen.": "Pregnant, breastfeeding, ill or with an eating disorder: discuss calorie goals with a doctor first.", "Körperfett geschätzt aus Grösse, Gewicht und Alter ({0} %). Genauer wird es, wenn du deinen Wert unter «Ziel ändern» einträgst.": "Body fat estimated from height, weight and age ({0} %). It gets more accurate if you enter your value under “Change goal”.", "Nach 2–3 Wochen mit Werten prüft die App, ob die Kalorien passen, und schlägt sonst 150 kcal mehr oder weniger vor.": "After 2–3 weeks of values the app checks whether the calories fit and otherwise suggests 150 kcal more or less.", "Etappen": "Stages", "wann ≈": "when ≈", "erreicht": "reached", "Fett verlieren, Muskeln behalten": "Lose fat, keep muscle", "Gewicht bleibt, wie es ist": "Weight stays as it is", "Muskeln und Gewicht aufbauen": "Build muscle and weight", "Nur trainieren und erfassen": "Just train and log", "Die App gibt kein Gewicht vor. Kalorien zeigt sie so an, dass dein Gewicht gleich bleibt.": "The app sets no weight. It shows calories that keep your weight the same.", "kcal pro Tag": "kcal per day", "kg, dein Bereich": "kg, your range", "kg pro Woche": "kg per week", "Ziel ca.": "Goal approx.", "kein Datum": "no date", "Bis {0} wird es zu knapp. Gesund reicht es etwa bis {1}.": "{0} is too soon. At a healthy pace it takes until about {1}.", "Datum übernehmen": "Use this date", "Weniger als {0} kcal schlägt die App nicht vor. Mehr Bewegung hilft hier mehr als weniger essen.": "The app does not suggest less than {0} kcal. Moving more helps more here than eating less.", "Abnehmen bietet die App mit deinen Angaben nicht an. Möchtest du trotzdem abnehmen, besprich es zuerst mit einer Ärztin oder einem Arzt.": "With your details the app does not offer weight loss. If you still want to lose weight, talk to a doctor first.", "Zielgewicht": "Goal weight", "Bis wann?": "By when?", "Ohne Datum": "No date", "Mit Datum": "With a date", "Tempo": "Pace", "Sanft": "Gentle", "Zügig": "Brisk", "Dein Gewichtsziel": "Your weight goal", "Gewicht beim Start kg": "Weight at start kg", "Körperfett beim Start %, falls bekannt": "Body fat at start %, if known", "leer = geschätzt": "empty = estimated", "Bitte etwas auswählen": "Please choose something", "Ab jetzt hältst du dein Gewicht": "From now on you maintain your weight", "Gewichtsziel gespeichert": "Weight goal saved", "Ohne Gewichtsziel rechnet die App mit Halten.": "Without a weight goal the app assumes maintaining.", "Ziel: {0} kcal, dein Verbrauch ist ca. {1} kcal.": "Goal: {0} kcal, you burn about {1} kcal.", "Abnehmen, halten oder zunehmen": "Lose, maintain or gain", "Hier siehst du Start, Ziel und wie weit du bist. Das Ziel kannst du jederzeit ändern.": "Here you see start, goal and how far you are. You can change the goal at any time.", "Gewicht: abnehmen, halten, zunehmen": "Weight: lose, maintain, gain", "täglich 300–500 kcal unter dem Verbrauch, Protein 2,2 g pro kg fettfreie Masse, Krafttraining bleibt.": "300–500 kcal per day below expenditure, protein 2.2 g per kg of lean mass, strength training stays.", "so viel essen, wie du verbrauchst. Mit Krafttraining baust du dabei eher Muskeln auf und verlierst etwas Fett.": "eat as much as you burn. With strength training you are likely to build muscle and lose some fat.", "für Muskeln 200–400 kcal über dem Verbrauch, sonst 300–500. Viel mehr bringt vor allem Fett.": "for muscle 200–400 kcal above expenditure, otherwise 300–500. Much more mainly adds fat.", "Abnehmen:": "Lose:", "Halten:": "Maintain:", "Zunehmen:": "Gain:", "Gewichtsziel: 7700 kcal pro kg, Anpassung um 150 kcal und Bereich ±2 % beim Halten: Faustregeln": "Weight goal: 7700 kcal per kg, adjusting by 150 kcal and the ±2 % range when maintaining: rules of thumb", "Gewichtsziel: Körperfett-Schätzung aus Grösse, Gewicht und Alter: Deurenberg et al. 1991": "Weight goal: body fat estimate from height, weight and age: Deurenberg et al. 1991", "Gewichtsziel: Untergrenze beim Abnehmen: BMI 18,5 (WHO), 1200 kcal für Frauen und 1500 kcal für Männer (übliche Richtwerte)": "Weight goal: lower limit when losing weight: BMI 18.5 (WHO), 1200 kcal for women and 1500 kcal for men (common guide values)", "Etappen und Körperfett-Richtwerte (Männer ca. 10–12 %, Frauen ca. 18–20 %): allgemeine Richtwerte": "Stages and body fat guide values (men approx. 10–12 %, women approx. 18–20 %): general guide values", "kcal zum Abnehmen": "kcal to lose weight", "Dein Ziel": "Your goal", "ohne Gewichtsziel": "no weight goal", "«kcal zum Abnehmen» ist dein Tagesverbrauch minus 300–500 kcal, wie im Buch empfohlen. Zusammen mit Krafttraining bleiben die Muskeln, das Fett geht.": "“kcal to lose weight” is your daily expenditure minus 300–500 kcal, as recommended in the book. Together with strength training the muscles stay and the fat goes.", "Dein Gewichtsziel läuft mit Kaloriendefizit – das dann unbedingt ansprechen.": "Your weight goal runs with a calorie deficit – be sure to mention that."}).filter(([k])=>!I18N_EN[k])));
 Object.assign(I18N_EN,Object.fromEntries(Object.entries({"kcal/Portion": "kcal/portion", "Gericht": "Dish", "Tippe auf ☆, dann steht das Lebensmittel oder Gericht immer hier oben.": "Tap ☆ and the food or dish always stays up here.", "Meine Gerichte": "My dishes", "Gericht bearbeiten": "Edit dish", "Neues Gericht": "New dish", "Zutat hinzufügen": "Add ingredient", "½ Portion": "½ portion", "1 Portion": "1 portion", "Zum Gericht hinzufügen": "Add to the dish", "Gericht löschen": "Delete dish", "z. B. Poulet mit Reis": "e.g. chicken with rice", "Zutaten": "Ingredients", "Noch keine Zutaten.": "No ingredients yet.", "Portionen": "Portions", "Pro Portion": "Per portion", "Gericht speichern": "Save dish", "Bitte mindestens eine Zutat hinzufügen": "Please add at least one ingredient", "Gericht gespeichert": "Dish saved", "Gericht wirklich löschen? Frühere Einträge bleiben.": "Really delete this dish? Earlier entries stay.", "Favoriten & Gerichte": "Favourites & dishes", "Lieblingsessen antippen, eigene Gerichte erstellen": "Tap your favourite food, create your own dishes"}).filter(([k])=>!I18N_EN[k])));
 Object.assign(I18N_EN,{"Nochmals tippen zum Löschen. Frühere Einträge bleiben.":"Tap again to delete. Earlier entries stay."});
+Object.assign(I18N_EN,{"Bunt": "Colour", "Bunt: jeder Bereich hat seine eigene Farbe, wie in der Einrichtung.": "Colour: each area has its own colour, just like in the setup."});
 /* ---------------- Übersetzen: tr() für Texte, trDom() nach jedem Rendern ---------------- */
 function isEN(){return S&&S.cfg&&S.cfg.lang==="en";}
 function applyLang(){const L=isEN()?L_EN:L_DE;WD.splice(0,7,...L.WD);WDM.splice(0,7,...L.WDM);MON.splice(0,12,...L.MON);document.documentElement.lang=isEN()?"en":"de";}
@@ -1587,7 +1610,7 @@ function gwPrev(){const G=GW;if(!G.mode)return "";if(G.mode==="kein")return '<p>
 function gwHtml(){gwFix();const G=GW,x=G.x,can=gwCanLose(G.w0,x),D=GW_DEF[G.mode],mn=G.mode==="ab"?Math.max(gwMin(x),35):G.w0+.5,mx=G.mode==="ab"?G.w0-.5:G.w0+30;
   return '<div class="gwt">'+GW_M.map(m=>{const off=m[0]==="ab"&&!can;return '<button type="button" class="ow-t'+(G.mode===m[0]?' on':'')+'" style="--c:'+m[4]+'" data-gw="mode" data-v="'+m[0]+'" aria-pressed="'+(G.mode===m[0])+'"'+(off?' disabled':'')+'><i>'+obIc(m[3],2)+'</i><span><b>'+tr(m[1])+'</b></span></button>';}).join("")+'</div>'+
     (can?'':'<p class="ow-lead">'+tr("Abnehmen bietet die App mit deinen Angaben nicht an. Möchtest du trotzdem abnehmen, besprich es zuerst mit einer Ärztin oder einem Arzt.")+'</p>')+
-    (D?'<div class="ow-mass" style="background:'+GW_M.find(m=>m[0]===G.mode)[4]+'"><div class="ow-mh"><label for="gw-r">'+tr("Zielgewicht")+'</label><span><b id="gw-v">'+fmtKg(G.tw)+'</b> kg</span></div><div class="ow-sl"><button type="button" data-gw="step" data-v="-1" aria-label="'+tr("Zielgewicht")+' −">−</button><input type="range" id="gw-r" min="'+mn+'" max="'+mx+'" step="0.5" value="'+G.tw+'"><button type="button" data-gw="step" data-v="1" aria-label="'+tr("Zielgewicht")+' +">＋</button></div></div>'+
+    (D?'<div class="ow-mass" style="--c:'+GW_M.find(m=>m[0]===G.mode)[4]+'"><div class="ow-mh"><label for="gw-r">'+tr("Zielgewicht")+'</label><span><b id="gw-v">'+fmtKg(G.tw)+'</b> kg</span></div><div class="ow-sl"><button type="button" data-gw="step" data-v="-1" aria-label="'+tr("Zielgewicht")+' −">−</button><input type="range" id="gw-r" min="'+mn+'" max="'+mx+'" step="0.5" value="'+G.tw+'"><button type="button" data-gw="step" data-v="1" aria-label="'+tr("Zielgewicht")+' +">＋</button></div></div>'+
       '<div class="gwl"><b>'+tr("Bis wann?")+'</b><div class="ow-seg"><button type="button" data-gw="noend"'+(G.end?'':' class="on"')+'>'+tr("Ohne Datum")+'</button><button type="button" data-gw="withend"'+(G.end?' class="on"':'')+'>'+tr("Mit Datum")+'</button></div>'+
       (G.end?'<label class="ow-card bw-start">'+tr("Ende")+'<input type="date" id="gw-end" min="'+addDays(G.start>todayStr()?G.start:todayStr(),7)+'" value="'+G.end+'"></label>':
         '<div class="ow-seg" role="group" aria-label="'+tr("Tempo")+'">'+D.map((v,i)=>'<button type="button" data-gw="def" data-v="'+v+'"'+(G.def===v?' class="on"':'')+'>'+tr(["Sanft","Normal","Zügig"][i])+'</button>').join("")+'</div>')+'</div>':'')+
@@ -1946,7 +1969,7 @@ function crumbHtml(c){return '<button type="button" class="crumbback" '+c.back+'
 function backBtn(){return "";}
 /* Kacheln eines Bereichs (2 Spalten) */
 /* 5.79 (Olivers Wunsch «alles einheitlich»): keine Kacheln mehr – überall Zeilen wie im Profil (Symbol · Titel · Kurzinfo · ›) */
-function navRow(attrs,ic,l,sub,right){return '<button type="button" class="it irow" '+attrs+'><span class="mi">'+(ic||"")+'</span><span style="flex:1;min-width:0"><b style="display:block">'+tr(l)+'</b>'+(sub?'<span class="src" style="display:block">'+sub+'</span>':'')+'</span>'+(right||'<span class="muted">›</span>')+'</button>';}
+function navRow(attrs,ic,l,sub,right){return '<button type="button" class="it irow" '+attrs+'><span class="mi"'+navCol(attrs)+'>'+(ic||"")+'</span><span style="flex:1;min-width:0"><b style="display:block">'+tr(l)+'</b>'+(sub?'<span class="src" style="display:block">'+sub+'</span>':'')+'</span>'+(right||'<span class="muted">›</span>')+'</button>';}
 function hubTiles(L){L=L.filter(Boolean);if(!L.length)return "";return '<div class="card list ilist">'+L.map(x=>{const hs=x[0].indexOf("hs:")===0;return navRow(hs?'data-act="hsub" data-s="'+x[0].slice(3)+'"':'data-tab="'+x[0]+'"',ICONS[hs?"gesund":x[0]]||ICONS.heute||"",x[1],tr(x[2]));}).join("")+'</div>';}
 /* Training: Kacheln oben, darunter Plan (heute & Woche) */
 /* 5.63: 6 Kacheln (Olivers Entwurf) – Programm & Pläne stecken im Wochenplan, Lauftest unter Ausdauer, Puls hier statt unter Gesundheit */
@@ -2253,7 +2276,7 @@ function detKeys(v){const n={};return [...v.querySelectorAll("details:not([data-
 function detOpen(v){return detKeys(v).filter(x=>x[0].open).map(x=>x[1]);}
 function detRestore(v,L){if(L.length)detKeys(v).forEach(x=>{if(L.includes(x[1]))x[0].open=true;});}
 function render(){
-  applyTheme();applyLang();
+  applyTheme();applyLang();buntPage();
   renderTabs();
   try{planEnsure();}catch(e){}
   const v=$("view");
@@ -2286,12 +2309,32 @@ function render(){
   ghImgs(v);
   if(isEN()){trDom(v);trDom($("tabs"));trDom(document.querySelector("header.top"));}
   try{autoTips(v);tipsUp(v);}catch(e){}
-  hrPaint();
+  hrPaint();buntPage();
   if(!window.__ciT)window.__ciT=setTimeout(ciMaybe,2500);else if(S.tab==="start"&&ciDue()){clearTimeout(window.__ciT);window.__ciT=setTimeout(ciMaybe,800);}
 }
-function applyTheme(){document.documentElement.setAttribute("data-nav","bottom");document.documentElement.setAttribute("data-theme",S.cfg.theme==="light"?"light":"dark");setTimeout(natStatusBar,30);}
+function applyTheme(){document.documentElement.setAttribute("data-nav","bottom");document.documentElement.setAttribute("data-theme",S.cfg.theme==="light"?"light":"dark");document.documentElement.setAttribute("data-look",bunt()?"bunt":"");buntPage();setTimeout(natStatusBar,30);}
 
 
+/* ---------------- Design «Bunt» (5.108, Olivers Wunsch): Hell · Dunkel · Bunt ----------------
+   S.cfg.theme = "light" | "" / "dark" | "bunt". Bunt baut auf Dunkel auf (data-theme bleibt "dark"), dazu data-look="bunt" und data-ar = Bereich der offenen Seite.
+   Eine Palette für alles: OB_AREAS (252). Regel: Farbe = Bereich. Kraft/Training rot · Ausdauer und Puls orange · Faszien gelb · Yoga grün · Ernährung, Gewicht, Körper mint ·
+   Schlaf & Erholung blau · Knie violett · Zyklus rosa · alles Übrige (Dashboard, Profil, Einstellungen) weiss. In Hell und Dunkel ist auch die Einrichtung ruhig (CSS am Schluss von app.css). */
+function bunt(){return S.cfg.theme==="bunt";}
+function themeName(){return S.cfg.theme==="light"?"Hell":bunt()?"Bunt":"Dunkel";}
+function themeBtns(){return [["light","Hell"],["dark","Dunkel"],["bunt","Bunt"]].map(x=>{const on=themeName()===x[1];return '<button type="button" data-act="settheme" data-t="'+x[0]+'" aria-pressed="'+on+'"'+(on?' class="on"':'')+'>'+tr(x[1])+'</button>';}).join("");}
+const TAB_AR={training:"kraft",heute:"kraft",plan:"kraft",plaene:"kraft",planed:"kraft",orte:"kraft",programm:"kraft",planwiz:"kraft",frei:"kraft",verlauf:"kraft",exlog:"kraft",kraft:"kraft",uebungen:"kraft",
+  puls:"ausdauer",ausdauer:"ausdauer",cooper:"ausdauer",essen:"essen",sixpack:"essen",check:"essen",gesund:"schlaf",form:"schlaf",nacht:"schlaf",fasz:"faszien",knie:"knie",zyklus:"zyklus"};
+const WV_AR={w:"essen",kf:"essen",nk:"essen",np:"essen",sl:"schlaf",r:"ausdauer",v:"ausdauer",pu:"ausdauer",vo:"ausdauer",st:"ausdauer"};
+const TILE_AR={form:"schlaf",night:"schlaf",sleep:"schlaf",rhr:"ausdauer",hrv:"ausdauer",vo2:"ausdauer",cooper:"ausdauer",weight:"essen",waist:"essen",load:"kraft",week:"kraft",exlog:"kraft",cycle:"zyklus"};
+const RING_BUNT={steps:"#ffab3d",dist:"#ffd08a",floors:"#ffe0b3",akcal:"#ff9466",cmw:"#ffab3d",train:"#ff7a70",sleep:"#5cc6f7",food:"#45dca0",prot:"#9af0cf",fib:"#22a873",ferm:"#c6ecc0"};
+function arC(k){const a=OB_AREAS.find(x=>x[0]===k);return a?a[4]:"";}
+function pageAr(){const t=S.tab;if(t==="werte")return WV_AR[S.wm]||"schlaf";if(t==="log"){const s=S.sessions[S.active];if(!s)return "kraft";return s.kind==="cardio"?"ausdauer":s.kind==="knee"?"knie":"kraft";}return TAB_AR[t]||"";}
+function buntPage(){const e=document.documentElement,c=bunt()?arC(pageAr()):"";if(c){e.style.setProperty("--accent",c);e.style.setProperty("--accent-soft","color-mix(in srgb,"+c+" 18%,transparent)");}else{e.style.removeProperty("--accent");e.style.removeProperty("--accent-soft");}}
+function ringCol(d){return bunt()&&RING_BUNT[d[0]]||d[4];}
+/* Kachel in Bereichsfarbe; ob ein Wert gut ist, steht im Text der Kachel */
+function buntTile(id,h){if(!bunt())return h;const c=arC(TILE_AR[id]);return c?h.replace(/style="--c:[^"]*"/,'style="--c:'+c+'"'):h;}
+function navCol(attrs){if(!bunt())return "";const m=/data-tab="(\w+)"/.exec(attrs||""),c=m&&arC(TAB_AR[m[1]]);return c?' style="--c:'+c+'"':'';}
+const DB_BUNT={"#a78bfa":"#5cc6f7","var(--cardio)":"#ffab3d","#ff4d5e":"#ffab3d","#ff5a4f":"#ffab3d","var(--accent)":"#ff7a70","#4cc9f0":"#ffab3d","var(--mob)":"#ffab3d"};/* Karten unter Gesundheit: Schlaf blau, Puls und Bewegung orange, Training rot */
 /* ---------------- UI-Helfer: Info-Boxen (tip/autoTips), Hinweis-Toast ---------------- */
 let toastT=null;
 function toast(msg){const t=$("toast");t.textContent=tr(msg);t.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>{t.hidden=true;},2600);}
@@ -2365,6 +2408,30 @@ function srcClean(root){if(!root||root.nodeType===3){if(root&&root.parentNode&&!
   const L=[];while(w.nextNode())L.push(w.currentNode);L.forEach(srcText);
   root.querySelectorAll(".src").forEach(e=>{if(!e.closest("[data-keepsrc]")&&!e.textContent.replace(/[\s·,–-]/g,""))e.remove();});}
 try{new MutationObserver(M=>{M.forEach(m=>m.addedNodes.forEach(n=>{if(n.isConnected)srcClean(n);}));}).observe(document.documentElement,{childList:true,subtree:true});}catch(e){}
+/* ---------------- Tastatur (5.98, neu gebaut in 5.108): das Feld, in das man schreibt, steht immer über der Tastatur ----------------
+   Ab Android 15 schrumpft die App nicht mehr, wenn die Tastatur aufgeht – sie liegt einfach darüber. Darum: verdeckte Höhe bestimmen (APK ab v1.48 genau über BtLive.kb,
+   sonst geschätzt), unten so viel Platz schaffen und das Feld über der Tastatur zeigen. Feste Flächen (Einrichtung .owp, Fenster .fabback/.ci-back) bekommen den Platz selbst,
+   weil Platz am Seitenende dort nichts nützt. Gilt für alle Felder, auch neue. */
+const KB={base:0,nat:null,box:null,t:[],p:0};
+function kbField(t){return !!t&&(t.tagName==="TEXTAREA"||(t.tagName==="INPUT"&&!/^(checkbox|radio|range|date|time|month|file|button|submit|color)$/.test(t.type)));}
+function kbCover(){if(KB.nat!=null)return KB.nat;const v=window.visualViewport,vv=v?Math.max(0,innerHeight-v.height-v.offsetTop):0,shr=Math.max(0,KB.base-innerHeight),est=Math.round(screen.height*.45);return Math.max(vv,est-shr,0);}
+function kbFixed(t){let r=null;for(let e=t;e&&e!==document.body;e=e.parentElement)if(getComputedStyle(e).position==="fixed")r=e;return r;}
+function kbScrollers(t,end){const L=[];for(let e=t.parentElement;e&&e!==document.body&&e!==document.documentElement;e=e.parentElement){const o=getComputedStyle(e).overflowY;if((o==="auto"||o==="scroll")&&e.scrollHeight>e.clientHeight+1)L.push(e);if(e===end)break;}return L;}
+function kbShow(){const t=document.activeElement;if(!kbField(t)||!document.documentElement.classList.contains("kbopen"))return;const cov=kbCover(),box=kbFixed(t);
+  document.documentElement.style.setProperty("--kb",cov+"px");if(KB.box&&KB.box!==box)KB.box.classList.remove("kbbox");KB.box=box;if(box)box.classList.add("kbbox");
+  const hd=document.querySelector("header.top"),top=(box?Math.max(0,box.getBoundingClientRect().top):hd?Math.max(0,hd.getBoundingClientRect().bottom):0)+12,bot=innerHeight-cov-20,rect=()=>{const l=t.closest("label"),a=t.getBoundingClientRect(),b=l&&l.getBoundingClientRect();return b&&b.height<Math.min(180,bot-top)?b:a;};
+  let r=rect();if(r.top>=top&&r.bottom<=bot)return;
+  const free=bot-top-r.height,want=t.tagName==="TEXTAREA"&&free<0?bot-r.height:top+Math.max(0,Math.min(free/2,120));
+  const S0=kbScrollers(t,box);if(!box)S0.push(document.scrollingElement||document.documentElement);
+  for(const s of S0){const d=rect().top-want;if(Math.abs(d)<2)break;s.scrollTop+=d;}}
+async function kbAsk(){const L=capP("BtLive");if(!L||!L.kb||KB.p)return;KB.p=1;try{const r=await L.kb();if(r&&typeof r.h==="number"){const h=Math.round(r.h);if(h!==KB.nat){KB.nat=h;kbShow();}}}catch(e){KB.nat=null;}KB.p=0;}
+function kbTimers(){KB.t.forEach(clearTimeout);KB.t=[];}
+function kbClose(){kbTimers();clearInterval(KB.i);document.documentElement.classList.remove("kbopen");if(KB.box)KB.box.classList.remove("kbbox");KB.box=null;}
+document.addEventListener("focusin",ev=>{if(!kbField(ev.target)||!matchMedia("(pointer:coarse)").matches)return;const e=document.documentElement;kbTimers();if(!e.classList.contains("kbopen")){KB.base=innerHeight;KB.nat=null;e.classList.add("kbopen");}
+  KB.t=[60,250,450,800].map(ms=>setTimeout(()=>{kbShow();kbAsk();},ms));clearInterval(KB.i);KB.i=setInterval(kbAsk,700);});
+document.addEventListener("focusout",()=>{KB.t.push(setTimeout(()=>{if(!kbField(document.activeElement))kbClose();},250));});
+if(window.visualViewport)visualViewport.addEventListener("resize",()=>kbShow());
+document.addEventListener("input",ev=>{if(kbField(ev.target))kbShow();});
 /* ---------------- KNIE-REHA (Patellasehne) – NICHT aus dem Buch ----------------
    Basis: Breda et al. 2021, Br J Sports Med 55:501–509 – progressive tendon-loading exercises (PTLE), 4 Stufen.
    Stufe 1 täglich isometrisch 5 × 45 s, 70 % MVC, 60° (Wandsitz 90°) · Stufe 2 isometrisch jeden 1., isotonisch jeden 2. Tag, 4×15 → 4×6, 10–60° → 90°
@@ -2633,7 +2700,7 @@ function vHeute(){
   } else {
     const hints=banners(i).map(b=>'<details class="hhint"><summary>'+esc(tr(b[1]))+'</summary><p class="small muted">'+tr(b[2])+'</p></details>').join("");
     const d=dayF(i.cday), sid=sessId(t,d.n), s=S.sessions[sid], pz=i.pause&&d.type==="kraft";
-    const col=pz||d.type==="rest"?"var(--muted)":d.type==="cardio"?"var(--cardio)":"var(--accent)";
+    const col=pz||d.type==="rest"?"var(--muted)":d.type==="cardio"?"var(--cardio)":"var(--kraft)";
     const chips=String(subFor(d,t)||"").split(" · ").filter(Boolean).slice(0,4);
     if(d.cardio==="z34"&&kneeMode()&&!i.pause){const c=coopBuild(t);chips.push('+ 12 Min Lauf'+(c.none?'':' · '+fmtKmh(c.next)+' km/h'));}
     h+='<div class="card hero-today" style="--tc:'+col+'"><div class="row between"><span class="eyebrow" style="color:var(--tc)">'+tr("Heute")+' · '+tr(d.type==="kraft"?"Kraft":d.type==="cardio"?"Ausdauer":"Ruhetag")+' · '+wk+'</span>'+(hasData(s)&&s.end?'<span class="okbadge">✓</span>':'')+'</div>'+
@@ -4054,17 +4121,6 @@ function vExlog(){const k=S.exlP||"4",D=tlData((EXL_P.find(x=>x[0]===k)||EXL_P[0
   return h;}
 document.addEventListener("click",ev=>{const b=ev.target.closest&&ev.target.closest('[data-act="exlp"]');if(b){S.exlP=b.dataset.k;render();}});
 
-/* ---------------- Tastatur (5.98): das Feld, in das man schreibt, bleibt sichtbar ----------------
-   Je nach Handy meldet Android die Tastaturhöhe zu klein (Vorschlagsleiste) oder gar nicht. Darum: Feld in die obere Bildschirmhälfte rollen, unten Platz schaffen. */
-function kbField(t){return !!t&&(t.tagName==="TEXTAREA"||(t.tagName==="INPUT"&&!/^(checkbox|radio|range|date|time|month|file|button|submit|color)$/.test(t.type)));}
-function kbShow(){const t=document.activeElement;if(!kbField(t))return;const box=t.closest("#fabsheet,.owp,.ob-sheet,[role=dialog]");if(box){t.scrollIntoView({block:"center"});return;}
-  const top=((document.querySelector("header.top")||{getBoundingClientRect:()=>({bottom:0})}).getBoundingClientRect().bottom||0)+14,r=t.getBoundingClientRect(),H=Math.max(screen.height*.9,innerHeight),lim=Math.min(innerHeight-24,H*.5);
-  if(r.bottom>lim||r.top<top)window.scrollBy(0,r.bottom-r.top>lim-top?r.bottom-lim:r.top-top-Math.max(0,Math.min(70,lim-top-r.height)));}
-let kbT=0;
-document.addEventListener("focusin",ev=>{if(!kbField(ev.target)||!matchMedia("(pointer:coarse)").matches)return;clearTimeout(kbT);document.documentElement.classList.add("kbopen");[60,350,700].forEach(ms=>setTimeout(kbShow,ms));});
-document.addEventListener("focusout",()=>{clearTimeout(kbT);kbT=setTimeout(()=>{if(!kbField(document.activeElement))document.documentElement.classList.remove("kbopen");},250);});
-if(window.visualViewport)visualViewport.addEventListener("resize",()=>{if(document.documentElement.classList.contains("kbopen"))kbShow();});
-document.addEventListener("input",ev=>{if(ev.target&&ev.target.tagName==="TEXTAREA"&&document.documentElement.classList.contains("kbopen"))kbShow();});
 /* ---------------- Krank (5.98.1, Olivers Frage «Was, wenn ich krank bin?») ----------------
    S.cfg.sick = [[von, bis|""], …] ("" = noch krank). An kranken Tagen ruht der Plan: nichts gilt als ausgefallen, die Karte «Heute» rät zur Ruhe.
    Buch engl. S. 207–208: krank nicht trainieren, danach normal wieder einsteigen, kein Rückschlag. Der Plan läuft nach Datum weiter. */
@@ -4545,7 +4601,7 @@ function frCard(D){const F=(D&&D.fr)||{},now=Date.now(),L=frLive(D||{}),old=L&&(
 function avgObj(o,from,to){const v=Object.entries(o||{}).filter(([d])=>d>=from&&d<=to).map(x=>x[1]);return v.length?v.reduce((a,b)=>a+b,0)/v.length:null;}
 function lastObj(o){const k=Object.keys(o||{}).sort().pop();return k?[k,o[k]]:null;}
 function hm(ms){const m=Math.round(ms/6e4);return Math.floor(m/60)+" h "+String(m%60).padStart(2,"0");}
-function dbCard(col,ico,title,body,right){return '<div class="card db-card stack" style="gap:4px;--c:'+col+'"><div class="row between"><h3><span class="ic">'+ico+'</span>'+title+'</h3>'+(right||'')+'</div>'+body+'</div>';}
+function dbCard(col,ico,title,body,right){if(bunt())col=DB_BUNT[col]||col;return '<div class="card db-card stack" style="gap:4px;--c:'+col+'"><div class="row between"><h3><span class="ic">'+ico+'</span>'+title+'</h3>'+(right||'')+'</div>'+body+'</div>';}
 function dbHrChart(H){if(!H||H.length<5)return '<p class="small muted">Noch keine Pulsdaten von heute.</p>';const hf=zones().hf,W=340,Ht=120,t0=H[0][0],t1=H[H.length-1][0],lo=Math.min(...H.map(x=>x[1]))-5,hi=Math.max(...H.map(x=>x[1]))+5;
   const px=k=>6+(k-t0)/Math.max(1,t1-t0)*(W-12),py=v=>Ht-8-(v-lo)/(hi-lo)*(Ht-16);let seg='';
   for(let i=1;i<H.length;i++){const f=H[i][1]/hf,b=HR_BANDS.find(z=>f>=z[0]&&f<z[1])||HR_BANDS[0];if(H[i][0]-H[i-1][0]>30)continue;seg+='<line x1="'+px(H[i-1][0]).toFixed(1)+'" y1="'+py(H[i-1][1]).toFixed(1)+'" x2="'+px(H[i][0]).toFixed(1)+'" y2="'+py(H[i][1]).toFixed(1)+'" stroke="'+b[4]+'" stroke-width="2.2" stroke-linecap="round"/>';}
@@ -4594,7 +4650,7 @@ function dbBuild(){const t=todayStr(),P=hcP(),D=dbCache(),o={t,D,ban:"",top:"",e
 /* Grosse Karte «Training heute» oben auf der Startseite (5.27): Titel, Umfang, Start-Knopf */
 function wkHero(t){const i=info(t);if(i.before)return "";/* 5.106 (Olivers Wunsch): der Planstart steht nur oben auf der Trainingsseite */
   const d=dayF(i.cday),s=S.sessions[sessId(t,d.n)],pz=i.pause&&d.type==="kraft",rest=pz||d.type==="rest",done=hasData(s)&&!!s.end,run=!!fabRunning(),sk=!run?sickCard():"",
-    col=rest?"var(--muted)":d.type==="cardio"?"var(--cardio)":"var(--accent)",nx=(d.ex||[]).length,
+    col=rest?"var(--muted)":d.type==="cardio"?"var(--cardio)":"var(--kraft)",nx=(d.ex||[]).length,
     meta=rest?tr("Erholung gehört zum Plan"):d.type==="cardio"?tr((/ca\./.test(cardioDur(d))?"":"ca. ")+cardioDur(d)+" Min"):d.type==="kraft"?(nx?tr(nx+" Übungen")+' · ':'')+tr("ca. 60 Min"):esc(tr(d.sub||""));
   if(sk)return sk;
   if(done&&!run)return "";/* 5.99.3 (Olivers Wunsch): erledigt = weg vom Dashboard, steht unter Training */
@@ -5913,7 +5969,7 @@ function dashIds(){const c=S.cfg.dash;return (Array.isArray(c)?c.filter(id=>DASH
 function dashOn(id){return dashIds().includes(id);}
 function dashKind(id){const w=DASH_W.find(x=>x[0]===id);return w?w[2]:"tile";}
 function dashLayout(o){const t=o.t;let h='',tiles=[];const flush=()=>{if(tiles.length)h+='<div class="dtiles">'+tiles.join("")+'</div>';tiles=[];};
-  dashIds().forEach(id=>{if(dashKind(id)==="tile"){const x=dashTileById(id,o);if(x)tiles.push(x);return;}flush();
+  dashIds().forEach(id=>{if(dashKind(id)==="tile"){const x=dashTileById(id,o);if(x)tiles.push(buntTile(id,x));return;}flush();
     if(id==="rings")h+=o.rings?'<div class="dash1">'+o.rings+'</div>':'';else if(id==="stand")h+=o.stand;else if(id==="workout")h+=wkHero(t);/* 5.41: steht dort, wo es im Editor hingeschoben wird */else if(id==="cyclecard")h+=whMini(t);else if(id==="fzcard")h+=fzMini(t);else if(id==="kneecard")h+=kneeMini(t);});
   flush();return h;}
 function dashTileExtra(id,o){const t=o.t;
@@ -6006,7 +6062,7 @@ function ringsHtml(D,t){/* 5.54: lange Beschriftung (z. B. «Cardio-Min · Woche
     const nt=(r.m==="food"||r.m==="prot")&&!(num(r.g)>0)?nutrTarget():null;if(nt)g=r.m==="food"?nt.kcal:nt.prot;
     if(!(num(r.g)>0)){if(r.m==="fib")g=fiberGoal();if(r.m==="ferm")g=FM_GOAL;}
     const sub=v==null&&r.m==="floors"&&D.floorsErr?tr("kein Zugriff"):(r.m==="food"||r.m==="prot")&&!(g>0)?tr("Ziel festlegen"):v==null?tr(r.m==="sleep"?"Nacht fehlt":"heute fehlt"):ringGoalTxt(r.m,g);
-    const rb=ringBig(v==null?0:v/(g||1),d[4],ringFmt(r.m,v),sub,tr(d[1]));
+    const rb=ringBig(v==null?0:v/(g||1),ringCol(d),ringFmt(r.m,v),sub,tr(d[1]));
     return '<button type="button" class="rbtn" '+(RING_GO[r.m]||'data-act="tg-open"')+' aria-label="'+esc(tr(d[1]))+'">'+rb+'</button>';}).join("")+'</div>';}
 /* Editor-Teil im «Dashboard anpassen» */
 function ringEditor(){const L=ringList();
@@ -6014,7 +6070,7 @@ function ringEditor(){const L=ringList();
   const optOf=(cur,i,gr)=>RING_M.filter(x=>x[6]===gr&&ringOn(x[0])).filter(x=>x[0]===cur||!L.some((r,k)=>k!==i&&r.m===x[0])).map(x=>'<option value="'+x[0]+'"'+(x[0]===cur?' selected':'')+'>'+esc(tr(x[1]))+(x[5]==="heute"||x[1].includes(x[5])?'':' · '+esc(tr(x[5])))+'</option>').join("");
   const opt=(cur,i)=>[...new Set(RING_M.map(x=>x[6]))].map(gr=>{const o=optOf(cur,i,gr);return o?'<optgroup label="'+esc(tr(gr))+'">'+o+'</optgroup>':'';}).join("");
   return '<div class="card stack" style="gap:8px"><h3>Ringe</h3><p class="small muted" style="margin:0">Bis '+RING_MAX+' Ringe. Wert wählen und eigenes Ziel setzen (leer = Standard).</p>'+
-    L.map((r,i)=>{const d=ringDef(r.m);return '<div class="ringed"><span class="rdot" style="background:'+d[4]+'"></span>'+
+    L.map((r,i)=>{const d=ringDef(r.m);return '<div class="ringed"><span class="rdot" style="background:'+ringCol(d)+'"></span>'+
       '<select data-ring="m" data-i="'+i+'" aria-label="Wert">'+opt(r.m,i)+'</select>'+
       '<input inputmode="decimal" data-ring="g" data-i="'+i+'" value="'+esc(num(r.g)>0?String(r.g):"")+'" placeholder="'+(r.m==="train"?tr("Plan"):r.m==="food"||r.m==="prot"?tr("automatisch"):r.m==="fib"?fiberGoal():r.m==="ferm"?FM_GOAL:fmtKg(d[3]))+'" aria-label="Ziel">'+
       '<span class="small muted ru">'+esc(d[2]||"")+'</span>'+
@@ -6119,7 +6175,7 @@ function vEssen(){const t=todayStr(),d=esDay(),T=nutrTarget(),L=foodDay(d),A=esS
   else h+='<div><span class="esbig num" id="es-k">'+k+'</span> <span class="muted">kcal</span></div>';
   /* 5.88 (Olivers Wunsch): Protein (Blau wie der Ring) und Ballaststoffe (Vollkorn-Braun) als Balken wie die Kalorien */
   const fb=Math.round(A.fb+(+H.fb||0)),bar=(lab,v,goal,txt,col,id)=>'<div class="esgoal"><div class="row between" style="flex-wrap:nowrap;align-items:baseline"><b>'+tr(lab)+'</b><span class="small muted"><b class="num"'+(id?' id="'+id+'"':'')+' style="color:'+col+'">'+v+' g</b>'+(goal?' '+tr("von")+' '+txt+' g':'')+'</span></div>'+(goal?'<div class="esbar"><i style="width:'+Math.min(100,Math.round(v/goal*100))+'%;background:'+col+'"></i></div>':'')+'</div>';
-  h+=bar("Protein",p,T&&T.prot,T?protTxt(T):"","#38bdf8")+bar("Ballaststoffe",fb,fiberGoal(),fiberGoal(),"#c98f4e","es-fb");
+  h+=bar("Protein",p,T&&T.prot,T?protTxt(T):"","var(--prot)")+bar("Ballaststoffe",fb,fiberGoal(),fiberGoal(),"var(--fib)","es-fb");
   h+='<div class="esmac"><div><b class="num">'+Math.round(A.c)+' g</b><span>'+tr("Kohlenhydrate")+'</span></div><div><b class="num">'+Math.round(A.f)+' g</b><span>'+tr("Fett")+'</span></div></div>';
   if(A.nb)h+='<p class="small muted" style="margin:0">'+tr("Ballaststoffe unbekannt: {0} von {1} Einträgen").replace("{0}",A.nb).replace("{1}",L.length)+'</p>';
   if(H.k||H.p)h+='<p class="small muted" style="margin:0">'+tr("Davon aus Health Connect: {0} kcal").replace("{0}",Math.round(H.k))+' · '+tr("{0} g Protein").replace("{0}",Math.round(H.p))+'</p>';
@@ -7003,9 +7059,9 @@ function obSkip(st){if(st==="konto")return !ggOn();if(st==="hc")return !hcP()||!
   if(st==="gewicht")return !obBody();if(st==="extra")return !P.includes("knie")&&!P.includes("zyklus");if(obK()!==1){if(st==="plan")return true;if(st==="woche")return !obSched().length;}/* Woche frei bauen (254) */if(st==="plan"||st==="woche")return !obTrain();return false;}
 function obNext(){let i=OB_STEPS.indexOf(S.ob.step)+1;while(i<OB_STEPS.length-1&&obSkip(OB_STEPS[i]))i++;const st=OB_STEPS[i];
   if(st==="fertig"&&S.ob.found){obFinishExisting();return;}obGo(st);}
-function obBack(){let i=OB_STEPS.indexOf(S.ob.step)-1;while(i>0&&obSkip(OB_STEPS[i]))i--;if(i<0)return;obGo(OB_STEPS[i]);}
+function obBack(){/* 5.108: von der Woche zuerst zurück zur Wahl «Angelehnt ans Buch / Selber», die gebaute Woche bleibt */if(S.ob.step==="woche"&&obK()!==1&&obTrain()&&S.ob.wkM){S.ob.wkP=S.ob.wkM;S.ob.wkM="";S.ob.sel=null;obSave();render();window.scrollTo(0,0);return;}let i=OB_STEPS.indexOf(S.ob.step)-1;while(i>0&&obSkip(OB_STEPS[i]))i--;if(i<0)return;obGo(OB_STEPS[i]);}
 const G_LOGO='<svg class="glogo" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.6 13.3l7.9 6.1C12.4 13.7 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.4c-.5 2.9-2.2 5.3-4.6 6.9l7.4 5.7c4.3-4 6.9-9.9 6.9-17.1z"/><path fill="#FBBC05" d="M10.5 28.6c-.5-1.4-.8-3-.8-4.6s.3-3.2.8-4.6l-7.9-6.1C1 16.6 0 20.2 0 24s1 7.4 2.6 10.7l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.8-5.8l-7.4-5.7c-2.1 1.4-4.8 2.3-8.4 2.3-6.3 0-11.6-4.2-13.5-9.9l-7.9 6.1C6.6 42.6 14.6 48 24 48z"/></svg>';
-function obHead(){const L=OB_STEPS.filter(x=>x!=="start"&&x!=="konto"&&!obSkip(x)),i=L.indexOf(S.ob.step);if(i<0||S.ob.found)return "";return '<div class="obdots">'+L.map((x,k)=>'<i style="background:'+(k<=i?OB_AREAS[k%8][4]:'var(--surface-2)')+'"'+(k===i?' class="now"':'')+'></i>').join("")+'</div>';}
+function obHead(){const L=OB_STEPS.filter(x=>x!=="start"&&x!=="konto"&&!obSkip(x)),i=L.indexOf(S.ob.step);if(i<0||S.ob.found)return "";return '<div class="obdots">'+L.map((x,k)=>'<i style="background:'+(k<=i?(bunt()?OB_AREAS[k%8][4]:'var(--accent)'):'var(--surface-2)')+'"'+(k===i?' class="now"':'')+'></i>').join("")+'</div>';}
 function obPrefill(){const p=S.ob.pre||{};return {name:S.ob.name,weight:p.w!=null?String(p.w).replace(".",isEN()?".":","):"",height:p.h||"",kfa:p.kfa!=null?String(p.kfa).replace(".",isEN()?".":","):""};}
 function obPreCard(){const p=S.ob.pre||{},L=[];if(p.w!=null)L.push("Gewicht "+fmtKg(p.w)+" kg");if(p.h)L.push("Grösse "+p.h+" cm");if(p.kfa!=null)L.push("Körperfett "+fmtKg(p.kfa)+" %");if(p.rhr)L.push("Ruhepuls "+p.rhr);
   return '<div class="dhead"><div class="eyebrow">Letzter Schritt</div><h2 class="xl">Deine Daten</h2></div>'+(L.length?'<div class="card stack" style="gap:6px;border:2px solid var(--accent)"><b>⌚ Aus Health Connect übernommen</b><span class="small">'+L.join(" · ")+'</span><span class="small muted">Bitte prüfen. Ergänzen musst du nur, was fehlt – mindestens Alter und Geschlecht.</span></div>':'<p class="small muted">Alter und Gewicht sind Pflicht, der Rest hilft beim Plan.</p>');}
@@ -7062,15 +7118,15 @@ document.addEventListener("click",ev=>{const b=ev.target.closest&&ev.target.clos
    → extra (nur Knie/Zyklus) → plan + woche (Plan-Assistent, nur mit Kraft/Ausdauer) → fertig. Gespeichert wird am Schluss über suFinish() (260), das die
    versteckten Felder aus obHidden() liest; obPickApply() setzt danach Leiste, Module und Ringe passend zur Auswahl. Bluetooth und Mitteilungen fragt die App erst, wenn man sie braucht. */
 const OB_AREAS=[
-  ["kraft","Kraft","Krafttraining","Plan mit Übungen, Gewichten und Pausen","#ff5a4f","M3 10v4M6 7v10M18 7v10M21 10v4M6 12h12"],
-  ["ausdauer","Ausdauer","Ausdauer","Zone 2, Intervalle und Live-Puls","#ff9f1c","M12 20s-7.500-4.600-9-9.200C1.900 7.300 4.300 5 7 5c2 0 3.800 1.100 5 3 1.200-1.900 3-3 5-3 2.700 0 5.100 2.300 4 5.800C19.500 15.400 12 20 12 20zM6.500 12h3l1.500-3 2 5 1.200-2h3.300"],
-  ["faszien","Faszien","Faszien","Kurze Übungen für bewegliche Gelenke","#ffd23f","M4 4c5 4 11 4 16 0M4 20c5-4 11-4 16 0M4 4c4 5 4 11 0 16M20 4c-4 5-4 11 0 16M7.500 7.500l9 9M16.500 7.500l-9 9"],
-  ["yoga","Yoga","Yoga","Geführte Videos für ruhige Tage","#8be04e","M12 2.500a2.200 2.200 0 1 0 0 4.400 2.200 2.200 0 0 0 0-4.400zM9.500 16.500V11a2.500 2.500 0 0 1 5 0v5.500M9.500 11.500L7 15l-3 1.500M14.500 11.500L17 15l3 1.500M9.500 16.500c-3 .3-5 1.200-5 2.500 0 1.400 2 2 4 1.500l7-2M14.500 16.500c3 .3 5 1.200 5 2.500 0 1.400-2 2-4 1.500l-2-.6"],
-  ["essen","Ernährung","Ernährung","Kalorien, Protein und Ballaststoffe","#2ee59d","M12 8c-1.500-1.500-7-1.800-7 4 0 4.500 3 8 5 8 .9 0 1.300-.5 2-.5s1.100.5 2 .5c2 0 5-3.500 5-8 0-5.800-5.500-5.500-7-4zM12 8c0-2.500 1-4.500 3-5"],
-  ["schlaf","Schlaf","Schlaf & Erholung","Wie fit du heute bist, aus Schlaf und Puls","#38bdf8","M20 14.500A8.500 8.500 0 1 1 9.500 4a7 7 0 0 0 10.500 10.500z"],
-  ["knie","Knie","Knie-Reha","Schritt für Schritt bei Schmerzen am Knie","#a78bfa","M7 3l1 7 5 3-1 8M12 3l1 5 4 4-1 9"],
-  ["zyklus","Zyklus","Women’s Health","Training passend zu deinem Zyklus","#f472b6","M19 8a8 8 0 1 0 1 4M20 4v4h-4M12 8.500c1.500 2 2.500 3 2.500 4.500a2.500 2.500 0 0 1-5 0c0-1.500 1-2.500 2.500-4.500z"]];
-const OB_DIAL=[["alter","Alter","Jahre",14,90,1,34,"#ff9f1c"],["groesse","Grösse","cm",130,215,1,174,"#38bdf8"],["gewicht","Gewicht","kg",35,200,.5,72,"#f472b6"]];
+  ["kraft","Kraft","Krafttraining","Plan mit Übungen, Gewichten und Pausen","#ff7a70","M3 10v4M6 7v10M18 7v10M21 10v4M6 12h12"],
+  ["ausdauer","Ausdauer","Ausdauer","Zone 2, Intervalle und Live-Puls","#ffab3d","M12 20s-7.500-4.600-9-9.200C1.900 7.300 4.300 5 7 5c2 0 3.800 1.100 5 3 1.200-1.900 3-3 5-3 2.700 0 5.100 2.300 4 5.800C19.500 15.400 12 20 12 20zM6.500 12h3l1.500-3 2 5 1.200-2h3.300"],
+  ["faszien","Faszien","Faszien","Kurze Übungen für bewegliche Gelenke","#ffd54d","M4 4c5 4 11 4 16 0M4 20c5-4 11-4 16 0M4 4c4 5 4 11 0 16M20 4c-4 5-4 11 0 16M7.500 7.500l9 9M16.500 7.500l-9 9"],
+  ["yoga","Yoga","Yoga","Geführte Videos für ruhige Tage","#93dd5c","M12 2.500a2.200 2.200 0 1 0 0 4.400 2.200 2.200 0 0 0 0-4.400zM9.500 16.500V11a2.500 2.500 0 0 1 5 0v5.500M9.500 11.500L7 15l-3 1.500M14.500 11.500L17 15l3 1.500M9.500 16.500c-3 .3-5 1.200-5 2.500 0 1.400 2 2 4 1.500l7-2M14.500 16.500c3 .3 5 1.200 5 2.500 0 1.400-2 2-4 1.500l-2-.6"],
+  ["essen","Ernährung","Ernährung","Kalorien, Protein und Ballaststoffe","#45dca0","M12 8c-1.500-1.500-7-1.800-7 4 0 4.500 3 8 5 8 .9 0 1.300-.5 2-.5s1.100.5 2 .5c2 0 5-3.500 5-8 0-5.800-5.500-5.500-7-4zM12 8c0-2.500 1-4.500 3-5"],
+  ["schlaf","Schlaf","Schlaf & Erholung","Wie fit du heute bist, aus Schlaf und Puls","#5cc6f7","M20 14.500A8.500 8.500 0 1 1 9.500 4a7 7 0 0 0 10.500 10.500z"],
+  ["knie","Knie","Knie-Reha","Schritt für Schritt bei Schmerzen am Knie","#b7a1fa","M7 3l1 7 5 3-1 8M12 3l1 5 4 4-1 9"],
+  ["zyklus","Zyklus","Women’s Health","Training passend zu deinem Zyklus","#f68cc3","M19 8a8 8 0 1 0 1 4M20 4v4h-4M12 8.500c1.500 2 2.500 3 2.500 4.500a2.500 2.500 0 0 1-5 0c0-1.500 1-2.500 2.500-4.500z"]];
+const OB_DIAL=[["alter","Alter","Jahre",14,90,1,34,"#ffab3d"],["groesse","Grösse","cm",130,215,1,174,"#45dca0"],["gewicht","Gewicht","kg",35,200,.5,72,"#45dca0"]];
 const OB_BACK='<button type="button" class="obback" data-act="obback" aria-label="Zurück"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>';
 function obPicks(){return S.ob.pick||(S.ob.pick=[]);}
 function obTrain(){return obPicks().some(k=>k==="kraft"||k==="ausdauer");}
@@ -7087,8 +7143,8 @@ function obLast(){const P=obPicks(),k=S.ob.last&&P.includes(S.ob.last)?S.ob.last
   return a?'<i style="background:'+a[4]+'"></i><div><b>'+tr(a[2])+'</b><span>'+tr(a[3])+'</span></div>':'<i></i><div><b>'+tr("Dein Ring ist noch leer")+'</b><span>'+tr("Jede Farbe steht für einen Bereich der App.")+'</span></div>';}
 function obMoreHtml(d){return '<div class="grid2"><label class="f">'+tr("Körperfett %")+'<input inputmode="decimal" data-obf="kfa" value="'+esc(d.kfa||"")+'" placeholder="'+tr("Schätzung")+'"></label><label class="f">'+tr("Bauch cm")+'<input inputmode="decimal" data-obf="u" value="'+esc(d.u||"")+'" placeholder="'+tr("Nabelhöhe")+'"></label>'+
         '<label class="f">'+tr("Aktivität im Alltag")+'<select data-obf="act">'+[[1.2,"sitzend"],[1.375,"leicht aktiv"],[1.55,"moderat aktiv"],[1.725,"sehr aktiv"],[1.9,"extrem aktiv"]].map(x=>'<option value="'+x[0]+'"'+(+(d.act||1.55)===x[0]?' selected':'')+'>'+tr(x[1])+'</option>').join("")+'</select></label><label class="f">'+tr("Maximalpuls, falls gemessen")+'<input inputmode="numeric" data-obf="hf" value="'+esc(d.hf||"")+'"></label></div>';}
-function obTop(){const lt=S.cfg.theme==="light";return '<div class="obtop"><div class="obsw"><button type="button" data-act="setlang" data-l=""'+(isEN()?'':' class="on"')+'>DE</button><button type="button" data-act="setlang" data-l="en"'+(isEN()?' class="on"':'')+'>EN</button></div>'+
-        '<div class="obsw"><button type="button" data-act="settheme" data-t="dark"'+(lt?'':' class="on"')+'>'+tr("Dunkel")+'</button><button type="button" data-act="settheme" data-t="light"'+(lt?' class="on"':'')+'>'+tr("Hell")+'</button></div></div>';}
+function obTop(){return '<div class="obtop"><div class="obsw"><button type="button" data-act="setlang" data-l=""'+(isEN()?'':' class="on"')+'>DE</button><button type="button" data-act="setlang" data-l="en"'+(isEN()?' class="on"':'')+'>EN</button></div>'+
+        '<div class="obsw">'+themeBtns()+'</div></div>';}
 function obLogin(){const rd=ggReady(),busy=S.gg.state==="login";return '<div class="obfoot">'+(rd?'<button class="btn block gbtn" data-act="gglogin" type="button"'+(busy?' disabled':'')+'>'+(busy?tr("verbinde…"):G_LOGO+'<span>'+tr("Weiter mit Google")+'</span>')+'</button>'+
           (S.gg.state==="err"?'<p class="small" style="color:var(--cardio);margin:0">'+esc(S.gg.msg)+'</p>':'')+'<p class="signnote">'+tr("Neu oder schon dabei – derselbe Knopf. Deine Daten liegen in deinem eigenen Google Drive.")+'</p>':
           '<p class="signnote">'+tr("Die Anmeldung mit Google braucht die neueste Version der App.")+'</p>')+
@@ -7126,7 +7182,7 @@ function vObRing(st){
   if(st==="fertig"){const L=OB_AREAS.filter(a=>obPicks().includes(a[0])),n=L.length||1;
     return '<div class="obp obcenter">'+OB_BACK.replace('class="obback"','class="obback" style="align-self:flex-start"')+'<div class="obring done">'+obRingSvg(L.map((a,i)=>[n===1?obArc(0,360):obArc(i*360/n+2,(i+1)*360/n-2),a[4]]),"grow")+'<div class="obmid">'+obIc("M5 12.500l4.500 4.500L19 7.500",2.2)+'</div></div>'+
       '<h1>'+tr("Bereit, {0}.").replace("{0}",esc(String(S.ob.name||"").trim().split(/\s+/)[0]))+'</h1><p class="oblead">'+tr("Das ist dein Ring. Du kannst ihn jederzeit ändern.")+'</p>'+
-      '<div class="obchips">'+L.map(a=>'<span style="background:'+a[4]+'">'+obIc(a[5],2)+tr(a[1])+'</span>').join("")+'</div>'+obHidden()+
+      '<div class="obchips">'+L.map(a=>'<span style="--c:'+a[4]+'">'+obIc(a[5],2)+tr(a[1])+'</span>').join("")+'</div>'+obHidden()+
       '<div class="obfoot"><button type="button" class="btn primary block obgo" data-act="sufinish">'+tr("App öffnen")+'</button></div></div>';}
   return null;}
 /* Felder für suFinish() */
@@ -7164,9 +7220,9 @@ document.addEventListener("click",ev=>{const b=ev.target.closest&&ev.target.clos
 const OB_K=4;
 function obK(){let k="";try{k=localStorage.getItem(LS+"-obk")||"";}catch(e){}return +k===1||+k===3?+k:OB_K;}
 const OW_C={kraft:["#ff7a70","3× pro Woche"],ausdauer:["#ffab3d","3× pro Woche"],faszien:["#ffd54d","2–4× pro Woche"],yoga:["#93dd5c","wann du magst"],essen:["#45dca0","jeden Tag"],schlaf:["#5cc6f7","jede Nacht"],knie:["#b7a1fa","kurz, nach Stufe"],zyklus:["#f68cc3","jeden Tag"]};
-const OW_MASS=["#ffab3d","#5cc6f7","#f68cc3"];
+const OW_MASS=["#ffab3d","#45dca0","#45dca0"];/* 5.108: Alter → Maximalpuls (Ausdauer), Grösse und Gewicht → Ernährung */
 function obWeek(){return obWk().map(d=>d.map(b=>b.k));}
-function owBrick(k,cls,lab){const a=OB_AREAS.find(x=>x[0]===k);return '<span class="owb'+(cls||'')+'" style="background:'+owC(k)+'">'+obIc(a[5],2.1)+(lab?'<em>'+tr(a[1])+'</em>':'')+'</span>';}
+function owBrick(k,cls,lab){const a=OB_AREAS.find(x=>x[0]===k);return '<span class="owb'+(cls||'')+'" style="--c:'+owC(k)+'">'+obIc(a[5],2.1)+(lab?'<em>'+tr(a[1])+'</em>':'')+'</span>';}
 function owHead(t){return obHead()+'<div class="ow-h">'+OB_BACK+'<h1>'+t+'</h1></div>';}
 function owGo(attr,t){return '<button type="button" class="ow-go" '+attr+'>'+tr(t)+'</button>';}
 function vObWoche(st){
@@ -7176,19 +7232,19 @@ function vObWoche(st){
   if(st==="wahl"){const P=obPicks(),nw=S.ob.last;
     return '<div class="owp">'+owHead(tr("Was gehört zu dir?"))+'<div class="ow-tiles">'+OB_AREAS.map(a=>{const on=P.includes(a[0]);return '<button type="button" class="ow-t'+(on?' on':'')+'" style="--c:'+owC(a[0])+'" data-ob="wpick" data-k="'+a[0]+'" aria-pressed="'+on+'"><i>'+obIc(a[5],1.9)+'</i><span><b>'+tr(a[1])+'</b></span></button>';}).join("")+'</div>'+
       '<div class="ow-board">'+(P.length?'<div class="ow-pile">'+P.map(k=>owBrick(k,k===nw?' new':'',1)).join("")+'</div>':'<p>'+tr("Tippe an, was du willst. Hier sammeln sich deine Bausteine.")+'</p>')+'</div>'+owGo('data-ob="wahlok"',"Weiter")+'</div>';}
-  if(st==="hc"){const p=S.ob.pre||{},L=[];if(p.w!=null)L.push([tr("Gewicht"),fmtKg(p.w)+" kg","#f68cc3"]);if(p.h)L.push([tr("Grösse"),p.h+" cm","#5cc6f7"]);if(p.kfa!=null)L.push([tr("Körperfett"),fmtKg(p.kfa)+" %","#ffab3d"]);if(p.rhr)L.push([tr("Ruhepuls"),p.rhr,"#ff7a70"]);
+  if(st==="hc"){const p=S.ob.pre||{},L=[];if(p.w!=null)L.push([tr("Gewicht"),fmtKg(p.w)+" kg","#45dca0"]);if(p.h)L.push([tr("Grösse"),p.h+" cm","#45dca0"]);if(p.kfa!=null)L.push([tr("Körperfett"),fmtKg(p.kfa)+" %","#45dca0"]);if(p.rhr)L.push([tr("Ruhepuls"),p.rhr,"#ffab3d"]);
     return '<div class="owp">'+owHead(tr(S.ob.hcOk?"Verbunden":"Hast du eine Uhr oder Waage?"))+'<p class="ow-lead">'+tr(S.ob.hcOk?(L.length?"Das hat die App gefunden:":"Noch keine Körperdaten gefunden – kein Problem."):"Über Health Connect holt die App {0} selbst.").replace("{0}",hcWhatTxt())+'</p>'+
-      '<div class="ow-hc">'+(S.ob.hcOk&&L.length?L:hcWhat().map(x=>[tr(x[0]),"",x[2]])).map((x,i)=>'<div style="background:'+x[2]+';animation-delay:'+i*80+'ms"><span>'+x[0]+'</span><b>'+x[1]+'</b></div>').join("")+'</div>'+
+      '<div class="ow-hc">'+(S.ob.hcOk&&L.length?L:hcWhat().map(x=>[tr(x[0]),"",x[2]])).map((x,i)=>'<div style="--c:'+x[2]+';animation-delay:'+i*80+'ms"><span>'+x[0]+'</span><b>'+x[1]+'</b></div>').join("")+'</div>'+
       (S.ob.hcOk?'':'<p class="ow-lead">'+tr("Im nächsten Fenster «Alle zulassen» einschalten und bestätigen, fertig.")+'</p>')+(S.ob.hcOk?owGo('data-act="obnext"',"Weiter"):owGo('data-act="obhc"'+(S.ob.hcBusy?' disabled':''),S.ob.hcBusy?"lese Daten…":"Daten verbinden")+'<button type="button" class="ow-alt" data-act="obskip">'+tr("Überspringen")+'</button>')+'</div>';}
   if(st==="du"){const d=obDu();
     return '<div class="owp">'+owHead(tr("Erzähl von dir"))+'<label class="ow-card ow-name">'+tr("Vorname")+'<input id="ob-vn" value="'+esc(S.ob.name||"")+'" placeholder="'+tr("z. B. Sandra")+'" autocomplete="given-name"></label>'+
       '<div class="ow-seg">'+[["w","Frau"],["m","Mann"]].map(x=>'<button type="button" data-ob="sex" data-k="'+x[0]+'" aria-pressed="'+(d.sex===x[0])+'"'+(d.sex===x[0]?' class="on"':'')+'>'+tr(x[1])+'</button>').join("")+'</div>'+
-      (!obBody()?'':OB_DIAL.map((m,i)=>'<div class="ow-mass" style="background:'+OW_MASS[i]+'"><div class="ow-mh"><label for="ow-r'+i+'">'+tr(m[1])+'</label><span><b id="ow-v'+i+'">'+fmtKg(obDialV(m))+'</b> '+tr(m[2])+'</span></div><div class="ow-sl"><button type="button" data-ob="wstep" data-i="'+i+'" data-d="-1" aria-label="'+tr(m[1])+' −">−</button><input type="range" id="ow-r'+i+'" data-owr="'+i+'" min="'+m[3]+'" max="'+m[4]+'" step="'+m[5]+'" value="'+obDialV(m)+'"><button type="button" data-ob="wstep" data-i="'+i+'" data-d="1" aria-label="'+tr(m[1])+' +">＋</button></div></div>').join("")+
+      (!obBody()?'':OB_DIAL.map((m,i)=>'<div class="ow-mass" style="--c:'+OW_MASS[i]+'"><div class="ow-mh"><label for="ow-r'+i+'">'+tr(m[1])+'</label><span><b id="ow-v'+i+'">'+fmtKg(obDialV(m))+'</b> '+tr(m[2])+'</span></div><div class="ow-sl"><button type="button" data-ob="wstep" data-i="'+i+'" data-d="-1" aria-label="'+tr(m[1])+' −">−</button><input type="range" id="ow-r'+i+'" data-owr="'+i+'" min="'+m[3]+'" max="'+m[4]+'" step="'+m[5]+'" value="'+obDialV(m)+'"><button type="button" data-ob="wstep" data-i="'+i+'" data-d="1" aria-label="'+tr(m[1])+' +">＋</button></div></div>').join("")+
       '<details class="obmore"'+(S.ob.more?' open':'')+'><summary>'+tr("Genauer (freiwillig)")+'</summary>'+obMoreHtml(d)+'</details>')+owGo('data-ob="wduok"',"Weiter")+'</div>';}
   if(st==="extra"){const P=obPicks(),x=S.ob.x||(S.ob.x={ks:1});
     return '<div class="owp">'+owHead(tr("Noch kurz dazu"))+
-      (P.includes("knie")?'<div class="ow-mass ow-x" style="background:'+owC("knie")+'"><h2>'+tr("Wie geht es deinem Knie gerade?")+'</h2>'+KNEE_CHOICES.map((k,i)=>'<button type="button" data-ob="ks" data-i="'+(i+1)+'" aria-pressed="'+(x.ks===i+1)+'"'+(x.ks===i+1?' class="on"':'')+'><b>'+tr(k[0])+'</b><span>'+tr(k[1])+'</span></button>').join("")+'</div>':'')+
-      (P.includes("zyklus")?'<div class="ow-mass ow-x" style="background:'+owC("zyklus")+'"><h2>'+tr("Dein Zyklus")+'</h2><div class="grid2"><label>'+tr("Letzte Periode (Start)")+'<input type="date" data-obx="lp" max="'+todayStr()+'" value="'+esc(x.lp||"")+'"></label><label>'+tr("Zykluslänge Tage")+'<input inputmode="numeric" data-obx="cl" value="'+esc(x.cl||"")+'" placeholder="'+tr("z. B. 28")+'"></label></div><p>'+tr("Beides kannst du auch später eintragen.")+'</p></div>':'')+owGo('data-act="obnext"',"Weiter")+'</div>';}
+      (P.includes("knie")?'<div class="ow-mass ow-x" style="--c:'+owC("knie")+'"><h2>'+tr("Wie geht es deinem Knie gerade?")+'</h2>'+KNEE_CHOICES.map((k,i)=>'<button type="button" data-ob="ks" data-i="'+(i+1)+'" aria-pressed="'+(x.ks===i+1)+'"'+(x.ks===i+1?' class="on"':'')+'><b>'+tr(k[0])+'</b><span>'+tr(k[1])+'</span></button>').join("")+'</div>':'')+
+      (P.includes("zyklus")?'<div class="ow-mass ow-x" style="--c:'+owC("zyklus")+'"><h2>'+tr("Dein Zyklus")+'</h2><div class="grid2"><label>'+tr("Letzte Periode (Start)")+'<input type="date" data-obx="lp" max="'+todayStr()+'" value="'+esc(x.lp||"")+'"></label><label>'+tr("Zykluslänge Tage")+'<input inputmode="numeric" data-obx="cl" value="'+esc(x.cl||"")+'" placeholder="'+tr("z. B. 28")+'"></label></div><p>'+tr("Beides kannst du auch später eintragen.")+'</p></div>':'')+owGo('data-act="obnext"',"Weiter")+'</div>';}
   if(st==="woche")return vObBau();
   if(st==="fertig"){const P=obPicks(),W=obWeek(),any=W.some(d=>d.length),by=P.filter(k=>["essen","schlaf","knie","zyklus"].includes(k));
     return '<div class="owp">'+OB_BACK+'<div class="ow-endh">'+(obK()===4?'<div class="obring done">'+obRingSvg(P.map((k,i)=>[P.length===1?obArc(0,360):obArc(i*360/P.length+3,(i+1)*360/P.length-3),owC(k)]),"grow")+'</div>':'')+'<h1 class="ow-end">'+tr(any?"{0}, das ist deine Woche":"Los geht’s, {0}!").replace("{0}",esc(String(S.ob.name||"").trim().split(/\s+/)[0]))+'</h1></div>'+
@@ -7226,14 +7282,14 @@ function obWkLab(b){const a=OB_AREAS.find(x=>x[0]===b.k);if(b.l)return b.l.repla
 function vObWahlPlan(){const c=(v,col,ic,t,sub)=>'<button type="button" class="bw-m" style="--c:'+col+'" data-ob="bmode" data-v="'+v+'">'+ic+'<span><b>'+tr(t)+'</b><small>'+tr(sub)+'</small></span></button>';
   return '<div class="owp">'+owHead(tr("Wie willst du planen?"))+'<div class="bw-ms">'+
     c("buch",owC(obPicks().includes("kraft")?"kraft":"ausdauer"),obIc("M4 5.500A2.500 2.500 0 0 1 6.500 3H20v15H6.500A2.500 2.500 0 0 0 4 20.500zM4 20.500A2.500 2.500 0 0 0 6.500 21H20v-3M8 8h8",2),"Angelehnt an das Buch","Die Woche ist fertig eingeteilt, angelehnt an «Protocols» von Andrew D. Huberman. Du kannst sie danach anpassen.")+
-    c("selbst","#5cc6f7",obIc("M4 4h7v7H4zM13 13h7v7h-7zM16.500 4v7M13 7.500h7M4 13h7v7H4z",2),"Selber zusammenstellen","Du legst fest, was an welchem Tag dran ist. Die Woche ist am Anfang leer.")+'</div></div>';}
+    c("selbst",OB_AREAS[5][4],obIc("M4 4h7v7H4zM13 13h7v7h-7zM16.500 4v7M13 7.500h7M4 13h7v7H4z",2),"Selber zusammenstellen","Du legst fest, was an welchem Tag dran ist. Die Woche ist am Anfang leer.")+'</div></div>';}
 function vObBau(){if(obTrain()&&!S.ob.wkM)return vObWahlPlan();const W=obWk(),L=obSched(),act=L.includes(S.ob.br)?S.ob.br:(S.ob.br=L[0]),T=obTrain(),any=W.some(d=>d.length),sel=S.ob.sel,H=T&&!S.ob.wkH?pwHints(pwS().week||[]):[];
   const ic=k=>obIc(OB_AREAS.find(x=>x[0]===k)[5],2.1);
   return '<div class="owp">'+owHead(tr("Bau deine Woche"))+'<p class="ow-lead">'+tr("Wähle einen Baustein und tippe auf die Tage, an denen du ihn willst. Hinziehen geht auch.")+'</p>'+
     (T?'<div class="ow-seg">'+[["buch","Angelehnt ans Buch"],["selbst","Selber"]].map(o=>'<button type="button" data-ob="bmode" data-v="'+o[0]+'"'+((S.ob.wkH?"buch":"selbst")===o[0]?' class="on"':'')+'>'+tr(o[1])+'</button>').join("")+'</div>':'')+
     '<div class="bw-pal" role="group" aria-label="'+tr("Bausteine")+'">'+L.map(k=>{const n=W.filter(d=>d.some(b=>b.k===k)).length;return '<button type="button" class="bw-p'+(k===act?' on':'')+'" style="--c:'+owC(k)+'" data-ob="bpal" data-k="'+k+'" aria-pressed="'+(k===act)+'">'+ic(k)+'<b>'+tr(OB_AREAS.find(x=>x[0]===k)[1])+'</b>'+(n?'<small>'+n+'×</small>':'')+'</button>';}).join("")+'</div>'+
     '<div class="bw-days" style="--c:'+owC(act)+'">'+W.map((d,w)=>{const has=d.some(b=>b.k===act);
-      return '<div class="bw-row" data-wday="'+w+'"><b>'+tr(WDM[w])+'</b>'+d.map(b=>'<button type="button" class="bw-b'+(sel&&sel.w===w&&sel.k===b.k?' on':'')+(S.ob.lastP===w+b.k?' new':'')+'" style="background:'+owC(b.k)+'" data-ob="bbr" data-i="'+w+'" data-k="'+b.k+'">'+ic(b.k)+'<em>'+esc(obWkLab(b))+'</em></button>').join("")+
+      return '<div class="bw-row" data-wday="'+w+'"><b>'+tr(WDM[w])+'</b>'+d.map(b=>'<button type="button" class="bw-b'+(sel&&sel.w===w&&sel.k===b.k?' on':'')+(S.ob.lastP===w+b.k?' new':'')+'" style="--c:'+owC(b.k)+'" data-ob="bbr" data-i="'+w+'" data-k="'+b.k+'">'+ic(b.k)+'<em>'+esc(obWkLab(b))+'</em></button>').join("")+
         (has?(d.length?'':''):'<button type="button" class="bw-add" data-ob="bday" data-i="'+w+'" aria-label="'+tr(OB_AREAS.find(x=>x[0]===act)[1])+' '+tr(WDM[w])+'">＋</button>')+'</div>'+
         (sel&&sel.w===w&&d.some(b=>b.k===sel.k)?'<div class="ow-opt">'+(sel.k==="kraft"?PW_FOCUS:sel.k==="ausdauer"?PW_CARDIO:[]).map(o=>{const b=d.find(x=>x.k===sel.k),on=!S.ob.wkH&&b.v===o[0];return '<button type="button" data-ob="bset" data-v="'+o[0]+'" aria-pressed="'+on+'"'+(on?' class="on"':'')+' style="--c:'+owC(sel.k)+'">'+tr(o[1])+'</button>';}).join("")+'<button type="button" data-ob="bdel" class="del">✕ '+tr("Entfernen")+'</button></div>':'');}).join("")+'</div>'+
     (any?'<button type="button" class="ow-alt" data-ob="bclr">'+tr("Woche leeren")+'</button>':'')+
@@ -7250,7 +7306,7 @@ document.addEventListener("click",ev=>{const b=ev.target.closest&&ev.target.clos
   else if(a==="bset"){const x=S.ob.sel,W=obWk(),e=W[x.w].find(z=>z.k===x.k);
     if(S.ob.wkH){/* aus dem Buch-Vorschlag wird ein eigener Plan: Schwerpunkte so übernehmen, wie sie dort liegen */const F={kraft:["beine","brust","schulter"],ausdauer:["z34","z5","z2"]},n={kraft:0,ausdauer:0};W.forEach(d=>d.forEach(z=>{if(F[z.k]){z.v=F[z.k][n[z.k]++%3];z.x=1;}}));S.ob.wkH=0;}
     e.v=b.dataset.v;e.x=1;S.ob.sel=null;obWkSync();}
-  else if(a==="bmode"){const v=b.dataset.v,first=!S.ob.wkM;S.ob.wkM=v;S.ob.sel=null;if(v==="buch")obWkBook();else if(S.ob.wkH||first){S.ob.wk=null;S.ob.wkH=0;obWkSync();}if(first)window.scrollTo(0,0);}
+  else if(a==="bmode"){const v=b.dataset.v,first=!S.ob.wkM,keep=first&&S.ob.wkP===v&&Array.isArray(S.ob.wk);S.ob.wkM=v;S.ob.sel=null;if(keep){}else if(v==="buch")obWkBook();else if(S.ob.wkH||first){S.ob.wk=null;S.ob.wkH=0;obWkSync();}if(first)window.scrollTo(0,0);}
   else if(a==="bclr"){S.ob.wk=null;S.ob.wkH=0;S.ob.sel=null;obWkSync();}
   else if(a==="bok"){const W=obWk();if(obTrain()&&!W.some(d=>d.some(z=>z.k==="kraft"||z.k==="ausdauer"))){toast(tr("Lege mindestens ein Training auf einen Tag"));return;}S.ob.sel=null;obWkSync();obSave();obNext();return;}
   obBauR();});
@@ -8159,8 +8215,7 @@ document.addEventListener("click",ev=>{const mgb=ev.target.closest("#view .mseg 
   else if(a==="coopmode"){S.cfg.coopKnee=!kneeMode();save("config","main",0);toast(kneeMode()?"Knie-Aufbau aktiv":"Lauf-Intervalle aktiv");render();}
   else if(a==="ciopen"){ciShow();}
   else if(a==="setlang"){S.cfg.lang=b.dataset.l;if(S.ob){S.ob.lang=S.cfg.lang;obSave();}render();}
-  else if(a==="theme"){S.cfg.theme=S.cfg.theme==="light"?"dark":"light";save("config","main",0);applyTheme();render();}
-  else if(a==="settheme"){S.cfg.theme=b.dataset.t;if(S.ob){S.ob.theme=S.cfg.theme;obSave();}applyTheme();render();}
+  else if(a==="settheme"){S.cfg.theme=b.dataset.t;if(S.ob){S.ob.theme=S.cfg.theme;obSave();}else save("config","main",0);applyTheme();render();}
   else if(a==="cycstart"){cycAddStart(todayStr());}
   else if(a==="cycend"){cycEnd(todayStr());}
   else if(a==="cycadd"){const st=($("cy-s")||{}).value,en=($("cy-e")||{}).value;if(!st){toast("Startdatum fehlt");return;}if(en&&en<st){toast("Ende liegt vor dem Start");return;}cycAddStart(st,en||"");}
@@ -8314,13 +8369,13 @@ function modSw(k,on,lab,sub){return '<label class="swrow"><span><b>'+lab+'</b>'+
 /* 5.77 (Olivers Wunsch): Einstellungen = kurze Übersicht mit 3 Zeilen, je eine kleine Seite – keine Endlosseite */
 function vKonfig(){const row=(t,ic,l,sub)=>navRow('data-tab="'+t+'"',ic,l,sub);
   const n=notifCfg(),fOn=OB_AREAS.filter(a=>area(a[0])).length;
-  return '<div class="card list ilist">'+row("darst",ICONS.darst,"Darstellung",(isEN()?"English":"Deutsch")+' · '+tr(S.cfg.theme==="light"?"Hell":"Dunkel"))+
+  return '<div class="card list ilist">'+row("darst",ICONS.darst,"Darstellung",(isEN()?"English":"Deutsch")+' · '+tr(themeName()))+
     (!pageOn("signale")?"":row("signale",ICONS.signale,"Erinnerungen & Signale",n.on?tr("an")+(n.train?' · '+tr("Training")+' '+esc(n.time):''):tr("aus")))+
     row("funkt",ICONS.funkt,"Funktionen",tr("{0} von {1} Bereichen an").replace("{0}",fOn).replace("{1}",8))+'</div>';}
-function vDarst(){const en=isEN(),lt=S.cfg.theme==="light";
+function vDarst(){const en=isEN();
   let h='<div class="card stack" style="gap:10px"><h3>'+tr("Sprache & Darstellung")+'</h3>'+
     '<div class="seg"><button type="button"'+(en?' data-act="lang"':' class="on"')+'>Deutsch</button><button type="button"'+(en?' class="on"':' data-act="lang"')+'>English</button></div>'+
-    '<div class="seg"><button type="button"'+(lt?' class="on"':' data-act="theme"')+'>'+tr("Hell")+'</button><button type="button"'+(lt?' data-act="theme"':' class="on"')+'>'+tr("Dunkel")+'</button></div>'+
+    '<div class="seg">'+themeBtns()+'</div><p class="small muted keep" style="margin:0">'+tr("Bunt: jeder Bereich hat seine eigene Farbe, wie in der Einrichtung.")+'</p>'+
     '</div>';
   /* 5.73: Leiste unten */
   const nl=navList();h+='<div class="card stack" style="gap:4px"><h3>'+tr("Leiste unten")+'</h3><p class="small muted keep" style="margin:0">'+tr("Höchstens 5 auswählen. Was nicht in der Leiste steht, findest du im Profil oder unter Gesundheit.")+'</p>'+
