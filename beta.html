@@ -1020,6 +1020,8 @@ html:not([data-look="bunt"]) :is(.ow-t,.bw-p,.ow-opt button){background:var(--k)
 html:not([data-look="bunt"]) .ow-go{background:var(--accent);color:var(--accent-ink)}html:not([data-look="bunt"]) :is(.ow-seg .on){background:var(--accent);color:var(--accent-ink)}
 @media (max-width:360px){.obsw button{min-width:38px;padding:0 9px}}
 html[data-look="bunt"] :is(.wkhero,.hero-today) .chip{color:#10202f;background:rgba(255,255,255,.38)}
+/* 5.110 Leiste: Start-Knopf immer mittig und rund; 5 Bereiche + laufendes Training = nur Symbole */
+.tabs .fab .fabc{flex:none;max-width:none}#tabs.t7 button:not(.fab)>span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}html[data-nav="bottom"] #tabs.t7 button:not(.fab){padding:16px 0 18px}
 </style>
 
 <header class="top"><div class="wrap">
@@ -1045,7 +1047,7 @@ html[data-look="bunt"] :is(.wkhero,.hero-today) .chip{color:#10202f;background:r
 <script>
 (function(){
 "use strict";
-const APP_VERSION="5.109";
+const APP_VERSION="5.110";
 /* Netz: normal über fetch; schlägt das fehl, über den Browser-fetch der WebView (CORS-fähige Ziele) */
 function xfetch(u,o){return fetch(u,o).catch(e=>{if(window.CapacitorWebFetch&&window.CapacitorWebFetch!==fetch)return window.CapacitorWebFetch(u,o);throw e;});}
 /* ---------------- Grunddaten aus dem Buch ---------------- */
@@ -1996,9 +1998,12 @@ function subTabs(t){const k=Object.keys(SUBTABS).find(g=>SUBTABS[g].some(x=>x[0]
 document.addEventListener("click",ev=>{const b=ev.target.closest&&ev.target.closest('[data-act="subtab"]');if(!b)return;S.tab=b.dataset.t;try{localStorage.setItem(LS+"-tab",S.tab);}catch(e){}render();window.scrollTo(0,0);});
 function renderTabs(){const cur=hubOf(S.tab);
   const btn=k=>'<button type="button" data-tab="'+k+'"'+(cur===k?' aria-current="page"':'')+'>'+(ICONS[k==="training"?"heute":k]||"")+'<span>'+esc(tr(barLabel(k)))+'</span></button>';
-  const L=navList();/* läuft eine Einheit, erscheint der Start-Knopf immer – nur dort lässt sie sich beenden */if(!L.includes("fab")&&fabRunning())L.splice(Math.ceil(L.length/2),0,"fab");
-  const T=$("tabs");T.style.setProperty("--ntab",L.length);T.style.gridTemplateColumns=L.map(k=>k==="fab"?"1.2fr":"1fr").join(" ");T.classList.toggle("t7",L.length>5);T.classList.toggle("hasfab",L.includes("fab"));
-  T.innerHTML=L.map(k=>k==="fab"?fabHtml():btn(k)).join("");
+  /* 5.110 (Olivers Wunsch): der Start-Knopf steht immer genau in der Mitte – links und rechts gleich viele Plätze, fehlt ein Bereich, bleibt sein Platz leer.
+     Läuft eine Einheit, erscheint er immer – nur dort lässt sie sich beenden */
+  const N=barTabs(),fab=navList().includes("fab")||!!fabRunning(),side=Math.max(1,Math.ceil(N.length/2)),gap='<span class="navgap" aria-hidden="true"></span>';
+  const L=fab?[...Array(side).keys()].map(i=>N[i]||"").concat("fab",[...Array(side).keys()].map(i=>N[side+i]||"")):N;
+  const T=$("tabs");T.style.setProperty("--ntab",L.length);T.style.gridTemplateColumns=L.map(k=>k==="fab"?"minmax(0,1.2fr)":"minmax(0,1fr)").join(" ");T.classList.toggle("t7",L.length>5);T.classList.toggle("hasfab",fab);
+  T.innerHTML=L.map(k=>k==="fab"?fabHtml():k?btn(k):gap).join("");
   const mb=$("menubtn");if(mb){mb.hidden=false;mb.classList.add("avatar");mb.classList.toggle("on",cur==="mehr");mb.setAttribute("aria-label",tr("Profil"));const ini=initials();mb.innerHTML=ini?'<span>'+esc(ini)+'</span>':(ICONS.profil||"");}
 }
 /* 5.86 (Olivers Wunsch): Zurück führt dahin, wo man vorher war. NAVS = Weg bis zur aktuellen Seite; nur Tippen im Seiteninhalt verlängert ihn,
