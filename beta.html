@@ -963,6 +963,14 @@ html[data-nav="bottom"] main.has-timer .swcta{bottom:calc(130px + env(safe-area-
 @media (prefers-reduced-motion:reduce){.ok-list>div{animation:none}}
 .ok-bands svg{height:66%;width:auto;aspect-ratio:1}.ok-card.fly{transition:transform .22s ease-in,opacity .22s}
 @supports (field-sizing:content){.ok-val input{width:auto;min-width:1.5ch;max-width:5ch}}
+/* 5.98 Übungs-Log + Tastatur */
+.exl{border-top:1px solid var(--line)}.exl>summary{display:flex;align-items:center;gap:10px;padding:11px 0;list-style:none;cursor:pointer}.exl>summary::-webkit-details-marker{display:none}.exl>summary::after{content:"+";font:700 1.4rem/1 var(--f-display);color:var(--accent);width:18px;text-align:center;flex:none}.exl[open]>summary::after{content:"–"}
+.exl-n{flex:1;min-width:0}.exl-n b{display:block;font-weight:600;line-height:1.3}.exl-d{display:flex;gap:4px;margin-top:6px}.exl-d i,.exl-leg i{width:10px;height:10px;border-radius:50%;display:inline-block;box-sizing:border-box}i.y{background:var(--ok)}i.n{border:2px solid var(--cardio)}
+.exl-v{text-align:right;white-space:nowrap}.exl-v b{font-size:1.1rem}.exl-v small{display:block;color:var(--muted);font:400 .75rem var(--f-body)}
+.exl-l{padding:0 0 12px;font-size:.88rem}.exl-l>div{display:flex;justify-content:space-between;gap:12px;padding:4px 0}.exl-l span:last-child{text-align:right;color:var(--muted)}.exl-l .n span:first-child{color:var(--cardio)}
+.exl-leg{display:flex;gap:16px;justify-content:center}
+.kbopen body{padding-bottom:55vh}
+textarea.setup{min-height:44px;padding:8px 10px;font-size:1rem;line-height:1.4;border:1px dashed var(--line);resize:none;field-sizing:content;overflow-wrap:anywhere}
 </style>
 
 <header class="top"><div class="wrap">
@@ -988,7 +996,7 @@ html[data-nav="bottom"] main.has-timer .swcta{bottom:calc(130px + env(safe-area-
 <script>
 (function(){
 "use strict";
-const APP_VERSION="5.97";
+const APP_VERSION="5.98";
 /* Netz: normal über fetch; schlägt das fehl, über den Browser-fetch der WebView (CORS-fähige Ziele) */
 function xfetch(u,o){return fetch(u,o).catch(e=>{if(window.CapacitorWebFetch&&window.CapacitorWebFetch!==fetch)return window.CapacitorWebFetch(u,o);throw e;});}
 /* ---------------- Grunddaten aus dem Buch ---------------- */
@@ -1271,6 +1279,8 @@ Object.assign(I18N_EN,{"Verbunden": "Connected", "Hast du eine Uhr oder Waage?":
 Object.assign(I18N_EN,{"Dazu die Videos von Andrew Huberman, wo er die Übung zeigt.":"Plus the videos by Andrew Huberman where he shows the exercise.","Dazu pro Übung ein Video: wenn möglich von Andrew Huberman selbst, sonst eine kurze Anleitung von bekannten Trainern und Physiotherapeuten.":"Plus one video per exercise: from Andrew Huberman himself where possible, otherwise a short tutorial from well-known coaches and physical therapists.","Die wichtigsten Punkte zur Ausführung und dein eigenes Foto vom Gerät in deinem Gym.":"The key points for good form and your own photo of the machine in your gym."});
 /* 5.97 */
 Object.assign(I18N_EN,{"Ein Plan mit Übungen, Gewichten und Pausen. Du hakst nur noch ab.": "A plan with exercises, weights and rests. You just tick off.", "Zone 2 und Intervalle. Dein Puls läuft live mit.": "Zone 2 and intervals. Your heart rate runs live.", "Kurze Übungen für bewegliche Gelenke, jede mit Video.": "Short exercises for mobile joints, each with a video.", "Geführte Videos für ruhige Tage.": "Guided videos for calm days.", "Kalorien, Protein und Ballaststoffe. Mit Scanner für Packungen.": "Calories, protein and fibre. With a scanner for packaging.", "Die App sagt dir am Morgen, wie fit du heute bist.": "In the morning the app tells you how fit you are today.", "Schritt für Schritt bei Schmerzen unter der Kniescheibe.": "Step by step with pain below the kneecap.", "Training und Erholung passend zu deinem Zyklus.": "Training and recovery that fit your cycle.", "Acht kurze Fragen, dann steht dein Programm.": "Eight quick questions and your programme is ready.", "Brauch ich nicht": "Don’t need it", "Will ich": "I want this", "Ich heisse": "My name is", "Los geht’s, {0}!": "Let’s go, {0}!", "Konzept 1: Farbring": "Concept 1: colour ring", "Konzept 2: Farbkarten": "Concept 2: colour cards", "Körperfett": "Body fat"});
+/* 5.98 */
+Object.assign(I18N_EN,{"Übungs-Log": "Exercise log", "Übungen gemacht": "Exercises done", "Noch kein Training im Log": "No session logged yet", "{0} ausgelassen": "{0} skipped", "nichts ausgelassen": "nothing skipped", "4 Wochen": "4 weeks", "12 Wochen": "12 weeks", "von {0} Übungen gemacht": "of {0} exercises done", "Krafttage": "Strength days", "Ausdauertage": "Endurance days", "{0} gemacht": "{0} done", "{0} ausgefallen": "{0} missed", "Jede Übung": "Each exercise", "Oben steht, was du am häufigsten auslässt. Antippen zeigt die Tage.": "What you skip most is at the top. Tap to see the days.", "immer gemacht": "always done", "Training ausgefallen": "session missed", "im Training ausgelassen": "skipped during the session", "gemacht": "done", "ausgelassen": "skipped", "Wie oft gemacht, wie oft ausgelassen": "How often done, how often skipped", "Noch kein Krafttraining im Log. Nach der ersten Einheit siehst du hier jede Übung.": "No strength session logged yet. After your first one you will see every exercise here."});
 /* ---------------- Übersetzen: tr() für Texte, trDom() nach jedem Rendern ---------------- */
 function isEN(){return S&&S.cfg&&S.cfg.lang==="en";}
 function applyLang(){const L=isEN()?L_EN:L_DE;WD.splice(0,7,...L.WD);WDM.splice(0,7,...L.WDM);MON.splice(0,12,...L.MON);document.documentElement.lang=isEN()?"en":"de";}
@@ -1653,6 +1663,7 @@ setInterval(()=>{if(S.mode==="local"&&((ghTok()&&S.gh.state==="err")||(ggOn()&&S
 const pending={};
 function save(col,id,delay){
   if(col==="config"&&id==="plan")planSyncSlot();
+  if(col==="sessions")exlFreeze(id);
   const key=col+"/"+id;
   if(S.mode!=="cloud"){stamp(col,id);lsSave();ghQueue();return;}
   const p=pending[key]||(pending[key]={ver:0,writing:false,timer:null});
@@ -1801,7 +1812,7 @@ const BAR_LBL={start:"Dashboard",training:"Training",verlauf:"Fortschritt",gesun
 const NAV_ALL=["start","training","fab","verlauf","gesund","zyklus","essen","fasz"],NAV_DEF=["start","training","fab","verlauf","gesund"],NAV_MAX=5;
 /* 5.80 (Olivers Wunsch): auch Heute lässt sich aus der Leiste nehmen – mindestens ein Bereich bleibt */
 function navList(){const c=Array.isArray(S.cfg.nav)?S.cfg.nav:NAV_DEF;let L=NAV_ALL.filter(k=>c.includes(k)&&(k!=="zyklus"||whOn())).slice(0,NAV_MAX);if(!L.some(k=>k!=="fab"))L=["start"].concat(L).slice(0,NAV_MAX);return L;}
-const HUB={fasz:"training",essen:"gesund",planed:"plaene",orte:"plaene",werte:"gesund",form:"start",nacht:"start",quellen:"khc",heute:"training",plan:"training",frei:"training",plaene:"plan",uebungen:"training",kraft:"training",ausdauer:"training",cooper:"ausdauer",knie:"training",
+const HUB={exlog:"verlauf",fasz:"training",essen:"gesund",planed:"plaene",orte:"plaene",werte:"gesund",form:"start",nacht:"start",quellen:"khc",heute:"training",plan:"training",frei:"training",plaene:"plan",uebungen:"training",kraft:"training",ausdauer:"training",cooper:"ausdauer",knie:"training",
   programm:"plaene",planwiz:"programm",check:"mehr",sixpack:"essen",puls:"training",zyklus:"gesund",konfig:"mehr",kgoogle:"profil",khc:"profil",ksave:"profil",ktest:"profil",kpriv:"profil",kreset:"profil",darst:"konfig",signale:"konfig",funkt:"konfig",profil:"mehr",kdaten:"mehr",wissen:"mehr",buecher:"wissen",erg:"wissen",bibel:"buecher",buch:"buecher",qv:"buecher"};
 function barTabs(){return navList().filter(k=>k!=="fab");}
 /* übergeordnete Seite: in der Leiste = keine; Bereich nicht in der Leiste → Profil › Weitere Bereiche */
@@ -2046,7 +2057,7 @@ function appBack(){if($("ci")){ciClose();return;}if(esBack())return;if(sheetBack
   const t=S.tab==="setup"?"mehr":from?from:S.tab==="log"?"training":upOf(S.tab)||"start";
   NAVK="back";go(t);}
 try{const A=window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.App;if(A&&A.addListener)A.addListener("backButton",()=>appBack());}catch(e){}
-const PAGE_T={fasz:"Faszien & Yoga",erg:"Ergänzungen der App",wissen:"Wissen",kgoogle:"Google-Konto",khc:"Health Connect",ksave:"Sicherung & Export",ktest:"Testen & Beta",kpriv:"Datenschutz",kreset:"Alles zurücksetzen",darst:"Darstellung",signale:"Erinnerungen & Signale",funkt:"Funktionen",essen:"Ernährung",planed:"Plan bearbeiten",orte:"Orte & Geräte",werte:"Werte & Trends",form:"Tagesform",nacht:"Nacht-Check",quellen:"Datenquellen",start:"Dashboard",training:"Training",gesund:"Gesundheit",heute:"Plan",log:"Training",puls:"Puls",verlauf:"Fortschritt",mehr:"Profil",kdaten:"Körper & Ernährung",plan:"Wochenplan",check:"Wochen-Check",kraft:"Kraft",ausdauer:"Ausdauer",knie:"Reha",cooper:"Ausdauer",buch:"Original",bibel:"Kurzfassung",qv:"Quellen",uebungen:"Übungen",sixpack:"Körperfett-Ziel",profil:"Konto & Daten",buecher:"Buch",planwiz:"Plan einrichten",programm:"Programm",zyklus:"Women’s Health",konfig:"Einstellungen",plaene:"Pläne",frei:"Freies Training"};
+const PAGE_T={exlog:"Übungs-Log",fasz:"Faszien & Yoga",erg:"Ergänzungen der App",wissen:"Wissen",kgoogle:"Google-Konto",khc:"Health Connect",ksave:"Sicherung & Export",ktest:"Testen & Beta",kpriv:"Datenschutz",kreset:"Alles zurücksetzen",darst:"Darstellung",signale:"Erinnerungen & Signale",funkt:"Funktionen",essen:"Ernährung",planed:"Plan bearbeiten",orte:"Orte & Geräte",werte:"Werte & Trends",form:"Tagesform",nacht:"Nacht-Check",quellen:"Datenquellen",start:"Dashboard",training:"Training",gesund:"Gesundheit",heute:"Plan",log:"Training",puls:"Puls",verlauf:"Fortschritt",mehr:"Profil",kdaten:"Körper & Ernährung",plan:"Wochenplan",check:"Wochen-Check",kraft:"Kraft",ausdauer:"Ausdauer",knie:"Reha",cooper:"Ausdauer",buch:"Original",bibel:"Kurzfassung",qv:"Quellen",uebungen:"Übungen",sixpack:"Körperfett-Ziel",profil:"Konto & Daten",buecher:"Buch",planwiz:"Plan einrichten",programm:"Programm",zyklus:"Women’s Health",konfig:"Einstellungen",plaene:"Pläne",frei:"Freies Training"};
 function autoHead(tab){const i=info(todayStr()),hz=zones(),m=num(S.cfg.hfmax);
   const H={puls:["Max-Puls "+Math.round(hz.hf)+" · "+(m&&m>120?"gemessen":"geschätzt"),"Puls"],verlauf:["Seit "+fmtD(S.cfg.startDate),"Fortschritt"],plan:[i.before?"Start "+fmtD(S.cfg.startDate):(i.pause?"Pausenwoche":phaseName(i.phase))+" · Woche "+i.week,"Plan"]}[tab];
   return H?'<div class="dhead"><div class="eyebrow">'+H[0]+'</div></div>':'';}
@@ -2065,7 +2076,7 @@ function render(){
   if(S.tab==="start"&&!modOn("dash"))S.tab="heute";
   if(S.tab==="setup"&&!S.setupEdit&&profId()&&!S.ob)S.tab="start";
   document.documentElement.classList.toggle("insetup",S.tab==="setup"&&!S.setupEdit);
-  const views={fasz:vFasz,erg:vErg,wissen:vWissen,kgoogle:()=>kontoPage("google"),khc:()=>kontoPage("hc"),ksave:()=>kontoPage("save"),ktest:()=>kontoPage("test"),kpriv:()=>kontoPage("priv"),kreset:()=>kontoPage("reset"),darst:vDarst,signale:vSignale,funkt:vFunkt,essen:vEssen,planed:vPlanEd,orte:()=>placesCard(),werte:vWerte,form:()=>formCard(todayStr()),nacht:()=>nightCard(todayStr()),quellen:()=>{const o=dbBuild();return o.gate?o.gate:frCard(o.D)+srcPrefCard()+o.stand;},start:vStart,gesund:vGesund,zyklus:vZyklus,konfig:vKonfig,plaene:vPlaene,setup:()=>S.ob&&!S.setupEdit&&S.ob.step!=="form"?vOnboard():vSetup(),check:vCheck,heute:vHeute,log:vLog,plan:vPlan,uebungen:vUebungen,knie:vKnie,kraft:vKraft,ausdauer:vAusdauer,puls:vPuls,cooper:vCooper,sixpack:vSixpack,verlauf:vVerlauf,bibel:vBibel,profil:vProfil,buecher:vBuecher,planwiz:vPlanWiz,programm:vProgramm,mehr:vMehr,buch:vBuch,frei:vFrei,qv:vQuellen,kdaten:vKoerperDaten,training:vTraining};
+  const views={exlog:vExlog,fasz:vFasz,erg:vErg,wissen:vWissen,kgoogle:()=>kontoPage("google"),khc:()=>kontoPage("hc"),ksave:()=>kontoPage("save"),ktest:()=>kontoPage("test"),kpriv:()=>kontoPage("priv"),kreset:()=>kontoPage("reset"),darst:vDarst,signale:vSignale,funkt:vFunkt,essen:vEssen,planed:vPlanEd,orte:()=>placesCard(),werte:vWerte,form:()=>formCard(todayStr()),nacht:()=>nightCard(todayStr()),quellen:()=>{const o=dbBuild();return o.gate?o.gate:frCard(o.D)+srcPrefCard()+o.stand;},start:vStart,gesund:vGesund,zyklus:vZyklus,konfig:vKonfig,plaene:vPlaene,setup:()=>S.ob&&!S.setupEdit&&S.ob.step!=="form"?vOnboard():vSetup(),check:vCheck,heute:vHeute,log:vLog,plan:vPlan,uebungen:vUebungen,knie:vKnie,kraft:vKraft,ausdauer:vAusdauer,puls:vPuls,cooper:vCooper,sixpack:vSixpack,verlauf:vVerlauf,bibel:vBibel,profil:vProfil,buecher:vBuecher,planwiz:vPlanWiz,programm:vProgramm,mehr:vMehr,buch:vBuch,frei:vFrei,qv:vQuellen,kdaten:vKoerperDaten,training:vTraining};
   const wvX=(v.querySelector(".wvtabs")||{}).scrollLeft||0;
   const dk=S.tab+"|"+(S.active||"")+"|"+(S.hsub||"")+"|"+((S.ob||{}).step||""),dOpen=dk===DET_K?detOpen(v):[];DET_K=dk;
   v.innerHTML='<div class="stack">'+pvBanner()+(S.update&&S.tab!=="log"?'<div class="banner info"><b>Update '+esc(S.update)+(S.updateBeta?' (Beta)':'')+' bereit</b><span class="small">Neue App-Version geladen. Deine Daten bleiben.</span><button class="btn sm primary" data-act="appreload" type="button" style="align-self:flex-start">Jetzt neu starten</button></div>':'')+backBtn()+autoHead(S.tab)+subTabs(S.tab)+(views[S.tab]||vHeute)()+'</div>';
@@ -2635,7 +2646,7 @@ function exCard(s,e,phase,first){
     '<input inputmode="decimal" placeholder="'+(BODYWEIGHT[e.id]?'+kg':'kg')+'" aria-label="'+esc(e.name)+' Satz '+(k+1)+' Gewicht" data-set="'+e.id+'" data-k="'+k+'" data-f="w" value="'+esc(x.w)+'">'+
     '<input inputmode="numeric" placeholder="'+(SECONDS[e.id]?'Sek.':MINUTES[e.id]?'Min.':'Wdh.')+'" aria-label="'+esc(e.name)+' Satz '+(k+1)+' Wiederholungen" data-set="'+e.id+'" data-k="'+k+'" data-f="r" value="'+esc(x.r)+'"></div>').join("");
   return '<div class="card ex'+(skipped?" skipped":"")+'"><div class="head"><div><h3>'+esc(e.name)+'</h3><div class="src">'+esc(e.group)+' · '+esc(e.src)+'</div></div><div style="display:flex;flex-direction:column;gap:4px;align-items:flex-end">'+(e.nr?'<span class="gnr">'+esc(gnrTxt(e.nr))+'</span>':'')+'<span class="kind">'+KINDS[e.kind]+'</span>'+phBtn(e.id)+'</div></div>'+
-    exSwapHtml(s,e)+musclesHtml(e.id)+trainerHtml(e)+'<input class="setup" data-setup="'+e.id+'" value="'+esc((S.cfg.setup||{})[e.id]||"")+'" placeholder="Geräteeinstellung, z. B. Sitz 4 · Polster 2" aria-label="Geräteeinstellung '+esc(e.name)+'">'+
+    exSwapHtml(s,e)+musclesHtml(e.id)+trainerHtml(e)+'<textarea class="setup" rows="1" data-setup="'+e.id+'" placeholder="Geräteeinstellung, z. B. Sitz 4 · Polster 2" aria-label="Geräteeinstellung '+esc(e.name)+'">'+esc((S.cfg.setup||{})[e.id]||"")+'</textarea>'+
     (e.kind==="K"?'<div class="target">'+nDef+(nDef===1?' Satz':' Sätze')+' · <b class="num">'+esc(e.reps)+'</b> · <span class="src">'+esc(e.src)+'</span>'+(e.alt?'<br><span class="small muted">'+esc(e.alt)+'</span>':'')+'</div>':'')+
     (e.kind==="K"?'':'<div class="target">'+(SETS[e.kind]||2)+(e.kind==="F"?"–4":"")+' Arbeitssätze · <b class="num">'+(range?range[0]+"–"+range[1]:"frei")+'</b>'+(e.kind==="V"&&phase==="basis"?' <span class="small muted">(5–12 gilt, S. 251)</span>':'')+(SECONDS[e.id]?' Sek. halten':' Wdh. bis Muskelversagen')+(BODYWEIGHT[e.id]?' · Körpergewicht – „+kg“ nur bei Zusatzgewicht':'')+(e.alt?'<br><span class="small muted">'+esc(e.alt)+'</span>':'')+'</div>')+
     (e.opt?'<label class="check" style="padding:0"><input type="checkbox" data-skip="'+e.id+'"'+(skipped?" checked":"")+'><span class="small">Heute auslassen (optional laut Buch)</span></label>':'')+
@@ -3119,7 +3130,7 @@ function swCard(s,it,i,n){const e=it.e,H=exHints(s,e,it.ph),{ex,saved,n:ns}=swSe
   h+='<details class="swmore" data-keep="sw-'+e.id+'"'+((S.openK||{})["sw-"+e.id]?' open':'')+'><summary>'+tr("Ausführung, Aufwärmen & Einstellungen")+'</summary><div class="stack" style="gap:8px;margin-top:8px">'+musclesHtml(e.id)+trainerHtml(e)+
     (e.alt?'<div class="small muted">'+esc(e.alt)+'</div>':'')+
     ((e.kind==="V"||e.kind==="I")?'<div class="wu small">'+warmup(e,num(dr&&dr.w)||num((saved[0]||{}).w),it.first,it.ph)+'</div>':'')+
-    '<input class="setup" data-setup="'+e.id+'" value="'+esc((S.cfg.setup||{})[e.id]||"")+'" placeholder="'+tr("Geräteeinstellung, z. B. Sitz 4 · Polster 2")+'" aria-label="Geräteeinstellung '+esc(e.name)+'">'+
+    '<textarea class="setup" rows="1" data-setup="'+e.id+'" placeholder="'+tr("Geräteeinstellung, z. B. Sitz 4 · Polster 2")+'" aria-label="Geräteeinstellung '+esc(e.name)+'">'+esc((S.cfg.setup||{})[e.id]||"")+'</textarea>'+
     (e.opt?'<label class="check" style="padding:0"><input type="checkbox" data-skip="'+e.id+'"'+(ex.skip?" checked":"")+'><span class="small">'+tr("Heute auslassen (optional laut Buch)")+'</span></label>':'')+
     '<div class="row" style="gap:6px"><button class="btn sm" data-act="addset" data-ex="'+e.id+'" data-rows="'+ns+'" type="button">+ '+tr("Satz")+'</button>'+
     (e.hold?'<button class="btn sm primary" data-act="hold" data-sec="'+e.hold+'" type="button">▶ '+e.hold+' s '+tr("halten")+'</button>':'')+
@@ -3764,6 +3775,7 @@ function vVerlauf(){
   } else h+='<p class="muted small" style="margin-top:6px">Noch keine Krafteinheit geloggt. Nach der ersten Einheit siehst du hier pro Übung Gewicht und Wiederholungen von Satz 1 über die Zeit.</p>';
   h+='</div>';
   h+=prListHtml();
+  if(hasGoal("kraft"))h+=hubTiles([["exlog","Übungs-Log","Wie oft gemacht, wie oft ausgelassen"]]);
   let mh='<div class="eyebrow" style="margin:0">'+tr("Ausdauer")+'</div>';
   mh+=cardioHist();
   mh+='<div class="eyebrow" style="margin:0">'+tr("Körper")+'</div>';
@@ -3812,6 +3824,53 @@ function pgHero(all,bw){const t=todayStr(),i=info(t);
     bars='<div class="wbars" role="img" aria-label="'+esc(tr("Einheiten pro Woche"))+'">'+W.map(x=>'<div class="wbar'+(x.w===i.week?' now':'')+'"><div class="wcol"><i class="wc" style="height:'+(x.c/mx*100)+'%"></i><i class="wk" style="height:'+(x.k/mx*100)+'%"></i></div><span class="wn">'+(x.k+x.c||"")+'</span><span class="wl">'+(x.w===i.week?esc(tr("jetzt")):tr("Wo "+x.w))+'</span></div>').join("")+'</div><div class="wleg small muted"><span><i class="wk"></i>'+esc(tr("Kraft"))+'</span><span><i class="wc"></i>'+esc(tr("Ausdauer & Rest"))+'</span></div>';}
   const msg=!all.length?tr("Los geht’s – jede Einheit zählt."):dn&&dn>=pl?tr("Woche geschafft – stark!"):tr(all.length+" Einheiten geschafft – weiter so!");
   return '<div class="card pghero"><p class="pgmsg">'+esc(msg)+'</p><div class="pgstats">'+stat(dn+'<small>/'+pl+'</small>',tr("diese Woche"))+stat(nPr,tr("Bestwerte"))+stat(dw==null?'–':(dw>0?'+':dw<0?'−':'')+fmtKg(Math.abs(dw))+'<small> kg</small>',tr("Gewicht"))+'</div>'+bars+'</div>';}
+/* ---------------- Übungs-Log (5.98, Olivers Wunsch): wie oft wird jede Übung gemacht oder ausgelassen? ----------------
+   Rechnet nur aus dem Trainings-Log (S.sessions) und dem Wochenplan, nichts wird separat gespeichert.
+   Gemacht = mind. ein Satz eingetragen oder Übung erledigt. Ausgelassen = im Training nicht gemacht, oder der ganze geplante Krafttag ist ausgefallen.
+   Vorgezogene/nachgeholte Tage zählen in der gleichen Woche als gemacht. Ausgefallen zählt erst ab dem Startdatum, ohne heute und ohne Pausenwochen.
+   Beim Beenden merkt sich die Einheit ihre Übungsliste (s.pl), damit spätere Plan-Änderungen alte Einheiten nicht verfälschen. */
+ICONS.exlog='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6l1.500 1.500L8 5M4 12.500L5.500 14 8 11.500M4.500 18l3 3M7.500 18l-3 3M12 6.500h8M12 13h8M12 19.500h8"/></svg>';
+function exlMade(x){return !!x&&(!!x.done||(x.sets||[]).some(swFilled));}
+function exlPlan(s){const d=day(s.dayN);return d&&d.type!=="cardio"?sessEx(s,d,placeOf(s.mode)):[];}
+function exlFreeze(id){const s=S.sessions[id];if(s&&s.kind==="kraft"&&!s.free&&s.end&&!s.pl)try{s.pl=exlPlan(s).map(e=>[e.id,e.name]);}catch(e){}}
+function exlData(from){const t=todayStr(),st=S.cfg.startDate||t,E={},U={kraft:[0,0],cardio:[0,0]};
+  const add=(id,name,d,k,sets)=>{const x=E[id]||(E[id]={id,name,ev:[]});if(d>=(x.nd||"")){x.nd=d;x.name=name||x.name;}x.ev.push({d,k,sets});};
+  const A=Object.values(S.sessions||{}).filter(s=>s&&s.date&&s.date<=t&&(s.kind==="kraft"||s.kind==="cardio")&&hasData(s)&&(s.end||s.date<t));
+  A.forEach(s=>{if(s.date<from)return;if(!s.free&&U[s.kind])U[s.kind][0]++;if(s.kind!=="kraft")return;const X=s.ex||{},seen={};
+    Object.keys(X).forEach(id=>{if(!exlMade(X[id]))return;seen[id]=1;const e=findEx(id);add(id,X[id].name||(e&&e.name)||id,s.date,1,(X[id].sets||[]).filter(swFilled));});
+    if(s.free||(s.date<st&&!s.pl))return;(s.pl||exlPlan(s).map(e=>[e.id,e.name])).forEach(p=>{if(!seen[p[0]]){seen[p[0]]=1;add(p[0],p[1],s.date,0);}});});
+  for(let mo=mondayOf(st);mo<=t;mo=addDays(mo,7)){const W=A.filter(s=>!s.free&&s.date>=mo&&s.date<addDays(mo,7)).map(s=>s.dayN);
+    for(let i=0;i<7;i++){const dt=addDays(mo,i);if(dt<st||dt>=t)continue;const n=dayNFor(dt),d=dayF(n);if(!d||!U[d.type]||info(dt).pause)continue;
+      const j=W.indexOf(n);if(j>=0){W.splice(j,1);continue;}if(dt<from)continue;U[d.type][1]++;if(d.type==="kraft")varEx(d,"gym").forEach(e=>add(e.id,e.name,dt,-1));}}
+  const L=Object.values(E);let ok=0,no=0;L.forEach(x=>{x.ev.sort((a,b)=>a.d<b.d?-1:1);x.ok=x.ev.filter(v=>v.k>0).length;x.no=x.ev.length-x.ok;ok+=x.ok;no+=x.no;});
+  L.sort((a,b)=>b.no/b.ev.length-a.no/a.ev.length||b.no-a.no||b.ok-a.ok);return {L,ok,no,U};}
+const EXL_P=[["4","4 Wochen",27],["12","12 Wochen",83],["a","Alle",0]];
+function exlFrom(k){const p=EXL_P.find(x=>x[0]===k)||EXL_P[0];return p[2]?addDays(todayStr(),-p[2]):"";}
+function exlTile(){const D=exlData(exlFrom("4")),n=D.ok+D.no;if(!n)return dashTile("t:exlog","var(--muted)","Übungen gemacht","–","","Noch kein Training im Log");
+  const p=D.ok/n;return dashTile("t:exlog",p>=.8?"var(--ok)":p>=.5?"var(--pause)":"var(--cardio)","Übungen gemacht",D.ok,"/"+n,D.no?tr("{0} ausgelassen").replace("{0}",D.no)+" · "+tr("4 Wochen"):tr("nichts ausgelassen"));}
+function vExlog(){const k=S.exlP||"4",D=exlData(exlFrom(k)),n=D.ok+D.no,key="exl";
+  let h='<div class="seg">'+EXL_P.map(p=>'<button type="button" class="'+(p[0]===k?"on":"")+'" data-act="exlp" data-k="'+p[0]+'">'+tr(p[1])+'</button>').join("")+'</div>';
+  if(!n)return h+'<div class="card"><p class="muted" style="margin:0">'+tr("Noch kein Krafttraining im Log. Nach der ersten Einheit siehst du hier jede Übung.")+'</p></div>';
+  h+='<div class="card uhero stack" style="gap:10px"><div><span class="wvbig num" style="font:700 3rem/1 var(--f-display)">'+D.ok+'</span> <span class="muted">'+tr("von {0} Übungen gemacht").replace("{0}",n)+'</span></div><div class="uchips">'+uiChip(D.no?tr("{0} ausgelassen").replace("{0}",D.no):tr("nichts ausgelassen"),D.no?"warn":"ok")+uiChip(Math.round(D.ok/n*100)+" %")+'</div><div class="ulist">'+
+    [["kraft","Krafttage"],["cardio","Ausdauertage"]].map(u=>{const x=D.U[u[0]];return x[0]+x[1]?uiRow(tr(u[1]),tr("{0} gemacht").replace("{0}",x[0]),x[1]?tr("{0} ausgefallen").replace("{0}",x[1]):""):"";}).join("")+'</div></div>';
+  const cut=moreN(key,12);
+  h+='<div class="card stack" style="gap:0"><h3>'+tr("Jede Übung")+'</h3><p class="small muted keep" style="margin:2px 0 8px">'+tr("Oben steht, was du am häufigsten auslässt. Antippen zeigt die Tage.")+'</p>'+D.L.slice(0,cut).map(x=>
+    '<details class="exl" data-keep="exl-'+esc(x.id)+'"><summary><span class="exl-n"><b>'+esc(tr(x.name))+'</b><span class="exl-d" aria-hidden="true">'+x.ev.slice(-12).map(v=>'<i class="'+(v.k>0?"y":"n")+'"></i>').join("")+'</span></span><span class="exl-v num"><b>'+x.ok+'/'+x.ev.length+'</b><small>'+(x.no?tr("{0} ausgelassen").replace("{0}",x.no):tr("immer gemacht"))+'</small></span></summary><div class="exl-l">'+
+      x.ev.slice().reverse().slice(0,20).map(v=>'<div class="'+(v.k>0?"y":"n")+'"><span>'+(v.k>0?"✓":"✕")+' '+fmtD(v.d,true)+'</span><span>'+(v.k>0?(v.sets||[]).map(q=>(num(q.w)?fmtKg(num(q.w))+"×":"")+esc(q.r)).join(" · ")||tr("erledigt"):tr(v.k<0?"Training ausgefallen":"im Training ausgelassen"))+'</span></div>').join("")+'</div></details>').join("")+moreBtn(key,D.L.length,12)+'</div>';
+  return h+'<div class="exl-leg small muted"><span><i class="y"></i> '+tr("gemacht")+'</span><span><i class="n"></i> '+tr("ausgelassen")+'</span></div>';}
+document.addEventListener("click",ev=>{const b=ev.target.closest&&ev.target.closest('[data-act="exlp"]');if(b){S.exlP=b.dataset.k;render();}});
+
+/* ---------------- Tastatur (5.98): das Feld, in das man schreibt, bleibt sichtbar ----------------
+   Je nach Handy meldet Android die Tastaturhöhe zu klein (Vorschlagsleiste) oder gar nicht. Darum: Feld in die obere Bildschirmhälfte rollen, unten Platz schaffen. */
+function kbField(t){return !!t&&(t.tagName==="TEXTAREA"||(t.tagName==="INPUT"&&!/^(checkbox|radio|range|date|time|month|file|button|submit|color)$/.test(t.type)));}
+function kbShow(){const t=document.activeElement;if(!kbField(t))return;const box=t.closest("#fabsheet,.okp,.ob-sheet,[role=dialog]");if(box){t.scrollIntoView({block:"center"});return;}
+  const top=((document.querySelector("header.top")||{getBoundingClientRect:()=>({bottom:0})}).getBoundingClientRect().bottom||0)+14,r=t.getBoundingClientRect(),H=Math.max(screen.height*.9,innerHeight),lim=Math.min(innerHeight-24,H*.5);
+  if(r.bottom>lim||r.top<top)window.scrollBy(0,r.bottom-r.top>lim-top?r.bottom-lim:r.top-top-Math.max(0,Math.min(70,lim-top-r.height)));}
+let kbT=0;
+document.addEventListener("focusin",ev=>{if(!kbField(ev.target)||!matchMedia("(pointer:coarse)").matches)return;clearTimeout(kbT);document.documentElement.classList.add("kbopen");[60,350,700].forEach(ms=>setTimeout(kbShow,ms));});
+document.addEventListener("focusout",()=>{clearTimeout(kbT);kbT=setTimeout(()=>{if(!kbField(document.activeElement))document.documentElement.classList.remove("kbopen");},250);});
+if(window.visualViewport)visualViewport.addEventListener("resize",()=>{if(document.documentElement.classList.contains("kbopen"))kbShow();});
+document.addEventListener("input",ev=>{if(ev.target&&ev.target.tagName==="TEXTAREA"&&document.documentElement.classList.contains("kbopen"))kbShow();});
 /* ---------------- Lauf / Cooper-Test: Test, Bewertung, Intervalle, Verlauf ---------------- */
 /* Cooper-Test (nicht im Buch) */
 function coopList(){return Object.values(S.tests).filter(x=>x&&num(x.cooper)!=null).sort((a,b)=>a.date<b.date?1:-1);}
@@ -5568,7 +5627,7 @@ const BLV_RAW=`10533|Agar Agar||Agar Agar|160|2.4|0|0.2||74.1
 ICONS.gesund='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l2.5-6 5 12 2.5-6h4"/></svg>';
 const HSUBS=[["erholung","Gesundheit"]];/* 5.67: keine Unterseiten mehr */
 /* 5.67: Ziel der Kachel – Schlaf/Gewicht/Ruhepuls/HRV → Werte & Trends, Tagesform/Nacht-Check → eigene Seite, sonst Gesundheit (heute) */
-const DT_GO={schlaf:'data-act="wv" data-m="sl"',koerper:'data-act="wv" data-m="w"',"w:r":'data-act="wv" data-m="r"',"w:v":'data-act="wv" data-m="v"',"w:vo":'data-act="wv" data-m="vo"',"t:check":'data-tab="check"',"t:verlauf":'data-tab="verlauf"',/* 5.68: VO₂max, Bauchumfang, Belastung öffneten fälschlich Gewicht */form:'data-tab="form"',nacht:'data-tab="nacht"'};
+const DT_GO={schlaf:'data-act="wv" data-m="sl"',koerper:'data-act="wv" data-m="w"',"w:r":'data-act="wv" data-m="r"',"w:v":'data-act="wv" data-m="v"',"w:vo":'data-act="wv" data-m="vo"',"t:check":'data-tab="check"',"t:exlog":'data-tab="exlog"',"t:verlauf":'data-tab="verlauf"',/* 5.68: VO₂max, Bauchumfang, Belastung öffneten fälschlich Gewicht */form:'data-tab="form"',nacht:'data-tab="nacht"'};
 function dashTile(sub,col,label,val,unit,note){
   return '<button type="button" class="dtile" '+(DT_GO[sub]||'data-act="tg-open"')+' style="--c:'+col+'"><span class="dtl">'+label+'</span><b class="num">'+val+(unit?'<small>'+unit+'</small>':'')+'</b><span class="dtn">'+(note||'&nbsp;')+'</span></button>';}
 /* Kacheln nach Kennung (Reihenfolge/Auswahl: S.cfg.dash, siehe 206-dashboard-anpassen.js) */
@@ -5607,14 +5666,16 @@ function modCardsTop(t){return (modOn("form")?formCard(t):'')+(modOn("night")?ni
    Knopf «Anpassen» auf dem Dashboard: Bausteine ein-/ausblenden und sortieren. Gespeichert in S.cfg.dash (Liste der Kennungen).
    Kacheln (tile) stehen im 2er-Raster, Blöcke (block) über die ganze Breite. */
 const DASH_W=[["rings","Ringe","block"],["form","Tagesform","tile"],["night","Nacht-Check","tile"],["sleep","Schlaf","tile"],["weight","Gewicht","tile"],
-  ["rhr","Ruhepuls","tile"],["hrv","HRV","tile"],["waist","Bauchumfang","tile"],["vo2","VO₂max","tile"],["load","Belastung","tile"],["week","Diese Woche","tile"],["cooper","Cooper-Bestwert","tile"],
+  ["rhr","Ruhepuls","tile"],["hrv","HRV","tile"],["waist","Bauchumfang","tile"],["vo2","VO₂max","tile"],["load","Belastung","tile"],["week","Diese Woche","tile"],["exlog","Übungen gemacht","tile"],["cooper","Cooper-Bestwert","tile"],
   ["stand","Datenstand der Uhr","block"],["workout","Training heute","block"],["cycle","Zyklus","tile"],["cyclecard","Zyklus-Karte","block"]];
 /* Zyklus-Bausteine nur, wenn das Zyklus-Modul (Women's Health) aktiv ist */
-function dashAvail(id){if(id==="cooper")return hasGoal("ausdauer");return !/^cycle/.test(id)||whOn();}
+function dashAvail(id){if(id==="exlog")return hasGoal("kraft");if(id==="cooper")return hasGoal("ausdauer");return !/^cycle/.test(id)||whOn();}
 /* 5.59: Standard wie Olivers Startseite – Ringe, Kacheln, unten «Training heute». Ohne Health Connect nur, was ohne Uhr Werte hat. */
-const DASH_DEF=["cyclecard","rings","form","sleep","weight","rhr","hrv","vo2","workout"];
+const DASH_DEF=["cyclecard","rings","form","sleep","weight","rhr","hrv","vo2","exlog","workout"];
 const DASH_HC=["form","night","sleep","rhr","hrv","stand"];
-function dashIds(){const c=S.cfg.dash;return (Array.isArray(c)?c.filter(id=>DASH_W.some(w=>w[0]===id)):DASH_DEF.filter(id=>hcOn()||!DASH_HC.includes(id))).filter(dashAvail);}
+/* 5.98: neue Kachel auch bei angepasster Startseite einmal zeigen (hinter der letzten Kachel); nach dem ersten Anpassen gilt nur noch die eigene Liste (cfg.dashX) */
+function dashNew(c){if(!Array.isArray(c)||S.cfg.dashX||c.includes("exlog"))return c;const L=c.slice();let k=-1;L.forEach((x,j)=>{if(dashKind(x)==="tile")k=j;});L.splice(k+1,0,"exlog");return L;}
+function dashIds(){const c=dashNew(S.cfg.dash);return (Array.isArray(c)?c.filter(id=>DASH_W.some(w=>w[0]===id)):DASH_DEF.filter(id=>hcOn()||!DASH_HC.includes(id))).filter(dashAvail);}
 function dashOn(id){return dashIds().includes(id);}
 function dashKind(id){const w=DASH_W.find(x=>x[0]===id);return w?w[2]:"tile";}
 function dashLayout(o){const t=o.t;let h='',tiles=[];const flush=()=>{if(tiles.length)h+='<div class="dtiles">'+tiles.join("")+'</div>';tiles=[];};
@@ -5626,6 +5687,7 @@ function dashTileExtra(id,o){const t=o.t;
     if(!x||x.v==null)return dashTile(id==="rhr"?"w:r":"w:v","var(--muted)",lab,"–","",frNever(dbCache(),id==="rhr"?"RestingHeartRate":"HeartRateVariabilityRmssd")?"liefert deine Uhr nicht":"keine Daten");
     const col=x.bad?"var(--pause)":x.lo!=null?"var(--ok)":"var(--muted)";
     return dashTile(id==="rhr"?"w:r":"w:v",col,lab,Math.round(x.v),id==="rhr"?"bpm":"ms",x.d&&x.d<t?tr("heute fehlt")+" · "+fmtD(x.d):x.lo!=null?Math.round(x.lo)+"–"+Math.round(x.hi)+" "+tr("normal"):tr("Normalbereich ab 7 Nächten"));}
+  if(id==="exlog")return exlTile();
   if(id==="waist"){const L=ciList().filter(b=>num(b.u)!=null),l=L[L.length-1],p=L[L.length-2];
     if(!l)return dashTile("t:check","var(--muted)","Bauchumfang","–","","Wochen-Check");
     const d=p?num(l.u)-num(p.u):null;return dashTile("t:check","var(--mob)","Bauchumfang",fmtKg(num(l.u)),"cm",d==null?fmtD(l.date):(d>0?"+":"")+fmtKg(Math.round(d*10)/10)+" cm");}
@@ -5654,8 +5716,8 @@ function dashEditor(){const L=dashIds(),off=DASH_W.filter(w=>!L.includes(w[0])&&
     '<div class="row" style="gap:6px;margin-top:6px"><button type="button" class="btn sm primary" data-act="x-dashedit">Fertig</button><button type="button" class="btn sm ghost" data-act="x-dashreset">Standard</button></div></div>';}
 document.addEventListener("click",ev=>{const b=ev.target.closest&&ev.target.closest("[data-act]");if(!b)return;const a=b.dataset.act;
   if(a==="x-dashedit"){S.dashEdit=!S.dashEdit;render();window.scrollTo(0,0);}
-  else if(a==="x-dashtog"){const L=dashIds(),id=b.dataset.id,i=L.indexOf(id);if(i>=0)L.splice(i,1);else{/* neue Kachel hinter die letzte Kachel, sonst ans Ende */let k=-1;L.forEach((x,j)=>{if(dashKind(x)==="tile")k=j;});if(dashKind(id)==="tile"&&k>=0)L.splice(k+1,0,id);else L.push(id);}S.cfg.dash=L;save("config","main",0);render();}
-  else if(a==="x-dashmv"){const L=dashIds(),i=L.indexOf(b.dataset.id),j=i+(+b.dataset.d);if(i<0||j<0||j>=L.length)return;[L[i],L[j]]=[L[j],L[i]];S.cfg.dash=L;save("config","main",0);render();}
+  else if(a==="x-dashtog"){const L=dashIds(),id=b.dataset.id,i=L.indexOf(id);if(i>=0)L.splice(i,1);else{/* neue Kachel hinter die letzte Kachel, sonst ans Ende */let k=-1;L.forEach((x,j)=>{if(dashKind(x)==="tile")k=j;});if(dashKind(id)==="tile"&&k>=0)L.splice(k+1,0,id);else L.push(id);}S.cfg.dash=L;S.cfg.dashX=1;save("config","main",0);render();}
+  else if(a==="x-dashmv"){const L=dashIds(),i=L.indexOf(b.dataset.id),j=i+(+b.dataset.d);if(i<0||j<0||j>=L.length)return;[L[i],L[j]]=[L[j],L[i]];S.cfg.dash=L;S.cfg.dashX=1;save("config","main",0);render();}
   else if(a==="x-dashreset"){delete S.cfg.dash;save("config","main",0);render();}});
 /* ---------------- Ringe anpassen ----------------
    Dashboard-Ringe frei wählbar: 1–4 Ringe, je Wert + Ziel. Gespeichert in S.cfg.rings = [{m:"steps",g:10000},…].
@@ -6800,7 +6862,7 @@ function obPickApply(P){const c=S.cfg,has=k=>P.includes(k),T=has("kraft")||has("
   if(!has("schlaf"))c.mods=Object.assign({},c.mods||{},{form:0,night:0});
   const R=(c.hc?["steps"]:[]).concat(has("schlaf")&&c.hc?["sleep"]:[],T?["train"]:[],has("essen")?["prot","food"]:[]);if(!R.length)R.push(c.hc?"dist":"ferm");
   c.rings=R.slice(0,RING_MAX).map(m=>({m,g:ringDef(m)[3]||0}));
-  if(!T)c.dash=DASH_DEF.filter(k=>k!=="workout"&&(k!=="cyclecard"||wh));}
+  if(!T)c.dash=DASH_DEF.filter(k=>k!=="workout"&&k!=="exlog"&&(k!=="cyclecard"||wh));}
 function obDialSet(v){const d=obDu(),m=OB_DIAL[d.i||0];v=Math.min(m[4],Math.max(m[3],Math.round(v/m[5])*m[5]));d[m[0]]=v;obSave();$("ob-v").textContent=fmtKg(v);$("ob-arc").setAttribute("stroke-dasharray",obDialDash(m,v));const r=$("ob-r");if(r&&+r.value!==v)r.value=v;}
 document.addEventListener("input",ev=>{const t=ev.target;if(!t||!S.ob)return;if(t.id==="ob-r")obDialSet(+t.value);else if(t.id==="ob-vn"){S.ob.name=t.value;obSave();}
   else if(t.dataset&&t.dataset.obf){obDu()[t.dataset.obf]=t.value.trim();obSave();}else if(t.dataset&&t.dataset.obx){(S.ob.x=S.ob.x||{ks:1})[t.dataset.obx]=t.value;obSave();}});
