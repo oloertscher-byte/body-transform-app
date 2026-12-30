@@ -992,6 +992,14 @@ html[data-obk="4"] .owp{--b:var(--bg);--k:var(--surface-2);--i:var(--fg);--m:var
 .fzwd{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:8px 0 16px}.fzwd button{min-height:46px;border:0;border-radius:12px;background:var(--surface-2);color:var(--fg);font:600 .92rem var(--f-body);cursor:pointer}.fzwd .on{background:var(--accent);color:var(--accent-ink)}
 details.tmehr>summary{min-height:34px}details.tmehr .ilist{border:0;background:none;box-shadow:none;padding:0;margin:0}
 .bw-ms{display:flex;flex-direction:column;gap:14px;flex:1;justify-content:center}.bw-m{flex:0 1 240px;min-height:170px;border:0;border-radius:26px;background:var(--c);color:#10202f;padding:22px;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;gap:18px;text-align:left;font:inherit;cursor:pointer}.bw-m>svg{width:44px;height:44px}.bw-m b{display:block;font:700 1.7rem/1.1 var(--f-display)}.bw-m small{display:block;margin-top:6px;font-size:1rem;line-height:1.4}
+/* 5.106 Rundgang */
+#tour{position:fixed;inset:0;z-index:95}#tour.mid{background:rgba(3,7,12,.78);display:grid;place-items:center}#tour.mid .tourh{display:none}
+.tourh{position:absolute;box-shadow:0 0 0 3px var(--accent),0 0 0 9999px rgba(3,7,12,.78);transition:left .3s,top .3s,width .3s,height .3s;pointer-events:none}
+.tourc{position:absolute;left:16px;right:16px;max-width:460px;margin:0 auto;box-sizing:border-box;background:var(--surface);color:var(--fg);border-radius:22px;padding:18px;box-shadow:0 14px 40px rgba(0,0,0,.45);display:flex;flex-direction:column;gap:10px}#tour.mid .tourc{position:relative;left:auto;right:auto;top:auto!important;width:calc(100% - 32px)}
+.tourt{font:700 1.45rem/1.15 var(--f-display)}.tourc p{margin:0;line-height:1.45}.tourp{display:flex;gap:4px}.tourp i{flex:1;height:4px;border-radius:4px;background:var(--surface-2)}.tourp .on{background:var(--accent)}
+.tourb{display:flex;gap:8px;margin-top:4px}.tourb .btn{flex:1;min-height:50px}.toure{border:0;background:none;color:var(--muted);font:inherit;font-size:.92rem;min-height:40px;cursor:pointer}
+@media (prefers-reduced-motion:reduce){.tourh{transition:none}}
+.rbbr{display:none}.db-rings.stag .rbbr{display:inline}.db-rings.stag .rbl{line-height:1.25}
 </style>
 
 <header class="top"><div class="wrap">
@@ -1017,7 +1025,7 @@ details.tmehr>summary{min-height:34px}details.tmehr .ilist{border:0;background:n
 <script>
 (function(){
 "use strict";
-const APP_VERSION="5.105";
+const APP_VERSION="5.106";
 /* Netz: normal über fetch; schlägt das fehl, über den Browser-fetch der WebView (CORS-fähige Ziele) */
 function xfetch(u,o){return fetch(u,o).catch(e=>{if(window.CapacitorWebFetch&&window.CapacitorWebFetch!==fetch)return window.CapacitorWebFetch(u,o);throw e;});}
 /* ---------------- Grunddaten aus dem Buch ---------------- */
@@ -1322,6 +1330,8 @@ Object.assign(I18N_EN,{"Angelehnt an das Buch «Protocols» von Andrew D. Huberm
 Object.assign(I18N_EN,{"Dein Cardio-Plan, angelehnt an das Buch: Zone 2 lang + Zone 3/4 + HIIT. Laut Buch hängt eine höhere VO₂max mit deutlich tieferem Sterberisiko zusammen (engl. S. 219–220). Wie schnell sie steigt, steht dort nicht – typisch sind Wochen bis Monate.": "Your cardio plan, inspired by the book: long Zone 2 + Zone 3/4 + HIIT. According to the book, a higher VO₂max goes with a clearly lower risk of death (Engl. pp. 219–220). It does not say how fast it rises – weeks to months are typical."});
 Object.assign(I18N_EN,{"So geht’s":"How to"});
 Object.assign(I18N_EN,{"Wie willst du planen?": "How do you want to plan?", "Angelehnt an das Buch": "Inspired by the book", "Die Woche ist fertig eingeteilt, angelehnt an «Protocols» von Andrew D. Huberman. Du kannst sie danach anpassen.": "The week is all laid out, inspired by “Protocols” by Andrew D. Huberman. You can adjust it afterwards.", "Selber zusammenstellen": "Build it yourself", "Du legst fest, was an welchem Tag dran ist. Die Woche ist am Anfang leer.": "You decide what goes on which day. The week starts empty.", "Angelehnt ans Buch": "Inspired by the book", "Selber": "My own", "Woche leeren": "Clear week"});
+Object.assign(I18N_EN,Object.fromEntries(Object.entries({"Hier wechselst du die Seite": "Switch pages here", "Unten sind deine Bereiche. Es ist nur da, was du ausgewählt hast.": "Your areas are at the bottom. Only what you chose is there.", "Dein Tag auf einen Blick": "Your day at a glance", "Die Ringe füllen sich über den Tag. Tippe auf einen Ring, um mehr zu sehen.": "The rings fill up during the day. Tap a ring to see more.", "Passe das Dashboard an": "Adjust the dashboard", "Mit dem Stift wählst du Ringe und Kacheln und ihre Reihenfolge.": "With the pencil you choose rings and tiles and their order.", "Hier steht, was heute dran ist. Vor dem Start siehst du, wann dein Plan beginnt.": "This shows what is on today. Before the start you see when your plan begins.", "Deine Woche": "Your week", "Tippe auf einen Tag, um das Training anzusehen. Bist du krank, ruht der Plan mit einem Tipp und nichts zählt als ausgefallen.": "Tap a day to see the workout. If you are ill, one tap pauses the plan and nothing counts as missed.", "Etwas anderes machen": "Do something else", "Mit «Freies Training» trägst du ein, was nicht im Plan steht, zum Beispiel Wandern oder Schwimmen.": "With “Free training” you log what is not in the plan, for example hiking or swimming.", "Alles Weitere": "Everything else", "Unter «Mehr» findest du Wochenplan, Puls, Rekorde und alle Übungen.": "Under “More” you find the weekly plan, heart rate, records and all exercises.", "Unter «Mehr» findest du Wochenplan, Puls und Lauftest.": "Under “More” you find the weekly plan, heart rate and running test.", "Antippen, Ort wählen, los. Läuft das Training, kannst du hier auch pausieren und beenden.": "Tap, choose the place, go. While the workout is running you can also pause and end it here.", "So trägst du Sätze ein": "How to log sets", "Beim Krafttraining hat jede Übung eine Karte. Stell Gewicht und Wiederholungen mit − und ＋ ein und tippe auf «Satz fertig». Die Pause läuft dann von selbst. Wische zur nächsten Übung.": "In strength training every exercise has a card. Set weight and reps with − and ＋ and tap “Set done”. The rest timer then starts by itself. Swipe to the next exercise.", "Puls live": "Live heart rate", "Verbinde deine Uhr oder deinen Brustgurt. Die App zeigt dir im Training, ob du im richtigen Bereich bist.": "Connect your watch or chest strap. During training the app shows whether you are in the right zone.", "Dein Essen": "Your food", "Hier siehst du, was du heute gegessen hast und was noch übrig ist.": "Here you see what you have eaten today and what is left.", "Essen eintragen": "Log food", "Suche ein Lebensmittel oder scanne den Strichcode auf der Packung.": "Search for a food or scan the barcode on the pack.", "Tägliche Übungen": "Daily exercises", "Hake ab, was du gemacht hast. Das ⓘ zeigt dir, wie die Übung geht, mit Video.": "Tick off what you have done. The ⓘ shows you how the exercise works, with a video.", "Dein Programm Schritt für Schritt. Trage nach jeder Einheit ein, wie stark das Knie schmerzt.": "Your programme step by step. After each session, log how much the knee hurts.", "Schlaf und Gesundheit": "Sleep and health", "Schlaf, Puls und Bewegung für jeden Tag. Wische nach links oder rechts, um den Tag zu wechseln.": "Sleep, heart rate and activity for every day. Swipe left or right to change the day.", "Dein Zyklus": "Your cycle", "Trage deine Periode ein. Die App zeigt dir die Phase und passende Tipps.": "Log your period. The app shows you the phase and matching tips.", "Dein Fortschritt": "Your progress", "Hier siehst du, wie oft du trainiert hast und wie du dich verbesserst.": "Here you see how often you trained and how you improve.", "Dein Profil": "Your profile", "Hier sind deine Angaben, Sicherung, Erinnerungen und Einstellungen. Deine Bereiche änderst du unter Einstellungen › Funktionen.": "Your details, backup, reminders and settings are here. You change your areas under Settings › Features.", "Das war’s": "That’s it", "Du findest den Rundgang jederzeit wieder unter Profil › Wissen. Viel Spass!": "You can find the tour again any time under Profile › Knowledge. Have fun!", "Soll ich dir die App kurz zeigen?": "Shall I show you the app?", "Ein kurzer Rundgang durch alles, was du ausgewählt hast. Du kannst jederzeit aufhören.": "A short tour of everything you chose. You can stop at any time.", "Rundgang starten": "Start the tour", "Später": "Later", "Rundgang beenden": "End the tour", "Rundgang durch die App": "Tour of the app", "Alles kurz gezeigt, Schritt für Schritt": "Everything shown briefly, step by step", "Buch «Protocols», Ergänzungen, Rundgang": "Book “Protocols”, additions, tour", "Fertig": "Done"}).filter(([k])=>!I18N_EN[k])));
+Object.assign(I18N_EN,{"Tippe auf ＋ und suche ein Lebensmittel oder scanne den Strichcode auf der Packung.": "Tap ＋ and search for a food or scan the barcode on the pack."});
 /* ---------------- Übersetzen: tr() für Texte, trDom() nach jedem Rendern ---------------- */
 function isEN(){return S&&S.cfg&&S.cfg.lang==="en";}
 function applyLang(){const L=isEN()?L_EN:L_DE;WD.splice(0,7,...L.WD);WDM.splice(0,7,...L.WDM);MON.splice(0,12,...L.MON);document.documentElement.lang=isEN()?"en":"de";}
@@ -1853,7 +1863,7 @@ function lblOf(k){return k==="fasz"?fzName():BAR_LBL[k];}
 const NAV_ALL=["start","training","fab","verlauf","gesund","zyklus","essen","fasz","knie"],NAV_DEF=["start","training","fab","verlauf","gesund"],NAV_MAX=5;
 /* 5.80 (Olivers Wunsch): auch Heute lässt sich aus der Leiste nehmen – mindestens ein Bereich bleibt */
 function navList(){const c=Array.isArray(S.cfg.nav)?S.cfg.nav:S.cfg.auto?navAuto():NAV_DEF;let L=NAV_ALL.filter(k=>c.includes(k)&&pageOn(k==="fab"?"training":k)).slice(0,NAV_MAX);if(!L.some(k=>k!=="fab"))L=["start"].concat(L).slice(0,NAV_MAX);return L;}
-const HUB={exlog:"verlauf",fasz:"training",essen:"gesund",planed:"plaene",orte:"plaene",werte:"gesund",form:"start",nacht:"start",quellen:"khc",heute:"training",plan:"training",frei:"training",plaene:"plan",uebungen:"training",kraft:"training",ausdauer:"training",cooper:"ausdauer",knie:"training",
+const HUB={exlog:"training",fasz:"training",essen:"gesund",planed:"plaene",orte:"plaene",werte:"gesund",form:"start",nacht:"start",quellen:"khc",heute:"training",plan:"training",frei:"training",plaene:"plan",uebungen:"training",kraft:"training",ausdauer:"training",cooper:"ausdauer",knie:"training",
   programm:"plaene",planwiz:"programm",check:"mehr",sixpack:"essen",puls:"training",zyklus:"gesund",konfig:"mehr",kgoogle:"profil",khc:"profil",ksave:"profil",ktest:"profil",kpriv:"profil",kreset:"profil",darst:"konfig",signale:"konfig",funkt:"konfig",profil:"mehr",kdaten:"mehr",wissen:"mehr",buecher:"wissen",erg:"wissen",bibel:"buecher",buch:"buecher",qv:"buecher"};
 function barTabs(){return navList().filter(k=>k!=="fab");}
 /* übergeordnete Seite: in der Leiste = keine; Bereich nicht in der Leiste → Profil › Weitere Bereiche */
@@ -1877,7 +1887,7 @@ function hubTiles(L){L=L.filter(Boolean);if(!L.length)return "";return '<div cla
 /* 5.63: 6 Kacheln (Olivers Entwurf) – Programm & Pläne stecken im Wochenplan, Lauftest unter Ausdauer, Puls hier statt unter Gesundheit */
 /* 5.101 (Olivers Wunsch «nicht überladen»): Heute · Diese Woche · Freies Training, alles andere hinter «Mehr» */
 function vTraining(){const inner=hubTiles([["plan","Wochenplan","Woche & Pläne"],["puls","Puls","Uhr verbinden, live"],
-    hasGoal("ausdauer")?["ausdauer","Ausdauer & Lauftest","Zonen, Läufe"]:null,hasGoal("kraft")?["kraft","Kraft & Rekorde","Sätze, Rechner"]:null,hasGoal("kraft")?["uebungen","Übungen","Ausführung"]:null,kneeOn()?["knie","Reha","Knie"]:null,barTabs().includes("fasz")||!fzOn()?null:["fasz",fzName(),area("faszien")?"Dehnen, Federn, Rollen":"Abhaken und Minuten"]]);
+    hasGoal("ausdauer")?["ausdauer","Ausdauer & Lauftest","Zonen, Läufe"]:null,hasGoal("kraft")?["kraft","Kraft & Rekorde","Sätze, Rechner"]:null,hasGoal("kraft")?["uebungen","Übungen","Ausführung"]:null,kneeOn()?["knie","Reha","Knie"]:null,barTabs().includes("fasz")||!fzOn()?null:["fasz",fzName(),area("faszien")?"Dehnen, Federn, Rollen":"Abhaken und Minuten"],["exlog","Trainings-Log","An welchen Tagen du trainiert hast"]]);
   return vHeute()+hubTiles([["frei","Freies Training","Ausserhalb des Plans"]])+uiMore("tmehr",tr("Mehr"),"",inner).replace('class="card umore"','class="card umore tmehr"');}
 document.addEventListener("click",ev=>{const b=ev.target.closest&&ev.target.closest("[data-act]");if(!b)return;if(b.dataset.act==="fabgo"){ev.preventDefault();if(b.classList.contains("fab"))fabTap();else fabGo();}});
 /* ---- Menü ☰, Unterseiten, Seitenwechsel ---- */
@@ -1888,7 +1898,7 @@ function vMehr(){const row=(t,ic,l,sub)=>navRow('data-tab="'+t+'"',ICONS[ic]||""
   /* 5.87 (Olivers Wunsch): Profil zusammengefasst – alles in einer Karte, «Weitere Bereiche» (nicht in der Leiste, 5.73) einzeilig ganz unten */
   /* 5.90: Wochen-Check nur, solange er diese Woche offen ist */
   if(ciOpenWeek())h+='<div class="card list ilist ciopen">'+row("check","check","Wochen-Check",tr("diese Woche noch offen"))+'</div>';
-  h+='<div class="card list ilist">'+row("kdaten","gesund",area("essen")?"Körper & Ernährung":"Körperwerte",tr("Alter, Gewicht, Körperfett, Max-Puls"))+row("profil","profil","Konto & Daten",tr("Google, Health Connect, Sicherung"))+row("konfig","konfig","Einstellungen",tr("Darstellung, Erinnerungen, Funktionen"))+row("wissen","bibel","Wissen",tr("Buch «Protocols» und Ergänzungen"))+'</div>';
+  h+='<div class="card list ilist">'+row("kdaten","gesund",area("essen")?"Körper & Ernährung":"Körperwerte",tr("Alter, Gewicht, Körperfett, Max-Puls"))+row("profil","profil","Konto & Daten",tr("Google, Health Connect, Sicherung"))+row("konfig","konfig","Einstellungen",tr("Darstellung, Erinnerungen, Funktionen"))+row("wissen","bibel","Wissen",tr("Buch «Protocols», Ergänzungen, Rundgang"))+'</div>';
   /* 5.50: Women’s Health als eigener Menüpunkt mit Schalter (Olivers Wunsch) – an = Bereich Körper heisst «Körper & Zyklus» mit Zyklus-Karte oben (5.51) */
   /* 5.80: Women’s Health an/aus nur noch unter Einstellungen › Funktionen (Olivers Wunsch) */
   /* 5.50: Kurzfassung, Original und Quellen unter einem Menüpunkt «Buch» (Olivers Wunsch) */
@@ -1897,7 +1907,7 @@ function vMehr(){const row=(t,ic,l,sub)=>navRow('data-tab="'+t+'"',ICONS[ic]||""
   return h+'<p class="small muted" style="text-align:center">Version '+APP_VERSION+(betaOn()?' · <b style="color:var(--pause)">BETA</b>':'')+' · Updates kommen automatisch</p>';}
 const SUBTABS={};
 /* 5.90 (Olivers Wunsch): Buch und Ergänzungen unter einem Hauptpunkt «Wissen», inhaltlich weiter getrennt */
-function vWissen(){return hubTiles([["buecher","Buch «Protocols»","Kurzfassung, Original, Quellen"],["erg","Ergänzungen der App","Lauftest, eigene Ziele und mehr – nicht aus «Protocols»"]]);}
+function vWissen(){return hubTiles([["buecher","Buch «Protocols»","Kurzfassung, Original, Quellen"],["erg","Ergänzungen der App","Lauftest, eigene Ziele und mehr – nicht aus «Protocols»"]])+'<div class="card list ilist">'+navRow('data-tour="go"',ICONS.start||"","Rundgang durch die App",tr("Alles kurz gezeigt, Schritt für Schritt"))+'</div>';}
 function vBuecher(){return '<div class="dhead"><div class="eyebrow">'+tr("Buch von Andrew D. Huberman")+'</div></div>'+hubTiles([["bibel","Kurzfassung","Die wichtigsten Regeln"],["buch","Original","Kaufen, Videos, Podcast"],["qv","Quellen","Seitenzahlen und Studien"]]);}
 function subTabs(t){const k=Object.keys(SUBTABS).find(g=>SUBTABS[g].some(x=>x[0]===t));if(!k)return "";
   return '<div class="seg subtabs">'+SUBTABS[k].map(x=>'<button type="button" data-act="subtab" data-t="'+x[0]+'"'+(x[0]===t?' class="on"':'')+'>'+tr(x[1])+'</button>').join("")+'</div>';}
@@ -2158,7 +2168,7 @@ function vAusdauer(){
 /* ---------------- Render: Seite zeichnen, Seitentitel, Zurück-Taste, Design ---------------- */
 /* 5.87 (Olivers Wunsch): offenes Fenster zuerst schliessen, die Seite darunter bleibt. Klick auf den Hintergrund = gleicher Weg wie «Nur ansehen»/«Abbrechen». */
 function sheetBack(){if($("whp")){whPopClose();return true;}const e=$("fabsheet");if(!e)return false;e.click();if($("fabsheet")===e)fabClose();return true;}
-function appBack(){if($("ci")){ciClose();return;}if(esBack())return;if(sheetBack())return;if(S.ob&&S.tab==="setup"){obBack();return;}if(S.confirm){S.confirm=null;render();return;}
+function appBack(){if($("tour")){if(TOUR.i>0)tourGo(-1);else tourEnd();return;}if($("ci")){ciClose();return;}if(esBack())return;if(sheetBack())return;if(S.ob&&S.tab==="setup"){obBack();return;}if(S.confirm){S.confirm=null;render();return;}
   if(S.tab==="setup"&&!S.setupEdit)return;if(S.tab==="setup"&&S.setupEdit){S.setupEdit=false;}
   /* 5.66 (Olivers Wunsch): Zurück geht eine Ebene hinauf – Unterseite → übergeordnete Seite → Hauptseite des Bereichs (Heute, Training, Fortschritt, Gesundheit, Profil), nie quer in einen anderen Bereich */
   if(S.tab==="gesund"&&S.hsub&&S.hsub!=="erholung"){S.hsub="erholung";render();window.scrollTo(0,0);return;}
@@ -2517,7 +2527,7 @@ function bannerHtml(b){return '<details class="banner '+b[0]+'"><summary><b>'+b[
 
 function greet(){const h=new Date().getHours();return (isEN()?(h<11?"Good morning":h<18?"Hi":"Good evening"):(h<11?"Guten Morgen":h<18?"Hallo":"Guten Abend"))+(S.cfg.name?", "+esc(String(S.cfg.name).trim().split(/\s+/)[0]):"");}
 function ringBig(frac,col,val,sub,label){const r=40,c=2*Math.PI*r,f=Math.max(0,Math.min(1,frac||0));
-  return '<div class="rb"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="'+r+'" fill="none" stroke="var(--surface-2)" stroke-width="9"/><circle cx="50" cy="50" r="'+r+'" fill="none" stroke="'+col+'" stroke-width="9" stroke-linecap="round" stroke-dasharray="'+(c*f).toFixed(1)+' '+c.toFixed(1)+'" transform="rotate(-90 50 50)" style="filter:drop-shadow(0 0 6px '+col+'55)"/></svg><div class="rbc"><b class="num">'+val+'</b>'+(sub?'<span>'+sub+'</span>':'')+'</div><div class="rbl">'+label+'</div></div>';}
+  return '<div class="rb"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="'+r+'" fill="none" stroke="var(--surface-2)" stroke-width="9"/><circle cx="50" cy="50" r="'+r+'" fill="none" stroke="'+col+'" stroke-width="9" stroke-linecap="round" stroke-dasharray="'+(c*f).toFixed(1)+' '+c.toFixed(1)+'" transform="rotate(-90 50 50)" style="filter:drop-shadow(0 0 6px '+col+'55)"/></svg><div class="rbc"><b class="num">'+val+'</b>'+(sub?'<span>'+sub+'</span>':'')+'</div><div class="rbl">'+String(label).replace(" · ",' <br class="rbbr">')+'</div></div>';}
 function weekStats(t){const ws=mondayOf(t),wi=info(ws);let plan=0,done=0;for(let k=0;k<7;k++){const dt=addDays(ws,k),d=dayF(dayNFor(dt));if(d.type==="rest"||(!wi.before&&wi.pause&&d.type==="kraft"))continue;const ok=hasData(S.sessions[sessId(dt,d.n)]);if(!ok&&sickAt(dt))continue;plan++;if(ok)done++;}return {plan,done,ws};}
 function shortT(d,rest){if(rest)return "Ruhe";if(d.type==="cardio")return {z2:"Locker",z34:"Zügig",z5:"Intervall"}[d.cardio]||"Cardio";return String(d.title||"Kraft").split(/[\/ ,·]/)[0].slice(0,8);}
 function weekStrip(t){const ws=mondayOf(t),wi=info(ws),pause=!wi.before&&wi.pause;let h='<div class="wstrip">';
@@ -4517,7 +4527,7 @@ function dbBuild(){const t=todayStr(),P=hcP(),D=dbCache(),o={t,D,ban:"",top:"",e
   if((D.ex||[]).length)o.ex=dbCard("#ff8a5b","🏃","Letzte Trainings (Uhr)",D.ex.map(x=>'<div class="prow"><span style="flex:1"><b>'+esc(x.t||"Training")+'</b><br><span class="small muted">'+fmtD(dKey(new Date(x.s)))+' · '+Math.round((new Date(x.e)-new Date(x.s))/6e4)+' Min</span></span></div>').join(""));
   return o;}
 /* Grosse Karte «Training heute» oben auf der Startseite (5.27): Titel, Umfang, Start-Knopf */
-function wkHero(t){const i=info(t);if(i.before)return '<div class="card wkhero" style="--pc:var(--accent)"><span class="eyebrow">'+tr("Plan")+'</span><b class="wkt">'+tr("Start")+' '+fmtD(S.cfg.startDate)+'</b><button type="button" class="btn sm ghost" data-tab="heute">'+tr("Plan ansehen")+' ›</button></div>';
+function wkHero(t){const i=info(t);if(i.before)return "";/* 5.106 (Olivers Wunsch): der Planstart steht nur oben auf der Trainingsseite */
   const d=dayF(i.cday),s=S.sessions[sessId(t,d.n)],pz=i.pause&&d.type==="kraft",rest=pz||d.type==="rest",done=hasData(s)&&!!s.end,run=!!fabRunning(),sk=!run?sickCard():"",
     col=rest?"var(--muted)":d.type==="cardio"?"var(--cardio)":"var(--accent)",nx=(d.ex||[]).length,
     meta=rest?tr("Erholung gehört zum Plan"):d.type==="cardio"?tr((/ca\./.test(cardioDur(d))?"":"ca. ")+cardioDur(d)+" Min"):d.type==="kraft"?(nx?tr(nx+" Übungen")+' · ':'')+tr("ca. 60 Min"):esc(tr(d.sub||""));
@@ -5831,11 +5841,10 @@ const DASH_W=[["rings","Ringe","block"],["form","Tagesform","tile"],["night","Na
 /* Zyklus-Bausteine nur, wenn das Zyklus-Modul (Women's Health) aktiv ist */
 function dashAvail(id){{const f=DASH_AREA[id];if(f&&!f())return false;}if(id==="cooper")return hasGoal("ausdauer");return !/^cycle/.test(id)||whOn();}
 /* 5.59: Standard wie Olivers Startseite – Ringe, Kacheln, unten «Training heute». Ohne Health Connect nur, was ohne Uhr Werte hat. */
-const DASH_DEF=["cyclecard","rings","form","sleep","weight","rhr","hrv","vo2","exlog","workout"];
+const DASH_DEF=["cyclecard","rings","form","sleep","weight","rhr","hrv","vo2","workout"];
 const DASH_HC=["form","night","sleep","rhr","hrv","stand"];
-/* 5.98: neue Kachel auch bei angepasster Startseite einmal zeigen (hinter der letzten Kachel); nach dem ersten Anpassen gilt nur noch die eigene Liste (cfg.dashX) */
-function dashNew(c){if(!Array.isArray(c)||S.cfg.dashX||c.includes("exlog"))return c;const L=c.slice();let k=-1;L.forEach((x,j)=>{if(dashKind(x)==="tile")k=j;});L.splice(k+1,0,"exlog");return L;}
-function dashIds(){const c=dashNew(S.cfg.dash);return (Array.isArray(c)?c.filter(id=>DASH_W.some(w=>w[0]===id)):(S.cfg.auto?DASH_DEF.concat(["fzcard"],trainOn()?[]:["kneecard"]):DASH_DEF).filter(id=>hcOn()||!DASH_HC.includes(id))).filter(dashAvail);}
+/* 5.106 (Olivers Wunsch): Trainings-Log steht unter Training › Mehr, nicht mehr im Standard des Dashboards (als Kachel weiter wählbar) */
+function dashIds(){const c=S.cfg.dash;return (Array.isArray(c)?c.filter(id=>DASH_W.some(w=>w[0]===id)):(S.cfg.auto?DASH_DEF.concat(["fzcard"],trainOn()?[]:["kneecard"]):DASH_DEF).filter(id=>hcOn()||!DASH_HC.includes(id))).filter(dashAvail);}
 function dashOn(id){return dashIds().includes(id);}
 function dashKind(id){const w=DASH_W.find(x=>x[0]===id);return w?w[2]:"tile";}
 function dashLayout(o){const t=o.t;let h='',tiles=[];const flush=()=>{if(tiles.length)h+='<div class="dtiles">'+tiles.join("")+'</div>';tiles=[];};
@@ -5876,8 +5885,8 @@ function dashEditor(){const L=dashIds(),off=DASH_W.filter(w=>!L.includes(w[0])&&
     '<div class="row" style="gap:6px;margin-top:6px"><button type="button" class="btn sm primary" data-act="x-dashedit">Fertig</button><button type="button" class="btn sm ghost" data-act="x-dashreset">Standard</button></div></div>';}
 document.addEventListener("click",ev=>{const b=ev.target.closest&&ev.target.closest("[data-act]");if(!b)return;const a=b.dataset.act;
   if(a==="x-dashedit"){S.dashEdit=!S.dashEdit;render();window.scrollTo(0,0);}
-  else if(a==="x-dashtog"){const L=dashIds(),id=b.dataset.id,i=L.indexOf(id);if(i>=0)L.splice(i,1);else{/* neue Kachel hinter die letzte Kachel, sonst ans Ende */let k=-1;L.forEach((x,j)=>{if(dashKind(x)==="tile")k=j;});if(dashKind(id)==="tile"&&k>=0)L.splice(k+1,0,id);else L.push(id);}S.cfg.dash=L;S.cfg.dashX=1;save("config","main",0);render();}
-  else if(a==="x-dashmv"){const L=dashIds(),i=L.indexOf(b.dataset.id),j=i+(+b.dataset.d);if(i<0||j<0||j>=L.length)return;[L[i],L[j]]=[L[j],L[i]];S.cfg.dash=L;S.cfg.dashX=1;save("config","main",0);render();}
+  else if(a==="x-dashtog"){const L=dashIds(),id=b.dataset.id,i=L.indexOf(id);if(i>=0)L.splice(i,1);else{/* neue Kachel hinter die letzte Kachel, sonst ans Ende */let k=-1;L.forEach((x,j)=>{if(dashKind(x)==="tile")k=j;});if(dashKind(id)==="tile"&&k>=0)L.splice(k+1,0,id);else L.push(id);}S.cfg.dash=L;save("config","main",0);render();}
+  else if(a==="x-dashmv"){const L=dashIds(),i=L.indexOf(b.dataset.id),j=i+(+b.dataset.d);if(i<0||j<0||j>=L.length)return;[L[i],L[j]]=[L[j],L[i]];S.cfg.dash=L;save("config","main",0);render();}
   else if(a==="x-dashreset"){delete S.cfg.dash;save("config","main",0);render();}});
 /* ---------------- Ringe anpassen ----------------
    Dashboard-Ringe frei wählbar: 1–4 Ringe, je Wert + Ziel. Gespeichert in S.cfg.rings = [{m:"steps",g:10000},…].
@@ -7166,6 +7175,50 @@ function fzDaysSheet(){fabClose();const el=document.createElement("div");el.id="
   const draw=()=>{el.innerHTML='<div class="fabsheet" role="dialog" aria-modal="true"><h2 style="margin:0 0 12px">'+tr("An welchen Tagen?")+'</h2>'+["faszien","yoga"].filter(area).map(k=>'<b>'+tr(k==="yoga"?"Yoga":"Faszien")+'</b><div class="fzwd">'+WDM.map((d,w)=>'<button type="button" data-fd="'+k+'" data-w="'+w+'" aria-pressed="'+D[k].includes(w)+'"'+(D[k].includes(w)?' class="on"':'')+'>'+tr(d)+'</button>').join("")+'</div>').join("")+'<button type="button" class="btn primary block" data-fd="ok">'+tr("Speichern")+'</button></div>';};
   draw();document.body.appendChild(el);el.addEventListener("click",ev=>{const b=ev.target.closest("[data-fd]");if(ev.target===el){fabClose();return;}if(!b)return;const k=b.dataset.fd;if(k==="ok"){S.cfg.areaDays=D;save("config","main",0);fabClose();render();return;}const w=+b.dataset.w,i=D[k].indexOf(w);if(i<0)D[k].push(w);else D[k].splice(i,1);draw();});}
 document.addEventListener("click",ev=>{if(ev.target.closest&&ev.target.closest('[data-act="fzdays"]'))fzDaysSheet();});
+/* ---------------- Rundgang durch die App (5.106, Olivers Wunsch) ----------------
+   Nach der Ersteinrichtung angeboten (tourAsk), jederzeit unter Profil › Wissen. Zeigt Schritt für Schritt nur, was die gewählten Bereiche haben (area).
+   Ein Schritt: [Seite, Ziel (CSS, leer = Karte in der Mitte), Titel, Text]. Fehlt das Ziel auf der Seite, fällt der Schritt weg. Neue Hauptfunktionen hier eintragen.
+   Die Seite darunter ist währenddessen gesperrt; Zurück-Taste = ein Schritt zurück. */
+const TOUR={i:-1,L:[],t:0};
+function tourSteps(){const T=trainOn(),K=area("kraft"),A=area("ausdauer"),E=area("essen"),F=fzOn(),N=barTabs(),on=(c,...x)=>c?[x]:[];
+  return [].concat(
+    [["start","#tabs","Hier wechselst du die Seite","Unten sind deine Bereiche. Es ist nur da, was du ausgewählt hast."]],
+    on(N.includes("start"),"start","#view .dash1","Dein Tag auf einen Blick","Die Ringe füllen sich über den Tag. Tippe auf einen Ring, um mehr zu sehen."),
+    on(N.includes("start"),"start",".dashpen","Passe das Dashboard an","Mit dem Stift wählst du Ringe und Kacheln und ihre Reihenfolge."),
+    on(T,"training","#view .card","Dein Training","Hier steht, was heute dran ist. Vor dem Start siehst du, wann dein Plan beginnt."),
+    on(T,"training","#view .card:has([data-act=sicknow]),#view .card:has([data-tab=plan])","Deine Woche","Tippe auf einen Tag, um das Training anzusehen. Bist du krank, ruht der Plan mit einem Tipp und nichts zählt als ausgefallen."),
+    on(T,"training","#view .ilist:has([data-tab=frei])","Etwas anderes machen","Mit «Freies Training» trägst du ein, was nicht im Plan steht, zum Beispiel Wandern oder Schwimmen."),
+    on(T,"training",".tmehr","Alles Weitere",K?"Unter «Mehr» findest du Wochenplan, Puls, Rekorde und alle Übungen.":"Unter «Mehr» findest du Wochenplan, Puls und Lauftest."),
+    on(T&&!!document.querySelector("#tabs .fab"),"training","#tabs .fab","Training starten","Antippen, Ort wählen, los. Läuft das Training, kannst du hier auch pausieren und beenden."),
+    on(K,"training","","So trägst du Sätze ein","Beim Krafttraining hat jede Übung eine Karte. Stell Gewicht und Wiederholungen mit − und ＋ ein und tippe auf «Satz fertig». Die Pause läuft dann von selbst. Wische zur nächsten Übung."),
+    on(T,"puls","#view .card","Puls live","Verbinde deine Uhr oder deinen Brustgurt. Die App zeigt dir im Training, ob du im richtigen Bereich bist."),
+    on(E,"essen","#view .essum","Dein Essen","Hier siehst du, was du heute gegessen hast und was noch übrig ist."),
+    on(E,"essen","#view .esmeal","Essen eintragen","Tippe auf ＋ und suche ein Lebensmittel oder scanne den Strichcode auf der Packung."),
+    on(F,"fasz","#view .fzpart","Tägliche Übungen","Hake ab, was du gemacht hast. Das ⓘ zeigt dir, wie die Übung geht, mit Video."),
+    on(area("knie"),"knie","#view .card","Knie-Reha","Dein Programm Schritt für Schritt. Trage nach jeder Einheit ein, wie stark das Knie schmerzt."),
+    on(area("schlaf"),"gesund","#view .tghead","Schlaf und Gesundheit","Schlaf, Puls und Bewegung für jeden Tag. Wische nach links oder rechts, um den Tag zu wechseln."),
+    on(whOn(),"zyklus","#view .card","Dein Zyklus","Trage deine Periode ein. Die App zeigt dir die Phase und passende Tipps."),
+    on(T,"verlauf","#view .card","Dein Fortschritt","Hier siehst du, wie oft du trainiert hast und wie du dich verbesserst."),
+    [["start","#menubtn","Dein Profil","Hier sind deine Angaben, Sicherung, Erinnerungen und Einstellungen. Deine Bereiche änderst du unter Einstellungen › Funktionen."],
+     ["start","","Das war’s","Du findest den Rundgang jederzeit wieder unter Profil › Wissen. Viel Spass!"]]);}
+function tourEl(){let e=$("tour");if(!e){e=document.createElement("div");e.id="tour";e.setAttribute("role","dialog");e.setAttribute("aria-modal","true");e.innerHTML='<i class="tourh"></i><div class="tourc"></div>';document.body.appendChild(e);}return e;}
+function tourFind(s){return s?[...document.querySelectorAll(s)].find(e=>e.getClientRects().length):null;}
+function tourAsk(){if($("tour"))return;const e=tourEl();TOUR.i=-1;e.className="mid";
+  e.lastChild.innerHTML='<b class="tourt">'+tr("Soll ich dir die App kurz zeigen?")+'</b><p>'+tr("Ein kurzer Rundgang durch alles, was du ausgewählt hast. Du kannst jederzeit aufhören.")+'</p><button type="button" class="btn primary block" data-tour="go">'+tr("Rundgang starten")+'</button><button type="button" class="btn ghost block" data-tour="end">'+tr("Später")+'</button>';}
+function tourStart(){fabClose();TOUR.L=tourSteps();TOUR.i=-1;tourGo(1);}
+function tourEnd(){clearInterval(TOUR.t);const e=$("tour"),was=TOUR.i>=0;if(e)e.remove();TOUR.i=-1;if(was)go("start");}
+function tourGo(d){let i=TOUR.i+d;const L=TOUR.L;
+  for(;;){if(i<0)return;if(i>=L.length){tourEnd();return;}const s=L[i];if(S.tab!==s[0])go(s[0]);if(!s[1]||tourFind(s[1]))break;/* Ziel gibt es nicht: Schritt weglassen */L.splice(i,1);if(d<0)i--;}
+  TOUR.i=i;const s=L[i],e=tourEl(),t=tourFind(s[1]);
+  if(t&&!t.closest(".tabs,.top")){const r=t.getBoundingClientRect();window.scrollTo(0,Math.max(0,window.scrollY+r.top-110));}
+  e.lastChild.innerHTML='<div class="tourp" aria-hidden="true">'+L.map((x,k)=>'<i'+(k<=i?' class="on"':'')+'></i>').join("")+'</div><b class="tourt">'+tr(s[2])+'</b><p>'+tr(s[3])+'</p><div class="tourb">'+
+    (i>0?'<button type="button" class="btn ghost" data-tour="back">'+tr("Zurück")+'</button>':'')+'<button type="button" class="btn primary" data-tour="next">'+tr(i===L.length-1?"Fertig":"Weiter")+'</button></div>'+(i<L.length-1?'<button type="button" class="toure" data-tour="end">'+tr("Rundgang beenden")+'</button>':'');
+  tourPos();clearInterval(TOUR.t);TOUR.t=setInterval(tourPos,300);/* Seite kann nachladen und neu zeichnen */}
+function tourPos(){const e=$("tour"),s=TOUR.L[TOUR.i];if(!e||!s)return;const t=tourFind(s[1]),h=e.firstChild,c=e.lastChild,H=window.innerHeight;
+  if(!t){e.className="mid";return;}e.className="";const r=t.getBoundingClientRect(),bar=document.querySelector(".tabs").getBoundingClientRect().top,inb=!!t.closest(".tabs,.top"),top=Math.max(r.top,inb?0:60),bot=Math.min(r.bottom,inb?H:bar,top+H*.42),p=6;
+  h.style.cssText="left:"+Math.max(4,r.left-p)+"px;top:"+(top-p)+"px;width:"+(Math.min(window.innerWidth-4,r.right+p)-Math.max(4,r.left-p))+"px;height:"+(bot-top+2*p)+"px;border-radius:"+(t.matches(".fab,#menubtn,.dashpen")?"999px":"22px");
+  const ch=c.offsetHeight,below=bot+p+14+ch<H-12;c.style.top=(below?bot+p+14:Math.max(12,top-p-14-ch))+"px";}
+document.addEventListener("click",ev=>{const b=ev.target.closest&&ev.target.closest("[data-tour]");if(!b)return;const a=b.dataset.tour;if(a==="go")tourStart();else if(a==="next")tourGo(1);else if(a==="back")tourGo(-1);else tourEnd();});
 /* ---------------- Einrichtung (neue Person) ---------------- */
 const KNEE_CHOICES=[["Es schmerzt schon bei Treppen oder Kniebeugen","Start mit ruhigen Halteübungen, täglich"],["Halten geht ohne Schmerz","Dazu langsame Kniebeugen-Bewegungen"],["Kniebeugen gehen gut","Springen und Laufen vorsichtig aufbauen"],["Springen geht wieder","Zurück zum normalen Sport, Knie-Übungen dazwischen"],["Keine Beschwerden mehr","Nur noch vorbeugen, 2× pro Woche"]];
 function nextMonday(){const t=todayStr(),m=mondayOf(t);return m===t?t:addDays(m,7);}
@@ -7206,10 +7259,10 @@ function suFinish(){const g=id=>($(id)||{}).value||"",name=g("su-name").trim(),a
   if(!ed&&S.ob&&S.ob.pw)pwApply(S.ob.pw,true);/* 5.53: Ziele, Ort, Start, Plan aus dem Assistenten */
   if(!ed&&S.ob&&S.ob.mods)c.mods=Object.assign({},S.ob.mods);if(!ed&&S.ob&&S.ob.pick)obPickApply(S.ob.pick);c.setupDone=1;save("config","main",0);
   if(!ed){save("config","plan",0);const u=num(g("su-u")),d=todayStr();if(w)S.body[d]={date:d,w,k:"Start",ci:1};if(u&&w)S.body[d].u=u;if(w&&S.ob&&S.ob.pre&&S.ob.pre.rhr)S.body[d].rhr=S.ob.pre.rhr;if(w)save("body",d,0);}
-  if(S.ob){if(S.ob.notif){S.cfg.notif=Object.assign(notifCfg(),{on:1});save("config","main",0);notifQueue();}obClear();if(ghTok()||ggOn()){S.setupEdit=false;toast((isEN()?"Welcome, ":"Willkommen, ")+name.split(/\s+/)[0]+"!");go("start");ghSync();return;}}
+  if(S.ob){if(S.ob.notif){S.cfg.notif=Object.assign(notifCfg(),{on:1});save("config","main",0);notifQueue();}obClear();if(ghTok()||ggOn()){S.setupEdit=false;toast((isEN()?"Welcome, ":"Willkommen, ")+name.split(/\s+/)[0]+"!");go("start");ghSync();if(!ed)setTimeout(tourAsk,900);return;}}
   const wantSync=!ed&&$("su-sync")&&$("su-sync").checked;S.setupEdit=false;
   toast(ed?"Gespeichert":(isEN()?"Welcome, ":"Willkommen, ")+name.split(/\s+/)[0]+"!");
-  if(wantSync&&!ghTok()){go("profil");ghLogin();}else{go("start");if(ghTok())ghSync();}}
+  if(wantSync&&!ghTok()){go("profil");ghLogin();}else{go("start");if(ghTok())ghSync();if(!ed)setTimeout(tourAsk,900);}}
 function suLoad(){const name=($("su-name")||{}).value||"";const slug=slugify(name);if(!slug){toast("Zuerst Namen eintragen");return;}
   try{localStorage.setItem(LS+"-profile",slug);}catch(e){}S.cfg=clone(DEFAULT_CFG);S.cfg.name=name.trim();S.setupEdit=false;
   toast(isEN()?"Profile “"+name.trim()+"” – sign in with GitHub to load your data":"Profil „"+name.trim()+"“ – mit GitHub anmelden, dann kommen die Daten");go("profil");if(!ghTok())ghLogin();else ghSync();}
