@@ -1052,7 +1052,7 @@ html[data-look="bunt"] :is(.wkhero,.hero-today) .chip{color:#10202f;background:r
 <script>
 (function(){
 "use strict";
-const APP_VERSION="5.112";
+const APP_VERSION="5.113";
 /* Netz: normal über fetch; schlägt das fehl, über den Browser-fetch der WebView (CORS-fähige Ziele) */
 function xfetch(u,o){return fetch(u,o).catch(e=>{if(window.CapacitorWebFetch&&window.CapacitorWebFetch!==fetch)return window.CapacitorWebFetch(u,o);throw e;});}
 /* ---------------- Grunddaten aus dem Buch ---------------- */
@@ -1368,6 +1368,7 @@ Object.assign(I18N_EN,{"Breda 2021, British Journal of Sports Medicine": "Breda 
 Object.assign(I18N_EN,{"Täglich, auch an Ruhetagen": "Daily, on rest days too", "Ohne Gerät: Ausfallschritte oder Step-ups": "Without equipment: lunges or step-ups"});
 Object.assign(I18N_EN,{"Satz fertig":"Set done"});
 Object.assign(I18N_EN,{"Was trifft zu?": "Which one is it?", "Am {0} ist schon eine Periode eingetragen. Das sind nur {1} Tage Abstand.": "A period is already entered on {0}. That is only {1} days apart.", "Es ist eine neue Periode": "It is a new period", "Dein Zyklus beginnt wieder bei Tag 1.": "Your cycle starts again at day 1.", "Nur eine Zwischenblutung": "Just spotting", "Dein Zyklus läuft normal weiter.": "Your cycle carries on as normal.", "Das alte Datum war falsch": "The old date was wrong", "Die eingetragene Periode wird auf den {0} verschoben.": "The entered period moves to {0}.", "Hat deine Periode begonnen?": "Has your period started?", "Dein Zyklus beginnt dann wieder bei Tag 1.": "Your cycle then starts again at day 1.", "Erster Tag": "First day", "Ja, eintragen": "Yes, enter it", "Das Datum liegt in der Zukunft": "The date is in the future", "Zwischenblutung eingetragen": "Spotting entered", "Datum geändert": "Date changed", "zählt nicht als neuer Zyklus": "does not count as a new cycle", "🩸 Periode gestartet": "🩸 Period started", "Zwischenblutung": "Spotting"});
+Object.assign(I18N_EN,{"Sicherung gespeichert": "Backup saved", "{0} Einheiten": "{0} sessions", "{0} Fotos": "{0} photos", "Nicht gefunden und darum nicht dabei: {0} Fotos": "Not found, so not included: {0} photos", "Sicherung wird erstellt…": "Creating backup…", "Die Datei liegt auf dem Handy im Ordner «Dokumente». Dort bleibt sie auch, wenn du die App löschst.": "The file is in your phone's Documents folder. It stays there even if you delete the app.", "Der Ordner «Dokumente» ist gesperrt. Wähle selber, wohin die Datei soll.": "The Documents folder is locked. Choose where to put the file.", "Sicherung": "Backup", "Die Datei liegt bei deinen Downloads.": "The file is in your downloads.", "Sicherung hat nicht geklappt. Ist genug Speicher frei?": "The backup did not work. Is there enough free storage?", "Sicherung wird eingelesen…": "Loading backup…", "Datei nicht lesbar – bitte eine Sicherung dieser App wählen.": "File not readable – please choose a backup from this app.", "Sicherung ist unvollständig": "Backup is incomplete", "Sicherung zurückgeholt": "Backup restored", "Die Datei bricht mitten drin ab. Alles Lesbare ist zurück.": "The file breaks off part-way. Everything readable has been restored.", "In der Datei fehlen {0} Fotos.": "{0} photos are missing from the file.", "Eine Datei mit allem: Trainings, Pläne, Einstellungen, Werte, Ernährung, Zyklus und Fotos. Sie bleibt auf dem Handy, auch wenn du die App löschst.": "One file with everything: sessions, plans, settings, readings, nutrition, cycle and photos. It stays on your phone even if you delete the app.", "Auf dem Handy speichern": "Save on this phone", "Woanders speichern oder teilen": "Save elsewhere or share", "Die Datei ist nicht verschlüsselt. Gib sie nur Leuten, denen du vertraust.": "The file is not encrypted. Only give it to people you trust.", "Liest so eine Datei wieder ein. Nach einer Neuinstallation geht das auch gleich auf der ersten Seite.": "Loads such a file again. After reinstalling you can also do this right on the first page."});
 /* ---------------- Übersetzen: tr() für Texte, trDom() nach jedem Rendern ---------------- */
 function isEN(){return S&&S.cfg&&S.cfg.lang==="en";}
 function applyLang(){const L=isEN()?L_EN:L_DE;WD.splice(0,7,...L.WD);WDM.splice(0,7,...L.WDM);MON.splice(0,12,...L.MON);document.documentElement.lang=isEN()?"en":"de";}
@@ -7120,6 +7121,7 @@ function obLogin(){const rd=ggReady(),busy=S.gg.state==="login";return '<div cla
           (S.gg.state==="err"?'<p class="small" style="color:var(--cardio);margin:0">'+esc(S.gg.msg)+'</p>':'')+'<p class="signnote">'+tr("Neu oder schon dabei – derselbe Knopf. Deine Daten liegen in deinem eigenen Google Drive.")+'</p>':
           '<p class="signnote">'+tr("Die Anmeldung mit Google braucht die neueste Version der App.")+'</p>')+
         '<button class="btn block obalt" data-ob="local" type="button">'+tr("Ohne Konto starten")+'</button>'+
+        '<label class="btn block obalt" style="display:flex;align-items:center;justify-content:center">'+tr("Sicherung zurückholen")+'<input type="file" id="obimp" hidden></label>'+
         '<p class="signnote">🔒 '+tr("Kein eigener Server, keine Werbung.")+' <a href="'+PRIVACY_URL+'" target="_blank" rel="noopener">'+tr("Datenschutz")+'</a></p></div>';}
 /* Plan-Assistent an die Auswahl anpassen; ohne Kraft und Ausdauer kein Plan */
 function obPwSync(){if(Array.isArray(S.ob.wk))obWkSync();}
@@ -7635,8 +7637,8 @@ function kontoPage(k){let h='';
   else if(k==="save"){const c=S.cfg;
   h+='<div class="card stack" style="gap:10px"><h3>Daten</h3><p class="small">'+(S.mode==="cloud"?"Alles wird automatisch beim Artifact gespeichert und ist auf jedem Gerät verfügbar, auf dem du angemeldet bist.":(ggOn()&&ghTok()&&devOn()?"Daten liegen auf dem Handy. Hauptspeicher ist dein Google Drive, GitHub bekommt automatisch eine Kopie zum Auswerten.":ggOn()?"Daten liegen auf dem Handy und werden automatisch in deinem Google Drive gesichert.":ghTok()&&devOn()?"Daten liegen auf dem Handy und werden automatisch auf GitHub gesichert (siehe GitHub-Sync).":"Daten liegen nur auf diesem Gerät – mit Google sichern (oben) oder regelmässig exportieren."))+'</p>'+
     /* 5.89 (Olivers Wunsch): erklären, wofür das ist */
-    '<div class="expl"><b>'+tr("Sicherung speichern")+'</b><p class="small">'+tr("Eine Datei mit allem, was du eingetragen hast, ohne deine Übungsfotos. Sinnvoll vor einem Handywechsel oder wenn du die App ohne Google-Konto nutzt.")+'</p><button class="btn block" data-act="export" type="button">'+tr("Sicherung speichern")+'</button></div>'+
-    '<div class="expl"><b>'+tr("Sicherung zurückholen")+'</b><p class="small">'+tr("Liest so eine Datei wieder ein, zum Beispiel auf einem neuen Handy.")+'</p><label class="btn block" style="display:flex;align-items:center;justify-content:center">'+tr("Datei auswählen")+'<input type="file" id="imp" accept=".json,application/json" hidden></label></div>'+
+    '<div class="expl"><b>'+tr("Sicherung speichern")+'</b><p class="small">'+tr("Eine Datei mit allem: Trainings, Pläne, Einstellungen, Werte, Ernährung, Zyklus und Fotos. Sie bleibt auf dem Handy, auch wenn du die App löschst.")+'</p><button class="btn primary block" data-act="export" type="button">'+tr("Auf dem Handy speichern")+'</button><button class="btn block" data-act="export" data-share="1" type="button" style="margin-top:8px">'+tr("Woanders speichern oder teilen")+'</button><p class="small muted" style="margin:8px 0 0">'+tr("Die Datei ist nicht verschlüsselt. Gib sie nur Leuten, denen du vertraust.")+'</p></div>'+
+    '<div class="expl"><b>'+tr("Sicherung zurückholen")+'</b><p class="small">'+tr("Liest so eine Datei wieder ein. Nach einer Neuinstallation geht das auch gleich auf der ersten Seite.")+'</p><label class="btn block" style="display:flex;align-items:center;justify-content:center">'+tr("Datei auswählen")+'<input type="file" id="imp" hidden></label></div>'+
     '<div class="expl"><b>'+tr("Tabelle für Excel")+'</b><p class="small">'+tr("Deine Trainingssätze und Wochen-Check-Werte als Tabelle, zum Beispiel für deinen Trainer. Lässt sich nicht wieder einlesen.")+'</p><button class="btn block" data-act="exportcsv" type="button">'+tr("Tabelle speichern (CSV)")+'</button></div>'+
     '</div>';
   }
@@ -8170,7 +8172,7 @@ document.addEventListener("click",ev=>{const mgb=ev.target.closest("#view .mseg 
   else if(a==="editday"){const n=+b.dataset.n;S.pick=null;if(S.editDay===n){S.editDay=null;save("config","plan",0);toast("Plan gespeichert");}else{S.editDay=n;S.editVar="ex";}render();}
   else if(a==="mv"){const d=day(+b.dataset.n),L=varArr(d,b.dataset.v||"ex"),k=+b.dataset.k,j=k+(+b.dataset.dir);if(j<0||j>=L.length)return;const t=L[k];L[k]=L[j];L[j]=t;save("config","plan");render();}
   else if(a==="rmex"){const d=day(+b.dataset.n);varArr(d,b.dataset.v||"ex").splice(+b.dataset.k,1);save("config","plan");render();}
-  else if(a==="export"){doExport();}
+  else if(a==="export"){doExport(b.dataset.share);}
   else if(a==="exportcsv"){doExportCsv();}
   else if(a==="libsec"){S.libSec=b.dataset.sec;render();}
   else if(a==="howto"){const x=libFor(b.dataset.ex);if(!x)return;if(KNEE_SECS.includes(x.sec))S.tab="knie";else{S.libSec=x.sec;S.tab="uebungen";}NAVS=[];render();const el=$("lib-"+x.id);if(el){const dt=el.closest("details");if(dt)dt.open=true;el.scrollIntoView();}}
@@ -8199,7 +8201,7 @@ document.addEventListener("change",ev=>{
   else if(t.dataset.pe&&(t.type==="checkbox"||t.tagName==="SELECT")){const d=day(+t.dataset.n);varArr(d,t.dataset.v||"ex")[+t.dataset.k][t.dataset.pe]=t.type==="checkbox"?t.checked:t.value;save("config","plan");}
   else if(t.dataset.cfg){const k=t.dataset.cfg;let v=t.value;if(k==="seqMode")delete S.cfg.seqCustom;if(["age","blockWeeks","phaseWeeks","act"].includes(k))v=num(v)||DEFAULT_CFG[k];if(k==="cycleOffset")v=num(v)||0;if(k==="blockWeeks")v=Math.max(10,Math.min(16,v));if(k==="phaseWeeks")v=Math.max(1,Math.min(+S.cfg.blockWeeks-1,v));if(k==="weight")v=num(v)==null?"":num(v);if(k==="kfa")v=num(v)==null?"":num(v);if(k==="hfmax")v=num(v)==null?"":num(v);if(k==="startDate"&&!v)v=S.cfg.startDate||DEFAULT_CFG.startDate;if(k==="startDate"&&v<suStartMin(S.cfg.startDate))v=suStartMin(S.cfg.startDate);if(k==="height")v=num(v)==null?"":num(v);if(k==="name"){v=v.trim();if(!v)v=S.cfg.name||"";}S.cfg[k]=v;save("config","main",300);render();}
   else if(t.id==="histex"){S.histEx=t.value;render();}
-  else if(t.id==="imp"){doImport(t.files&&t.files[0]);t.value="";}
+  else if(t.id==="imp"||t.id==="obimp"){doImport(t.files&&t.files[0],t.id==="obimp");t.value="";}
   else if(t.dataset.photo){const F=[...(t.files||[])];t.value="";uploadPhoto(t.dataset.photo,F);}
 });
 function findEx(id){for(const d of S.plan.days)for(const k of ["ex","hotel","bw"])for(const e of (d[k]||[]))if(e.id===id)return e;return KNEE.find(e=>e.id===id)||HOTEL_ALL.find(e=>e.id===id)||BW_ALL.find(e=>e.id===id)||exCatalog().find(e=>e.id===id)||null;}
@@ -8219,33 +8221,88 @@ async function doExportCsv(){const rows=[["Datum","Tag","Übung","Satz","Gewicht
   const body=[["Datum","Gewicht kg","Bauch cm","Ruhepuls","Schlaf h","Knie 0-10","Notiz"]];Object.values(S.body).sort((a,b)=>a.date<b.date?-1:1).forEach(b=>body.push([b.date,b.w,b.u,b.rhr,b.sl,b.kp,b.note||b.k||""]));
   const csv=R=>"\ufeff"+R.map(r=>r.map(csvCell).join(";")).join("\n"),dt=todayStr();
   const ok=await shareFiles([{name:"body-transform-saetze-"+dt+".csv",data:csv(rows),type:"text/csv"},{name:"body-transform-koerper-"+dt+".csv",data:csv(body),type:"text/csv"}],"Body Transform Export");toast(ok?"Export bereit":"Export hier nicht möglich");}
-async function doExport(){
-  const data=JSON.stringify({app:"protocols-trainingslog",exported:new Date().toISOString(),cfg:S.cfg,plan:S.plan,sessions:S.sessions,body:S.body,tests:S.tests,photos:S.photos,diary:S.diary||{}},null,1);
-  if(capP("Share")&&capP("Filesystem")){const ok=await shareFiles([{name:"body-transform-"+todayStr()+".json",data,type:"application/json"}],"Body Transform Sicherung");if(ok){toast("Export bereit");return;}}
-  if(S.downloads){try{await S.downloads.save({filename:"trainingslog-"+todayStr()+".json",data});toast("Export gespeichert");return;}catch(e){if(e&&e.code==="declined")return;}}
-  try{await navigator.clipboard.writeText(data);toast("Export in die Zwischenablage kopiert");}catch(e){toast("Export hier nicht möglich");}
-}
-/* Import absichern: fremde Dateien dürfen kein HTML/Script einschleusen (Texte ohne < >, Schlüssel/IDs/Daten nur einfache Zeichen,
-   keine __proto__-Schlüssel). Wichtig, weil der GitHub-Schlüssel im Handy liegt. */
-function cleanImp(v,k){
-  if(typeof v==="string"){if(/^(date|id)$/.test(k)&&!/^[\w:.\-]*$/.test(v))return undefined;if((k==="n"||k==="dayN")&&!/^(\d+|F:[\w.\-]+)$/.test(v))return undefined;return v.replace(/[<>]/g,"");}
-  if(Array.isArray(v))return v.map(x=>cleanImp(x,k)).filter(x=>x!==undefined);
-  if(v&&typeof v==="object"){const o={};Object.keys(v).forEach(kk=>{if(!/^[\w:.\-]+$/.test(kk)||/^(__proto__|constructor|prototype)$/.test(kk))return;const y=cleanImp(v[kk],kk);if(y!==undefined)o[kk]=y;});return o;}
-  if(typeof v==="number"&&!isFinite(v))return undefined;return v;}
-function doImport(file){
-  if(!file) return; const r=new FileReader();
-  r.onload=()=>{try{const d=cleanImp(JSON.parse(r.result),"");if(!d||!d.sessions)throw 0;
-    if(d.cfg){S.cfg=Object.assign(clone(DEFAULT_CFG),d.cfg);save("config","main",0);}
-    if(d.plan&&d.plan.days){S.plan=d.plan;save("config","plan",0);}
-    let delay=50;Object.keys(d.sessions).forEach(id=>{S.sessions[id]=d.sessions[id];save("sessions",id,delay+=40);});
-    Object.keys(d.body||{}).forEach(id=>{S.body[id]=d.body[id];save("body",id,delay+=40);});
-    Object.keys(d.tests||{}).forEach(id=>{S.tests[id]=d.tests[id];save("tests",id,delay+=40);});
-    toast("Import: "+Object.keys(d.sessions).length+" Einheiten");render();}catch(e){toast("Datei nicht lesbar – bitte einen Export dieser App wählen.");}};
-  r.readAsText(file);
-}
 $("tplus").addEventListener("click",()=>{T.end=Math.max(T.end,Date.now())+30000;$("timerbar").classList.remove("done");clearInterval(T.int);T.int=setInterval(tickTimer,250);tickTimer();});
 $("tstop").addEventListener("click",()=>{stopTimer();});
 
+/* ---------- 5.113 (Olivers Wunsch): Sicherung mit wirklich allem, auch Fotos ----------
+   Datei: Zeile 1 = Kopf {"app":BK_APP,"v":2,"np":Anzahl Fotos}, Zeile 2 = alle Daten (wie ghSnapshot, ohne tomb), dann eine Zeile pro Foto {k,v,d}, letzte Zeile {"end":n}.
+   Zeilenweise, damit viele grosse Fotos nie gleichzeitig im Speicher liegen. Speicherort Ordner «Dokumente» des Handys (bleibt nach dem Deinstallieren), sonst Teilen-Fenster bzw. Download.
+   Alte Sicherungen (eine JSON-Datei ohne Fotos) liest bkRestore weiterhin. */
+const BK_APP="body-transform-sicherung",BK_CH=5e5;
+let BK_BUSY=0;
+function bkData(){const C=cyc(),o={cfg:S.cfg,plan:S.plan,sessions:S.sessions,body:S.body,tests:S.tests,photos:S.photos,diary:S.diary||{},hrfree:hrFree(),nights:nightsGet()};
+  if(C.periods.length||Object.keys(C.d).length||Object.keys(C.sym||{}).length||C.len||C.plen||C.hc)o.cycle=C;return o;}
+/* Foto lesen: Arbeitsspeicher, Handy, sonst Google Drive */
+async function bkPhoto(k){const m=phMeta(k);if(!m)return null;if(PH[k]&&PH[k].v===m.v)return PH[k].d;
+  try{const r=JSON.parse(await kvGet(phDb(k))||"null");if(r&&r.v===m.v&&r.d)return r.d;}catch(e){}
+  if(m.gd&&ggOn())try{const q=await gdApi(GD+"/"+m.gd+"?alt=media");if(q.ok){const d=await q.text();if(/^data:image\//.test(d))return d;}}catch(e){}
+  return null;}
+/* put(Text) bekommt die Datei stückweise; Rückgabe: Anzahl gesicherter und fehlender Fotos */
+async function bkWrite(put){const K=Object.keys(S.photos).filter(phMeta);let n=0,miss=0;
+  await put(JSON.stringify({app:BK_APP,v:2,exported:new Date().toISOString(),np:K.length})+"\n"+JSON.stringify(bkData())+"\n");
+  for(const k of K){const d=await bkPhoto(k);if(!d){miss++;continue;}await put(JSON.stringify({k,v:S.photos[k].v,d})+"\n");n++;}
+  await put(JSON.stringify({end:n})+"\n");return {n,miss};}
+function bkName(){const d=new Date(),z=x=>String(x).padStart(2,"0");return "body-transform-sicherung-"+todayStr()+"-"+z(d.getHours())+z(d.getMinutes())+z(d.getSeconds())+".json";}
+/* über die Brücke zu Android in Stücken schreiben (nicht mitten in einem Emoji trennen), danach die Grösse nachprüfen */
+async function bkFile(FS,dir,name){let first=1,size=0,uri="";const enc=new TextEncoder();
+  try{const R=await bkWrite(async t=>{let i=0;while(i<t.length){let j=Math.min(t.length,i+BK_CH);const c=t.charCodeAt(j-1);if(j<t.length&&c>=0xD800&&c<0xDC00)j--;
+        const data=t.slice(i,j),o={path:name,data,directory:dir,encoding:"utf8"};if(first){o.recursive=true;const r=await FS.writeFile(o);uri=(r&&r.uri)||"";first=0;}else await FS.appendFile(o);size+=enc.encode(data).length;i=j;}});
+    const st=await FS.stat({path:name,directory:dir});if(+st.size!==size)throw {message:"Grösse"};return Object.assign(R,{uri,size});}
+  catch(e){try{await FS.deleteFile({path:name,directory:dir});}catch(_){}throw e;}}
+function bkDone(R,name,where){fabClose();$("toast").hidden=true;const el=document.createElement("div");el.id="fabsheet";el.className="fabback";const mb=R.size/1048576;
+  el.innerHTML='<div class="fabsheet" role="dialog" aria-modal="true"><h2 style="margin:0 0 8px">'+tr("Sicherung gespeichert")+'</h2><p style="margin:0 0 10px">'+tr(where)+'</p><p class="small" style="overflow-wrap:anywhere;margin:0 0 6px"><b>'+esc(name)+'</b></p><p class="small muted keep" style="margin:0 0 14px">'+
+    [tr("{0} Einheiten").replace("{0}",Object.keys(S.sessions).length),tr("{0} Fotos").replace("{0}",R.n),(mb<.1?"< 0,1":fmtKg(Math.round(mb*10)/10))+" MB"].join(" · ")+'</p>'+
+    (R.miss?'<p class="small" style="color:var(--cardio);margin:0 0 14px">'+tr("Nicht gefunden und darum nicht dabei: {0} Fotos").replace("{0}",R.miss)+'</p>':'')+'<button type="button" class="btn primary block" data-bkx="1">OK</button></div>';
+  el.addEventListener("click",ev=>{if(ev.target===el||ev.target.closest("[data-bkx]"))fabClose();});document.body.appendChild(el);}
+async function doExport(share){if(BK_BUSY)return;BK_BUSY=1;const name=bkName(),FS=capP("Filesystem"),SH=capP("Share");toast(tr("Sicherung wird erstellt…"));
+  try{
+    if(FS&&!share){let R=null;try{R=await bkFile(FS,"DOCUMENTS",name);}catch(e){}
+      if(R){bkDone(R,name,"Die Datei liegt auf dem Handy im Ordner «Dokumente». Dort bleibt sie auch, wenn du die App löschst.");return;}
+      if(SH)toast(tr("Der Ordner «Dokumente» ist gesperrt. Wähle selber, wohin die Datei soll."));}
+    if(FS&&SH){const R=await bkFile(FS,"CACHE",name);try{await SH.share({title:"Body Transform",files:[R.uri],dialogTitle:tr("Sicherung")});}catch(e){if(!/cancel/i.test(String(e&&e.message||e)))throw e;return;}
+      if(R.miss)toast(tr("Nicht gefunden und darum nicht dabei: {0} Fotos").replace("{0}",R.miss));return;}
+    const P=[],R=await bkWrite(async t=>{P.push(t);}),b=new Blob(P,{type:"application/json"}),a=document.createElement("a");R.size=b.size;a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},3000);
+    bkDone(R,name,"Die Datei liegt bei deinen Downloads.");
+  }catch(e){toast(tr("Sicherung hat nicht geklappt. Ist genug Speicher frei?"));}finally{BK_BUSY=0;}}
+/* Import absichern: fremde Dateien dürfen kein HTML/Script einschleusen (Texte ohne < >, Schlüssel/IDs/Daten nur einfache Zeichen, keine __proto__-Schlüssel).
+   food=1: in Ernährung und Einstellungen ist «n» ein Name, sonst die Nummer eines Trainingstags. */
+function cleanImp(v,k,food){
+  if(typeof v==="string"){if(/^(date|id)$/.test(k)&&!/^[\w:.\-]*$/.test(v))return undefined;if((k==="n"&&!food||k==="dayN")&&!/^(\d+|F:[\w.\-]+)$/.test(v))return undefined;return v.replace(/[<>]/g,"");}
+  if(Array.isArray(v))return v.map(x=>cleanImp(x,k,food)).filter(x=>x!==undefined);
+  if(v&&typeof v==="object"){const o={};Object.keys(v).forEach(kk=>{if(!/^[\w:.~\-]+$/.test(kk)||/^(__proto__|constructor|prototype)$/.test(kk))return;const y=cleanImp(v[kk],kk,food||kk==="diary"||kk==="cfg");if(y!==undefined)o[kk]=y;});return o;}
+  if(typeof v==="number"&&!isFinite(v))return undefined;return v;}
+async function* bkLines(file){const dec=new TextDecoder();let buf=[],i=0;while(i<file.size){const ab=await file.slice(i,i+1048576).arrayBuffer();i+=1048576;const L=dec.decode(ab,{stream:i<file.size}).split("\n");
+    buf.push(L[0]);for(let j=1;j<L.length;j++){yield buf.join("");buf=[L[j]];}}const r=buf.join("");if(r)yield r;}
+function bkApply(d){
+  if(d.cfg){S.cfg=Object.assign(clone(DEFAULT_CFG),d.cfg);save("config","main",0);}
+  if(d.plan&&d.plan.days){S.plan=d.plan;save("config","plan",0);}
+  ["sessions","body","tests","diary"].forEach((c,x)=>{let delay=50;S[c]=S[c]||{};Object.keys(d[c]||{}).forEach(id=>{if(!d[c][id])return;S[c][id]=d[c][id];save(c,id,delay+=40);});});
+  /* Fotos: ist genau dieses schon da, bleibt der vorhandene Eintrag (mit seiner Drive-Datei) */
+  Object.keys(d.photos||{}).forEach(k=>{const m=d.photos[k],l=S.photos[k];if(!m||l&&l.v===m.v)return;S.photos[k]=Object.assign({},m,{bk:1});delete PH[k];save("photos",k,0);});
+  if(Array.isArray(d.hrfree)&&d.hrfree.length){const L=hrFree(),seen=new Set(L.map(x=>x.d+"|"+x.t0));d.hrfree.forEach(x=>{if(x&&!seen.has(x.d+"|"+x.t0))L.push(x);});L.sort((a,b)=>(b.d+(b.t0||0))>(a.d+(a.t0||0))?1:-1);try{localStorage.setItem(LS+"-hrfree",JSON.stringify(L.slice(0,60)));}catch(e){}}
+  if(d.nights&&typeof d.nights==="object")try{localStorage.setItem(nightsKey(),JSON.stringify(Object.assign({},nightsGet(),d.nights)));}catch(e){}
+  if(d.cycle&&Array.isArray(d.cycle.periods)){const C=cyc(),rd=d.cycle.del||{};d.cycle.periods.forEach(p=>{if(p&&!rd[p.s])cycUndel(C,p.s);});cycSave(cycMerge(C,d.cycle));}
+  cfgRepair();applyTheme();}
+async function bkPhotoIn(x){if(!x||typeof x.k!=="string"||typeof x.d!=="string"||!/^data:image\/[a-z]+;base64,[A-Za-z0-9+/=]+$/.test(x.d))return 0;
+  const m=phMeta(x.k);if(!m||m.v!==x.v)return 0;if(!await kvPut(phDb(x.k),JSON.stringify({v:x.v,d:x.d})))return 0;
+  if(m.bk){delete m.bk;delete m.gd;save("photos",x.k,0);/* die alte Drive-Datei gibt es nach dem Zurücksetzen nicht mehr, phLoad lädt neu hoch */}return 1;}
+/* first=1: Start der App, vor der Einrichtung – ersetzt sie ganz */
+async function doImport(file,first){if(!file||BK_BUSY)return;BK_BUSY=1;let n=0,want=0,end=false,v2=false;toast(tr("Sicherung wird eingelesen…"));
+  const start=()=>{if(first&&S.ob){try{localStorage.setItem(LS+"-profile",obProfId());}catch(e){}S.cfg=Object.assign(clone(DEFAULT_CFG),{setupDone:1});S.sessions={};S.body={};S.tests={};S.photos={};S.diary={};S.tomb={};obClear();}};
+  const data=o=>{const d=cleanImp(o,"");if(!d||!d.sessions)throw 0;start();bkApply(d);if(first)S.cfg.setupDone=1;return d;};
+  let d=null;try{
+    const it=bkLines(file),h=await it.next();let H=null;try{H=JSON.parse(h.value);}catch(e){}
+    if(H&&H.app===BK_APP&&!H.sessions){v2=true;want=+H.np||0;const l=await it.next();d=data(JSON.parse(l.value));
+      for await(const line of it){if(!line)continue;let x=null;try{x=JSON.parse(line);}catch(e){continue;}if(x.end!=null){end=true;continue;}n+=await bkPhotoIn(x);}}
+    else d=data(JSON.parse(await file.text()));
+  }catch(e){if(!d){BK_BUSY=0;toast(tr("Datei nicht lesbar – bitte eine Sicherung dieser App wählen."));return;}}
+  /* Einträge ohne Bild in der Datei: behalten, wenn es noch auf dem Handy oder in Drive liegt */
+  for(const k of Object.keys(S.photos)){const m=S.photos[k];if(!m||!m.bk)continue;delete m.bk;if(m.loc&&!m.gd&&!await kvGet(phDb(k)))delete S.photos[k];save("photos",k,0);}
+  await lsSaveNow();BK_BUSY=0;if(first)go("start");else render();
+  const el=document.createElement("div");fabClose();$("toast").hidden=true;el.id="fabsheet";el.className="fabback";const cut=v2&&!end,L=[tr("{0} Einheiten").replace("{0}",Object.keys(d.sessions).length)];if(v2)L.push(tr("{0} Fotos").replace("{0}",n));
+  el.innerHTML='<div class="fabsheet" role="dialog" aria-modal="true"><h2 style="margin:0 0 8px">'+tr(cut?"Sicherung ist unvollständig":"Sicherung zurückgeholt")+'</h2><p style="margin:0 0 14px">'+L.join(" · ")+'</p>'+
+    (cut?'<p class="small" style="margin:0 0 14px">'+tr("Die Datei bricht mitten drin ab. Alles Lesbare ist zurück.")+'</p>':n<want?'<p class="small" style="margin:0 0 14px">'+tr("In der Datei fehlen {0} Fotos.").replace("{0}",want-n)+'</p>':'')+'<button type="button" class="btn primary block" data-bkx="1">OK</button></div>';
+  el.addEventListener("click",ev=>{if(ev.target===el||ev.target.closest("[data-bkx]"))fabClose();});document.body.appendChild(el);}
 /* ---------------- Konfigurator: Module ein/aus, Navigationsleiste, Sprache & Design ---------------- */
 const MODS=[
  ["dash","Übersicht","Schritte, Schlaf, Puls & Gewicht aus Health Connect","Gesundheit"],
