@@ -909,7 +909,7 @@ button.tgm{font:inherit;color:inherit;text-align:left;cursor:pointer}
 details.umore>summary b{font-size:1rem}
 .umore .card{background:none;border:0;padding:0;margin:0;box-shadow:none}
 /* 5.84 Faszien-Videos */
-.fzrow{display:flex;flex-direction:column;gap:2px}.fzrow .fzvid{align-self:flex-start;margin-left:34px;margin-bottom:4px}
+.fzrow{display:flex;align-items:center;gap:4px}.fzrow .fzit{flex:1;min-width:0;min-height:48px;align-items:center;margin:0}.fzib{flex:none;width:48px;height:48px;margin-right:-10px;border:0;background:none;color:inherit;display:grid;place-items:center;cursor:pointer}.fzib .ib{margin:0;pointer-events:none}
 
 /* 5.96 Ersteinrichtung mit Farbring */
 html.insetup header{display:none}html.insetup main{padding-top:calc(14px + env(safe-area-inset-top,0px))}
@@ -1016,7 +1016,7 @@ details.tmehr>summary{min-height:34px}details.tmehr .ilist{border:0;background:n
 <script>
 (function(){
 "use strict";
-const APP_VERSION="5.103";
+const APP_VERSION="5.104";
 /* Netz: normal über fetch; schlägt das fehl, über den Browser-fetch der WebView (CORS-fähige Ziele) */
 function xfetch(u,o){return fetch(u,o).catch(e=>{if(window.CapacitorWebFetch&&window.CapacitorWebFetch!==fetch)return window.CapacitorWebFetch(u,o);throw e;});}
 /* ---------------- Grunddaten aus dem Buch ---------------- */
@@ -1319,6 +1319,7 @@ Object.assign(I18N_EN,Object.fromEntries(Object.entries({"Über Health Connect h
 Object.assign(I18N_EN,{"2. Hier «Verbinden» tippen und «Alle zulassen» einschalten.":"2. Tap “Connect” here and switch on “Allow all”."});
 Object.assign(I18N_EN,{"Angelehnt an das Buch «Protocols» von Andrew D. Huberman. Keine offizielle App zum Buch.": "Inspired by the book “Protocols” by Andrew D. Huberman. Not an official app for the book.", "Vorschlag der App": "Suggested week", "Angelehnt an das Buch «Protocols» von Andrew D. Huberman, mit Grundlagen- und Kraftphase und Pausenwoche.": "Inspired by the book “Protocols” by Andrew D. Huberman, with a base and a strength phase and a break week.", "Die Tage für Faszien und Yoga sind eine Ergänzung der App.": "The days for fascia and yoga are an addition by the app.", "Trainingsplan angelehnt an Huberman": "Training plan inspired by Huberman", "Angelehnt an die Woche im Buch «Protocols» – fertig eingeteilt, du musst nichts planen. Mit Grundlagen- und Kraftphase und einer Pausenwoche alle 10–16 Wochen.": "Inspired by the week in the book “Protocols” – all laid out, nothing to plan. With a base and a strength phase and a break week every 10–16 weeks.", "Standardplan": "Standard plan", "Angelehnt an Andrew Hubermans Buch «Protocols»: pro Woche 3× Kraft, 3× Ausdauer, 1 Ruhetag.": "Inspired by Andrew Huberman’s book “Protocols”: 3× strength, 3× cardio and 1 rest day per week.", "Wie im Buch (Standard)": "As in the book (default)", "Kurzes Intervall unter der Woche, längere Einheit später": "Short intervals midweek, longer session later"});
 Object.assign(I18N_EN,{"Dein Cardio-Plan, angelehnt an das Buch: Zone 2 lang + Zone 3/4 + HIIT. Laut Buch hängt eine höhere VO₂max mit deutlich tieferem Sterberisiko zusammen (engl. S. 219–220). Wie schnell sie steigt, steht dort nicht – typisch sind Wochen bis Monate.": "Your cardio plan, inspired by the book: long Zone 2 + Zone 3/4 + HIIT. According to the book, a higher VO₂max goes with a clearly lower risk of death (Engl. pp. 219–220). It does not say how fast it rises – weeks to months are typical."});
+Object.assign(I18N_EN,{"So geht’s":"How to"});
 /* ---------------- Übersetzen: tr() für Texte, trDom() nach jedem Rendern ---------------- */
 function isEN(){return S&&S.cfg&&S.cfg.lang==="en";}
 function applyLang(){const L=isEN()?L_EN:L_DE;WD.splice(0,7,...L.WD);WDM.splice(0,7,...L.WDM);MON.splice(0,12,...L.MON);document.documentElement.lang=isEN()?"en":"de";}
@@ -4302,7 +4303,7 @@ function vFasz(){const d=S.fzD&&S.fzD<=todayStr()?S.fzD:todayStr(),f=fzDay(d),ws
   /* 2 · die Teile zum Abhaken */
   FZ_PARTS.filter(x=>x[0]==="y"?YO:FA).forEach(([p,t,sub,why,src])=>{const L=FZ_EX.filter(x=>x[1]===p),done=fzDone(f,p),n=fzCount(f,p);let g="",body="";
     L.forEach(x=>{if(x[2]&&x[2]!==g){g=x[2];body+='<div class="eyebrow fzg">'+tr(g)+'</div>';}
-      body+='<div class="fzrow"><label class="check fzit"><input type="checkbox" data-fz="'+x[0]+'" data-date="'+d+'"'+(f[x[0]]?' checked':'')+'><span><b>'+tr(x[3])+'</b><br><span class="small muted">'+tr(x[4])+'</span>'+(x[5]?' <span class="pg">'+fzSrc(x[5])+'</span>':'')+'</span></label>'+fzVid(FZ_EXV[x[0]])+'</div>';});
+      body+='<div class="fzrow"><label class="check fzit"><input type="checkbox" data-fz="'+x[0]+'" data-date="'+d+'"'+(f[x[0]]?' checked':'')+'><b>'+tr(x[3])+'</b></label><button type="button" class="fzib" data-act="fzhow" data-id="'+x[0]+'" aria-label="'+tr("So geht’s")+': '+tr(x[3])+'"><span class="ib">i</span></button></div>';});
     if(p==="y")body+='<label class="f" style="margin-top:6px">'+tr("Minuten Yoga")+'<input type="number" inputmode="numeric" min="0" max="300" data-fzmin="'+d+'" value="'+(num(f.ymin)!=null?esc(String(f.ymin)):'')+'"></label>';
     const head='<div class="row between" style="align-items:flex-start;flex-wrap:nowrap"><div><h3 style="margin:0">'+tr(t)+'</h3><div class="small muted">'+tr(sub)+'</div></div>'+(done?uiChip('✓','ok'):L.length>1?'<span class="small muted num">'+n+' / '+L.length+'</span>':'')+'</div>';
     h+='<div class="card stack fzpart" data-p="'+p+'" style="gap:6px">'+head+'<p class="small muted" style="margin:0">'+tr(why)+' <span class="pg">'+fzSrc(src)+'</span></p>'+body+'</div>';});
@@ -4318,6 +4319,11 @@ document.addEventListener("change",ev=>{const t=ev.target;if(!t||!t.dataset)retu
 document.addEventListener("click",ev=>{const b=ev.target.closest&&ev.target.closest('[data-act="fzd"]');if(!b)return;ev.preventDefault();const cur=S.fzD&&S.fzD<=todayStr()?S.fzD:todayStr();let n=addDays(cur,+b.dataset.n);if(n>todayStr())n=todayStr();S.fzD=n;render();});
 /* gespeicherte Pläne tragen noch «Mobilität» im Untertitel → beim Anzeigen ersetzen (nur Text, Daten bleiben) */
 function fzSub(t){return typeof t==="string"?t.replace("optional Mobilität","optional Faszien & Yoga").replace("Gehen · Mobilität","Gehen · Faszien & Yoga"):t;}
+/* 5.104 (Olivers Wunsch «zu viel Text»): in der Liste nur der Name, Anleitung, Quelle und Video im Fenster hinter ⓘ */
+document.addEventListener("click",ev=>{const b=ev.target.closest&&ev.target.closest('[data-act="fzhow"]');if(!b)return;ev.preventDefault();const x=FZ_EX.find(e=>e[0]===b.dataset.id);if(!x)return;fabClose();
+  const el=document.createElement("div");el.id="fabsheet";el.className="fabback";
+  el.innerHTML='<div class="fabsheet tipsheet" role="dialog" aria-modal="true"><h2 style="margin:0 0 10px">'+tr(x[3])+'</h2><p style="margin:0 0 12px">'+tr(x[4])+(x[5]?' <span class="pg">'+fzSrc(x[5])+'</span>':'')+'</p>'+fzVid(FZ_EXV[x[0]])+'<button type="button" class="btn block" data-fzx="1" style="margin-top:14px">'+tr("Schliessen")+'</button></div>';
+  document.body.appendChild(el);el.addEventListener("click",e=>{if(e.target===el||e.target.closest("[data-fzx]"))fabClose();});});
 /* ---------------- Wochen-Check: Montags-Abfrage und Seite «Wochen-Check» ---------------- */
 const CI_SEG={kp:{l:"Knie-Schmerz bei Belastung",min:0,max:10,lo:"0 = kein",hi:"10 = max"}};
 function ciList(){return Object.values(S.body).filter(b=>b&&b.date&&(b.ci||num(b.w)!=null)).sort((a,b)=>a.date<b.date?-1:1);}
