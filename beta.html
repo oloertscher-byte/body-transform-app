@@ -706,7 +706,7 @@ html[data-nav="bottom"] .fab .fabc{margin-top:-18px;width:62px;height:62px}
 .backbtn{align-self:flex-start}
 .hubgrid .mtile{min-width:0}
 .hubgrid .mtile b,.hubgrid .mtile span:not(.mi){min-width:0;max-width:100%}
-.hubgrid .mtile b{overflow-wrap:anywhere;hyphens:auto}
+.hubgrid .mtile b{overflow-wrap:break-word;hyphens:manual}
 /* 5.27: Seiten mit eigener Überschrift (.dhead) – Titel rutscht in die Kopfzeile neben den Profil-Kreis */
 /* 5.38: Kopfzeile bleibt immer gleich (kein Ausblenden/Tauschen beim Scrollen) – Seitentitel nur oben, Inhalt zeigt höchstens die Unterzeile */
 .top{transition:background .2s}
@@ -938,6 +938,9 @@ html.insetup header{display:none}html.insetup main{padding-top:calc(14px + env(s
 .insetup:has(.pvbar) #view{padding-bottom:76px}.insetup:has(.pvbar) .obp{min-height:calc(100dvh - 118px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))}
 .obp .dhead{margin:0 0 12px;padding:0}.obp .dhead .eyebrow{display:none}.obp h2.xl{font-size:2.6rem;line-height:1.05;text-transform:none;letter-spacing:0}.obring .spinf{animation:obspin 2.5s linear infinite}
 @media (max-height:780px){.obp h1,.obp h2.xl{font-size:2.2rem}.obcenter h1{font-size:2.6rem}.obring.dial{--rs:min(56vw,27dvh)}.obname{margin-top:4px}.obtabs{margin-top:8px}.obring.dial{margin-top:10px}.obslide{margin-top:4px}.obmore{margin-top:2px}.obfoot{padding-top:10px}}
+/* 5.96.1 (Olivers Wunsch): Kamera unter dem Geräte-Schild, Titel bekommt mehr Platz */
+.swhead{display:flex;gap:10px;align-items:flex-start;justify-content:space-between}.swh-l{flex:1 1 0;min-width:0}.swh-l .swn{overflow-wrap:break-word;hyphens:manual}.swh-r{flex:0 1 auto;max-width:46%;display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+html[data-nav="bottom"] main.has-timer .swcta{bottom:calc(130px + env(safe-area-inset-bottom,0px))}
 </style>
 
 <header class="top"><div class="wrap">
@@ -963,7 +966,7 @@ html.insetup header{display:none}html.insetup main{padding-top:calc(14px + env(s
 <script>
 (function(){
 "use strict";
-const APP_VERSION="5.96";
+const APP_VERSION="5.96.1";
 /* Netz: normal über fetch; schlägt das fehl, über den Browser-fetch der WebView (CORS-fähige Ziele) */
 function xfetch(u,o){return fetch(u,o).catch(e=>{if(window.CapacitorWebFetch&&window.CapacitorWebFetch!==fetch)return window.CapacitorWebFetch(u,o);throw e;});}
 /* ---------------- Grunddaten aus dem Buch ---------------- */
@@ -3068,8 +3071,8 @@ function swStepR(e){return SECONDS[e.id]?5:1;}
 function swDone(s,e){return !!(((s.ex||{})[e.id]||{}).done);}
 function swCard(s,it,i,n){const e=it.e,H=exHints(s,e,it.ph),{ex,saved,n:ns}=swSets(s,e),k=swCur(s,e),done=!!ex.done,all=k>=ns,dr=all?null:swDraft(s,e,k),bw=BODYWEIGHT[e.id];
   const range=H.range,tgt=e.kind==="K"?esc(e.reps||""):(range?range[0]+"–"+range[1]:tr("frei"))+" "+tr(swUnit(e));
-  let h='<div class="swcard'+(done?' done':'')+'" data-ex="'+e.id+'"><div class="row between" style="flex-wrap:nowrap;gap:8px;align-items:flex-start"><div style="min-width:0"><div class="eyebrow">'+tr("Übung")+' '+(i+1)+' / '+n+' · '+esc(tr(e.group||""))+'</div><h3 class="swn">'+esc(e.name)+'</h3>'+
-    '<div class="small muted">'+ns+' '+tr(ns===1?"Satz":"Sätze")+' · <b class="num">'+tgt+'</b></div></div><div class="row" style="flex-wrap:nowrap;gap:8px;align-items:center">'+(done?'<span class="okbadge">✓</span>':e.nr?'<span class="gnr">'+esc(gnrTxt(e.nr))+'</span>':'')+phBtn(e.id)+'</div></div>'+(done?'':exSwapHtml(s,e));/* 5.54: Ersatz-Hinweis + «Andere Übung» */
+  let h='<div class="swcard'+(done?' done':'')+'" data-ex="'+e.id+'"><div class="swhead"><div class="swh-l"><div class="eyebrow">'+tr("Übung")+' '+(i+1)+' / '+n+' · '+esc(tr(e.group||""))+'</div><h3 class="swn">'+esc(e.name)+'</h3>'+
+    '<div class="small muted">'+ns+' '+tr(ns===1?"Satz":"Sätze")+' · <b class="num">'+tgt+'</b></div></div><div class="swh-r">'+(done?'<span class="okbadge">✓</span>':e.nr?'<span class="gnr">'+esc(gnrTxt(e.nr))+'</span>':'')+phBtn(e.id)+'</div></div>'+(done?'':exSwapHtml(s,e));/* 5.54: Ersatz-Hinweis + «Andere Übung» */
   h+=H.hint;
   h+='<div class="swpills">';for(let q=0;q<ns;q++){const x=saved[q],f=swFilled(x);h+='<button type="button" class="swpill'+(f?' ok':'')+(q===k&&!done?' on':'')+'" data-act="swsel" data-ex="'+e.id+'" data-k="'+q+'">'+(f?(num(x.w)?fmtKg(num(x.w))+'×':'')+esc(x.r):tr("Satz")+' '+(q+1))+'</button>';}
   h+='</div>';
