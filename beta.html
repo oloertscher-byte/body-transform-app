@@ -944,6 +944,25 @@ html[data-nav="bottom"] main.has-timer .swcta{bottom:calc(130px + env(safe-area-
 /* 5.96.3: Aufklappen überall mit + und – */
 :is(.swmore,.obmore,.cdet,details:not([class]))>summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px}:is(.swmore,.obmore,.cdet,details:not([class]))>summary::-webkit-details-marker{display:none}
 :is(.swmore,.obmore,.cdet,details:not([class]))>summary::after{content:"+";font:700 1.5rem/1 var(--f-display);color:var(--accent);flex:none;width:28px;text-align:center}:is(.swmore,.obmore,.cdet,details:not([class]))[open]>summary::after{content:"–"}
+/* 5.97 Ersteinrichtung Konzept 2: Farbkarten */
+.okp{position:fixed;inset:0;z-index:4;overflow-y:auto;overscroll-behavior:contain;display:flex;flex-direction:column;background:var(--bg);color:#07090c;font-size:1rem;padding-top:env(safe-area-inset-top,0px)}.insetup:has(.pvbar) .okp{bottom:calc(72px + env(safe-area-inset-bottom,0px))}.insetup .pvbar{z-index:6}
+.ok-dark{background:var(--bg);color:var(--fg)}.okp h1{font:700 3.2rem/.98 var(--f-display);margin:0;text-transform:none}
+.ok-bands{height:34dvh;flex:none;display:flex;flex-direction:column}.ok-bands>div{display:flex;align-items:center;justify-content:flex-end;padding-right:24px;min-height:0;color:#07090c}
+.okp>.ok-dark{flex:1 0 auto;display:flex;flex-direction:column;padding:16px 20px calc(16px + env(safe-area-inset-bottom,0px))}.ok-bands+.ok-dark h1{margin-top:18px}
+.ok-bar{display:flex;align-items:center;gap:6px;flex:none}.ok-bar .obback{margin-left:0}.ok-prog{flex:1;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:5px}.ok-prog i{height:10px;border-radius:5px}
+.ok-wahl{padding:10px 16px calc(16px + env(safe-area-inset-bottom,0px));overflow-x:hidden}.ok-stack{position:relative;flex:1 1 auto;min-height:380px;margin:8px 0 14px}.ok-next,.ok-card{position:absolute;inset:0;border-radius:32px}.ok-next{transform:scale(.95) translateY(12px);opacity:.55}
+.ok-card{overflow:hidden;padding:26px;display:flex;flex-direction:column;touch-action:pan-y;user-select:none;color:#07090c}.ok-disc{position:absolute;right:-90px;top:-70px;width:min(380px,95vw);aspect-ratio:1;border-radius:50%}.ok-card>svg{position:relative;align-self:flex-end;width:min(236px,30dvh);height:min(236px,30dvh);margin-top:6px;flex:none}.ok-card h1{position:relative;margin-top:auto;font-size:clamp(2.6rem,14vw,3.7rem)}.ok-card p{position:relative;margin:10px 0 0;font-size:1.15rem;line-height:1.4;font-weight:500}
+.ok-two{display:grid;grid-template-columns:1fr 1fr;gap:12px;flex:none}.ok-two button,.ok-go{min-height:60px;border:0;border-radius:18px;font:600 1.08rem var(--f-body);cursor:pointer}.ok-no{background:none;border:2px solid var(--muted)!important;color:var(--fg)}.ok-yes{color:#07090c}.ok-go{width:100%;background:var(--fg);color:var(--bg);flex:none}
+.ok-name{background:#ffd23f;padding:8px 20px 16px;flex:none}.ok-name .obback,.ok-fin .obback{color:inherit}.ok-name label{display:block;font:700 2.3rem/1 var(--f-display)}.ok-name input{width:100%;min-height:52px;border:0;border-bottom:3px solid #07090c;border-radius:0;background:none;color:#07090c;font:700 2.2rem var(--f-display);padding:0}.ok-name input::placeholder{color:rgba(7,9,12,.5)}
+.ok-sex{display:grid;grid-template-columns:1fr 1fr;flex:none}.ok-sex button{min-height:58px;border:0;color:#07090c;font:700 1.5rem var(--f-display);cursor:pointer}.ok-sex button[aria-pressed="false"]{opacity:.55}.ok-sex:not(:has([aria-pressed="true"])) button{opacity:1}
+.ok-row{flex:1 0 82px;max-height:170px;display:flex;align-items:center;gap:10px;padding:4px 18px 4px 20px}.ok-row label{flex:1;min-width:0;font-weight:600}.ok-val{display:flex;align-items:baseline;gap:6px}.ok-val input{width:4.2ch;field-sizing:content;min-width:0;padding:0;border:0;background:none;color:#07090c;font:700 clamp(2.8rem,8dvh,4.2rem)/1 var(--f-display)}.ok-val small{font-size:1.05rem;font-weight:500}
+.ok-row button{width:58px;height:58px;flex:none;border:0;border-radius:50%;background:#07090c;color:#f2f5f8;font:600 1.6rem/1 var(--f-body);cursor:pointer;touch-action:manipulation;user-select:none;-webkit-touch-callout:none}
+.ok-end{flex:none!important;padding:10px 20px calc(16px + env(safe-area-inset-bottom,0px))!important}.ok-end .obmore{margin:0 0 8px}
+.ok-sec{padding:20px;color:#07090c;display:flex;flex-direction:column;gap:8px}.ok-sec h1{font-size:2.3rem;margin-bottom:6px}.ok-sec button{text-align:left;padding:12px 14px;border:0;border-radius:14px;background:rgba(255,255,255,.4);color:#07090c;font:400 .95rem/1.35 var(--f-body);cursor:pointer}.ok-sec button b,.ok-sec button span{display:block}.ok-sec .on{background:#07090c;color:#f2f5f8}.ok-sec label{font-weight:600;font-size:.92rem}.ok-sec input{width:100%;margin-top:4px;background:rgba(255,255,255,.6);color:#07090c;border:0;color-scheme:light}.ok-sec p{margin:0}
+.ok-fin>h1{padding:0 20px 18px}.ok-fin>.obback{margin:8px 0 0 8px}.ok-list{flex:1 1 auto;display:flex;flex-direction:column}.ok-list>div{flex:1 1 0;min-height:54px;max-height:170px;padding:0 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;color:#07090c;animation:okin .35s ease-out backwards}.ok-list b{font:700 clamp(1.8rem,5dvh,2.9rem)/1 var(--f-display)}.ok-list svg{width:42px;height:42px;flex:none}@keyframes okin{from{transform:translateX(100%)}}
+@media (prefers-reduced-motion:reduce){.ok-list>div{animation:none}}
+.ok-bands svg{height:66%;width:auto;aspect-ratio:1}.ok-card.fly{transition:transform .22s ease-in,opacity .22s}
+@supports (field-sizing:content){.ok-val input{width:auto;min-width:1.5ch;max-width:5ch}}
 </style>
 
 <header class="top"><div class="wrap">
@@ -969,7 +988,7 @@ html[data-nav="bottom"] main.has-timer .swcta{bottom:calc(130px + env(safe-area-
 <script>
 (function(){
 "use strict";
-const APP_VERSION="5.96.4";
+const APP_VERSION="5.97";
 /* Netz: normal über fetch; schlägt das fehl, über den Browser-fetch der WebView (CORS-fähige Ziele) */
 function xfetch(u,o){return fetch(u,o).catch(e=>{if(window.CapacitorWebFetch&&window.CapacitorWebFetch!==fetch)return window.CapacitorWebFetch(u,o);throw e;});}
 /* ---------------- Grunddaten aus dem Buch ---------------- */
@@ -1250,6 +1269,8 @@ Object.assign(I18N_EN,{"Plan mit Übungen, Gewichten und Pausen": "Plan with exe
 Object.assign(I18N_EN,{"Verbunden": "Connected", "Hast du eine Uhr oder Waage?": "Do you have a watch or scales?", "Das hat die App gefunden:": "The app found this:", "Noch keine Körperdaten gefunden – kein Problem.": "No body data found yet – no problem.", "Über Health Connect holt die App Schritte, Puls, Schlaf und Gewicht selbst.": "Through Health Connect the app gets steps, heart rate, sleep and weight by itself.", "Zum Beispiel von Garmin, Fitbit, Samsung, Oura oder Withings.": "For example from Garmin, Fitbit, Samsung, Oura or Withings.", "Tipp: «Alle erlauben».": "Tip: “Allow all”.", "Daten verbinden": "Connect data", "lese Daten…": "reading data…"});
 /* 5.96.4 */
 Object.assign(I18N_EN,{"Dazu die Videos von Andrew Huberman, wo er die Übung zeigt.":"Plus the videos by Andrew Huberman where he shows the exercise.","Dazu pro Übung ein Video: wenn möglich von Andrew Huberman selbst, sonst eine kurze Anleitung von bekannten Trainern und Physiotherapeuten.":"Plus one video per exercise: from Andrew Huberman himself where possible, otherwise a short tutorial from well-known coaches and physical therapists.","Die wichtigsten Punkte zur Ausführung und dein eigenes Foto vom Gerät in deinem Gym.":"The key points for good form and your own photo of the machine in your gym."});
+/* 5.97 */
+Object.assign(I18N_EN,{"Ein Plan mit Übungen, Gewichten und Pausen. Du hakst nur noch ab.": "A plan with exercises, weights and rests. You just tick off.", "Zone 2 und Intervalle. Dein Puls läuft live mit.": "Zone 2 and intervals. Your heart rate runs live.", "Kurze Übungen für bewegliche Gelenke, jede mit Video.": "Short exercises for mobile joints, each with a video.", "Geführte Videos für ruhige Tage.": "Guided videos for calm days.", "Kalorien, Protein und Ballaststoffe. Mit Scanner für Packungen.": "Calories, protein and fibre. With a scanner for packaging.", "Die App sagt dir am Morgen, wie fit du heute bist.": "In the morning the app tells you how fit you are today.", "Schritt für Schritt bei Schmerzen unter der Kniescheibe.": "Step by step with pain below the kneecap.", "Training und Erholung passend zu deinem Zyklus.": "Training and recovery that fit your cycle.", "Acht kurze Fragen, dann steht dein Programm.": "Eight quick questions and your programme is ready.", "Brauch ich nicht": "Don’t need it", "Will ich": "I want this", "Ich heisse": "My name is", "Los geht’s, {0}!": "Let’s go, {0}!", "Konzept 1: Farbring": "Concept 1: colour ring", "Konzept 2: Farbkarten": "Concept 2: colour cards", "Körperfett": "Body fat"});
 /* ---------------- Übersetzen: tr() für Texte, trDom() nach jedem Rendern ---------------- */
 function isEN(){return S&&S.cfg&&S.cfg.lang==="en";}
 function applyLang(){const L=isEN()?L_EN:L_DE;WD.splice(0,7,...L.WD);WDM.splice(0,7,...L.WDM);MON.splice(0,12,...L.MON);document.documentElement.lang=isEN()?"en":"de";}
@@ -6648,7 +6669,7 @@ function obSkip(st){if(st==="konto")return !ggOn();if(st==="hc")return !hcP();if
   if(st==="extra")return !P.includes("knie")&&!P.includes("zyklus");if(st==="plan"||st==="woche")return !obTrain();return false;}
 function obNext(){let i=OB_STEPS.indexOf(S.ob.step)+1;while(i<OB_STEPS.length-1&&obSkip(OB_STEPS[i]))i++;const st=OB_STEPS[i];
   if(st==="fertig"&&S.ob.found){obFinishExisting();return;}obGo(st);}
-function obBack(){let i=OB_STEPS.indexOf(S.ob.step)-1;while(i>0&&obSkip(OB_STEPS[i]))i--;if(i<0)return;obGo(OB_STEPS[i]);}
+function obBack(){if(S.ob.step==="wahl"&&obK()===2&&S.ob.ci>0){S.ob.ci--;obSave();render();return;}let i=OB_STEPS.indexOf(S.ob.step)-1;while(i>0&&obSkip(OB_STEPS[i]))i--;if(i<0)return;obGo(OB_STEPS[i]);}
 const G_LOGO='<svg class="glogo" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.6 13.3l7.9 6.1C12.4 13.7 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.4c-.5 2.9-2.2 5.3-4.6 6.9l7.4 5.7c4.3-4 6.9-9.9 6.9-17.1z"/><path fill="#FBBC05" d="M10.5 28.6c-.5-1.4-.8-3-.8-4.6s.3-3.2.8-4.6l-7.9-6.1C1 16.6 0 20.2 0 24s1 7.4 2.6 10.7l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.8-5.8l-7.4-5.7c-2.1 1.4-4.8 2.3-8.4 2.3-6.3 0-11.6-4.2-13.5-9.9l-7.9 6.1C6.6 42.6 14.6 48 24 48z"/></svg>';
 function obHead(){const L=OB_STEPS.filter(x=>x!=="start"&&x!=="konto"&&!obSkip(x)),i=L.indexOf(S.ob.step);if(i<0||S.ob.found)return "";return '<div class="obdots">'+L.map((x,k)=>'<i style="background:'+(k<=i?OB_AREAS[k%8][4]:'var(--surface-2)')+'"'+(k===i?' class="now"':'')+'></i>').join("")+'</div>';}
 function obPrefill(){const p=S.ob.pre||{};return {name:S.ob.name,weight:p.w!=null?String(p.w).replace(".",isEN()?".":","):"",height:p.h||"",kfa:p.kfa!=null?String(p.kfa).replace(".",isEN()?".":","):""};}
@@ -6668,6 +6689,7 @@ async function obFinishExisting(){const keep={lang:S.cfg.lang,theme:S.cfg.theme,
 function vOnboard(){const st=S.ob.step;let h=obHead();
   /* 5.48: Sprache und Design als erste Seite, noch vor der Anmeldung (Olivers Wunsch) – vorher versteckt hinter dem Zahnrad */
   if(S.ob.lang!=null&&S.cfg.lang!==S.ob.lang)S.cfg.lang=S.ob.lang;if(S.ob.theme&&S.cfg.theme!==S.ob.theme){S.cfg.theme=S.ob.theme;applyTheme();}
+  if(obK()===2){const C=vObCards(st);if(C!=null)return C;}
   {const R=vObRing(st);if(R!=null)return (st==="start"||st==="fertig"?"":h)+R;}
   const nav=(next,skip)=>'<div class="obfoot">'+next+(skip?'<button class="btn block obalt" data-act="obskip" type="button">'+tr(skip)+'</button>':'')+'</div></div>';h+='<div class="obp">'+OB_BACK;
   if(st==="konto"&&ggOn()){const a=ggAcc(),c=S.ob.gcheck;h+='<div class="dhead"><div class="eyebrow">Konto</div><h2 class="xl">'+(S.ob.found?'Willkommen zurück':'Konto')+'</h2></div><div class="card stack" style="gap:10px"><p>✅ <b>Angemeldet als '+esc(a.email||a.name)+'</b></p>'+
@@ -6682,7 +6704,7 @@ function vOnboard(){const st=S.ob.step;let h=obHead();
   return h;}
 /* Testmodus «Ersteinrichtung testen»: eigene Daten werden auf dem Handy geparkt, die App startet wie neu.
    Während der Vorschau: kein Hochladen zu Google Drive/GitHub, keine Erinnerungen. «Beenden» stellt alles wieder her. */
-const PV_KEEP=[LS+"-beta",LS+"-ggcid",LS+"-ghcid",LS+"-park",LS+"-dev"];
+const PV_KEEP=[LS+"-beta",LS+"-ggcid",LS+"-ghcid",LS+"-park",LS+"-dev",LS+"-obk"];
 function pvOn(){try{return !!localStorage.getItem(LS+"-park");}catch(e){return false;}}
 /* 5.36: geparkte Daten liegen in IndexedDB (zu gross für localStorage); localStorage hält nur die Markierung «1» */
 function pvKeys(){const K=[];for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.indexOf(LS)===0&&!PV_KEEP.includes(k))K.push(k);}return K;}
@@ -6697,7 +6719,8 @@ async function pvEnd(){let P=null;try{const m=localStorage.getItem(LS+"-park");P
   if(P.d[LS]){await kvPut(LS,P.d[LS]);try{localStorage.setItem(LS,P.d[LS]);}catch(e){}}
   await kvDel(LS+"-park");localStorage.removeItem(LS+"-park");location.reload();}
 function pvBanner(){return pvOn()?'<div class="pvbar" role="status"><span>🧪 <b>Testmodus</b> · nichts wird gesichert</span><button class="btn sm primary" data-act="pvend" type="button">Beenden</button></div>':'';}
-function pvCard(){return '<div class="card row" style="gap:10px;align-items:center"><span class="small" style="flex:1"><b>Ersteinrichtung testen</b><br><span class="muted">Die App startet wie bei einer neuen Person. Deine Daten werden geparkt und mit «Beenden» zurückgeholt.</span></span><button class="btn sm" data-act="pvstart" type="button"'+(pvOn()?' disabled':'')+'>Testen</button></div>';}/* ---------------- Ersteinrichtung mit Farbring (5.96, Olivers Wahl: Konzept 1 «Farbring», Entwurf im Design-Artefakt GAzQLxue53E5c1iHZiZmev) ----------------
+function pvCard(){return '<div class="card stack" style="gap:12px"><div><span class="small"><b>Ersteinrichtung testen</b><br><span class="muted">Die App startet wie bei einer neuen Person. Deine Daten werden geparkt und mit «Beenden» zurückgeholt.</span></span></div><div class="row" style="gap:8px">'+[[1,"Konzept 1: Farbring"],[2,"Konzept 2: Farbkarten"]].map(k=>'<button class="btn sm" data-act="pvk" data-k="'+k[0]+'" type="button"'+(pvOn()?' disabled':'')+'>▶ '+tr(k[1])+'</button>').join("")+'</div></div>';}
+document.addEventListener("click",ev=>{const b=ev.target.closest&&ev.target.closest('[data-act="pvk"]');if(!b)return;try{localStorage.setItem(LS+"-obk",b.dataset.k);}catch(e){}pvStart();});/* ---------------- Ersteinrichtung mit Farbring (5.96, Olivers Wahl: Konzept 1 «Farbring», Entwurf im Design-Artefakt GAzQLxue53E5c1iHZiZmev) ----------------
    Schritte: start (Ring + Anmeldung) → konto (nur mit Google) → wahl (Ring mit 8 Bereichen) → hc → du (Name, Geschlecht, Alter/Grösse/Gewicht am Ring)
    → extra (nur Knie/Zyklus) → plan + woche (Plan-Assistent, nur mit Kraft/Ausdauer) → fertig. Gespeichert wird am Schluss über suFinish() (260), das die
    versteckten Felder aus obHidden() liest; obPickApply() setzt danach Leiste, Module und Ringe passend zur Auswahl. Bluetooth und Mitteilungen fragt die App erst, wenn man sie braucht. */
@@ -6725,6 +6748,8 @@ function obDialV(m){const v=obDu()[m[0]];return v==null?m[6]:v;}
 function obDialDash(m,v){const u=2*Math.PI*124;return Math.max(1,(v-m[3])/(m[4]-m[3])*u).toFixed(0)+" "+u.toFixed(0);}
 function obLast(){const P=obPicks(),k=S.ob.last&&P.includes(S.ob.last)?S.ob.last:P[P.length-1],a=OB_AREAS.find(x=>x[0]===(S.ob.last||k));
   return a?'<i style="background:'+a[4]+'"></i><div><b>'+tr(a[2])+'</b><span>'+tr(a[3])+'</span></div>':'<i></i><div><b>'+tr("Dein Ring ist noch leer")+'</b><span>'+tr("Jede Farbe steht für einen Bereich der App.")+'</span></div>';}
+function obMoreHtml(d){return '<div class="grid2"><label class="f">'+tr("Körperfett %")+'<input inputmode="decimal" data-obf="kfa" value="'+esc(d.kfa||"")+'" placeholder="'+tr("Schätzung")+'"></label><label class="f">'+tr("Bauch cm")+'<input inputmode="decimal" data-obf="u" value="'+esc(d.u||"")+'" placeholder="'+tr("Nabelhöhe")+'"></label>'+
+        '<label class="f">'+tr("Aktivität im Alltag")+'<select data-obf="act">'+[[1.2,"sitzend"],[1.375,"leicht aktiv"],[1.55,"moderat aktiv"],[1.725,"sehr aktiv"],[1.9,"extrem aktiv"]].map(x=>'<option value="'+x[0]+'"'+(+(d.act||1.55)===x[0]?' selected':'')+'>'+tr(x[1])+'</option>').join("")+'</select></label><label class="f">'+tr("Maximalpuls, falls gemessen")+'<input inputmode="numeric" data-obf="hf" value="'+esc(d.hf||"")+'"></label></div>';}
 function vObRing(st){const lt=S.cfg.theme==="light";
   if(st==="start"){const rd=ggReady(),busy=S.gg.state==="login";
     return '<div class="obp obcenter"><div class="obtop"><div class="obsw"><button type="button" data-act="setlang" data-l=""'+(isEN()?'':' class="on"')+'>DE</button><button type="button" data-act="setlang" data-l="en"'+(isEN()?' class="on"':'')+'>EN</button></div>'+
@@ -6749,8 +6774,7 @@ function vObRing(st){const lt=S.cfg.theme==="light";
       '<div class="obtabs">'+OB_DIAL.map((x,i)=>'<button type="button" data-ob="mi" data-i="'+i+'" aria-pressed="'+(x===m)+'"'+(x===m?' class="on" style="background:'+x[7]+'"':'')+'>'+tr(x[1])+(d["ok"+i]&&x!==m?' ✓':'')+'</button>').join("")+'</div>'+
       '<div class="obring dial"><svg viewBox="0 0 290 290" aria-hidden="true"><circle cx="145" cy="145" r="124" class="bg"/><circle id="ob-arc" cx="145" cy="145" r="124" stroke="'+m[7]+'" stroke-dasharray="'+obDialDash(m,v)+'" transform="rotate(-90 145 145)"/></svg><div class="obmid"><b id="ob-v">'+fmtKg(v)+'</b><span>'+tr(m[2])+'</span></div></div>'+
       '<div class="obslide"><button type="button" data-ob="step" data-d="-1" aria-label="'+tr("weniger")+'">−</button><input type="range" id="ob-r" min="'+m[3]+'" max="'+m[4]+'" step="'+m[5]+'" value="'+v+'" aria-label="'+tr(m[1])+'" style="accent-color:'+m[7]+'"><button type="button" data-ob="step" data-d="1" aria-label="'+tr("mehr")+'">＋</button></div>'+
-      '<details class="obmore"'+(S.ob.more?' open':'')+'><summary>'+tr("Genauer (freiwillig)")+'</summary><div class="grid2"><label class="f">'+tr("Körperfett %")+'<input inputmode="decimal" data-obf="kfa" value="'+esc(d.kfa||"")+'" placeholder="'+tr("Schätzung")+'"></label><label class="f">'+tr("Bauch cm")+'<input inputmode="decimal" data-obf="u" value="'+esc(d.u||"")+'" placeholder="'+tr("Nabelhöhe")+'"></label>'+
-        '<label class="f">'+tr("Aktivität im Alltag")+'<select data-obf="act">'+[[1.2,"sitzend"],[1.375,"leicht aktiv"],[1.55,"moderat aktiv"],[1.725,"sehr aktiv"],[1.9,"extrem aktiv"]].map(x=>'<option value="'+x[0]+'"'+(+(d.act||1.55)===x[0]?' selected':'')+'>'+tr(x[1])+'</option>').join("")+'</select></label><label class="f">'+tr("Maximalpuls, falls gemessen")+'<input inputmode="numeric" data-obf="hf" value="'+esc(d.hf||"")+'"></label></div></details>'+
+      '<details class="obmore"'+(S.ob.more?' open':'')+'><summary>'+tr("Genauer (freiwillig)")+'</summary>'+obMoreHtml(d)+'</details>'+
       '<div class="obfoot"><button type="button" class="btn primary block obgo" data-ob="duok">'+tr("Weiter")+'</button></div></div>';}
   if(st==="extra"){const P=obPicks(),x=S.ob.x||(S.ob.x={ks:1});
     return '<div class="obp">'+OB_BACK+'<h1>'+tr("Noch kurz dazu")+'</h1>'+
@@ -6782,17 +6806,76 @@ document.addEventListener("input",ev=>{const t=ev.target;if(!t||!S.ob)return;if(
   else if(t.dataset&&t.dataset.obf){obDu()[t.dataset.obf]=t.value.trim();obSave();}else if(t.dataset&&t.dataset.obx){(S.ob.x=S.ob.x||{ks:1})[t.dataset.obx]=t.value;obSave();}});
 document.addEventListener("toggle",ev=>{if(S.ob&&ev.target.classList&&ev.target.classList.contains("obmore"))S.ob.more=ev.target.open;},true);
 document.addEventListener("click",ev=>{const b=ev.target.closest&&ev.target.closest("[data-ob]");if(!b||!S.ob)return;const a=b.dataset.ob,P=obPicks();
-  if(a==="local"){obGo("wahl");}
+  if(a==="local"){S.ob.ci=0;obGo("wahl");}
   else if(a==="pick"){const k=b.dataset.k,i=P.indexOf(k),on=i<0;if(on)P.push(k);else P.splice(i,1);S.ob.last=k;obSave();
     b.classList.toggle("on",on);b.setAttribute("aria-pressed",on);const p=document.querySelector('[data-obarc="'+k+'"]');if(p)p.classList.toggle("on",on);$("ob-n").textContent=P.length;$("ob-last").innerHTML=obLast();}
-  else if(a==="wahlok"){if(!P.length){toast(tr("Wähle mindestens einen Bereich"));return;}
-    if(obTrain()){const G=["kraft","ausdauer"].filter(k=>P.includes(k)),p=pwS();if(p.goals.join()!==G.join()){p.goals=G;p.week=pwPreset("buch",G);}}else delete S.ob.pw;obNext();}
+  else if(a==="wahlok"){obWahlOk();}
   else if(a==="sex"){obDu().sex=b.dataset.k;obSave();render();}
   else if(a==="mi"){const d=obDu();d["ok"+(d.i||0)]=1;d.i=+b.dataset.i;obSave();render();}
   else if(a==="step"){const m=OB_DIAL[obDu().i||0];obDialSet(obDialV(m)+(+b.dataset.d)*m[5]);}
   else if(a==="duok"){const d=obDu();if(!String(S.ob.name||"").trim()){toast("Bitte Vornamen eintragen");$("ob-vn").focus();return;}if(!d.sex){toast(tr("Bitte Frau oder Mann wählen"));return;}
     d["ok"+(d.i||0)]=1;OB_DIAL.forEach(m=>{if(d["ok"+OB_DIAL.indexOf(m)]&&d[m[0]]==null)d[m[0]]=m[6];});const nx=OB_DIAL.findIndex((m,i)=>!d["ok"+i]);if(nx>=0){d.i=nx;obSave();render();return;}obSave();obNext();}
   else if(a==="ks"){(S.ob.x=S.ob.x||{}).ks=+b.dataset.i;obSave();render();}});
+/* ---------------- Ersteinrichtung mit Farbkarten (5.97, Konzept 2, Olivers Vergleich) ----------------
+   Gleiche Schritte und gleicher Zustand wie 252 (S.ob.pick/du/x, obHidden, suFinish), nur andere Seiten: Auswahl = 8 Karten nacheinander
+   (S.ob.ci), «Will ich» / «Brauch ich nicht» antippen oder wischen. Welches Konzept gilt: obK() – Merker LS-obk (Testen & Beta), sonst OB_K. */
+const OB_K=2;
+function obK(){let k="";try{k=localStorage.getItem(LS+"-obk")||"";}catch(e){}return +k||OB_K;}
+const OB_CARD={kraft:["Ein Plan mit Übungen, Gewichten und Pausen. Du hakst nur noch ab.","#f0483d",74],ausdauer:["Zone 2 und Intervalle. Dein Puls läuft live mit.","#f58f05",62],faszien:["Kurze Übungen für bewegliche Gelenke, jede mit Video.","#f5c41f",46],
+  yoga:["Geführte Videos für ruhige Tage.","#78cf3a",40],essen:["Kalorien, Protein und Ballaststoffe. Mit Scanner für Packungen.","#1fd28b",34],schlaf:["Die App sagt dir am Morgen, wie fit du heute bist.","#22abe8",28],
+  knie:["Schritt für Schritt bei Schmerzen unter der Kniescheibe.","#9677f2",22],zyklus:["Training und Erholung passend zu deinem Zyklus.","#ea5ca6",18]};
+function obWahlOk(){const P=obPicks();if(!P.length){toast(tr("Wähle mindestens einen Bereich"));return false;}
+  if(obTrain()){const G=["kraft","ausdauer"].filter(k=>P.includes(k)),p=pwS();if(p.goals.join()!==G.join()){p.goals=G;p.week=pwPreset("buch",G);}}else delete S.ob.pw;obNext();return true;}
+function vObCards(st){const lt=S.cfg.theme==="light",go=(attr,t)=>'<button type="button" class="ok-go" '+attr+'>'+tr(t)+'</button>';
+  if(st==="start"){const rd=ggReady(),busy=S.gg.state==="login";
+    return '<div class="okp"><div class="ok-bands" aria-hidden="true">'+OB_AREAS.map(a=>{const h=OB_CARD[a[0]][2];return '<div style="flex:'+h+' 0 0;background:'+a[4]+'">'+obIc(a[5],1.8)+'</div>';}).join("")+'</div>'+
+      '<div class="ok-dark"><div class="obtop"><div class="obsw"><button type="button" data-act="setlang" data-l=""'+(isEN()?'':' class="on"')+'>DE</button><button type="button" data-act="setlang" data-l="en"'+(isEN()?' class="on"':'')+'>EN</button></div>'+
+        '<div class="obsw"><button type="button" data-act="settheme" data-t="dark"'+(lt?'':' class="on"')+'>'+tr("Dunkel")+'</button><button type="button" data-act="settheme" data-t="light"'+(lt?' class="on"':'')+'>'+tr("Hell")+'</button></div></div>'+
+      '<h1 data-act="devtap">Body Transform</h1><p class="oblead">'+tr("Acht kurze Fragen, dann steht dein Programm.")+' '+tr("Nach dem Buch «Protocols» von Andrew D. Huberman.")+'</p>'+
+      '<div class="obfoot">'+(rd?'<button class="btn block gbtn" data-act="gglogin" type="button"'+(busy?' disabled':'')+'>'+(busy?tr("verbinde…"):G_LOGO+'<span>'+tr("Weiter mit Google")+'</span>')+'</button>'+
+          (S.gg.state==="err"?'<p class="small" style="color:var(--cardio);margin:0">'+esc(S.gg.msg)+'</p>':'')+'<p class="signnote">'+tr("Neu oder schon dabei – derselbe Knopf. Deine Daten liegen in deinem eigenen Google Drive.")+'</p>':
+          '<p class="signnote">'+tr("Die Anmeldung mit Google braucht die neueste Version der App.")+'</p>')+
+        '<button class="btn block obalt" data-ob="local" type="button">'+tr("Ohne Konto starten")+'</button>'+
+        '<p class="signnote">🔒 '+tr("Kein eigener Server, keine Werbung.")+' <a href="'+PRIVACY_URL+'" target="_blank" rel="noopener">'+tr("Datenschutz")+'</a></p></div></div></div>';}
+  if(st==="wahl"){const i=Math.min(7,S.ob.ci||0),a=OB_AREAS[i],P=obPicks(),nx=OB_AREAS[i+1];
+    return '<div class="okp ok-dark ok-wahl"><div class="ok-bar">'+OB_BACK+'<div class="ok-prog" aria-hidden="true">'+OB_AREAS.map((x,k)=>'<i style="background:'+(k<i?(P.includes(x[0])?x[4]:'var(--line)'):k===i?'var(--fg)':'var(--surface-2)')+'"></i>').join("")+'</div></div>'+
+      '<div class="ok-stack">'+(nx?'<div class="ok-next" style="background:'+nx[4]+'"></div>':'')+'<div class="ok-card" id="ok-card" style="background:'+a[4]+'"><div class="ok-disc" style="background:'+OB_CARD[a[0]][1]+'"></div>'+obIc(a[5],1.25)+'<h1>'+tr(a[2])+'</h1><p>'+tr(OB_CARD[a[0]][0])+'</p></div></div>'+
+      '<div class="ok-two"><button type="button" class="ok-no" data-ob="cno">'+tr("Brauch ich nicht")+'</button><button type="button" class="ok-yes" data-ob="cyes" style="background:'+a[4]+'">'+tr("Will ich")+'</button></div></div>';}
+  if(st==="hc"){const p=S.ob.pre||{},L=[];if(p.w!=null)L.push(tr("Gewicht")+" "+fmtKg(p.w)+" kg");if(p.h)L.push(tr("Grösse")+" "+p.h+" cm");if(p.kfa!=null)L.push(tr("Körperfett")+" "+fmtKg(p.kfa)+" %");if(p.rhr)L.push(tr("Ruhepuls")+" "+p.rhr);
+    return '<div class="okp ok-dark ok-wahl"><div class="ok-bar">'+OB_BACK+'</div><div class="ok-stack"><div class="ok-card" style="background:#38bdf8"><div class="ok-disc" style="background:#22abe8"></div>'+(S.ob.hcOk?obIc("M5 12.500l4.500 4.500L19 7.500",1.6):obIc("M8 7V3h8v4M8 17v4h8v-4M7 7h10a1.500 1.500 0 0 1 1.500 1.500v7a1.500 1.500 0 0 1-1.500 1.500H7a1.500 1.500 0 0 1-1.500-1.500v-7A1.500 1.500 0 0 1 7 7zM12 9.500V12l2 1.500",1.25))+
+      '<h1>'+tr(S.ob.hcOk?"Verbunden":"Hast du eine Uhr oder Waage?")+'</h1><p>'+(S.ob.hcOk?(L.length?tr("Das hat die App gefunden:")+' '+L.join(", "):tr("Noch keine Körperdaten gefunden – kein Problem.")):tr("Über Health Connect holt die App Schritte, Puls, Schlaf und Gewicht selbst.")+' '+tr("Tipp: «Alle erlauben»."))+'</p></div></div>'+
+      (S.ob.hcOk?go('data-act="obnext"',"Weiter"):'<div class="ok-two"><button type="button" class="ok-no" data-act="obskip">'+tr("Überspringen")+'</button><button type="button" class="ok-yes" data-act="obhc" style="background:#38bdf8"'+(S.ob.hcBusy?' disabled':'')+'>'+tr(S.ob.hcBusy?"lese Daten…":"Daten verbinden")+'</button></div>')+'</div>';}
+  if(st==="du"){const d=obDu();
+    return '<div class="okp"><div class="ok-name">'+OB_BACK+'<label for="ob-vn">'+tr("Ich heisse")+'</label><input id="ob-vn" value="'+esc(S.ob.name||"")+'" placeholder="'+tr("Vorname")+'" autocomplete="given-name"></div>'+
+      '<div class="ok-sex">'+[["w","Frau","#a78bfa"],["m","Mann","#2ee59d"]].map(x=>'<button type="button" data-ob="sex" data-k="'+x[0]+'" aria-pressed="'+(d.sex===x[0])+'" style="background:'+x[2]+'">'+tr(x[1])+(d.sex===x[0]?' ✓':'')+'</button>').join("")+'</div>'+
+      OB_DIAL.map((m,i)=>'<div class="ok-row" style="background:'+m[7]+'"><label><span>'+tr(m[1])+'</span><span class="ok-val"><input inputmode="decimal" data-okv="'+i+'" value="'+fmtKg(obDialV(m))+'"><small>'+tr(m[2])+'</small></span></label><button type="button" data-oks="'+i+'" data-d="-1" aria-label="'+tr(m[1])+' −">−</button><button type="button" data-oks="'+i+'" data-d="1" aria-label="'+tr(m[1])+' +">＋</button></div>').join("")+
+      '<div class="ok-dark ok-end"><details class="obmore"'+(S.ob.more?' open':'')+'><summary>'+tr("Genauer (freiwillig)")+'</summary>'+obMoreHtml(d)+'</details>'+go('data-ob="cduok"',"Weiter")+'</div></div>';}
+  if(st==="extra"){const P=obPicks(),x=S.ob.x||(S.ob.x={ks:1});
+    return '<div class="okp ok-dark"><div class="ok-bar">'+OB_BACK+'</div>'+
+      (P.includes("knie")?'<div class="ok-sec" style="background:#a78bfa"><h1>'+tr("Wie geht es deinem Knie gerade?")+'</h1>'+KNEE_CHOICES.map((k,i)=>'<button type="button" data-ob="ks" data-i="'+(i+1)+'" aria-pressed="'+(x.ks===i+1)+'"'+(x.ks===i+1?' class="on"':'')+'><b>'+tr(k[0])+'</b><span>'+tr(k[1])+'</span></button>').join("")+'</div>':'')+
+      (P.includes("zyklus")?'<div class="ok-sec" style="background:#f472b6"><h1>'+tr("Dein Zyklus")+'</h1><div class="grid2"><label>'+tr("Letzte Periode (Start)")+'<input type="date" data-obx="lp" max="'+todayStr()+'" value="'+esc(x.lp||"")+'"></label><label>'+tr("Zykluslänge Tage")+'<input inputmode="numeric" data-obx="cl" value="'+esc(x.cl||"")+'" placeholder="'+tr("z. B. 28")+'"></label></div><p>'+tr("Beides kannst du auch später eintragen.")+'</p></div>':'')+
+      '<div class="ok-end">'+go('data-act="obnext"',"Weiter")+'</div></div>';}
+  if(st==="fertig"){const L=OB_AREAS.filter(a=>obPicks().includes(a[0]));
+    return '<div class="okp ok-dark ok-fin">'+OB_BACK+'<h1>'+tr("Los geht’s, {0}!").replace("{0}",esc(String(S.ob.name||"").trim().split(/\s+/)[0]))+'</h1><div class="ok-list">'+L.map((a,i)=>'<div style="background:'+a[4]+';animation-delay:'+i*60+'ms"><b>'+tr(a[2])+'</b>'+obIc(a[5],1.8)+'</div>').join("")+'</div>'+obHidden()+
+      '<div class="ok-end">'+go('data-act="sufinish"',"App öffnen")+'</div></div>';}
+  return null;}
+/* Karte entscheiden: fliegt nach rechts (ja) oder links (nein), dann die nächste */
+let okBusy=0;
+function okDecide(yes){if(okBusy||!S.ob||S.ob.step!=="wahl")return;const i=Math.min(7,S.ob.ci||0),k=OB_AREAS[i][0],P=obPicks(),j=P.indexOf(k);if(yes&&j<0)P.push(k);if(!yes&&j>=0)P.splice(j,1);
+  const c=$("ok-card"),still=matchMedia("(prefers-reduced-motion: reduce)").matches,done=()=>{okBusy=0;if(!S.ob||S.ob.step!=="wahl")return;if(i<7){S.ob.ci=i+1;obSave();render();}else{S.ob.ci=7;if(!P.length)S.ob.ci=0;obSave();if(!obWahlOk())render();}};
+  if(!c||still){done();return;}okBusy=1;c.style.transition="";c.classList.add("fly");c.style.transform="translateX("+(yes?120:-120)+"%) rotate("+(yes?14:-14)+"deg)";c.style.opacity=".4";setTimeout(done,210);}
+let okX=null;
+document.addEventListener("pointerdown",ev=>{const c=ev.target.closest&&ev.target.closest("#ok-card");if(c&&!okBusy){okX={x:ev.clientX,d:0};c.style.transition="none";try{c.setPointerCapture(ev.pointerId);}catch(e){}}
+  const b=ev.target.closest&&ev.target.closest("[data-oks]");if(b){okStep(b);clearTimeout(okRep);okRep=setTimeout(function f(){okStep(b);okRep=setTimeout(f,70);},420);}});
+document.addEventListener("pointermove",ev=>{if(!okX)return;const c=$("ok-card");okX.d=ev.clientX-okX.x;if(c)c.style.transform="translateX("+okX.d+"px) rotate("+okX.d/26+"deg)";});
+["pointerup","pointercancel"].forEach(t=>document.addEventListener(t,()=>{clearTimeout(okRep);if(!okX)return;const d=okX.d,c=$("ok-card");okX=null;if(t==="pointerup"&&Math.abs(d)>80){okDecide(d>0);return;}if(c){c.style.transition="transform .2s";c.style.transform="";}}));
+let okRep=0;
+function okSet(i,v){const m=OB_DIAL[i];v=Math.min(m[4],Math.max(m[3],Math.round(v/m[5])*m[5]));obDu()[m[0]]=v;obSave();return v;}
+function okStep(b){if(!b.isConnected||!S.ob){clearTimeout(okRep);return;}const i=+b.dataset.oks,v=okSet(i,obDialV(OB_DIAL[i])+(+b.dataset.d)*OB_DIAL[i][5]),f=document.querySelector('[data-okv="'+i+'"]');if(f)f.value=fmtKg(v);}
+document.addEventListener("change",ev=>{const t=ev.target;if(!t||!t.dataset||t.dataset.okv==null||!S.ob)return;const i=+t.dataset.okv,v=num(t.value);t.value=fmtKg(v==null?obDialV(OB_DIAL[i]):okSet(i,v));});
+document.addEventListener("click",ev=>{const b=ev.target.closest&&ev.target.closest("[data-ob]");if(!b||!S.ob)return;const a=b.dataset.ob;
+  if(a==="cyes")okDecide(true);else if(a==="cno")okDecide(false);
+  else if(a==="cduok"){const d=obDu();if(!String(S.ob.name||"").trim()){toast("Bitte Vornamen eintragen");$("ob-vn").focus();return;}if(!d.sex){toast(tr("Bitte Frau oder Mann wählen"));return;}OB_DIAL.forEach(m=>{if(d[m[0]]==null)d[m[0]]=m[6];});obSave();obNext();}});
 /* ---------------- Einrichtung (neue Person) ---------------- */
 const KNEE_CHOICES=[["Es schmerzt schon bei Treppen oder Kniebeugen","Start mit ruhigen Halteübungen, täglich"],["Halten geht ohne Schmerz","Dazu langsame Kniebeugen-Bewegungen"],["Kniebeugen gehen gut","Springen und Laufen vorsichtig aufbauen"],["Springen geht wieder","Zurück zum normalen Sport, Knie-Übungen dazwischen"],["Keine Beschwerden mehr","Nur noch vorbeugen, 2× pro Woche"]];
 function nextMonday(){const t=todayStr(),m=mondayOf(t);return m===t?t:addDays(m,7);}
