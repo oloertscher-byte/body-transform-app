@@ -966,7 +966,7 @@ html[data-nav="bottom"] main.has-timer .swcta{bottom:calc(130px + env(safe-area-
 <script>
 (function(){
 "use strict";
-const APP_VERSION="5.96.1";
+const APP_VERSION="5.96.2";
 /* Netz: normal über fetch; schlägt das fehl, über den Browser-fetch der WebView (CORS-fähige Ziele) */
 function xfetch(u,o){return fetch(u,o).catch(e=>{if(window.CapacitorWebFetch&&window.CapacitorWebFetch!==fetch)return window.CapacitorWebFetch(u,o);throw e;});}
 /* ---------------- Grunddaten aus dem Buch ---------------- */
@@ -6465,7 +6465,9 @@ async function fgsStart(){const F=capP("ForegroundService");if(!F)return;try{if(
   await F.startForegroundService({id:4711,title:"Body Transform",body:tr("Puls-Aufzeichnung läuft"),smallIcon:"ic_stat_bt",serviceType:16,silent:true,notificationChannelId:"live"});NAT.fgs=1;liveBegin();}catch(e){}}
 async function fgsStop(){const F=capP("ForegroundService");if(!F||!NAT.fgs)return;NAT.fgs=0;await liveEnd();try{await F.stopForegroundService();}catch(e){}await liveEnd();}
 function natStatusBar(){const SB=capP("StatusBar");if(!SB)return;try{const light=document.documentElement.getAttribute("data-theme")==="light",bg=(getComputedStyle(document.documentElement).getPropertyValue("--bg")||"").trim()||(light?"#f4f5f7":"#07090c");
-  SB.setStyle({style:light?"LIGHT":"DARK"}).catch(()=>{});if(/^#[0-9a-f]{3,8}$/i.test(bg))SB.setBackgroundColor({color:bg}).catch(()=>{});}catch(e){}}
+  SB.setStyle({style:light?"LIGHT":"DARK"}).catch(()=>{});if(/^#[0-9a-f]{3,8}$/i.test(bg))SB.setBackgroundColor({color:bg}).catch(()=>{});
+  /* 5.96.2: ab Android 15 zählt nur der Fensterhintergrund (Plugin BtLive, neue APK; alte APK kennt «bars» nicht → bleibt wie bisher) */
+  const L=capP("BtLive");if(L&&L.bars&&/^#[0-9a-f]{6}$/i.test(bg))Promise.resolve(L.bars({color:bg,light})).catch(()=>{});}catch(e){}}
 function notifCfg(){return Object.assign({on:0,time:"17:30",ci:true,train:true,phase:true,rest:true},S.cfg.notif||{});}
 async function notifPerm(){const L=capP("LocalNotifications");if(!L)return false;try{let p=await L.checkPermissions();if(p.display!=="granted")p=await L.requestPermissions();return p.display==="granted";}catch(e){return false;}}
 let notifT=null;function notifQueue(){clearTimeout(notifT);notifT=setTimeout(notifSchedule,1500);}
