@@ -1030,6 +1030,10 @@ html[data-look="bunt"] :is(.wkhero,.hero-today) .chip{color:#10202f;background:r
 
 /* 5.115: Tempo mit Kalorien darunter */
 .ow-seg.gwtp button small{display:block;font-size:12px;font-weight:500;line-height:1.3;opacity:.75;margin-top:1px}
+
+/* 5.116: Rundgang, Herkunft der Werte */
+.toursrc{display:flex;flex-direction:column}.toursrc>div{display:flex;flex-direction:column;gap:1px;padding:8px 0;border-top:1px solid var(--line)}.toursrc b{line-height:1.3}.toursrc span{color:var(--muted);font-size:.95rem;line-height:1.35}
+#tour.mid .tourc{max-height:calc(100dvh - 12px);overflow-y:auto}
 </style>
 
 <header class="top"><div class="wrap">
@@ -1055,7 +1059,7 @@ html[data-look="bunt"] :is(.wkhero,.hero-today) .chip{color:#10202f;background:r
 <script>
 (function(){
 "use strict";
-const APP_VERSION="5.115";
+const APP_VERSION="5.116";
 /* Netz: normal über fetch; schlägt das fehl, über den Browser-fetch der WebView (CORS-fähige Ziele) */
 function xfetch(u,o){return fetch(u,o).catch(e=>{if(window.CapacitorWebFetch&&window.CapacitorWebFetch!==fetch)return window.CapacitorWebFetch(u,o);throw e;});}
 /* ---------------- Grunddaten aus dem Buch ---------------- */
@@ -1374,6 +1378,7 @@ Object.assign(I18N_EN,{"Was trifft zu?": "Which one is it?", "Am {0} ist schon e
 Object.assign(I18N_EN,{"Sicherung gespeichert": "Backup saved", "{0} Einheiten": "{0} sessions", "{0} Fotos": "{0} photos", "Nicht gefunden und darum nicht dabei: {0} Fotos": "Not found, so not included: {0} photos", "Sicherung wird erstellt…": "Creating backup…", "Die Datei liegt auf dem Handy im Ordner «Dokumente». Dort bleibt sie auch, wenn du die App löschst.": "The file is in your phone's Documents folder. It stays there even if you delete the app.", "Der Ordner «Dokumente» ist gesperrt. Wähle selber, wohin die Datei soll.": "The Documents folder is locked. Choose where to put the file.", "Sicherung": "Backup", "Die Datei liegt bei deinen Downloads.": "The file is in your downloads.", "Sicherung hat nicht geklappt. Ist genug Speicher frei?": "The backup did not work. Is there enough free storage?", "Sicherung wird eingelesen…": "Loading backup…", "Datei nicht lesbar – bitte eine Sicherung dieser App wählen.": "File not readable – please choose a backup from this app.", "Sicherung ist unvollständig": "Backup is incomplete", "Sicherung zurückgeholt": "Backup restored", "Die Datei bricht mitten drin ab. Alles Lesbare ist zurück.": "The file breaks off part-way. Everything readable has been restored.", "In der Datei fehlen {0} Fotos.": "{0} photos are missing from the file.", "Eine Datei mit allem: Trainings, Pläne, Einstellungen, Werte, Ernährung, Zyklus und Fotos. Sie bleibt auf dem Handy, auch wenn du die App löschst.": "One file with everything: sessions, plans, settings, readings, nutrition, cycle and photos. It stays on your phone even if you delete the app.", "Auf dem Handy speichern": "Save on this phone", "Woanders speichern oder teilen": "Save elsewhere or share", "Die Datei ist nicht verschlüsselt. Gib sie nur Leuten, denen du vertraust.": "The file is not encrypted. Only give it to people you trust.", "Liest so eine Datei wieder ein. Nach einer Neuinstallation geht das auch gleich auf der ersten Seite.": "Loads such a file again. After reinstalling you can also do this right on the first page."});
 Object.assign(I18N_EN,{"Die Datei liegt auf dem Handy im Ordner «Download». Dort bleibt sie auch, wenn du die App löschst.": "The file is in your phone's Download folder. It stays there even if you delete the app.", "Nicht gespeichert": "Not saved", "Dein Handy lässt die App nicht in den Ordner «Download» schreiben.": "Your phone does not let the app write to the Download folder.", "Wähle selber, wohin die Datei soll, zum Beispiel in dein Google Drive.": "Choose where to put the file, for example your Google Drive.", "Ort wählen": "Choose location", "Eine Datei mit allem: Trainings, Pläne, Einstellungen, Werte, Ernährung, Zyklus und Fotos. Sie liegt im Ordner «Download» und bleibt dort, auch wenn du die App löschst.": "One file with everything: sessions, plans, settings, readings, nutrition, cycle and photos. It is in the Download folder and stays there even if you delete the app.", "Im Download-Ordner speichern": "Save to the Download folder"});
 Object.assign(I18N_EN,{"Was möchtest du festlegen?": "What do you want to set?", "Tempo wählen": "Choose pace", "Enddatum wählen": "Choose end date"});
+Object.assign(I18N_EN,{"Woher kommen die Werte?": "Where do the values come from?", "Manche Werte sind schon da, weil du Health Connect verbunden hast. Dort legen deine Uhr und andere Apps ihre Daten ab, auch die der letzten Tage.": "Some values are already here because you connected Health Connect. Your watch and other apps store their data there, including the last few days.", "Das Dashboard füllt sich mit dem, was du einträgst.": "The dashboard fills up with what you enter.", "von {0}": "from {0}", "Schritte, Schlaf und Puls": "Steps, sleep and heart rate", "von deiner Uhr oder deinem Handy": "from your watch or phone", "rechnet die App aus Schlaf, Ruhepuls und HRV": "calculated by the app from sleep, resting heart rate and HRV", "schätzt die App aus Ruhepuls und Maximalpuls": "estimated by the app from resting and maximum heart rate", "trägst du selber ein": "entered by you", "Steht «heute fehlt», siehst du den letzten Wert, den es gibt.": "If it says “missing today”, you see the latest value available.", "Essen": "Food"});
 /* ---------------- Übersetzen: tr() für Texte, trDom() nach jedem Rendern ---------------- */
 function isEN(){return S&&S.cfg&&S.cfg.lang==="en";}
 function applyLang(){const L=isEN()?L_EN:L_DE;WD.splice(0,7,...L.WD);WDM.splice(0,7,...L.WDM);MON.splice(0,12,...L.MON);document.documentElement.lang=isEN()?"en":"de";}
@@ -5940,7 +5945,7 @@ function dashAvail(id){{const f=DASH_AREA[id];if(f&&!f())return false;}if(id==="
 const DASH_DEF=["cyclecard","rings","form","sleep","weight","rhr","hrv","vo2","workout"];
 const DASH_HC=["form","night","sleep","rhr","hrv","stand"];
 /* 5.106 (Olivers Wunsch): Trainings-Log steht unter Training › Mehr, nicht mehr im Standard des Dashboards (als Kachel weiter wählbar) */
-function dashIds(){const c=S.cfg.dash;return (Array.isArray(c)?c.filter(id=>DASH_W.some(w=>w[0]===id)):(S.cfg.auto?DASH_DEF.concat(["fzcard"],trainOn()?[]:["kneecard"]):DASH_DEF).filter(id=>hcOn()||!DASH_HC.includes(id))).filter(dashAvail);}
+function dashIds(){const c=S.cfg.dash;return (Array.isArray(c)?c.filter(id=>DASH_W.some(w=>w[0]===id)):(S.cfg.auto?DASH_DEF.concat(OB_AREAS.some(x=>x[0]!=="faszien"&&x[0]!=="yoga"&&area(x[0]))?[]:["fzcard"],trainOn()?[]:["kneecard"])/* 5.116: Faszien-Karte nur, wenn sonst nichts gewählt ist (Olivers Wunsch 5.106) */:DASH_DEF).filter(id=>hcOn()||!DASH_HC.includes(id))).filter(dashAvail);}
 function dashOn(id){return dashIds().includes(id);}
 function dashKind(id){const w=DASH_W.find(x=>x[0]===id);return w?w[2]:"tile";}
 function dashLayout(o){const t=o.t;let h='',tiles=[];const flush=()=>{if(tiles.length)h+='<div class="dtiles">'+tiles.join("")+'</div>';tiles=[];};
@@ -7273,6 +7278,15 @@ document.addEventListener("click",ev=>{if(ev.target.closest&&ev.target.closest('
    Die Seite darunter ist währenddessen gesperrt; Zurück-Taste = ein Schritt zurück. */
 const TOUR={i:-1,L:[],t:0};
 function tourDemo(){const x=(v,u)=>'<div><i>−</i><b>'+v+'<small>'+u+'</small></b><i>＋</i></div>';return '<div class="tourd" aria-hidden="true">'+x(40,"kg")+x(10,tr("Wdh."))+'<em>'+tr("Satz fertig")+'</em></div>';}
+/* 5.116 (Olivers Wunsch): woher die Werte auf dem Dashboard kommen – mit den Apps, die auf diesem Handy wirklich geliefert haben (D.fr) */
+function tourSrc(){let D={};try{D=dbBuild().D||{};}catch(e){}const F=D.fr||{},G=[],R=[],add=(who,n)=>{const g=G.find(x=>x[0]===who);if(g)g[1].push(n);else G.push([who,[n]]);};
+  if(hcOn())[["Steps","Schritte",true],["SleepSession","Schlaf",area("schlaf")],["RestingHeartRate","Ruhepuls",area("schlaf")||area("ausdauer")],["HeartRateVariabilityRmssd","HRV",area("schlaf")],["Weight","Gewicht",bodyOn()]].forEach(x=>{if(x[2]&&F[x[0]])add(srcName(F[x[0]].o)||"Health Connect",tr(x[1]));});
+  G.forEach(g=>R.push([g[1].join(", "),tr("von {0}").replace("{0}",g[0])]));
+  if(hcOn()&&!G.length)R.push([tr("Schritte, Schlaf und Puls"),tr("von deiner Uhr oder deinem Handy")]);
+  if(hcOn()&&area("schlaf")&&modOn("form"))R.push([tr("Tagesform"),tr("rechnet die App aus Schlaf, Ruhepuls und HRV")]);
+  if(area("ausdauer")&&modOn("vo2"))R.push(["VO₂max",tr("schätzt die App aus Ruhepuls und Maximalpuls")]);
+  const me=[].concat(trainOn()?[tr("Training")]:[],area("essen")?[tr("Essen")]:[],bodyOn()&&!(hcOn()&&F.Weight)?[tr("Gewicht")]:[]);if(me.length)R.push([me.join(", "),tr("trägst du selber ein")]);
+  return '<div class="toursrc">'+R.map(r=>'<div><b>'+esc(r[0])+'</b><span>'+esc(r[1])+'</span></div>').join("")+'</div>'+(hcOn()?'<p class="small">'+tr("Steht «heute fehlt», siehst du den letzten Wert, den es gibt.")+'</p>':'');}
 function tourSteps(){const T=trainOn(),K=area("kraft"),A=area("ausdauer"),E=area("essen"),F=fzOn(),N=barTabs(),on=(c,...x)=>c?[x]:[];
   return [].concat(
     [["start","#tabs","Hier wechselst du die Seite","Unten sind deine Bereiche. Es ist nur da, was du ausgewählt hast."]],
@@ -7293,6 +7307,7 @@ function tourSteps(){const T=trainOn(),K=area("kraft"),A=area("ausdauer"),E=area
     on(area("schlaf"),"gesund","#view .tghead","Schlaf und Gesundheit","Schlaf, Puls und Bewegung für jeden Tag. Wische nach links oder rechts, um den Tag zu wechseln."),
     on(whOn(),"zyklus","#view .card","Dein Zyklus","Trage deine Periode ein. Die App zeigt dir die Phase und passende Tipps."),
     on(T,"verlauf","#view .card","Dein Fortschritt","Hier siehst du, wie oft du trainiert hast und wie du dich verbesserst."),
+    on(N.includes("start"),"start","","Woher kommen die Werte?",hcOn()?"Manche Werte sind schon da, weil du Health Connect verbunden hast. Dort legen deine Uhr und andere Apps ihre Daten ab, auch die der letzten Tage.":"Das Dashboard füllt sich mit dem, was du einträgst.",tourSrc),
     [["start","#menubtn","Dein Profil","Hier sind deine Angaben, Sicherung, Erinnerungen und Einstellungen. Deine Bereiche änderst du unter Einstellungen › Funktionen."],
      ["start","","Das war’s","Du findest den Rundgang jederzeit wieder unter Profil › Wissen. Viel Spass!"]]);}
 function tourEl(){let e=$("tour");if(!e){e=document.createElement("div");e.id="tour";e.setAttribute("role","dialog");e.setAttribute("aria-modal","true");e.innerHTML='<i class="tourh"></i><div class="tourc"></div>';document.body.appendChild(e);}return e;}
