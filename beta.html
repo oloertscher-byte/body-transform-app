@@ -933,7 +933,7 @@ details.umore>summary b{font-size:1rem}
 <script>
 (function(){
 "use strict";
-const APP_VERSION="5.93";
+const APP_VERSION="5.94";
 /* Netz: normal über fetch; schlägt das fehl, über den Browser-fetch der WebView (CORS-fähige Ziele) */
 function xfetch(u,o){return fetch(u,o).catch(e=>{if(window.CapacitorWebFetch&&window.CapacitorWebFetch!==fetch)return window.CapacitorWebFetch(u,o);throw e;});}
 /* ---------------- Grunddaten aus dem Buch ---------------- */
@@ -1205,6 +1205,8 @@ Object.assign(I18N_EN,{"Ein flacher, trainierter Bauch ist das Resultat eines ni
 /* 5.93 */
 Object.assign(I18N_EN,{"Du nimmst zu ({0} kg/Woche) → 150 kcal weniger pro Tag.": "You're gaining ({0} kg/week) → 150 kcal less per day.", "Das Gewicht sinkt kaum, aber dein Bauchumfang geht zurück. Kalorien so lassen.": "Your weight is barely dropping, but your waist is shrinking. Keep calories as they are.", "kein Datum": "no date", "Ziel erreicht": "Goal reached", "so nicht erreichbar": "not reachable this way", "Tempo laut Plan": "Planned pace", "Dein Tempo": "Your pace", "kg/Woche": "kg/week", "Sobald Gewichte über 2 Wochen da sind, rechnet die App mit deinem echten Tempo.": "Once there are weights over 2 weeks, the app uses your real pace.", "Was du ändern kannst": "What you can change", "Du isst im Schnitt {0} kcal, dein Ziel sind {1} kcal. Zuerst das Ziel treffen.": "You eat {0} kcal on average, your goal is {1} kcal. Hit the goal first.", "Du isst im Schnitt {0} kcal bei einem Ziel von {1} kcal. Prüfe, ob alles erfasst ist, auch Getränke, Öl und Snacks.": "You eat {0} kcal on average with a goal of {1} kcal. Check that everything is logged, including drinks, oil and snacks.", "Trag eine Woche lang alles ein, was du isst. Dein Ziel sind {0} kcal pro Tag.": "Log everything you eat for a week. Your goal is {0} kcal per day.", "Beweg dich im Alltag mehr: gehen, Treppen, stehen.": "Move more in everyday life: walking, stairs, standing.", "Krafttraining und Protein beibehalten, damit Fett weggeht und nicht Muskeln.": "Keep up strength training and protein so you lose fat, not muscle."});
 Object.assign(I18N_EN,{"Gewicht sinkt kaum ({0} kg/Woche) und der Bauchumfang auch nicht → 150 kcal weniger pro Tag.": "Weight is barely dropping ({0} kg/week) and neither is the waist → 150 kcal less per day."});
+/* 5.94 */
+Object.assign(I18N_EN,{"Neu starten": "Start again", "Ab heute zählt neu. Tempo, Fortschritt und Kalorien-Anpassung beginnen bei null, deine Gewichte bleiben gespeichert.": "Counting starts again today. Pace, progress and calorie adjustment begin at zero; your weights stay saved.", "Defizit pro Tag": "Deficit per day", "Heute neu starten": "Start again today", "Bitte Gewicht und Körperfett prüfen": "Please check weight and body fat", "Neu gestartet": "Started again"});
 /* ---------------- Übersetzen: tr() für Texte, trDom() nach jedem Rendern ---------------- */
 function isEN(){return S&&S.cfg&&S.cfg.lang==="en";}
 function applyLang(){const L=isEN()?L_EN:L_DE;WD.splice(0,7,...L.WD);WDM.splice(0,7,...L.WDM);MON.splice(0,12,...L.MON);document.documentElement.lang=isEN()?"en":"de";}
@@ -1335,7 +1337,8 @@ function vSixpack(){
       spLine(tr(c.real==null?"Tempo laut Plan":"Dein Tempo"),(c.pace>0?'−':'+')+fmtKg(Math.abs(c.pace))+' '+tr("kg/Woche"))+
       (c.real==null?'':spLine(tr("Tempo laut Plan"),'−'+fmtKg(c.rate)+' '+tr("kg/Woche")))+spLine("Start",fmtKg(p.w0)+' kg · '+fmtD(p.start))+'</div>'+
     (c.real==null?'<p class="small" style="margin:8px 0 0">'+tr("Sobald Gewichte über 2 Wochen da sind, rechnet die App mit deinem echten Tempo.")+'</p>':'')+
-    '<p class="small muted" style="margin-top:4px">Muskeln (fettfreie Masse ≈ '+fmtKg(c.ffm)+' kg) sollen bleiben – nur Fett geht weg. Darum Krafttraining + Protein.</p></div>';
+    '<p class="small muted" style="margin-top:4px">Muskeln (fettfreie Masse ≈ '+fmtKg(c.ffm)+' kg) sollen bleiben – nur Fett geht weg. Darum Krafttraining + Protein.</p>'+
+    '<button type="button" class="btn sm ghost" data-act="spreset" style="margin-top:10px">↺ '+tr("Neu starten")+'</button></div>';
 
   const recBtn=c.rec&&c.rec.d?'<button class="btn sm" data-act="spadj" data-d="'+c.rec.d+'" type="button" style="align-self:flex-start">Übernehmen → '+(c.kcal+c.rec.d)+' kcal</button>':'';
   const e7=[1,2,3,4,5,6,7].map(k=>foodTotal(addDays(t,-k)).k).filter(v=>v>0),eAvg=e7.length?Math.round(e7.reduce((a,b)=>a+b,0)/e7.length):0;
@@ -1409,6 +1412,24 @@ function vSixpack(){
     '<p class="small muted" style="margin-top:4px">Nicht im Buch: 7700 kcal pro kg Fett, die Etappen-Prozente und die Anpassungs-Regel sind gängige Faustregeln.</p></details>';
   return h;
 }
+/* 5.94 (Olivers Wunsch): Körperfett-Ziel neu starten – Start = heute, alle Gewichte bleiben gespeichert */
+function spResetSheet(){fabClose();const c=spCalc(),p=c.p,el=document.createElement("div");el.id="fabsheet";el.className="fabback";
+  const opt=(L,cur,f)=>L.map(v=>'<option value="'+v+'"'+(v===cur?' selected':'')+'>'+f(v)+'</option>').join("");
+  el.innerHTML='<div class="fabsheet" role="dialog" aria-modal="true"><div class="eyebrow">'+tr("Körperfett-Ziel")+'</div><h2 style="margin:4px 0 6px">'+tr("Neu starten")+'</h2>'+
+    '<p class="small muted" style="margin:0 0 12px">'+tr("Ab heute zählt neu. Tempo, Fortschritt und Kalorien-Anpassung beginnen bei null, deine Gewichte bleiben gespeichert.")+'</p>'+
+    '<div class="grid2" style="margin-bottom:14px"><label class="f">'+tr("Gewicht kg")+'<input inputmode="decimal" id="spr-w" value="'+esc(fmtKg(c.wNow))+'"></label>'+
+    '<label class="f">'+tr("Körperfett %")+'<input inputmode="decimal" id="spr-k" value="'+Math.round(c.kfaNow)+'"></label>'+
+    '<label class="f">'+tr("Defizit pro Tag")+'<select id="spr-d">'+opt([300,400,500],p.def,v=>'−'+v+' kcal')+'</select></label>'+
+    '<label class="f">'+tr("Ziel-Körperfett")+'<select id="spr-g">'+opt([15,12,10],p.goal,v=>v+' %')+'</select></label></div>'+
+    '<button type="button" class="btn primary block" data-spr="ok">'+tr("Heute neu starten")+'</button><button type="button" class="btn ghost block" data-spr="x" style="margin-top:8px">'+tr("Abbrechen")+'</button></div>';
+  document.body.appendChild(el);
+  el.addEventListener("click",e=>{const b=e.target.closest("[data-spr]");if(e.target===el||(b&&b.dataset.spr==="x")){fabClose();return;}if(!b)return;
+    const w=num($("spr-w").value),k=num($("spr-k").value);
+    if(!(w>=30&&w<=300)||!(k>=4&&k<=60)){toast(tr("Bitte Gewicht und Körperfett prüfen"));return;}
+    S.cfg.sp={start:todayStr(),w0:w,kfa0:k,def:+$("spr-d").value,goal:+$("spr-g").value,adj:0,adjD:""};
+    S.cfg.weight=w;S.cfg.kfa=k;/* gleiche Werte wie unter Körper & Ernährung, sonst rechnet die Ernährung anders */
+    save("config","main",0);fabClose();render();window.scrollTo(0,0);toast(tr("Neu gestartet"));});}
+document.addEventListener("click",ev=>{if(ev.target.closest&&ev.target.closest('[data-act="spreset"]'))spResetSheet();});
 function drawSpCharts(){const c=spCalc();const bw=c.bl.map(b=>({date:b.date,y:num(b.w)}));if(bw.length>1)lineChart($("spchart"),bw,"kg",false);const u=c.bl.filter(b=>num(b.u)!=null).map(b=>({date:b.date,y:num(b.u)}));if(u.length>1)lineChart($("spchart2"),u,"cm",false);}
 
 /* ---------------- Speicher ---------------- */
