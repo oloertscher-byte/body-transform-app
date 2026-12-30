@@ -933,7 +933,7 @@ details.umore>summary b{font-size:1rem}
 <script>
 (function(){
 "use strict";
-const APP_VERSION="5.91";
+const APP_VERSION="5.92";
 /* Netz: normal über fetch; schlägt das fehl, über den Browser-fetch der WebView (CORS-fähige Ziele) */
 function xfetch(u,o){return fetch(u,o).catch(e=>{if(window.CapacitorWebFetch&&window.CapacitorWebFetch!==fetch)return window.CapacitorWebFetch(u,o);throw e;});}
 /* ---------------- Grunddaten aus dem Buch ---------------- */
@@ -1200,6 +1200,8 @@ Object.assign(I18N_EN,{"Alter, Gewicht, Körperfett, Max-Puls": "Age, weight, bo
 Object.assign(I18N_EN,{"Ergänzungen der App": "App extras", "Lauftest, eigene Ziele und mehr – nicht aus «Protocols»": "Running test, your own goals and more – not from “Protocols”", "heute fehlt": "missing today", "Nacht fehlt": "night missing", "Ziele & Einstellungen": "Goals & settings", "Daraus rechnet die App dein Kalorien- und Proteinziel": "The app uses this to work out your calorie and protein goals", "Werte von heute fehlen noch": "Today’s values are still missing", "Wert von heute fehlt": "Today’s value is missing", "Die App kann dich ans Training und an den Wochen-Check erinnern. Das geht nur in der App auf dem Handy, nicht hier im Browser.": "The app can remind you about training and the weekly check. This only works in the app on your phone, not here in the browser.", "Diese Inhalte stammen nicht von Andrew Huberman. Sie sind eigene Regeln der App oder stützen sich auf die Quellen unten.": "This content is not by Andrew Huberman. It consists of the app’s own rules or is based on the sources below.", "Cooper-Test (Lauftest)": "Cooper test (running test)", "Ausdauer steigern": "Building endurance", "Vorschlag der App: die lange Einheit jede Woche 5 Min länger, beim Intervalltraining alle 4 Wochen 1 Runde mehr.": "Suggested by the app: make the long session 5 min longer every week, and add 1 round to interval training every 4 weeks.", "Eine Ziel-Zahl für Klimmzüge oder Liegestütze ist dein eigenes Ziel. Die App zeigt den Fortschritt aus deinen Max.-Tests.": "A target number of pull-ups or push-ups is your own goal. The app shows your progress from your max tests.", "Stufen, Schmerz-Regel, Laufen und Pausen": "Stages, pain rule, running and breaks", "Quellen dazu": "Sources for this", "Kopie deiner Daten speichern oder zurückholen": "Save a copy of your data or restore it", "Sicherung speichern": "Save backup", "Eine Datei mit allem, was du eingetragen hast, ohne deine Übungsfotos. Sinnvoll vor einem Handywechsel oder wenn du die App ohne Google-Konto nutzt.": "A file with everything you have entered, without your exercise photos. Useful before switching phones or if you use the app without a Google account.", "Sicherung zurückholen": "Restore backup", "Liest so eine Datei wieder ein, zum Beispiel auf einem neuen Handy.": "Reads such a file back in, for example on a new phone.", "Datei auswählen": "Choose file", "Tabelle für Excel": "Spreadsheet for Excel", "Deine Trainingssätze und Wochen-Check-Werte als Tabelle, zum Beispiel für deinen Trainer. Lässt sich nicht wieder einlesen.": "Your training sets and weekly check values as a spreadsheet, for example for your trainer. It cannot be read back in.", "Tabelle speichern (CSV)": "Save spreadsheet (CSV)", "Nicht in der Leiste": "Not in the bar", "schaltet Women’s Health mit ein": "also switches on Women’s Health", "Tagesdurchschnitt": "daily average"});
 /* 5.90 */
 Object.assign(I18N_EN,{"Verlauf & Anpassung": "Progress & adjustment", "diese Woche noch offen": "still open this week", "«Ernährung» wurde nicht freigegeben": "“Nutrition” was not allowed", "Alle Einträge ansehen, ändern oder nachtragen": "View, change or add entries", "Die App kann dich ans Training und an den Wochen-Check erinnern.": "The app can remind you about training and the weekly check.", "Wissen": "Knowledge", "Buch «Protocols» und Ergänzungen": "“Protocols” book and extras", "nach": "after", "ca.": "approx."});
+/* 5.92 */
+Object.assign(I18N_EN,{"Ein flacher, trainierter Bauch ist das Resultat eines niedrigen Körperfettanteils – Training allein reicht nicht.": "A flat, toned stomach is the result of low body fat – training alone is not enough.", "flacher, trainierter Bauch – dein Ziel": "flat, toned stomach – your goal", "Bauch klar definiert": "stomach clearly defined", "Mit Vergleichsfotos im Internet schätzen – reicht als Start (Buch S. {0}–{1}). Männer mit flachem, trainiertem Bauch ca. {2}–{3} %, Frauen ca. {4}–{5} % (Richtwert, nicht im Buch).": "Estimate with comparison photos online – good enough to start (book p. {0}–{1}). Men with a flat, toned stomach approx. {2}–{3} %, women approx. {4}–{5} % (guideline, not in the book).", "Flacher, trainierter Bauch = niedriger Körperfettanteil. Training allein reicht nicht.": "Flat, toned stomach = low body fat. Training alone is not enough.", "Flacher Bauch, Rumpf, Nacken, Schultern": "Flat stomach, core, neck, shoulders"});
 /* ---------------- Übersetzen: tr() für Texte, trDom() nach jedem Rendern ---------------- */
 function isEN(){return S&&S.cfg&&S.cfg.lang==="en";}
 function applyLang(){const L=isEN()?L_EN:L_DE;WD.splice(0,7,...L.WD);WDM.splice(0,7,...L.WDM);MON.splice(0,12,...L.MON);document.documentElement.lang=isEN()?"en":"de";}
@@ -1279,7 +1281,7 @@ function hasData(s){
 function zones(){const m=num(S.cfg.hfmax);const hf=m&&m>120&&m<230?m:208-0.7*(+S.cfg.age||36);return {hf, z2:[hf*.6,hf*.7], z34:[hf*.75,hf*.85], z5:[hf*.9,hf*.95], tgt:{z2:.70,z34:.85,z5:.95}};}
 
 /* ---------------- Sixpack ---------------- */
-const SP_STEPS=[[20,"Bauch flacher, Hosen sitzen lockerer"],[17,"Love Handles deutlich kleiner"],[15,"obere Bauchmuskeln bei gutem Licht erkennbar"],[12,"Sixpack sichtbar – dein Ziel"],[10,"Sixpack klar definiert"]];
+const SP_STEPS=[[20,"Bauch flacher, Hosen sitzen lockerer"],[17,"Love Handles deutlich kleiner"],[15,"obere Bauchmuskeln bei gutem Licht erkennbar"],[12,"flacher, trainierter Bauch – dein Ziel"],[10,"Bauch klar definiert"]];
 function spCfg(){const c=S.cfg, sp=c.sp||{};return {start:sp.start||todayStr(), w0:num(sp.w0)||num(c.weight)||90, kfa0:num(sp.kfa0)!=null?num(sp.kfa0):(num(c.kfa)!=null?num(c.kfa):22), def:num(sp.def)||400, goal:num(sp.goal)||12, adj:num(sp.adj)||0};}
 function spBody(){return Object.values(S.body).filter(b=>num(b.w)!=null).sort((a,b)=>a.date<b.date?-1:1);}
 function spTrend(list){
@@ -1361,7 +1363,7 @@ function vSixpack(){
 
   // Training
   h+='<div class="card stack" style="gap:8px"><div class="row between"><h3>Training für den Bauch</h3><span class="pg">S. 271–274</span></div><ul class="small" style="margin:0;padding-left:18px;display:flex;flex-direction:column;gap:4px">'+
-    '<li><b>Ein Sixpack ist das Resultat eines niedrigen Körperfettanteils – Training allein reicht nicht.</b></li>'+
+    '<li><b>Ein flacher, trainierter Bauch ist das Resultat eines niedrigen Körperfettanteils – Training allein reicht nicht.</b></li>'+
     '<li>Bauch 1–2× pro Woche, 10–30 Wdh. – steht in deinem Plan bei den Rumpf-Übungen. <span class="pg">S. 272</span></li>'+
     '<li>Kein direktes Training der schrägen Bauchmuskeln – für eine schmale Taille. <span class="pg">S. 272</span></li>'+
     '<li>Love Handles: lokal „wegtrainieren“ geht nicht. Sie verschwinden mit dem Körperfett, oft als Letztes. <span class="pg">nicht im Buch</span></li>'+
@@ -6640,7 +6642,7 @@ function vSetup(){const ed=!!S.setupEdit,ob=!ed&&!!S.ob,c=ed?S.cfg:ob?obPrefill(
   h+='<div class="card stack su"><h3><span class="sun">2</span>Körper</h3><div class="seg" data-seg="sex"><button type="button" data-v="m"'+((c.sex||"m")!=="w"?' class="on"':'')+'>Mann</button><button type="button" data-v="w"'+(c.sex==="w"?' class="on"':'')+'>Frau</button></div><div class="grid3"><label class="f">Alter *<input id="su-age" inputmode="numeric" value="'+esc(c.age||"")+'"></label><label class="f">Grösse cm<input id="su-h" inputmode="numeric" value="'+esc(c.height||"")+'"></label><label class="f">Gewicht kg *<input id="su-w" inputmode="decimal" value="'+esc(c.weight||"")+'"></label></div>'+
     '<div class="grid3"><label class="f">Bauch cm<input id="su-u" inputmode="decimal" placeholder="Nabelhöhe"></label><label class="f">Körperfett %<input id="su-kfa" inputmode="decimal" value="'+esc(c.kfa||"")+'" placeholder="Schätzung"></label><label class="f">Ziel-Körperfett %<input id="su-goal" inputmode="decimal" value="'+esc(ed?sp.goal:"")+'" placeholder="leer lassen"></label></div>'+
     '<label class="f">Aktivität im Alltag<select id="su-act">'+[[1.2,"sitzend"],[1.375,"leicht aktiv"],[1.55,"moderat aktiv"],[1.725,"sehr aktiv"],[1.9,"extrem aktiv"]].map(x=>opt(x[0],x[1],c.act||1.55)).join("")+'</select></label>'+
-    tip("Körperfett unbekannt?","Mit Vergleichsfotos im Internet schätzen – reicht als Start (Buch S. 261–262). Männer mit Sixpack ca. 10–12 %, Frauen ca. 18–20 % (Richtwert, nicht im Buch).")+'</div>';
+    tip("Körperfett unbekannt?","Mit Vergleichsfotos im Internet schätzen – reicht als Start (Buch S. 261–262). Männer mit flachem, trainiertem Bauch ca. 10–12 %, Frauen ca. 18–20 % (Richtwert, nicht im Buch).")+'</div>';
   h+='<div class="card stack su"><h3><span class="sun">3</span>Puls (optional)</h3><label class="f">Maximalpuls, falls gemessen<input id="su-hf" inputmode="numeric" value="'+esc(c.hfmax||"")+'" placeholder="leer = geschätzt ≈ '+hfF+'"></label>'+tip("Wozu?","Aus der maximalen Herzfrequenz rechnet die App deine Zonen (Zone 2, 3/4, 5). Gemessen ist besser als die Formel 208 − 0,7 × Alter.")+'</div>';
   if(!ob)h+='<div class="card stack su"><h3><span class="sun">4</span>Programm</h3><div class="grid2"><label class="f">Startdatum<input type="date" id="su-start" min="'+suStartMin(ed?c.startDate:"")+'" value="'+esc(ed?c.startDate:nextMonday())+'"></label>'+
     '<label class="f">Ruhetag<select id="su-off">'+opt(1,"Dienstag",c.cycleOffset!=null?+c.cycleOffset:1)+opt(0,"Mittwoch",+c.cycleOffset)+opt(6,"Donnerstag",+c.cycleOffset)+'</select></label></div>'+
@@ -6853,8 +6855,8 @@ function vBibel(){
     "Huberman: 3 Monate Verbund 3–5 / Isolation 6–10 → deutlich stärker. Mit 12–25 Wdh. dagegen Kraft verloren.",
     "Alle 12–16 (oder 10–12) Wochen eine Woche komplett Pause vom Krafttraining – danach voll wieder einsteigen.",
     "Nach Krankheit, Ferien oder Deadline: keine Sorge, gehört zum Prozess."]);
-  h+=B("Sixpack, Rumpf, Nacken, Schultern","S. 271–274",[
-    "Ein Sixpack ist das Resultat eines niedrigen Körperfettanteils – Training allein reicht nicht.",
+  h+=B("Flacher Bauch, Rumpf, Nacken, Schultern","S. 271–274",[
+    "Ein flacher, trainierter Bauch ist das Resultat eines niedrigen Körperfettanteils – Training allein reicht nicht.",
     "Bauch/Rumpf 1–2× pro Woche, 10–30 Wdh. Keine endlosen Crunches, kein direktes Training der schrägen Bauchmuskeln (schmale Taille).",
     "Progression an der Stange: Knieheben → Hanging Chair Sits → L-Sits → Hanging Pikes (Ziel 3–5, später 10 Wdh.).",
     "Nacken: selten trainiert, aber wichtig für Haltung und Schulterschutz; macht keinen Stiernacken.",
@@ -6887,7 +6889,7 @@ function vBibel(){
     "<b>Nach dem Training:</b> innert 3 Stunden Protein und Kohlenhydrate helfen der Erholung. Klappt es nicht, ist das kein Problem. <span class=\"pg\">engl. S. 204–205</span>",
     "<b>Essenszeiten:</b> Ein Essensfenster bringt bei gleichen Kalorien keinen Vorteil. In den letzten 2–3 Stunden vor dem Schlafen besser nichts essen. <span class=\"pg\">engl. S. 333–334</span>"]);
   h+=B("Körperfett-Ziel – dein Fahrplan","S. 260–264, 271–274",[
-    "Sixpack = niedriger Körperfettanteil. Training allein reicht nicht.",
+    "Flacher, trainierter Bauch = niedriger Körperfettanteil. Training allein reicht nicht.",
     "Täglich 300–500 kcal unter dem Verbrauch, Protein 2,2 g pro kg fettfreie Masse, Krafttraining bleibt.",
     "Bauch nur 1–2× pro Woche, 10–30 Wdh., keine schrägen Bauchmuskeln direkt."]);
   h+=B("Haltung im Gym","S. 230–232",[
@@ -6902,7 +6904,7 @@ function vBibel(){
    «S.» = deutsche Ausgabe, «engl. S.» = englische Ausgabe. */
 const QV_BOOK=[["Wochenplan","S. 224, 276"],["Krafttraining – die Regeln","S. 226–227"],["Haltung im Gym","S. 230–232"],["Aufwärmsätze","S. 234–236 · engl. S. 182–183"],
   ["Wiederholungsbereiche je Phase","S. 251, 254"],["Muskelversagen","S. 252–253, 257–258"],["Progressive Überlastung, Gewicht erhöhen","S. 227, 255–256 · engl. S. 176"],
-  ["Periodisierung & Pausenwoche","S. 227, 254, 269–271"],["Ernährung & Regeneration","S. 228, 260–264"],["Protein: Tagesbereich und pro Mahlzeit","engl. S. 200, 310, 325, 351"],["Ballaststoffe","engl. S. 316, 325, 355"],["Fermentiertes","engl. S. 366–370"],["Essen rund ums Training, Essenszeiten","engl. S. 204–205, 222, 333–334"],["Sixpack, Rumpf, Nacken, Schultern","S. 271–274"],
+  ["Periodisierung & Pausenwoche","S. 227, 254, 269–271"],["Ernährung & Regeneration","S. 228, 260–264"],["Protein: Tagesbereich und pro Mahlzeit","engl. S. 200, 310, 325, 351"],["Ballaststoffe","engl. S. 316, 325, 355"],["Fermentiertes","engl. S. 366–370"],["Essen rund ums Training, Essenszeiten","engl. S. 204–205, 222, 333–334"],["Flacher Bauch, Rumpf, Nacken, Schultern","S. 271–274"],
   ["Minimale Ausrüstung (Hotel, Körpergewicht)","S. 273"],["Cardio – Zonen, HFmax, Einheiten","S. 276–287"],
   ["Mobilität 2–4× pro Woche","S. 294–305"],["Übungsvideos","S. 243, 246 · protocolsbook.com/videos"],["Kraft ca. 3 Std. pro Woche","engl. S. 224"],
   ["Körperfett mit Vergleichsfotos schätzen","engl. S. 201–202"],["HRV: höher ist besser","engl. S. 244"]];
