@@ -969,7 +969,7 @@ html[data-nav="bottom"] main.has-timer .swcta{bottom:calc(130px + env(safe-area-
 <script>
 (function(){
 "use strict";
-const APP_VERSION="5.96.3";
+const APP_VERSION="5.96.4";
 /* Netz: normal über fetch; schlägt das fehl, über den Browser-fetch der WebView (CORS-fähige Ziele) */
 function xfetch(u,o){return fetch(u,o).catch(e=>{if(window.CapacitorWebFetch&&window.CapacitorWebFetch!==fetch)return window.CapacitorWebFetch(u,o);throw e;});}
 /* ---------------- Grunddaten aus dem Buch ---------------- */
@@ -1248,6 +1248,8 @@ Object.assign(I18N_EN,{"Eigene Fotos": "Your photos", "Aus der Galerie": "From t
 /* 5.96 */
 Object.assign(I18N_EN,{"Plan mit Übungen, Gewichten und Pausen": "Plan with exercises, weights and rests", "Zone 2, Intervalle und Live-Puls": "Zone 2, intervals and live heart rate", "Kurze Übungen für bewegliche Gelenke": "Short exercises for mobile joints", "Geführte Videos für ruhige Tage": "Guided videos for calm days", "Kalorien, Protein und Ballaststoffe": "Calories, protein and fibre", "Schlaf & Erholung": "Sleep & recovery", "Wie fit du heute bist, aus Schlaf und Puls": "How fit you are today, from sleep and heart rate", "Schritt für Schritt bei Schmerzen am Knie": "Step by step with knee pain", "Training passend zu deinem Zyklus": "Training that fits your cycle", "Dein Ring ist noch leer": "Your ring is still empty", "Jede Farbe steht für einen Bereich der App.": "Each colour stands for one area of the app.", "Nach dem Buch «Protocols» von Andrew D. Huberman.": "Based on the book “Protocols” by Andrew D. Huberman.", "Kein eigener Server, keine Werbung.": "No server of our own, no ads.", "Was gehört zu dir?": "What’s part of you?", "Tippe alles an, was du nutzen willst.": "Tap everything you want to use.", "von 8 gewählt": "of 8 selected", "Und wer bist du?": "And who are you?", "Genauer (freiwillig)": "More detail (optional)", "Noch kurz dazu": "Just a little more", "Beides kannst du auch später eintragen.": "You can add both later too.", "Das ist dein Ring. Du kannst ihn jederzeit ändern.": "This is your ring. You can change it at any time.", "App öffnen": "Open the app", "Wähle mindestens einen Bereich": "Choose at least one area", "Bitte Frau oder Mann wählen": "Please choose woman or man", "Bereit, {0}.": "Ready, {0}.", "weniger": "less", "mehr": "more", "Dein Zyklus": "Your cycle", "Knie": "Knee", "Kraft": "Strength", "Faszien": "Fascia", "Frau": "Woman", "Mann": "Man", "Grösse": "Height", "Gewicht": "Weight", "Alter": "Age", "Jahre": "years"});
 Object.assign(I18N_EN,{"Verbunden": "Connected", "Hast du eine Uhr oder Waage?": "Do you have a watch or scales?", "Das hat die App gefunden:": "The app found this:", "Noch keine Körperdaten gefunden – kein Problem.": "No body data found yet – no problem.", "Über Health Connect holt die App Schritte, Puls, Schlaf und Gewicht selbst.": "Through Health Connect the app gets steps, heart rate, sleep and weight by itself.", "Zum Beispiel von Garmin, Fitbit, Samsung, Oura oder Withings.": "For example from Garmin, Fitbit, Samsung, Oura or Withings.", "Tipp: «Alle erlauben».": "Tip: “Allow all”.", "Daten verbinden": "Connect data", "lese Daten…": "reading data…"});
+/* 5.96.4 */
+Object.assign(I18N_EN,{"Dazu die Videos von Andrew Huberman, wo er die Übung zeigt.":"Plus the videos by Andrew Huberman where he shows the exercise.","Dazu pro Übung ein Video: wenn möglich von Andrew Huberman selbst, sonst eine kurze Anleitung von bekannten Trainern und Physiotherapeuten.":"Plus one video per exercise: from Andrew Huberman himself where possible, otherwise a short tutorial from well-known coaches and physical therapists.","Die wichtigsten Punkte zur Ausführung und dein eigenes Foto vom Gerät in deinem Gym.":"The key points for good form and your own photo of the machine in your gym."});
 /* ---------------- Übersetzen: tr() für Texte, trDom() nach jedem Rendern ---------------- */
 function isEN(){return S&&S.cfg&&S.cfg.lang==="en";}
 function applyLang(){const L=isEN()?L_EN:L_DE;WD.splice(0,7,...L.WD);WDM.splice(0,7,...L.WDM);MON.splice(0,12,...L.MON);document.documentElement.lang=isEN()?"en":"de";}
@@ -3407,14 +3409,14 @@ const PROTO_PLAN={v:1,days:[
    PE("dbrow","Kurzhantel-Rudern","Rücken","V","Video Tag 4",0,"Rumpf fest, Gewicht absetzen statt fallen lassen. Alternativen: Langhantel-Rudern Untergriff, Rudermaschine."),
    PE("hyper","Rückenstrecken (Hyperextension)","Unterer Rücken","C","Video Tag 4",0,"8–25 Wdh. kontrolliert; Gewicht mit Scheibe, Hantel oder Band."),
    PE("hang1","Hänge-Progression: Knieheben → L-Sit → Pikes","Bauch","C","Video Tag 4 · S. 272",0,"Start 3 Sätze à 5–6 Knieheben, Ziel 3 × 5 Pikes."),
-   PE("neckflex","Nacken beugen mit Scheibe","Nacken","N","Nacken-Video (J. Cavaliere) · S. 273",1,"Rückenlage, Kopf über die Bank, Scheibe mit Handtuch auf der Stirn. Vor jeder Wdh. Kinn gerade nach hinten ziehen."),
-   PE("neckext","Nacken strecken mit Scheibe","Nacken","N","Nacken-Video (J. Cavaliere) · S. 273",1,"Bauchlage, Scheibe am Hinterkopf. Dazu Seitneigen in Seitenlage. Keine Nackenbrücke.")]},
+   PE("neckflex","Nacken beugen mit Scheibe","Nacken","N","Video Tag 7 · S. 273",1,"Rückenlage, Kopf über die Bank, Scheibe mit Handtuch auf der Stirn. Vor jeder Wdh. Kinn gerade nach hinten ziehen."),
+   PE("neckext","Nacken strecken mit Scheibe","Nacken","N","Video Tag 7 · S. 273",1,"Bauchlage, Scheibe am Hinterkopf. Dazu Seitneigen in Seitenlage. Keine Nackenbrücke.")]},
  {n:5,type:"cardio",cardio:"z34",title:"Cardio zügig",sub:"25–30 Min · moderate Intensität",src:"engl. S. 211–212 · S. 276"},
  {n:6,type:"cardio",cardio:"z5",title:"Cardio Intervalle",sub:"6–17 Min · hohe Intensität",src:"engl. S. 211–212 · S. 276"},
  {n:7,type:"kraft",title:"Schultern · Arme · Bauch",sub:"optional Unterarme und/oder Nacken",src:"Video Tag 7 · S. 276",video:PV.d7,mob:1,ex:[
    PE("ohp","Schulterdrücken (Langhantel)","Schultern","V","Video Tag 7",0,"Voller Bewegungsumfang, Kopf aus dem Weg. Alternativen: Kurzhantel, Maschine."),
    PE("lateral","Seitheben (Kurzhantel)","Schultern","I","Video Tag 7",0,"Leicht und kontrolliert, Daumen auf Höhe oder über dem kleinen Finger."),
-   PE("facepull","Face Pulls (Band oder Kabel)","Schultern","I","Face-Pull-Video (J. Cavaliere) · engl. S. 210",0,"Hintere Schulter – für alle wichtig. Alternative aus Video Tag 7: Reverse Fly vorgebeugt."),
+   PE("facepull","Face Pulls (Band oder Kabel)","Schultern","I","engl. S. 210",0,"Hintere Schulter – für alle wichtig. Alternative aus Video Tag 7: Reverse Fly vorgebeugt."),
    PE("chinup","Klimmzüge Untergriff","Bizeps","V","Buch engl. S. 187",0,"Grundübung für den Bizeps."),
    PE("scott","Scott-Curls (Maschine)","Bizeps","I","Video Tag 7",0,"Arm unten nicht ganz durchfallen lassen – Verletzungsgefahr. Alternative: Kurzhantel-Curls, kleiner Finger nach aussen drehen."),
    PE("dips","Dips","Trizeps","V","Video Tag 7 · Buch engl. S. 187"),
@@ -3422,8 +3424,8 @@ const PROTO_PLAN={v:1,days:[
    PE("pushdown","Trizepsdrücken am Kabel","Trizeps","I","Video Tag 7",1,"Nur die Ellbogen bewegen sich."),
    PE("calf1","Wadenheben einbeinig (Kurzhantel, Stufe)","Waden","I","Video Tag 2: Waden 2× pro Woche",1,"Leicht festhalten für das Gleichgewicht."),
    PE("hang1","Hänge-Progression (Bauch)","Bauch","C","Bauch 1–2× pro Woche · S. 272",1),
-   PE("wristcurl","Handgelenk-Curls am Kabel","Unterarme","F","Unterarm-Video (J. Cavaliere) · 12–30 Wdh. · S. 272",1,"Zwischen den Sätzen Farmer's Walk (Tragen)."),
-   PE("deadhang","Toter Hang","Unterarme","F","Unterarm-Video (J. Cavaliere)",1,"So lange wie möglich hängen, Stange in der Handfläche.")]}]};
+   PE("wristcurl","Handgelenk-Curls am Kabel","Unterarme","F","Video Tag 7 · 12–30 Wdh. · S. 272",1,"Zwischen den Sätzen Farmer's Walk (Tragen)."),
+   PE("deadhang","Toter Hang","Unterarme","F","Video Tag 7",1,"So lange wie möglich hängen, Stange in der Handfläche.")]}]};
 Object.assign(MUSCLES,{deadlift:["Beinbeuger, grosser Gesässmuskel, Rückenstrecker","Trapez, Unterarme/Griff, Quadrizeps"],bbbench:["grosser Brustmuskel","vorderer Deltamuskel, Trizeps"],latpull:["breiter Rückenmuskel (Latissimus)","Bizeps, Armbeuger"],dbrow:["Latissimus, Rautenmuskel, mittlerer Trapez","hinterer Deltamuskel, Bizeps"],hyper:["Rückenstrecker","grosser Gesässmuskel, Beinbeuger"],pushdown:["Trizeps",""],calfstand:["Zwillingswadenmuskel (Gastrocnemius)","Schollenmuskel (Soleus)"],calfseat:["Schollenmuskel (Soleus)","Zwillingswadenmuskel"],wristcurl:["Unterarmbeuger","Griffkraft"],calf1:["Zwillingswadenmuskel","Schollenmuskel"],deadhang:["Griffkraft, Unterarme","Latissimus, Schulterstabilisatoren"],squat:["Quadrizeps, grosser Gesässmuskel","Adduktoren, Rumpf, Rückenstrecker"],scott:["Bizeps","Armbeuger (Brachialis)"]});
 SECONDS.deadhang=1;
 const PLAN_TPL={
@@ -7504,7 +7506,13 @@ const YT_EN={sldl:"romanian+deadlift",ghr:"glute+ham+raise",calfpress:"calf+pres
 /* Feste Videos (5.35): pro Übung ein geprüfter YouTube-Link, gesucht am 18.12.2026 – bekannte Kanäle wo möglich (Athlean-X, Hammer Strength, E3 Rehab …) */
 const EX_VID={"sldl": "dFR11xt1GbQ", "ghr": "v1DJzwKUGg0", "calfpress": "BUSEATYDXXc", "calfbelt": "-zxRXVfordk", "calfdonkey": "Ko_kZoahbAw", "bench": "zgP-UCKGe24", "pushup": "-Mbr55h3BeQ", "row": "TyLoy3n_a10", "pullover": "0RbPsrFfP0c", "curl": "rUP8PxCIiNQ", "highrow": "wWLSErG8qGk", "chinup": "dYDJpuDiJGc", "crunchm": "0kLWho-pEdQ", "k_abd": "4qr26RNU3EQ", "k_bridge": "KI6fjDqGZh4", "k_walk": "M5uxEQH5BUM", "k_step": "SZXOPRVP1Oc", "r_iso": "-ksofnvkohI", "r_split": "4aqrcebiFZo", "r_plyo": "3INzGHuk23U", "k_tke": "xdKm8PSX438", "k_wall": "JaZNYM3zAP0", "legpress": "K5n2vg3oZa4", "lunge": "K5NhC44yuR8", "abd": "nFFNEfdCQ20", "tib": "jJoeXumQUNU", "revfly": "lq9K3lnHWKk", "inclpush": "S42a3A1_ZA0", "bosu": "KjvDgHPxXcg", "h_calf": "uW-o6aXFV_w", "h_floor": "T0Y3OBF1bNI", "h_row1": "EqEOuGFyOgc", "h_latb": "h2Xafysr43E", "h_pullb": "JcrmfsezFnM", "h_core": "SuIxXbKnwx4", "h_neck": "pjmDRGLNjvk", "h_ohp": "6eDlfTDb7Po", "h_chinb": "qFKrGGDG9zc", "h_curl": "lhpfN8DVQTE", "h_crunch": "qZq9bNk1owk", "b_tibw": "O8ZcXfwFuqs", "b_tablerow": "6NTruShwwKk", "b_tablechin": "6NTruShwwKk", "b_snow": "c_jnImihj9s", "b_pike": "pHR5yG6xBps", "b_latwall": "9e8XplPoasE", "b_ytw": "igh0z6BI48M", "b_towelcurl": "crIlyqOfHmY"};
 function libRef(id){const l=LIB.find(z=>z.id===id);return l&&l.ref||null;}
+/* 5.96.4 (Olivers Regel): mit dem Huberman-Plan (Protocols) nur Videos von Andrew Huberman – Tagesvideo laut Plan («Video Tag n»), sonst keines */
+const HUB_OWN=["d2","d4","d7","mob"];
+function hubOnly(){return !!S.plan&&S.plan.active==="protocols";}
+function hubVid(refs){for(const r of refs)for(const d of PROTO_PLAN.days)for(const e of (d.ex||[]))if(e.id===r||(LIB_ALIAS[e.id]||e.id)===r){const m=/Video Tag (\d)/.exec(e.src||"");if(m)return "d"+m[1];}
+  return refs.map(r=>HUB_VID[r]).find(k=>HUB_OWN.includes(k))||null;}
 function vidBtn(x){const refs=[x.id,x.ref,x.ref&&libRef(x.ref)].filter(Boolean);
+  if(hubOnly()){const k=hubVid(refs);return k?'<a class="btn sm vidbtn" href="'+PV[k]+'" target="_blank" rel="noopener">▶ '+esc(tr(HUB_VLBL[k]))+'</a>':'';}
   const k=refs.map(r=>HUB_VID[r]).find(Boolean);
   if(k&&PV[k])return '<a class="btn sm vidbtn" href="'+PV[k]+'" target="_blank" rel="noopener">▶ '+esc(tr(HUB_VLBL[k]))+'</a>';
   const v=refs.map(r=>EX_VID[r]).find(Boolean);
@@ -7521,7 +7529,7 @@ const SECS=["Beine","Brust & Rücken","Schultern & Arme","Bauch & Nacken","Hotel
 const KNEE_SECS=["Knie-Reha","Knie-Alternativen"];
 function vUebungen(){
   const sec=SECS.includes(S.libSec)?S.libSec:"Beine";
-  let h='<div class="card"><div class="eyebrow">Ausführung</div><h2 style="margin-top:2px">Übungen</h2><p class="small muted" style="margin-top:6px">Die wichtigsten Punkte zur Ausführung und dein eigenes Foto vom Gerät in deinem Gym. Dazu pro Übung ein Video: wenn möglich von Andrew Huberman selbst, sonst eine kurze Anleitung von bekannten Trainern und Physiotherapeuten.</p></div>';
+  let h='<div class="card"><div class="eyebrow">Ausführung</div><h2 style="margin-top:2px">Übungen</h2><p class="small muted" style="margin-top:6px">'+tr("Die wichtigsten Punkte zur Ausführung und dein eigenes Foto vom Gerät in deinem Gym.")+' '+tr(hubOnly()?"Dazu die Videos von Andrew Huberman, wo er die Übung zeigt.":"Dazu pro Übung ein Video: wenn möglich von Andrew Huberman selbst, sonst eine kurze Anleitung von bekannten Trainern und Physiotherapeuten.")+'</p></div>';
   h+='<div class="row" style="gap:6px">'+SECS.map(s=>'<button type="button" class="btn sm'+(s===sec?' primary':'')+'" data-act="libsec" data-sec="'+esc(s)+'">'+esc(s)+'</button>').join("")+'</div>';
   const order=[];S.plan.days.forEach(d=>(d.ex||[]).forEach(e=>order.push(LIB_ALIAS[e.id]||e.id)));KNEE.forEach(e=>order.push(e.id));const oi=id=>{const i=order.indexOf(id);return i<0?999:i;};
   const strength=["Beine","Brust & Rücken","Schultern & Arme","Bauch & Nacken"];
