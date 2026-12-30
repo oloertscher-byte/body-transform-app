@@ -324,8 +324,8 @@ details.tip .ti{width:18px;height:18px;border-radius:50%;background:var(--accent
 details.tip .tp{color:var(--muted);font-weight:400;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;min-width:0;flex:1}
 details.tip .tc,details.tip .tt{flex:none}
 details.tip .tt{flex:1}
-details.tip>summary::after{content:"▾";color:var(--muted);flex:none;transition:transform .2s}
-details.tip[open]>summary::after{transform:rotate(180deg)}
+details.tip>summary::after{content:"+";font:700 1.2rem/1 var(--f-display);color:var(--muted);flex:none}
+details.tip[open]>summary::after{content:"–"}
 details.tip[open] .tp{white-space:normal;display:none}
 details.tip>div{padding:0 10px 10px;display:flex;flex-direction:column;gap:6px}
 details.tip>div p{margin:0}
@@ -432,7 +432,7 @@ html[data-nav="bottom"] main{padding-bottom:calc(84px + env(safe-area-inset-bott
 details.banner{border:0;border-left:3px solid;border-radius:12px;padding:10px 14px}
 details.banner>summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:8px}
 details.banner>summary::-webkit-details-marker{display:none}
-details.banner>summary::after{content:"▾";color:var(--muted)}
+details.banner>summary::after{content:"+";font:700 1.2rem/1 var(--f-display);color:var(--muted)}details.banner[open]>summary::after{content:"–"}
 details.banner[open]>summary{margin-bottom:6px}
 .banner{border:0;border-left:3px solid;border-radius:12px}
 /* Mehr grid */
@@ -941,6 +941,9 @@ html.insetup header{display:none}html.insetup main{padding-top:calc(14px + env(s
 /* 5.96.1 (Olivers Wunsch): Kamera unter dem Geräte-Schild, Titel bekommt mehr Platz */
 .swhead{display:flex;gap:10px;align-items:flex-start;justify-content:space-between}.swh-l{flex:1 1 0;min-width:0}.swh-l .swn{overflow-wrap:break-word;hyphens:manual}.swh-r{flex:0 1 auto;max-width:46%;display:flex;flex-direction:column;align-items:flex-end;gap:8px}
 html[data-nav="bottom"] main.has-timer .swcta{bottom:calc(130px + env(safe-area-inset-bottom,0px))}
+/* 5.96.3: Aufklappen überall mit + und – */
+:is(.swmore,.obmore,.cdet,details:not([class]))>summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px}:is(.swmore,.obmore,.cdet,details:not([class]))>summary::-webkit-details-marker{display:none}
+:is(.swmore,.obmore,.cdet,details:not([class]))>summary::after{content:"+";font:700 1.5rem/1 var(--f-display);color:var(--accent);flex:none;width:28px;text-align:center}:is(.swmore,.obmore,.cdet,details:not([class]))[open]>summary::after{content:"–"}
 </style>
 
 <header class="top"><div class="wrap">
@@ -966,7 +969,7 @@ html[data-nav="bottom"] main.has-timer .swcta{bottom:calc(130px + env(safe-area-
 <script>
 (function(){
 "use strict";
-const APP_VERSION="5.96.2";
+const APP_VERSION="5.96.3";
 /* Netz: normal über fetch; schlägt das fehl, über den Browser-fetch der WebView (CORS-fähige Ziele) */
 function xfetch(u,o){return fetch(u,o).catch(e=>{if(window.CapacitorWebFetch&&window.CapacitorWebFetch!==fetch)return window.CapacitorWebFetch(u,o);throw e;});}
 /* ---------------- Grunddaten aus dem Buch ---------------- */
@@ -2025,6 +2028,11 @@ function autoHead(tab){const i=info(todayStr()),hz=zones(),m=num(S.cfg.hfmax);
   const H={puls:["Max-Puls "+Math.round(hz.hf)+" · "+(m&&m>120?"gemessen":"geschätzt"),"Puls"],verlauf:["Seit "+fmtD(S.cfg.startDate),"Fortschritt"],plan:[i.before?"Start "+fmtD(S.cfg.startDate):(i.pause?"Pausenwoche":phaseName(i.phase))+" · Woche "+i.week,"Plan"]}[tab];
   return H?'<div class="dhead"><div class="eyebrow">'+H[0]+'</div></div>':'';}
 window.addEventListener("scroll",()=>{document.documentElement.classList.toggle("scrolled",window.scrollY>60);},{passive:true});
+/* 5.96.3 (Olivers Wunsch): Aufgeklapptes bleibt offen, wenn dieselbe Seite neu gezeichnet wird (Satz speichern, Puls, Synchronisierung …) */
+let DET_K="";
+function detKeys(v){const n={};return [...v.querySelectorAll("details:not([data-keep])")].map(d=>{const s=d.querySelector("summary"),h=s&&s.querySelector("h2,h3,b"),t=((h||s||{}).textContent||"").replace(/\d+/g,"#").trim(),i=n[t]=(n[t]||0)+1;return [d,t+"|"+i];});}
+function detOpen(v){return detKeys(v).filter(x=>x[0].open).map(x=>x[1]);}
+function detRestore(v,L){if(L.length)detKeys(v).forEach(x=>{if(L.includes(x[1]))x[0].open=true;});}
 function render(){
   applyTheme();applyLang();
   renderTabs();
@@ -2036,7 +2044,9 @@ function render(){
   document.documentElement.classList.toggle("insetup",S.tab==="setup"&&!S.setupEdit);
   const views={fasz:vFasz,erg:vErg,wissen:vWissen,kgoogle:()=>kontoPage("google"),khc:()=>kontoPage("hc"),ksave:()=>kontoPage("save"),ktest:()=>kontoPage("test"),kpriv:()=>kontoPage("priv"),kreset:()=>kontoPage("reset"),darst:vDarst,signale:vSignale,funkt:vFunkt,essen:vEssen,planed:vPlanEd,orte:()=>placesCard(),werte:vWerte,form:()=>formCard(todayStr()),nacht:()=>nightCard(todayStr()),quellen:()=>{const o=dbBuild();return o.gate?o.gate:frCard(o.D)+srcPrefCard()+o.stand;},start:vStart,gesund:vGesund,zyklus:vZyklus,konfig:vKonfig,plaene:vPlaene,setup:()=>S.ob&&!S.setupEdit&&S.ob.step!=="form"?vOnboard():vSetup(),check:vCheck,heute:vHeute,log:vLog,plan:vPlan,uebungen:vUebungen,knie:vKnie,kraft:vKraft,ausdauer:vAusdauer,puls:vPuls,cooper:vCooper,sixpack:vSixpack,verlauf:vVerlauf,bibel:vBibel,profil:vProfil,buecher:vBuecher,planwiz:vPlanWiz,programm:vProgramm,mehr:vMehr,buch:vBuch,frei:vFrei,qv:vQuellen,kdaten:vKoerperDaten,training:vTraining};
   const wvX=(v.querySelector(".wvtabs")||{}).scrollLeft||0;
+  const dk=S.tab+"|"+(S.active||"")+"|"+(S.hsub||"")+"|"+((S.ob||{}).step||""),dOpen=dk===DET_K?detOpen(v):[];DET_K=dk;
   v.innerHTML='<div class="stack">'+pvBanner()+(S.update&&S.tab!=="log"?'<div class="banner info"><b>Update '+esc(S.update)+(S.updateBeta?' (Beta)':'')+' bereit</b><span class="small">Neue App-Version geladen. Deine Daten bleiben.</span><button class="btn sm primary" data-act="appreload" type="button" style="align-self:flex-start">Jetzt neu starten</button></div>':'')+backBtn()+autoHead(S.tab)+subTabs(S.tab)+(views[S.tab]||vHeute)()+'</div>';
+  detRestore(v,dOpen);
   /* Firmenstempel ganz unten auf jeder Seite */
   if(S.tab!=="setup")v.insertAdjacentHTML("beforeend",'<div class="stamp" translate="no">Little Globe Labs</div>');
   document.documentElement.classList.toggle("hashead",!!v.querySelector(".dhead"));document.documentElement.classList.toggle("signon",!!v.querySelector(".signin"));
@@ -3083,7 +3093,7 @@ function swCard(s,it,i,n){const e=it.e,H=exHints(s,e,it.ph),{ex,saved,n:ns}=swSe
       '<button type="button" class="swb" data-act="swstep" data-ex="'+e.id+'" data-f="'+f+'" data-d="1" aria-label="'+lab+' '+tr("mehr")+'">'+SW_I.plus+'</button></div>';
     h+=(MINUTES[e.id]?'':st("w",dr.w,tr("Gewicht"),bw?tr("+kg Zusatzgewicht"):"kg · ±"+fmtKg(swStepW(e,dr.w))))+st("r",dr.r,tr(swUnit(e)),tr(swUnit(e)==="Wdh."?"Wiederholungen":swUnit(e)==="Sek."?"Sekunden":"Minuten"));}
   const rest=e.rest||REST[e.kind]||[120,180];
-  h+='<details class="swmore"><summary>'+tr("Ausführung, Aufwärmen & Einstellungen")+'</summary><div class="stack" style="gap:8px;margin-top:8px">'+musclesHtml(e.id)+trainerHtml(e)+
+  h+='<details class="swmore" data-keep="sw-'+e.id+'"'+((S.openK||{})["sw-"+e.id]?' open':'')+'><summary>'+tr("Ausführung, Aufwärmen & Einstellungen")+'</summary><div class="stack" style="gap:8px;margin-top:8px">'+musclesHtml(e.id)+trainerHtml(e)+
     (e.alt?'<div class="small muted">'+esc(e.alt)+'</div>':'')+
     ((e.kind==="V"||e.kind==="I")?'<div class="wu small">'+warmup(e,num(dr&&dr.w)||num((saved[0]||{}).w),it.first,it.ph)+'</div>':'')+
     '<input class="setup" data-setup="'+e.id+'" value="'+esc((S.cfg.setup||{})[e.id]||"")+'" placeholder="'+tr("Geräteeinstellung, z. B. Sitz 4 · Polster 2")+'" aria-label="Geräteeinstellung '+esc(e.name)+'">'+
