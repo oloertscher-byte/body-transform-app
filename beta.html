@@ -1142,7 +1142,7 @@ html:not([data-look="bunt"]) .obseg.on{color:var(--accent-ink)}html:not([data-lo
 <script>
 (function(){
 "use strict";
-const APP_VERSION="5.146";
+const APP_VERSION="5.147";
 /* Netz: normal über fetch; schlägt das fehl, über den Browser-fetch der WebView (CORS-fähige Ziele) */
 function xfetch(u,o){return fetch(u,o).catch(e=>{if(window.CapacitorWebFetch&&window.CapacitorWebFetch!==fetch)return window.CapacitorWebFetch(u,o);throw e;});}
 /* ---------------- Grunddaten aus dem Buch ---------------- */
@@ -6325,14 +6325,14 @@ function dashTileById(id,o){const t=o.t,D=o.D;
     return dashTile("koerper","var(--mob)","Gewicht",v==null?"–":fmtKg(v),v==null?"":"kg",dt?(dt<t?tr("zuletzt")+" ":"")+fmtD(dt):"noch kein Wert");}
   return dashTileExtra(id,o);}
 function vStart(){const o=dbBuild(),t=o.t;
-  /* 5.63: «Startseite anpassen» als ✎ oben neben dem Datum (statt Knopf ganz unten); Zyklus-Karte steht im Standard der Startseite (DASH_DEF), wenn Women’s Health an ist */
+  /* 5.63: «Startseite anpassen» als ✎ oben neben dem Datum (statt Knopf ganz unten) */
   const h='<div class="dhead dsm"><div class="row between" style="align-items:center"><div class="eyebrow">'+fmtD(t,true)+'</div>'+(S.dashEdit?'':'<button type="button" class="dashpen" data-act="x-dashedit" aria-label="'+tr("Startseite anpassen")+'">✎</button>')+'</div><h2>'+greet()+'</h2></div>';
   if(S.dashEdit)return h+dashEditor();
-  const hero=dashOn("workout")?wkHero(t):'',cy=dashOn("cyclecard")?whMini(t):'';
+  const hero=dashOn("workout")?wkHero(t):'',cy=dashOn("cycle")?'<div class="dtiles">'+buntTile("cycle",dashTileExtra("cycle",o))+'</div>':'';
   const ck=ciDash();
   /* 5.101: ohne Uhr trotzdem das eigene Dashboard zeigen; der Hinweis «verbinden» steht darunter und nur, wenn ein Bereich Daten davon braucht */
   if(o.gate&&!hcOn()){o.D={};o.rings=ringsHtml({},t);o.stand="";return h+ck+dashLayout(o)+(bodyOn()||area("schlaf")||whOn()?o.gate:"");}
-  if(o.gate)return h+ck+cy+hero+(dashOn("fzcard")?fzMini(t):"")+(dashOn("kneecard")?kneeMini(t):"")+o.gate;
+  if(o.gate)return h+ck+hero+cy+(dashOn("fzcard")?fzMini(t):"")+(dashOn("kneecard")?kneeMini(t):"")+o.gate;
   return h+ck+o.ban+dashLayout(o);}
 /* 5.66/5.67 (Olivers Entscheid «übersichtlich, einfach, nicht zu viel»): Gesundheit = der Tag (Datum ‹ ›, Wischen, Wochenstreifen, Werte des Tages,
    Wert antippen → Werte & Trends). Unten keine Links mehr (5.127).
@@ -6350,19 +6350,23 @@ function modCardsTop(t){return (modOn("form")?formCard(t):'')+(modOn("night")?ni
    Kacheln (tile) stehen im 2er-Raster, Blöcke (block) über die ganze Breite. */
 const DASH_W=[["rings","Ringe","block"],["form","Tagesform","tile"],["night","Nacht-Check","tile"],["sleep","Schlaf","tile"],["weight","Gewicht","tile"],
   ["rhr","Ruhepuls","tile"],["hrv","HRV","tile"],["waist","Bauchumfang","tile"],["vo2","VO₂max","tile"],["load","Belastung","tile"],["week","Diese Woche","tile"],["exlog","Trainings erledigt","tile"],["cooper","Cooper-Bestwert","tile"],
-  ["stand","Datenstand der Uhr","block"],["workout","Training heute","block"],["cycle","Zyklus","tile"],["cyclecard","Zyklus-Karte","block"],["fzcard","Faszien & Yoga","block"],["kneecard","Knie-Reha","block"]];
+  ["stand","Datenstand der Uhr","block"],["workout","Training heute","block"],["cycle","Zyklus","tile"],["fzcard","Faszien & Yoga","block"],["kneecard","Knie-Reha","block"]];
 /* Zyklus-Bausteine nur, wenn das Zyklus-Modul (Women's Health) aktiv ist */
 function dashAvail(id){{const f=DASH_AREA[id];if(f&&!f())return false;}if(id==="cooper")return hasGoal("ausdauer");return !/^cycle/.test(id)||whOn();}
 /* 5.59: Standard wie Olivers Startseite – Ringe, Kacheln, unten «Training heute». Ohne Health Connect nur, was ohne Uhr Werte hat. */
-const DASH_DEF=["cyclecard","rings","form","sleep","weight","rhr","hrv","vo2","workout"];
+const DASH_DEF=["rings","form","sleep","weight","rhr","hrv","vo2","cycle","workout"];
+/* 5.147 (Olivers Wunsch): Zyklus ist eine normale Kachel hinter den anderen; die frühere breite Karte «cyclecard» in gespeicherten Startseiten wird dazu */
+function dashCyc(L){if(!L.includes("cyclecard"))return L;L=L.filter(x=>x!=="cyclecard");return L.includes("cycle")?L:dashAddTile(L,"cycle");}
+/* neue Kachel hinter die letzte Kachel, sonst ans Ende */
+function dashAddTile(L,id){let k=-1;L.forEach((x,j)=>{if(dashKind(x)==="tile")k=j;});L=L.slice();if(k>=0)L.splice(k+1,0,id);else L.push(id);return L;}
 const DASH_HC=["form","night","sleep","rhr","hrv","stand"];
 /* 5.106 (Olivers Wunsch): Trainings-Log steht unter Training › Mehr, nicht mehr im Standard des Dashboards (als Kachel weiter wählbar) */
-function dashIds(){const c=S.cfg.dash;return (Array.isArray(c)?c.filter(id=>DASH_W.some(w=>w[0]===id)):(S.cfg.auto?DASH_DEF.concat(OB_AREAS.some(x=>x[0]!=="faszien"&&x[0]!=="yoga"&&area(x[0]))?[]:["fzcard"],trainOn()?[]:["kneecard"])/* 5.116: Faszien-Karte nur, wenn sonst nichts gewählt ist (Olivers Wunsch 5.106) */:DASH_DEF).filter(id=>hcOn()||!DASH_HC.includes(id))).filter(dashAvail);}
+function dashIds(){const c=S.cfg.dash;return (Array.isArray(c)?dashCyc(c).filter(id=>DASH_W.some(w=>w[0]===id)):(S.cfg.auto?DASH_DEF.concat(OB_AREAS.some(x=>x[0]!=="faszien"&&x[0]!=="yoga"&&area(x[0]))?[]:["fzcard"],trainOn()?[]:["kneecard"])/* 5.116: Faszien-Karte nur, wenn sonst nichts gewählt ist (Olivers Wunsch 5.106) */:DASH_DEF).filter(id=>hcOn()||!DASH_HC.includes(id))).filter(dashAvail);}
 function dashOn(id){return dashIds().includes(id);}
 function dashKind(id){const w=DASH_W.find(x=>x[0]===id);return w?w[2]:"tile";}
 function dashLayout(o){const t=o.t;let h='',tiles=[];const flush=()=>{if(tiles.length)h+='<div class="dtiles">'+tiles.join("")+'</div>';tiles=[];};
   dashIds().forEach(id=>{if(dashKind(id)==="tile"){const x=dashTileById(id,o);if(x)tiles.push(buntTile(id,x));return;}flush();
-    if(id==="rings")h+=o.rings?'<div class="dash1">'+o.rings+'</div>':'';else if(id==="stand")h+=o.stand;else if(id==="workout")h+=wkHero(t);/* 5.41: steht dort, wo es im Editor hingeschoben wird */else if(id==="cyclecard")h+=whMini(t);else if(id==="fzcard")h+=fzMini(t);else if(id==="kneecard")h+=kneeMini(t);});
+    if(id==="rings")h+=o.rings?'<div class="dash1">'+o.rings+'</div>':'';else if(id==="stand")h+=o.stand;else if(id==="workout")h+=wkHero(t);/* 5.41: steht dort, wo es im Editor hingeschoben wird */else if(id==="fzcard")h+=fzMini(t);else if(id==="kneecard")h+=kneeMini(t);});
   flush();return h;}
 function dashTileExtra(id,o){const t=o.t;
   if(id==="rhr"||id==="hrv"){if(!modOn("night"))return "";const x=nightCalc(t).find(y=>y.k===(id==="rhr"?"r":"v"));const lab=id==="rhr"?"Ruhepuls":"HRV";
@@ -8804,7 +8808,7 @@ document.addEventListener("click",ev=>{const mgb=ev.target.closest("#view .mseg 
   else if(a==="sufinish"){suFinish();}
   /* 5.47: Programm unter Konto & Daten – Trainingsart und Ziele direkt ändern (vorher nur über «Daten bearbeiten») */
   else if(a==="setmain"){S.cfg.main=1;save("config","main",0);toast("Hauptprofil");render();}
-  else if(a==="pgoal"){const v=b.dataset.v,g=goals().slice(),i=g.indexOf(v);if(i>=0){if(v!=="wh"&&!g.filter(x=>x!==v&&x!=="wh").length){toast(tr("Mindestens Kraft oder Ausdauer"));return;}g.splice(i,1);}else{g.push(v);if(v==="wh"&&Array.isArray(S.cfg.dash)&&!S.cfg.dash.includes("cyclecard"))S.cfg.dash=["cyclecard"].concat(S.cfg.dash);}S.cfg.goals=g;save("config","main",0);render();}
+  else if(a==="pgoal"){const v=b.dataset.v,g=goals().slice(),i=g.indexOf(v);if(i>=0){if(v!=="wh"&&!g.filter(x=>x!==v&&x!=="wh").length){toast(tr("Mindestens Kraft oder Ausdauer"));return;}g.splice(i,1);}else{g.push(v);if(v==="wh"&&Array.isArray(S.cfg.dash)&&!S.cfg.dash.includes("cyclecard")&&!S.cfg.dash.includes("cycle"))S.cfg.dash=dashAddTile(S.cfg.dash,"cycle");}S.cfg.goals=g;save("config","main",0);render();}
   else if(a==="penv"){S.cfg.setup=Object.assign({},S.cfg.setup||{},{env:b.dataset.v});save("config","main",0);render();}
   else if(a==="ciedit"){ciShow({date:b.dataset.date});}
   else if(a==="spadj"){const p=spCfg();S.cfg.sp=Object.assign({},S.cfg.sp||{},{mode:p.mode,adj:(p.adj||0)+(+b.dataset.d),adjD:todayStr()});save("config","main",0);toast("Kalorien angepasst");render();}
@@ -8976,7 +8980,7 @@ ICONS.konfig='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-
 function modOn(k){if(k==="tx")return nv();if(k==="knee")return kneeOn();if((k==="ktools"||k==="vol"||k==="swipe")&&!hasGoal("kraft"))return false;if((k==="form"||k==="night")&&!area("schlaf"))return false;if(k==="load"&&!trainOn()||k==="vo2"&&!area("ausdauer"))return false;if(k==="wh")return hasGoal("wh");if(k==="notif")return !!notifCfg().on;const m=S.cfg.mods||{};return m[k]==null?true:!!m[k];}
 async function modSet(k,v){
   if(k==="knee"){S.cfg.kneeOff=!v;if(v&&!S.cfg.knee)S.cfg.knee={start:todayStr(),env:"band",stage:1};}
-  else if(k==="wh"){const g=goals().filter(x=>x!=="wh");if(v)g.push("wh");S.cfg.goals=g;/* 5.63: Zyklus-Karte auch auf Heute – bei angepasster Startseite oben einfügen */if(v&&Array.isArray(S.cfg.dash)&&!S.cfg.dash.includes("cyclecard"))S.cfg.dash=["cyclecard"].concat(S.cfg.dash);}
+  else if(k==="wh"){const g=goals().filter(x=>x!=="wh");if(v)g.push("wh");S.cfg.goals=g;/* 5.63: Zyklus-Kachel auch aufs Dashboard, hinter die anderen (5.147) */if(v&&Array.isArray(S.cfg.dash)&&!S.cfg.dash.includes("cyclecard")&&!S.cfg.dash.includes("cycle"))S.cfg.dash=dashAddTile(S.cfg.dash,"cycle");}
   else if(k==="notif"){const n=notifCfg();n.on=v?1:0;if(v){const ok=await notifPerm();if(!ok){n.on=0;toast("Mitteilungen sind in Android ausgeschaltet – in den App-Einstellungen erlauben");}}S.cfg.notif=n;notifQueue();}
   else{S.cfg.mods=Object.assign({},S.cfg.mods||{});S.cfg.mods[k]=v?1:0;}
   save("config","main",0);render();}
