@@ -1106,7 +1106,7 @@ html:not([data-look="bunt"]) .obseg.on{color:var(--accent-ink)}html:not([data-lo
 <script>
 (function(){
 "use strict";
-const APP_VERSION="5.140";
+const APP_VERSION="5.141";
 /* Netz: normal über fetch; schlägt das fehl, über den Browser-fetch der WebView (CORS-fähige Ziele) */
 function xfetch(u,o){return fetch(u,o).catch(e=>{if(window.CapacitorWebFetch&&window.CapacitorWebFetch!==fetch)return window.CapacitorWebFetch(u,o);throw e;});}
 /* ---------------- Grunddaten aus dem Buch ---------------- */
@@ -7612,7 +7612,7 @@ function tourSteps(){const T=trainOn(),K=area("kraft"),A=area("ausdauer"),E=area
     on(T,"training",".tmehr","Alles Weitere",K?"Unter «Mehr» findest du Wochenplan, Puls, Rekorde und alle Übungen.":"Unter «Mehr» findest du Wochenplan, Puls und Lauftest."),
     on(T&&!!document.querySelector("#tabs .fab"),"training","#tabs .fab","Training starten","Antippen, Ort wählen, los. Läuft das Training, kannst du hier auch pausieren und beenden."),
     on(K,"training","","So trägst du Sätze ein","Beim Krafttraining hat jede Übung eine Karte. Stell Gewicht und Wiederholungen mit − und ＋ ein und tippe auf «Satz fertig». Die Pause läuft dann von selbst. Wische zur nächsten Übung.",tourDemo),
-    on(T,"puls","#view .card","Puls live","Verbinde deine Uhr oder deinen Brustgurt. Die App zeigt dir im Training, ob du im richtigen Bereich bist."),
+    on(T,"puls","#view .hrm.off .hrm-connect,#view .hrm:not(.off)"/* 5.141: vorher das Puls-Fenster (erste .card) */,"Puls live","Verbinde deine Uhr oder deinen Brustgurt. Die App zeigt dir im Training, ob du im richtigen Bereich bist."),
     on(E,"essen","#view .essum","Dein Essen","Hier siehst du, was du heute gegessen hast und was noch übrig ist."),
     on((S.cfg.sp||{}).mode&&S.cfg.sp.mode!=="kein","sixpack","#view .card","Dein Gewichtsziel","Hier siehst du Start, Ziel und wie weit du bist. Das Ziel kannst du jederzeit ändern."),
     on(E,"essen","#view .esmeal","Essen eintragen","Tippe auf ＋ und suche ein Lebensmittel oder scanne den Strichcode auf der Packung."),
