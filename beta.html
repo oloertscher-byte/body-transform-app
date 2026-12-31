@@ -1071,7 +1071,7 @@ td.num{white-space:nowrap}
 <script>
 (function(){
 "use strict";
-const APP_VERSION="5.127";
+const APP_VERSION="5.128";
 /* Netz: normal über fetch; schlägt das fehl, über den Browser-fetch der WebView (CORS-fähige Ziele) */
 function xfetch(u,o){return fetch(u,o).catch(e=>{if(window.CapacitorWebFetch&&window.CapacitorWebFetch!==fetch)return window.CapacitorWebFetch(u,o);throw e;});}
 /* ---------------- Grunddaten aus dem Buch ---------------- */
@@ -5962,7 +5962,7 @@ function dashTileById(id,o){const t=o.t,D=o.D;
     return dashTile("schlaf",n?(ok?"var(--ok)":mid?"var(--pause)":"var(--cardio)"):"var(--muted)","Schlaf",n?hm(n.ms):"–","",n?tr("letzte Nacht")+" · "+tr(ok?"≥ 7 h":mid?"knapp":"zu kurz"):"keine Daten");}
   if(id==="weight"){const W=(D&&D.w)||[],L=W[W.length-1],ci=ciList().filter(b=>num(b.w)!=null).pop();
     const v=L?L[1]:ci?num(ci.w):null,dt=L?L[0]:ci?ci.date:null;
-    return dashTile("koerper","var(--mob)","Gewicht",v==null?"–":fmtKg(v),v==null?"":"kg",dt?(dt<t?tr("heute fehlt")+" · ":"")+fmtD(dt):"noch kein Wert");}
+    return dashTile("koerper","var(--mob)","Gewicht",v==null?"–":fmtKg(v),v==null?"":"kg",dt?(dt<t?tr("zuletzt")+" ":"")+fmtD(dt):"noch kein Wert");}
   return dashTileExtra(id,o);}
 function vStart(){const o=dbBuild(),t=o.t;
   /* 5.63: «Startseite anpassen» als ✎ oben neben dem Datum (statt Knopf ganz unten); Zyklus-Karte steht im Standard der Startseite (DASH_DEF), wenn Women’s Health an ist */
@@ -6723,7 +6723,7 @@ function vWerte(){if(!WV_M.some(x=>x[0]===S.wm)||!wvOn(S.wm))S.wm=(WV_M.find(x=>
   C.push(wvTrChip(m,Q,U,cum&&l&&l[0]===todayStr()&&q?' '+tr("bis")+' '+(q[0]===addDays(todayStr(),-1)?tr("gestern"):fmtD(q[0])):''));
   if(goal!=null&&last){const d=last[1]-goal,lower=m==="w"||m==="kf",reach=lower?d<=0:d>=0;
     C.push(reach?uiChip('✓ '+tr("Ziel erreicht"),'ok'):uiChip(slT("Ziel {0} · noch {1}",wvFmt(m,goal)+U,wvFmt(m,Math.abs(d))+U),''));}
-  h+='<div class="card stack uhero" style="gap:6px"><div class="small muted">'+(last?(last[0]<todayStr()?'<b class="wvmiss">'+tr("Wert von heute fehlt")+'</b> · '+tr("zuletzt")+' ':'')+fmtD(last[0],true):tr("Noch keine Werte"))+'</div><div>'+(m==="vo"&&last?'<span class="muted">'+tr("ca.")+'</span> ':'')+'<span class="wvbig num">'+(last?wvFmt(m,last[1]):'–')+'</span>'+(last&&def[2]&&m!=="sl"?' <span class="muted">'+def[2]+'</span>':'')+(m==="vo"&&last?' <span class="muted">'+vo2RngT(last[1])+'</span>':'')+'</div>'+(C.length?'<div class="uchips">'+C.join("")+'</div>':'')+'</div>';
+  h+='<div class="card stack uhero" style="gap:6px"><div class="small muted">'+(last?(last[0]<todayStr()?(["w","kf"].includes(m)?''/* 5.128: Gewicht und Körperfett kommen je nach Waage täglich oder wöchentlich, da fehlt nichts */:'<b class="wvmiss">'+tr("Wert von heute fehlt")+'</b> · ')+tr("zuletzt")+' ':'')+fmtD(last[0],true):tr("Noch keine Werte"))+'</div><div>'+(m==="vo"&&last?'<span class="muted">'+tr("ca.")+'</span> ':'')+'<span class="wvbig num">'+(last?wvFmt(m,last[1]):'–')+'</span>'+(last&&def[2]&&m!=="sl"?' <span class="muted">'+def[2]+'</span>':'')+(m==="vo"&&last?' <span class="muted">'+vo2RngT(last[1])+'</span>':'')+'</div>'+(C.length?'<div class="uchips">'+C.join("")+'</div>':'')+'</div>';
   /* 2 · Grafik */
   h+='<div class="card stack" style="gap:10px">'+wvPeriod(all,W)+wvLine(m,P,W,goal)+tapHint+'</div>';
   /* 3 · Was zählt */
