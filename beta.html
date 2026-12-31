@@ -835,7 +835,7 @@ body.pip #pipz{font-size:min(15vh,9vw);font-weight:700;white-space:nowrap;max-wi
 .tgweek{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
 .tgweek button{border:0;background:transparent;color:var(--muted);font:inherit;font-size:.72rem;display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 0;border-radius:10px;cursor:pointer;position:relative}
 .tgweek button b{font-size:.95rem;color:var(--fg);width:28px;height:28px;line-height:28px;border-radius:50%}
-.tgweek button.on b{background:var(--accent);color:#03140c}.tgweek button.has::after{content:"";width:4px;height:4px;border-radius:50%;background:var(--accent);position:absolute;bottom:0}
+.tgweek button.on b{background:var(--accent);color:var(--accent-ink)}.tgweek button.has::after{content:"";width:4px;height:4px;border-radius:50%;background:var(--accent);position:absolute;bottom:0}
 .tgweek button:disabled{opacity:.35;cursor:default}
 .tgcbox{touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:crosshair}.tgcbox *{pointer-events:none}.tgcv{display:flex;align-items:baseline;justify-content:space-between;gap:10px;min-height:2.1em;line-height:1.4}.tgcv b{font-size:1.35rem}.tgcv b small{font-size:.8rem;color:var(--muted)}
 .tgcurve,.slchart{width:100%;height:auto;display:block}.tgax{font-size:9px;fill:var(--muted)}
@@ -1046,6 +1046,15 @@ td.num{white-space:nowrap}
 
 /* 5.119: verbrannte Kalorien */
 .tkline{display:flex;align-items:center;gap:8px;width:100%;margin-top:10px;padding:10px 12px;border:0;border-radius:12px;background:var(--surface-2);color:var(--fg);font:inherit;text-align:left;cursor:pointer}.tkline span:first-child{flex:1}
+/* 5.130 Hell + Bunt: Flächen zart in der Bereichsfarbe, Schrift in dunkleren Tönen (AR_INK) */
+:root[data-look="bunt"][data-theme="light"]{--accent:#23405c;--accent-ink:#fff;--accent-soft:rgba(35,64,92,.1);--kraft:#c2362c;--cardio:#a35400;--cardio-soft:rgba(255,171,61,.2);--mob:#0b6a9e;--mob-soft:rgba(92,198,247,.2);--ok:#0a7a50;--prot:#168a60;--fib:#075c40}
+html[data-look="bunt"][data-theme="light"] .btn.danger{--cardio:#c23a2e}
+html[data-look="bunt"][data-theme="light"] .fab:not(.run){--accent:#e0574c}
+html[data-look="bunt"][data-theme="light"] .dtile{background:color-mix(in srgb,var(--c) 42%,#fff)}
+html[data-look="bunt"][data-theme="light"] .wkhero{background:color-mix(in srgb,var(--pc) 45%,#fff)}
+html[data-look="bunt"][data-theme="light"] .hero-today{background:color-mix(in srgb,var(--tc) 45%,#fff)}
+.obtop{flex-wrap:wrap;gap:8px}.obswl{margin-left:auto}
+html[data-look="bunt"][data-theme="light"] :is(.wkhero,.hero-today){--kraft:#ff7a70;--cardio:#ffab3d;--mob:#5cc6f7}
 </style>
 
 <header class="top"><div class="wrap">
@@ -1071,7 +1080,7 @@ td.num{white-space:nowrap}
 <script>
 (function(){
 "use strict";
-const APP_VERSION="5.129";
+const APP_VERSION="5.130";
 /* Netz: normal über fetch; schlägt das fehl, über den Browser-fetch der WebView (CORS-fähige Ziele) */
 function xfetch(u,o){return fetch(u,o).catch(e=>{if(window.CapacitorWebFetch&&window.CapacitorWebFetch!==fetch)return window.CapacitorWebFetch(u,o);throw e;});}
 /* ---------------- Grunddaten aus dem Buch ---------------- */
@@ -1407,6 +1416,7 @@ Object.assign(I18N_EN,{"Die HRV misst, wie stark die Abstände zwischen deinen H
 Object.assign(I18N_EN,{"Kraft, Ausdauer, Bestwerte": "Strength, endurance, records", "Schlaf, Puls und Bewegung pro Tag": "Sleep, heart rate and activity per day", "Verläufe über Wochen und Monate": "Trends over weeks and months", "Höchstens 5 auswählen. Alles andere findest du im Profil. Auswertungen wie Fortschritt und Gesundheit stehen immer dort.": "Choose up to 5. Everything else is in your profile. Evaluations such as progress and health are always there.", "Hier sind deine Auswertungen, Angaben, Sicherung, Erinnerungen und Einstellungen. Deine Bereiche änderst du unter Einstellungen › Funktionen.": "Here are your evaluations, details, backup, reminders and settings. You change your areas under Settings › Features."});
 Object.assign(I18N_EN,{"Trainings-Fortschritt": "Training progress", "Tageswerte": "Daily values", "Trends": "Trends", "Deine Tageswerte": "Your daily values", "Höchstens 5 auswählen. Alles andere findest du im Profil. Trainings-Fortschritt, Tageswerte und Trends stehen immer dort.": "Choose up to 5. Everything else is in your profile. Training progress, daily values and trends are always there."});
 Object.assign(I18N_EN,{"Übungen ändern: Training › Wochenplan. Den Verlauf je Übung findest du unter Profil › Trainings-Fortschritt.":"Change exercises: Training › Weekly plan. You will find the history of each exercise under Profile › Training progress."});
+Object.assign(I18N_EN,{"Einfarbig": "Plain", "Einfarbig ist ruhig. Bei Bunt hat jeder Bereich seine eigene Farbe, zum Beispiel Training rot und Schlaf blau.": "Plain is calm. With Colour, each area has its own colour, for example training red and sleep blue."});
 /* ---------------- Übersetzen: tr() für Texte, trDom() nach jedem Rendern ---------------- */
 function isEN(){return S&&S.cfg&&S.cfg.lang==="en";}
 function applyLang(){const L=isEN()?L_EN:L_DE;WD.splice(0,7,...L.WD);WDM.splice(0,7,...L.WDM);MON.splice(0,12,...L.MON);document.documentElement.lang=isEN()?"en":"de";}
@@ -2362,16 +2372,23 @@ function render(){
   hrPaint();buntPage();
   if(!window.__ciT)window.__ciT=setTimeout(ciMaybe,2500);else if(S.tab==="start"&&ciDue()){clearTimeout(window.__ciT);window.__ciT=setTimeout(ciMaybe,800);}
 }
-function applyTheme(){document.documentElement.setAttribute("data-nav","bottom");document.documentElement.setAttribute("data-theme",S.cfg.theme==="light"?"light":"dark");document.documentElement.setAttribute("data-look",bunt()?"bunt":"");buntPage();setTimeout(natStatusBar,30);}
+function applyTheme(){document.documentElement.setAttribute("data-nav","bottom");document.documentElement.setAttribute("data-theme",lightOn()?"light":"dark");document.documentElement.setAttribute("data-look",bunt()?"bunt":"");buntPage();setTimeout(natStatusBar,30);}
 
 
-/* ---------------- Design «Bunt» (5.108, Olivers Wunsch): Hell · Dunkel · Bunt ----------------
-   S.cfg.theme = "light" | "" / "dark" | "bunt". Bunt baut auf Dunkel auf (data-theme bleibt "dark"), dazu data-look="bunt" und data-ar = Bereich der offenen Seite.
+/* ---------------- Farben (5.108, seit 5.130 zwei getrennte Einstellungen, Olivers Wunsch) ----------------
+   Hintergrund Hell/Dunkel (data-theme) und Farben Einfarbig/Bunt (data-look="bunt"). Gespeichert in einem Feld:
+   S.cfg.theme = "light" | "" / "dark" | "bunt" (dunkel + bunt, wie bisher) | "bunthell" (hell + bunt).
    Eine Palette für alles: OB_AREAS (252). Regel: Farbe = Bereich. Kraft/Training rot · Ausdauer und Puls orange · Faszien gelb · Yoga grün · Ernährung, Gewicht, Körper mint ·
-   Schlaf & Erholung blau · Knie violett · Zyklus rosa · alles Übrige (Dashboard, Profil, Einstellungen) weiss. In Hell und Dunkel ist auch die Einrichtung ruhig (CSS am Schluss von app.css). */
-function bunt(){return S.cfg.theme==="bunt";}
-function themeName(){return S.cfg.theme==="light"?"Hell":bunt()?"Bunt":"Dunkel";}
-function themeBtns(){return [["light","Hell"],["dark","Dunkel"],["bunt","Bunt"]].map(x=>{const on=themeName()===x[1];return '<button type="button" data-act="settheme" data-t="'+x[0]+'" aria-pressed="'+on+'"'+(on?' class="on"':'')+'>'+tr(x[1])+'</button>';}).join("");}
+   Schlaf & Erholung blau · Knie violett · Zyklus rosa · alles Übrige neutral. Flächen nehmen die Palette (arC), Schrift und Linien arI: auf hellem Grund ein dunklerer Ton (AR_INK), sonst unlesbar.
+   Einfarbig: auch die Einrichtung ist ruhig (CSS am Schluss von app.css). */
+function bunt(){return S.cfg.theme==="bunt"||S.cfg.theme==="bunthell";}
+function lightOn(){return S.cfg.theme==="light"||S.cfg.theme==="bunthell";}
+function themeVal(l,b){return b?(l?"bunthell":"bunt"):l?"light":"dark";}
+function segBtns(L){return L.map(x=>'<button type="button" data-act="settheme" data-t="'+x[0]+'" aria-pressed="'+x[2]+'"'+(x[2]?' class="on"':'')+'>'+tr(x[1])+'</button>').join("");}
+function themeBtns(){const l=lightOn(),b=bunt();return segBtns([[themeVal(true,b),"Hell",l],[themeVal(false,b),"Dunkel",!l]]);}
+function lookBtns(){const l=lightOn(),b=bunt();return segBtns([[themeVal(l,false),"Einfarbig",!b],[themeVal(l,true),"Bunt",b]]);}
+const AR_INK={kraft:"#c2362c",ausdauer:"#a35400",faszien:"#806000",yoga:"#3a7a1c",essen:"#0a7a50",schlaf:"#0b6a9e",knie:"#6a4fc4",zyklus:"#b52f79"};
+function arI(k){return k&&lightOn()?AR_INK[k]||"":arC(k);}
 const TAB_AR={werte:"schlaf",training:"kraft",heute:"kraft",plan:"kraft",plaene:"kraft",planed:"kraft",orte:"kraft",programm:"kraft",planwiz:"kraft",frei:"kraft",verlauf:"kraft",exlog:"kraft",kraft:"kraft",uebungen:"kraft",
   puls:"ausdauer",ausdauer:"ausdauer",cooper:"ausdauer",essen:"essen",sixpack:"essen",check:"essen",gesund:"schlaf",form:"schlaf",nacht:"schlaf",fasz:"faszien",knie:"knie",zyklus:"zyklus"};
 const WV_AR={w:"essen",kf:"essen",nk:"essen",np:"essen",sl:"schlaf",r:"ausdauer",v:"ausdauer",pu:"ausdauer",vo:"ausdauer",st:"ausdauer"};
@@ -2379,12 +2396,14 @@ const TILE_AR={form:"schlaf",night:"schlaf",sleep:"schlaf",rhr:"ausdauer",hrv:"a
 const RING_BUNT={steps:"#ffab3d",dist:"#ffd08a",floors:"#ffe0b3",akcal:"#ff9466",cmw:"#ffab3d",train:"#ff7a70",sleep:"#5cc6f7",food:"#45dca0",prot:"#9af0cf",fib:"#22a873",ferm:"#c6ecc0"};
 function arC(k){const a=OB_AREAS.find(x=>x[0]===k);return a?a[4]:"";}
 function pageAr(){const t=S.tab;if(t==="werte")return WV_AR[S.wm]||"schlaf";if(t==="log"){const s=S.sessions[S.active];if(!s)return "kraft";return s.kind==="cardio"?"ausdauer":s.kind==="knee"?"knie":"kraft";}return TAB_AR[t]||"";}
-function buntPage(){const e=document.documentElement,c=bunt()?arC(pageAr()):"";if(c){e.style.setProperty("--accent",c);e.style.setProperty("--accent-soft","color-mix(in srgb,"+c+" 18%,transparent)");}else{e.style.removeProperty("--accent");e.style.removeProperty("--accent-soft");}}
-function ringCol(d){return bunt()&&RING_BUNT[d[0]]||d[4];}
+function buntPage(){const e=document.documentElement,c=bunt()?arI(pageAr()):"";if(c){e.style.setProperty("--accent",c);e.style.setProperty("--accent-soft","color-mix(in srgb,"+c+(lightOn()?" 11%,transparent)":" 18%,transparent)"));}else{e.style.removeProperty("--accent");e.style.removeProperty("--accent-soft");}}
+const RING_BUNTL={steps:"#f08a00",dist:"#f7b04a",floors:"#d99a4e",akcal:"#ef6a35",cmw:"#f08a00",train:"#e8564a",sleep:"#1f9bd6",food:"#12a56f",prot:"#4cc795",fib:"#0c7d55",ferm:"#8fbf5a"};
+function ringCol(d){return bunt()&&(lightOn()?RING_BUNTL:RING_BUNT)[d[0]]||d[4];}
 /* Kachel in Bereichsfarbe; ob ein Wert gut ist, steht im Text der Kachel */
 function buntTile(id,h){if(!bunt())return h;const c=arC(TILE_AR[id]);return c?h.replace(/style="--c:[^"]*"/,'style="--c:'+c+'"'):h;}
 function navCol(attrs){if(!bunt())return "";const m=/data-tab="(\w+)"/.exec(attrs||""),c=m&&arC(TAB_AR[m[1]]);return c?' style="--c:'+c+'"':'';}
 const DB_BUNT={"#a78bfa":"#5cc6f7","var(--cardio)":"#ffab3d","#ff4d5e":"#ffab3d","#ff5a4f":"#ffab3d","var(--accent)":"#ff7a70","#4cc9f0":"#ffab3d","var(--mob)":"#ffab3d"};/* Karten unter Gesundheit: Schlaf blau, Puls und Bewegung orange, Training rot */
+function buntCard(col){const c=DB_BUNT[col];if(!c)return col;const a=OB_AREAS.find(x=>x[4]===c);return a?arI(a[0]):c;}
 /* ---------------- UI-Helfer: Info-Boxen (tip/autoTips), Hinweis-Toast ---------------- */
 let toastT=null;
 function toast(msg){const t=$("toast");t.textContent=tr(msg);t.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>{t.hidden=true;},2600);}
@@ -4635,7 +4654,7 @@ function frCard(D){const F=(D&&D.fr)||{},now=Date.now(),L=frLive(D||{}),old=L&&(
 function avgObj(o,from,to){const v=Object.entries(o||{}).filter(([d])=>d>=from&&d<=to).map(x=>x[1]);return v.length?v.reduce((a,b)=>a+b,0)/v.length:null;}
 function lastObj(o){const k=Object.keys(o||{}).sort().pop();return k?[k,o[k]]:null;}
 function hm(ms){const m=Math.round(ms/6e4);return Math.floor(m/60)+" h "+String(m%60).padStart(2,"0");}
-function dbCard(col,ico,title,body,right){if(bunt())col=DB_BUNT[col]||col;return '<div class="card db-card stack" style="gap:4px;--c:'+col+'"><div class="row between"><h3><span class="ic">'+ico+'</span>'+title+'</h3>'+(right||'')+'</div>'+body+'</div>';}
+function dbCard(col,ico,title,body,right){if(bunt())col=buntCard(col);return '<div class="card db-card stack" style="gap:4px;--c:'+col+'"><div class="row between"><h3><span class="ic">'+ico+'</span>'+title+'</h3>'+(right||'')+'</div>'+body+'</div>';}
 function dbHrChart(H){if(!H||H.length<5)return '<p class="small muted">Noch keine Pulsdaten von heute.</p>';const hf=zones().hf,W=340,Ht=120,t0=H[0][0],t1=H[H.length-1][0],lo=Math.min(...H.map(x=>x[1]))-5,hi=Math.max(...H.map(x=>x[1]))+5;
   const px=k=>6+(k-t0)/Math.max(1,t1-t0)*(W-12),py=v=>Ht-8-(v-lo)/(hi-lo)*(Ht-16);let seg='';
   for(let i=1;i<H.length;i++){const f=H[i][1]/hf,b=HR_BANDS.find(z=>f>=z[0]&&f<z[1])||HR_BANDS[0];if(H[i][0]-H[i-1][0]>30)continue;seg+='<line x1="'+px(H[i-1][0]).toFixed(1)+'" y1="'+py(H[i-1][1]).toFixed(1)+'" x2="'+px(H[i][0]).toFixed(1)+'" y2="'+py(H[i][1]).toFixed(1)+'" stroke="'+b[4]+'" stroke-width="2.2" stroke-linecap="round"/>';}
@@ -7313,7 +7332,7 @@ function obLast(){const P=obPicks(),k=S.ob.last&&P.includes(S.ob.last)?S.ob.last
 function obMoreHtml(d){return '<div class="grid2"><label class="f">'+tr("Körperfett %")+'<input inputmode="decimal" data-obf="kfa" value="'+esc(d.kfa||"")+'" placeholder="'+tr("Schätzung")+'"></label><label class="f">'+tr("Bauch cm")+'<input inputmode="decimal" data-obf="u" value="'+esc(d.u||"")+'" placeholder="'+tr("Nabelhöhe")+'"></label>'+
         '<label class="f" style="grid-column:1/-1">'+tr("Aktivität im Alltag")+'<select data-obf="act">'+actOpts(+d.act||1.375,false)+'</select><span class="small muted" style="font-weight:400">'+tr(ACT_NOTE)+'</span></label><label class="f">'+tr("Maximalpuls, falls gemessen")+'<input inputmode="numeric" data-obf="hf" value="'+esc(d.hf||"")+'"></label></div>';}
 function obTop(){return '<div class="obtop"><div class="obsw"><button type="button" data-act="setlang" data-l=""'+(isEN()?'':' class="on"')+'>DE</button><button type="button" data-act="setlang" data-l="en"'+(isEN()?' class="on"':'')+'>EN</button></div>'+
-        '<div class="obsw">'+themeBtns()+'</div></div>';}
+        '<div class="obsw">'+themeBtns()+'</div><div class="obsw obswl">'+lookBtns()+'</div></div>';}
 function obLogin(){const rd=ggReady(),busy=S.gg.state==="login";return '<div class="obfoot">'+(rd?'<button class="btn block gbtn" data-act="gglogin" type="button"'+(busy?' disabled':'')+'>'+(busy?tr("verbinde…"):G_LOGO+'<span>'+tr("Weiter mit Google")+'</span>')+'</button>'+
           (S.gg.state==="err"?'<p class="small" style="color:var(--cardio);margin:0">'+esc(S.gg.msg)+'</p>':'')+'<p class="signnote">'+tr("Neu oder schon dabei – derselbe Knopf. Deine Daten liegen in deinem eigenen Google Drive.")+'</p>':
           '<p class="signnote">'+tr("Die Anmeldung mit Google braucht die neueste Version der App.")+'</p>')+
@@ -8552,13 +8571,13 @@ function modSw(k,on,lab,sub){return '<label class="swrow"><span><b>'+lab+'</b>'+
 /* 5.77 (Olivers Wunsch): Einstellungen = kurze Übersicht mit 3 Zeilen, je eine kleine Seite – keine Endlosseite */
 function vKonfig(){const row=(t,ic,l,sub)=>navRow('data-tab="'+t+'"',ic,l,sub);
   const n=notifCfg(),fOn=OB_AREAS.filter(a=>area(a[0])).length;
-  return '<div class="card list ilist">'+row("darst",ICONS.darst,"Darstellung",(isEN()?"English":"Deutsch")+' · '+tr(themeName()))+
+  return '<div class="card list ilist">'+row("darst",ICONS.darst,"Darstellung",(isEN()?"English":"Deutsch")+' · '+tr(lightOn()?"Hell":"Dunkel")+" · "+tr(bunt()?"Bunt":"Einfarbig"))+
     (!pageOn("signale")?"":row("signale",ICONS.signale,"Erinnerungen & Signale",n.on?tr("an")+(n.train?' · '+tr("Training")+' '+esc(n.time):''):tr("aus")))+
     row("funkt",ICONS.funkt,"Funktionen",tr("{0} von {1} Bereichen an").replace("{0}",fOn).replace("{1}",8))+'</div>';}
 function vDarst(){const en=isEN();
   let h='<div class="card stack" style="gap:10px"><h3>'+tr("Sprache & Darstellung")+'</h3>'+
     '<div class="seg"><button type="button"'+(en?' data-act="lang"':' class="on"')+'>Deutsch</button><button type="button"'+(en?' class="on"':' data-act="lang"')+'>English</button></div>'+
-    '<div class="seg">'+themeBtns()+'</div><p class="small muted keep" style="margin:0">'+tr("Bunt: jeder Bereich hat seine eigene Farbe, wie in der Einrichtung.")+'</p>'+
+    '<div class="seg">'+themeBtns()+'</div><div class="seg">'+lookBtns()+'</div><p class="small muted keep" style="margin:0">'+tr("Einfarbig ist ruhig. Bei Bunt hat jeder Bereich seine eigene Farbe, zum Beispiel Training rot und Schlaf blau.")+'</p>'+
     '</div>';
   /* 5.73: Leiste unten */
   const nl=navList();h+='<div class="card stack" style="gap:4px"><h3>'+tr("Leiste unten")+'</h3><p class="small muted keep" style="margin:0">'+tr("Höchstens 5 auswählen. Alles andere findest du im Profil. Trainings-Fortschritt, Tageswerte und Trends stehen immer dort.")+'</p>'+
