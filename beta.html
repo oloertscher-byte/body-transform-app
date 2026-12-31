@@ -1063,6 +1063,9 @@ html[data-look="bunt"] .swrow input:checked+.sw::after{background:var(--accent-i
 /* 5.132 externe Links erkennbar; «Wozu braucht die App das?» */
 :is(.vidbtn,.btn)[target="_blank"]::after{content:"↗";margin-left:6px;opacity:.75}
 .obwhy{margin:-4px 0 0}.obwhy .ow-card{display:flex;flex-direction:column;gap:10px;margin-top:8px;padding:14px 18px;font-weight:400;line-height:1.45;color:var(--i)}.obwhy .ow-card p{margin:0}
+/* 5.133 Einrichtung: optionale Angaben als gleiche Karten */
+.ow-free .ow-mh em{font:600 .78rem var(--f-body);opacity:.7;margin-left:4px}.ow-free.est .oo-v b{opacity:.75}.ow-free.est .ow-sl input{opacity:.55}.oo-s{font-size:.9rem;line-height:1.4;padding:4px 0 4px;opacity:.85}.oo-s button{border:0;background:none;padding:6px 0;min-height:40px;font:600 .92rem var(--f-body);color:inherit;text-decoration:underline;cursor:pointer}
+.ow-free select{width:100%;min-height:48px;margin:10px 0 4px;border:0;border-radius:14px;padding:0 12px;background-color:rgba(255,255,255,.6);color:#10202f;color-scheme:light;font:600 1rem var(--f-body)}html:not([data-look="bunt"]) .ow-free select{background-color:var(--b);color:var(--i);color-scheme:inherit}
 </style>
 
 <header class="top"><div class="wrap">
@@ -1088,7 +1091,7 @@ html[data-look="bunt"] .swrow input:checked+.sw::after{background:var(--accent-i
 <script>
 (function(){
 "use strict";
-const APP_VERSION="5.132";
+const APP_VERSION="5.133";
 /* Netz: normal über fetch; schlägt das fehl, über den Browser-fetch der WebView (CORS-fähige Ziele) */
 function xfetch(u,o){return fetch(u,o).catch(e=>{if(window.CapacitorWebFetch&&window.CapacitorWebFetch!==fetch)return window.CapacitorWebFetch(u,o);throw e;});}
 /* ---------------- Grunddaten aus dem Buch ---------------- */
@@ -1427,6 +1430,8 @@ Object.assign(I18N_EN,{"Übungen ändern: Training › Wochenplan. Den Verlauf j
 Object.assign(I18N_EN,{"Einfarbig": "Plain", "Einfarbig ist ruhig. Bei Bunt hat jeder Bereich seine eigene Farbe, zum Beispiel Training rot und Schlaf blau.": "Plain is calm. With Colour, each area has its own colour, for example training red and sleep blue."});
 Object.assign(I18N_EN,{"Geburtsdatum": "Date of birth", "Bitte Tag, Monat und Jahr wählen": "Please choose day, month and year", "Dieses Datum gibt es nicht": "This date does not exist", "Die App ist ab 14 Jahren": "The app is for ages 14 and over", "Bitte Geburtsdatum prüfen": "Please check your date of birth", "Monat": "Month", "Jahr": "Year", "Bisher rechnet die App mit Alter {0}.": "So far the app calculates with age {0}.", "Geburtsdatum eintragen": "Add your date of birth", "Damit dein Alter immer stimmt": "So that your age is always right"});
 Object.assign(I18N_EN,{"Etwas anderes als im Plan": "Something other than the plan", "Nur, damit dich die App mit Namen anspricht. Ein Spitzname geht auch.": "Only so the app can call you by name. A nickname is fine too.", "Frau oder Mann": "Woman or man", "Die Formeln für Puls, Kalorien und Körperfett sind verschieden.": "The formulas for heart rate, calories and body fat differ.", "Für Auswertungen, falls du später mehr Bereiche einschaltest.": "For evaluations, in case you turn on more areas later.", "Aus dem Alter rechnet die App deinen Maximalpuls und die richtigen Pulsbereiche fürs Training.": "From your age the app works out your maximum heart rate and the right heart rate zones for training.", "Aus dem Alter schätzt die App deinen Körperfettanteil. Den braucht sie für deine Kalorien.": "From your age the app estimates your body fat. It needs that for your calories.", "Grösse und Gewicht": "Height and weight", "Daraus rechnet die App, wie viele Kalorien und wie viel Protein du brauchst.": "From these the app works out how many calories and how much protein you need.", "Daraus schätzt die App, wie viele Kalorien du beim Training verbrauchst.": "From these the app estimates how many calories you burn in training.", "Damit rechnet die App für dich. Die Angaben bleiben auf deinem Handy und in deinem eigenen Google Drive.": "The app uses this to calculate for you. Your details stay on your phone and in your own Google Drive.", "Damit rechnet die App für dich. Die Angaben bleiben auf deinem Handy.": "The app uses this to calculate for you. Your details stay on your phone.", "Wozu braucht die App das?": "Why does the app need this?", "Wo landen die Daten?": "Where does the data go?", "Nur auf deinem Handy. Wenn du dich mit Google anmeldest, zusätzlich in deinem eigenen Google Drive. Die App hat keinen eigenen Server, keine Werbung und verkauft nichts. Auch die Entwickler sehen deine Angaben nicht.": "Only on your phone. If you sign in with Google, also in your own Google Drive. The app has no server of its own, no ads and sells nothing. The developers cannot see your details either.", "Die App ist für Erwachsene ab 18 Jahren": "The app is for adults aged 18 and over", "Videos und Links": "Videos and links", "Videos und Links öffnen sich ausserhalb der App (Zeichen ↗), zum Beispiel bei YouTube. Die Videos stammen nicht von dieser App, sondern von den Kanälen, die sie veröffentlicht haben. Dort gelten deren Regeln.": "Videos and links open outside the app (↗ sign), for example on YouTube. The videos are not from this app but from the channels that published them. Their rules apply there."});
+Object.assign(I18N_EN,{"Wert entfernen": "Remove value", "Wieder schätzen": "Estimate again", "Auf Höhe des Nabels messen. Leer lassen geht auch.": "Measure at navel height. You can also leave it empty.", "Wird geschätzt, sobald Geschlecht und Geburtsdatum gewählt sind.": "Will be estimated once sex and date of birth are chosen.", "Geschätzt aus Alter, Grösse und Gewicht. Nur ändern, wenn du deinen Wert kennst.": "Estimated from age, height and weight. Only change it if you know your value.", "Geschätzt aus dem Alter. Nur ändern, wenn du ihn gemessen hast.": "Estimated from your age. Only change it if you have measured it."});
+Object.assign(I18N_EN,{"Bitte Namen eintragen":"Please enter your name"});
 /* ---------------- Übersetzen: tr() für Texte, trDom() nach jedem Rendern ---------------- */
 function isEN(){return S&&S.cfg&&S.cfg.lang==="en";}
 function applyLang(){const L=isEN()?L_EN:L_DE;WD.splice(0,7,...L.WD);WDM.splice(0,7,...L.WDM);MON.splice(0,12,...L.MON);document.documentElement.lang=isEN()?"en":"de";}
@@ -1739,7 +1744,7 @@ function obBorn(){const d=obDu();return bornOf(d.bp||{});}
 function obAge(){return ageAt(obBorn())||34;}
 function bornCard(){const b=obBorn(),a=b&&!bornErr(b)?ageAt(b):null;return '<div class="ow-mass" style="--c:#ffab3d"><div class="ow-mh"><span>'+tr("Geburtsdatum")+'</span><span id="ow-age">'+(a!=null?'<b>'+a+'</b> '+tr("Jahre"):'')+'</span></div>'+bornSel(obDu().bp||{},"ob")+'</div>';}
 document.addEventListener("change",ev=>{const t=ev.target;if(!t||!t.dataset||!t.dataset.born)return;const k=t.dataset.k;
-  if(t.dataset.born==="ob"){if(!S.ob)return;const d=obDu();d.bp=Object.assign({},d.bp||{},{[k]:+t.value||""});obSave();const b=obBorn(),e=$("ow-age"),er=b?bornErr(b):"";if(e)e.innerHTML=b&&!er?'<b>'+ageAt(b)+'</b> '+tr("Jahre"):"";if(er)toast(tr(er));return;}
+  if(t.dataset.born==="ob"){if(!S.ob)return;const d=obDu();d.bp=Object.assign({},d.bp||{},{[k]:+t.value||""});obSave();const b=obBorn(),e=$("ow-age"),er=b?bornErr(b):"";if(e)e.innerHTML=b&&!er?'<b>'+ageAt(b)+'</b> '+tr("Jahre"):"";if(er)toast(tr(er));obOptPaint();return;}
   const p=S.bornTmp=Object.assign({},S.bornTmp||bornParts(S.cfg.born),{[k]:+t.value||""}),b=bornOf(p);if(!b)return;const er=bornErr(b);if(er){toast(tr(er));return;}
   S.cfg.born=b;S.bornTmp=null;ageSync();save("config","main",300);toast(tr("Gespeichert"));render();});
 document.addEventListener("click",ev=>{const b=ev.target.closest&&ev.target.closest('[data-act="bornopen"]');if(!b)return;S.openK=S.openK||{};S.openK.kw=true;go("kdaten");});
@@ -7372,8 +7377,25 @@ function obDu(){const p=S.ob.pre||{},d=S.ob.du||(S.ob.du={i:0});if(d.groesse==nu
 function obDialV(m){const v=obDu()[m[0]];return v==null?m[6]:v;}
 function obLast(){const P=obPicks(),k=S.ob.last&&P.includes(S.ob.last)?S.ob.last:P[P.length-1],a=OB_AREAS.find(x=>x[0]===(S.ob.last||k));
   return a?'<i style="background:'+a[4]+'"></i><div><b>'+tr(a[2])+'</b><span>'+tr(a[3])+'</span></div>':'<i></i><div><b>'+tr("Dein Ring ist noch leer")+'</b><span>'+tr("Jede Farbe steht für einen Bereich der App.")+'</span></div>';}
-function obMoreHtml(d){return '<div class="grid2"><label class="f">'+tr("Körperfett %")+'<input inputmode="decimal" data-obf="kfa" value="'+esc(d.kfa||"")+'" placeholder="'+tr("Schätzung")+'"></label><label class="f">'+tr("Bauch cm")+'<input inputmode="decimal" data-obf="u" value="'+esc(d.u||"")+'" placeholder="'+tr("Nabelhöhe")+'"></label>'+
-        '<label class="f" style="grid-column:1/-1">'+tr("Aktivität im Alltag")+'<select data-obf="act">'+actOpts(+d.act||1.375,false)+'</select><span class="small muted" style="font-weight:400">'+tr(ACT_NOTE)+'</span></label><label class="f">'+tr("Maximalpuls, falls gemessen")+'<input inputmode="numeric" data-obf="hf" value="'+esc(d.hf||"")+'"></label></div>';}
+/* 5.133 (Olivers Wunsch): freiwillige Angaben nicht mehr zugeklappt, sondern gleiche Karten mit Regler und «optional». Unberührt = leer gespeichert, die Karte zeigt die Schätzung; die App schätzt dann laufend selbst (kfaEst, hfEst).
+   [Feld, Titel, Einheit, von, bis, Schritt, Start ohne Schätzung, Farbe] */
+const OB_OPT=[["kfa","Körperfett","%",5,50,.5,25,"#45dca0"],["u","Bauchumfang","cm",55,160,1,90,"#45dca0"],["hf","Maximalpuls","bpm",140,220,1,185,"#ffab3d"]];
+function obOptEst(k){const d=obDu(),b=obBorn(),a=b&&!bornErr(b)?ageAt(b):null;if(a==null||!d.sex)return null;
+  return k==="kfa"?kfaEst(obDialV(OB_DIAL[2]),{sex:d.sex,h:obDialV(OB_DIAL[1]),age:a}):k==="hf"?Math.round(d.sex==="w"?206-.88*a:208-.7*a):null;}
+function obOptSet(m){return num(obDu()[m[0]])!=null;}
+function obOptPos(m){const v=num(obDu()[m[0]]),e=obOptEst(m[0]);return v!=null?v:e!=null?e:m[6];}
+function obOptNum(m){const v=num(obDu()[m[0]]),e=obOptEst(m[0]);return v!=null?'<b>'+fmtKg(v)+'</b> '+tr(m[2]):e!=null?tr("ca.")+' <b>'+e+'</b> '+tr(m[2]):'<b>–</b>';}
+function obOptSub(m){if(obOptSet(m))return '<button type="button" data-ob="optx" data-k="'+m[0]+'">'+tr(m[0]==="u"?"Wert entfernen":"Wieder schätzen")+'</button>';
+  if(m[0]==="u")return tr("Auf Höhe des Nabels messen. Leer lassen geht auch.");
+  if(obOptEst(m[0])==null)return tr("Wird geschätzt, sobald Geschlecht und Geburtsdatum gewählt sind.");
+  return tr(m[0]==="kfa"?"Geschätzt aus Alter, Grösse und Gewicht. Nur ändern, wenn du deinen Wert kennst.":"Geschätzt aus dem Alter. Nur ändern, wenn du ihn gemessen hast.");}
+function obOptHtml(){const d=obDu();return OB_OPT.map(m=>'<div class="ow-mass ow-free'+(obOptSet(m)?'':' est')+'" id="oo-'+m[0]+'" style="--c:'+m[7]+'"><div class="ow-mh"><label for="oo-r-'+m[0]+'">'+tr(m[1])+' <em>'+tr("optional")+'</em></label><span class="oo-v">'+obOptNum(m)+'</span></div><div class="ow-sl"><button type="button" data-ob="optstep" data-k="'+m[0]+'" data-d="-1" aria-label="'+tr(m[1])+' −">−</button><input type="range" id="oo-r-'+m[0]+'" data-oor="'+m[0]+'" min="'+m[3]+'" max="'+m[4]+'" step="'+m[5]+'" value="'+obOptPos(m)+'"><button type="button" data-ob="optstep" data-k="'+m[0]+'" data-d="1" aria-label="'+tr(m[1])+' +">＋</button></div><div class="oo-s">'+obOptSub(m)+'</div></div>').join("")+
+  '<div class="ow-mass ow-free" style="--c:#45dca0"><div class="ow-mh"><label for="oo-act">'+tr("Aktivität im Alltag")+' <em>'+tr("optional")+'</em></label></div><select id="oo-act" data-obf="act">'+actOpts(+d.act||1.375,false)+'</select><div class="oo-s">'+tr(ACT_NOTE)+'</div></div>';}
+function obOptPaint(){OB_OPT.forEach(m=>{const c=$("oo-"+m[0]);if(!c)return;c.classList.toggle("est",!obOptSet(m));c.querySelector(".oo-v").innerHTML=obOptNum(m);c.querySelector(".oo-s").innerHTML=obOptSub(m);const r=$("oo-r-"+m[0]),v=obOptPos(m);if(+r.value!==v)r.value=v;});}
+function obOptPut(m,v){obDu()[m[0]]=String(Math.min(m[4],Math.max(m[3],Math.round(v/m[5])*m[5])));obSave();obOptPaint();}
+document.addEventListener("input",ev=>{const t=ev.target;if(!t||!t.dataset||!t.dataset.oor||!S.ob)return;obOptPut(OB_OPT.find(m=>m[0]===t.dataset.oor),+t.value);});
+document.addEventListener("click",ev=>{const b=ev.target.closest&&ev.target.closest('[data-ob="optstep"],[data-ob="optx"]');if(!b||!S.ob)return;const m=OB_OPT.find(x=>x[0]===b.dataset.k);
+  if(b.dataset.ob==="optx"){obDu()[m[0]]="";obSave();obOptPaint();}else obOptPut(m,obOptPos(m)+(+b.dataset.d)*m[5]);});
 function obTop(){return '<div class="obtop"><div class="obsw"><button type="button" data-act="setlang" data-l=""'+(isEN()?'':' class="on"')+'>DE</button><button type="button" data-act="setlang" data-l="en"'+(isEN()?' class="on"':'')+'>EN</button></div>'+
         '<div class="obsw">'+themeBtns()+'</div><div class="obsw obswl">'+lookBtns()+'</div></div>';}
 function obLogin(){const rd=ggReady(),busy=S.gg.state==="login";return '<div class="obfoot">'+(rd?'<button class="btn block gbtn" data-act="gglogin" type="button"'+(busy?' disabled':'')+'>'+(busy?tr("verbinde…"):G_LOGO+'<span>'+tr("Weiter mit Google")+'</span>')+'</button>'+
@@ -7413,7 +7435,6 @@ function obBody(){return obPicks().some(k=>k==="kraft"||k==="ausdauer"||k==="ess
 function obHcNeed(){return obBody()||obPicks().some(k=>k==="schlaf"||k==="zyklus");}
 document.addEventListener("input",ev=>{const t=ev.target;if(!t||!S.ob)return;if(t.id==="ob-vn"){S.ob.name=t.value;obSave();}
   else if(t.dataset&&t.dataset.obf){obDu()[t.dataset.obf]=t.value.trim();obSave();}else if(t.dataset&&t.dataset.obx){(S.ob.x=S.ob.x||{ks:1})[t.dataset.obx]=t.value;obSave();}});
-document.addEventListener("toggle",ev=>{if(S.ob&&ev.target.classList&&ev.target.classList.contains("obmore"))S.ob.more=ev.target.open;},true);
 document.addEventListener("click",ev=>{const b=ev.target.closest&&ev.target.closest("[data-ob]");if(!b||!S.ob)return;const a=b.dataset.ob,P=obPicks();
   if(a==="local"){obGo("wahl");}
   else if(a==="pick"){const k=b.dataset.k,i=P.indexOf(k),on=i<0;if(on)P.push(k);else P.splice(i,1);S.ob.last=k;obSave();
@@ -7435,10 +7456,10 @@ function vObWoche(st){
       '<div class="ow-hc">'+(S.ob.hcOk&&L.length?L:hcWhat().map(x=>[tr(x[0]),"",x[2]])).map((x,i)=>'<div style="--c:'+x[2]+';animation-delay:'+i*80+'ms"><span>'+x[0]+'</span><b>'+x[1]+'</b></div>').join("")+'</div>'+
       (S.ob.hcOk?'':'<p class="ow-lead">'+tr("Im nächsten Fenster «Alle zulassen» einschalten und bestätigen, fertig.")+'</p>')+(S.ob.hcOk?owGo('data-act="obnext"',"Weiter"):owGo('data-act="obhc"'+(S.ob.hcBusy?' disabled':''),S.ob.hcBusy?"lese Daten…":"Daten verbinden")+'<button type="button" class="ow-alt" data-act="obskip">'+tr("Überspringen")+'</button>')+'</div>';}
   if(st==="du"){const d=obDu();
-    return '<div class="owp">'+owHead(tr("Erzähl von dir"))+obWhy()+'<label class="ow-card ow-name">'+tr("Vorname")+'<input id="ob-vn" value="'+esc(S.ob.name||"")+'" placeholder="'+tr("z. B. Sandra")+'" autocomplete="given-name"></label>'+
+    return '<div class="owp">'+owHead(tr("Erzähl von dir"))+obWhy()+'<label class="ow-card ow-name">'+tr("Name")+'<input id="ob-vn" value="'+esc(S.ob.name||"")+'" placeholder="'+tr("z. B. Sandra")+'" autocomplete="given-name"></label>'+
       '<div class="ow-seg">'+[["w","Frau"],["m","Mann"]].map(x=>'<button type="button" data-ob="sex" data-k="'+x[0]+'" aria-pressed="'+(d.sex===x[0])+'"'+(d.sex===x[0]?' class="on"':'')+'>'+tr(x[1])+'</button>').join("")+'</div>'+
       (!obBody()?'':OB_DIAL.map((m,i)=>i===0?bornCard()/* 5.132 */:'<div class="ow-mass" style="--c:'+OW_MASS[i]+'"><div class="ow-mh"><label for="ow-r'+i+'">'+tr(m[1])+'</label><span><b id="ow-v'+i+'">'+fmtKg(obDialV(m))+'</b> '+tr(m[2])+'</span></div><div class="ow-sl"><button type="button" data-ob="wstep" data-i="'+i+'" data-d="-1" aria-label="'+tr(m[1])+' −">−</button><input type="range" id="ow-r'+i+'" data-owr="'+i+'" min="'+m[3]+'" max="'+m[4]+'" step="'+m[5]+'" value="'+obDialV(m)+'"><button type="button" data-ob="wstep" data-i="'+i+'" data-d="1" aria-label="'+tr(m[1])+' +">＋</button></div></div>').join("")+
-      '<details class="obmore"'+(S.ob.more?' open':'')+'><summary>'+tr("Genauer (freiwillig)")+'</summary>'+obMoreHtml(d)+'</details>')+owGo('data-ob="wduok"',"Weiter")+'</div>';}
+      obOptHtml())+owGo('data-ob="wduok"',"Weiter")+'</div>';}
   if(st==="extra"){const P=obPicks(),x=S.ob.x||(S.ob.x={ks:1});
     return '<div class="owp">'+owHead(tr("Noch kurz dazu"))+
       (P.includes("knie")?'<div class="ow-mass ow-x" style="--c:'+owC("knie")+'"><h2>'+tr("Wo schmerzt dein Knie?")+'</h2>'+kneeWhereBtns(x.kw||"",'data-ob="kw" data-k="$"')+(x.kw==="sehne"||x.kw==="pfs"?'<h2>'+tr("Wie geht es deinem Knie gerade?")+'</h2>'+kneeChoices(x.kw).map(k=>'<button type="button" data-ob="ks" data-i="'+k[0]+'" aria-pressed="'+(x.ks===k[0])+'"'+(x.ks===k[0]?' class="on"':'')+'><b>'+tr(k[1])+'</b><span>'+tr(k[2])+'</span></button>').join(""):x.kw?'<p>'+tr(x.kw==="warn"?"Lass das Knie zuerst abklären. Die App zeigt dir dafür keine Übungen.":"Dafür hat die App kein Programm. Am besten schaut sich das jemand aus der Physiotherapie an.")+'</p>':'')+'</div>':'')+
@@ -7451,12 +7472,12 @@ function vObWoche(st){
       obHidden()+owGo('data-act="sufinish"',"App öffnen")+'</div>';}
   return null;}
 document.addEventListener("input",ev=>{const t=ev.target;if(!t||!t.dataset||t.dataset.owr==null||!S.ob)return;owSet(+t.dataset.owr,+t.value);});
-function owSet(i,v){const m=OB_DIAL[i];v=Math.min(m[4],Math.max(m[3],Math.round(v/m[5])*m[5]));obDu()[m[0]]=v;obSave();const n=$("ow-v"+i),r=$("ow-r"+i);if(n)n.textContent=fmtKg(v);if(r&&+r.value!==v)r.value=v;}
+function owSet(i,v){const m=OB_DIAL[i];v=Math.min(m[4],Math.max(m[3],Math.round(v/m[5])*m[5]));obDu()[m[0]]=v;obSave();const n=$("ow-v"+i),r=$("ow-r"+i);if(n)n.textContent=fmtKg(v);if(r&&+r.value!==v)r.value=v;obOptPaint();}
 document.addEventListener("click",ev=>{const b=ev.target.closest&&ev.target.closest("[data-ob]");if(!b||!S.ob)return;const a=b.dataset.ob;
   if(a==="wstep"){const i=+b.dataset.i,m=OB_DIAL[i];owSet(i,obDialV(m)+(+b.dataset.d)*m[5]);return;}
-  if(a==="wduok"){const d=obDu();if(!String(S.ob.name||"").trim()){toast("Bitte Vornamen eintragen");$("ob-vn").focus();return;}if(!d.sex){toast(tr("Bitte Frau oder Mann wählen"));return;}if(obBody()){const er=bornErr(obBorn());if(er){toast(tr(er));return;}}OB_DIAL.forEach(m=>{if(d[m[0]]==null)d[m[0]]=m[6];});obSave();obNext();return;}});
+  if(a==="wduok"){const d=obDu();if(!String(S.ob.name||"").trim()){toast("Bitte Namen eintragen");$("ob-vn").focus();return;}if(!d.sex){toast(tr("Bitte Frau oder Mann wählen"));return;}if(obBody()){const er=bornErr(obBorn());if(er){toast(tr(er));return;}}OB_DIAL.forEach(m=>{if(d[m[0]]==null)d[m[0]]=m[6];});obSave();obNext();return;}});
 /* 5.132 (Olivers Wunsch): wozu die App diese Angaben braucht, je nach gewählten Bereichen, und wo sie bleiben */
-function obWhy(){const P=obPicks(),T=obTrain(),E=P.includes("essen"),B=obBody(),L=[["Vorname","Nur, damit dich die App mit Namen anspricht. Ein Spitzname geht auch."]];
+function obWhy(){const P=obPicks(),T=obTrain(),E=P.includes("essen"),B=obBody(),L=[["Name","Nur, damit dich die App mit Namen anspricht. Ein Spitzname geht auch."]];
   L.push(["Frau oder Mann",B?"Die Formeln für Puls, Kalorien und Körperfett sind verschieden.":"Für Auswertungen, falls du später mehr Bereiche einschaltest."]);
   if(B){L.push(["Geburtsdatum",T?"Aus dem Alter rechnet die App deinen Maximalpuls und die richtigen Pulsbereiche fürs Training.":"Aus dem Alter schätzt die App deinen Körperfettanteil. Den braucht sie für deine Kalorien."]);
     L.push(["Grösse und Gewicht",E?"Daraus rechnet die App, wie viele Kalorien und wie viel Protein du brauchst.":"Daraus schätzt die App, wie viele Kalorien du beim Training verbrauchst."]);}
@@ -7603,7 +7624,7 @@ const PFS_CHOICES=[[1,"Kniebeugen und Treppen schmerzen deutlich","Zuerst die H�
 function kneeChoices(w){return w==="pfs"?PFS_CHOICES:KNEE_CHOICES.map((k,i)=>[i+1,k[0],k[1]]);}
 function nextMonday(){const t=todayStr(),m=mondayOf(t);return m===t?t:addDays(m,7);}
 function suFinish(){const g=id=>($(id)||{}).value||"",name=g("su-name").trim(),age=num(g("su-age")),w=num(g("su-w"));
-  if(!name){toast("Bitte Vornamen eintragen");$("su-name").focus();return;}const nb=!!S.ob&&!!S.ob.pick&&!obBody();/* 5.101: Bereiche ohne Alter und Gewicht */if(!nb&&(!age||age<10||age>99)){toast("Bitte Alter eintragen");$("su-age").focus();return;}if(!nb&&(!w||w<30||w>250)){toast("Bitte Gewicht eintragen");$("su-w").focus();return;}
+  if(!name){toast("Bitte Namen eintragen");$("su-name").focus();return;}const nb=!!S.ob&&!!S.ob.pick&&!obBody();/* 5.101: Bereiche ohne Alter und Gewicht */if(!nb&&(!age||age<10||age>99)){toast("Bitte Alter eintragen");$("su-age").focus();return;}if(!nb&&(!w||w<30||w>250)){toast("Bitte Gewicht eintragen");$("su-w").focus();return;}
   const ed=!!S.setupEdit;
   if(!ed){const lg=S.cfg.lang,th=S.cfg.theme,hc=S.cfg.hc;S.cfg=clone(DEFAULT_CFG);S.cfg.lang=lg;if(th)S.cfg.theme=th;if(hc)S.cfg.hc=hc;S.plan=Object.assign(clone(PROTO_PLAN),{active:"protocols",name:PLAN_TPL.protocols.name,phases:true,slots:{}});S.sessions={};S.body={};S.tests={};S.photos={};S.diary={};S.tomb={};
     const slug=S.ob?(S.ob.name=name,obProfId()):(slugify(name)||"person");try{localStorage.setItem(LS+"-profile",slug);localStorage.removeItem(LS+"-hrdev");}catch(e){}}
