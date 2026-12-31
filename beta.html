@@ -1057,6 +1057,12 @@ html[data-look="bunt"][data-theme="light"] .hero-today{background:color-mix(in s
 html[data-look="bunt"][data-theme="light"] :is(.wkhero,.hero-today){--kraft:#ff7a70;--cardio:#ffab3d;--mob:#5cc6f7}
 /* 5.131 Regler in Bunt: Punkt dunkel auf heller Fläche statt weiss auf weiss */
 html[data-look="bunt"] .swrow input:checked+.sw::after{background:var(--accent-ink)}
+/* 5.132 Geburtsdatum */
+.bornp{display:grid;grid-template-columns:1fr 1.15fr 1.2fr;gap:8px}.bornp select{width:100%;min-width:0;min-height:48px;font-size:1rem}.ow-mass .bornp{margin:10px 0 6px}
+.ow-mass .bornp select{border:0;border-radius:14px;padding:0 10px;background-color:rgba(255,255,255,.6);color:#10202f;color-scheme:light;font:600 1.02rem var(--f-body)}html:not([data-look="bunt"]) .ow-mass .bornp select{background-color:var(--b);color:var(--i);color-scheme:inherit}.ow-mh>span{font-weight:600}
+/* 5.132 externe Links erkennbar; «Wozu braucht die App das?» */
+:is(.vidbtn,.btn)[target="_blank"]::after{content:"↗";margin-left:6px;opacity:.75}
+.obwhy{margin:-4px 0 0}.obwhy .ow-card{display:flex;flex-direction:column;gap:10px;margin-top:8px;padding:14px 18px;font-weight:400;line-height:1.45;color:var(--i)}.obwhy .ow-card p{margin:0}
 </style>
 
 <header class="top"><div class="wrap">
@@ -1082,7 +1088,7 @@ html[data-look="bunt"] .swrow input:checked+.sw::after{background:var(--accent-i
 <script>
 (function(){
 "use strict";
-const APP_VERSION="5.131";
+const APP_VERSION="5.132";
 /* Netz: normal über fetch; schlägt das fehl, über den Browser-fetch der WebView (CORS-fähige Ziele) */
 function xfetch(u,o){return fetch(u,o).catch(e=>{if(window.CapacitorWebFetch&&window.CapacitorWebFetch!==fetch)return window.CapacitorWebFetch(u,o);throw e;});}
 /* ---------------- Grunddaten aus dem Buch ---------------- */
@@ -1419,6 +1425,8 @@ Object.assign(I18N_EN,{"Kraft, Ausdauer, Bestwerte": "Strength, endurance, recor
 Object.assign(I18N_EN,{"Trainings-Fortschritt": "Training progress", "Tageswerte": "Daily values", "Trends": "Trends", "Deine Tageswerte": "Your daily values", "Höchstens 5 auswählen. Alles andere findest du im Profil. Trainings-Fortschritt, Tageswerte und Trends stehen immer dort.": "Choose up to 5. Everything else is in your profile. Training progress, daily values and trends are always there."});
 Object.assign(I18N_EN,{"Übungen ändern: Training › Wochenplan. Den Verlauf je Übung findest du unter Profil › Trainings-Fortschritt.":"Change exercises: Training › Weekly plan. You will find the history of each exercise under Profile › Training progress."});
 Object.assign(I18N_EN,{"Einfarbig": "Plain", "Einfarbig ist ruhig. Bei Bunt hat jeder Bereich seine eigene Farbe, zum Beispiel Training rot und Schlaf blau.": "Plain is calm. With Colour, each area has its own colour, for example training red and sleep blue."});
+Object.assign(I18N_EN,{"Geburtsdatum": "Date of birth", "Bitte Tag, Monat und Jahr wählen": "Please choose day, month and year", "Dieses Datum gibt es nicht": "This date does not exist", "Die App ist ab 14 Jahren": "The app is for ages 14 and over", "Bitte Geburtsdatum prüfen": "Please check your date of birth", "Monat": "Month", "Jahr": "Year", "Bisher rechnet die App mit Alter {0}.": "So far the app calculates with age {0}.", "Geburtsdatum eintragen": "Add your date of birth", "Damit dein Alter immer stimmt": "So that your age is always right"});
+Object.assign(I18N_EN,{"Etwas anderes als im Plan": "Something other than the plan", "Nur, damit dich die App mit Namen anspricht. Ein Spitzname geht auch.": "Only so the app can call you by name. A nickname is fine too.", "Frau oder Mann": "Woman or man", "Die Formeln für Puls, Kalorien und Körperfett sind verschieden.": "The formulas for heart rate, calories and body fat differ.", "Für Auswertungen, falls du später mehr Bereiche einschaltest.": "For evaluations, in case you turn on more areas later.", "Aus dem Alter rechnet die App deinen Maximalpuls und die richtigen Pulsbereiche fürs Training.": "From your age the app works out your maximum heart rate and the right heart rate zones for training.", "Aus dem Alter schätzt die App deinen Körperfettanteil. Den braucht sie für deine Kalorien.": "From your age the app estimates your body fat. It needs that for your calories.", "Grösse und Gewicht": "Height and weight", "Daraus rechnet die App, wie viele Kalorien und wie viel Protein du brauchst.": "From these the app works out how many calories and how much protein you need.", "Daraus schätzt die App, wie viele Kalorien du beim Training verbrauchst.": "From these the app estimates how many calories you burn in training.", "Damit rechnet die App für dich. Die Angaben bleiben auf deinem Handy und in deinem eigenen Google Drive.": "The app uses this to calculate for you. Your details stay on your phone and in your own Google Drive.", "Damit rechnet die App für dich. Die Angaben bleiben auf deinem Handy.": "The app uses this to calculate for you. Your details stay on your phone.", "Wozu braucht die App das?": "Why does the app need this?", "Wo landen die Daten?": "Where does the data go?", "Nur auf deinem Handy. Wenn du dich mit Google anmeldest, zusätzlich in deinem eigenen Google Drive. Die App hat keinen eigenen Server, keine Werbung und verkauft nichts. Auch die Entwickler sehen deine Angaben nicht.": "Only on your phone. If you sign in with Google, also in your own Google Drive. The app has no server of its own, no ads and sells nothing. The developers cannot see your details either.", "Die App ist für Erwachsene ab 18 Jahren": "The app is for adults aged 18 and over", "Videos und Links": "Videos and links", "Videos und Links öffnen sich ausserhalb der App (Zeichen ↗), zum Beispiel bei YouTube. Die Videos stammen nicht von dieser App, sondern von den Kanälen, die sie veröffentlicht haben. Dort gelten deren Regeln.": "Videos and links open outside the app (↗ sign), for example on YouTube. The videos are not from this app but from the channels that published them. Their rules apply there."});
 /* ---------------- Übersetzen: tr() für Texte, trDom() nach jedem Rendern ---------------- */
 function isEN(){return S&&S.cfg&&S.cfg.lang==="en";}
 function applyLang(){const L=isEN()?L_EN:L_DE;WD.splice(0,7,...L.WD);WDM.splice(0,7,...L.WDM);MON.splice(0,12,...L.MON);document.documentElement.lang=isEN()?"en":"de";}
@@ -1687,7 +1695,7 @@ document.addEventListener("input",ev=>{const t=ev.target;if(!GW||!t||t.id!=="gw-
 document.addEventListener("change",ev=>{const t=ev.target;if(!GW||!t)return;if(t.id==="gw-end"&&t.value){GW.end=t.value<addDays(todayStr(),7)?addDays(todayStr(),7):t.value;gwDraw();}
   else if(t.id==="gw-w"||t.id==="gw-k"||t.id==="gw-s"){const w=num(($("gw-w")||{}).value),k=num(($("gw-k")||{}).value);if(w>=30&&w<=300)GW.w0=w;GW.kfa=k>=4&&k<=60?k:null;if(($("gw-s")||{}).value)GW.start=$("gw-s").value;gwDraw();}});
 /* ---------- Einrichtung ---------- */
-function vObGew(){const d=obDu(),V=k=>obDialV(OB_DIAL[k]),o=S.ob.gw||{};GW={mode:o.mode||"",tw:o.tw,end:o.end||"",def:o.def,start:todayStr(),w0:V(2),kfa:num(d.kfa),x:{age:V(0),h:V(1),sex:d.sex,act:+d.act||1.375},save(){S.ob.gw={mode:GW.mode,tw:GW.tw,end:GW.end,def:GW.def};obSave();}};
+function vObGew(){const d=obDu(),V=k=>obDialV(OB_DIAL[k]),o=S.ob.gw||{};GW={mode:o.mode||"",tw:o.tw,end:o.end||"",def:o.def,start:todayStr(),w0:V(2),kfa:num(d.kfa),x:{age:obAge(),h:V(1),sex:d.sex,act:+d.act||1.375},save(){S.ob.gw={mode:GW.mode,tw:GW.tw,end:GW.end,def:GW.def};obSave();}};
   return '<div class="owp">'+owHead(tr("Was soll dein Gewicht machen?"))+'<div id="gwbox" class="gwbox">'+gwHtml()+'</div>'+owGo('data-act="gwok"',"Weiter")+'</div>';}
 function gwObSp(w){const g=S.ob&&S.ob.gw;if(!g||!g.mode)return null;const D=GW_DEF[g.mode];return {mode:g.mode,start:todayStr(),w0:w,tw:D?num(g.tw):null,end:D&&g.end||"",def:D?g.def||D[1]:0,kfa0:num(S.cfg.kfa),adj:0,adjD:""};}
 /* ---------- Fenster «Ziel ändern» ---------- */
@@ -1705,6 +1713,36 @@ document.addEventListener("click",ev=>{const b=ev.target.closest&&ev.target.clos
     save("config","main",0);fabClose();render();window.scrollTo(0,0);toast(tr("Gewichtsziel gespeichert"));}});
 /* Etappen: Viertel der Strecke, mit dem echten Tempo gerechnet */
 function gwStages(c){const p=c.p,D=c.goalW-p.w0;return [.25,.5,.75,1].map(q=>{const w=p.w0+D*q,done=c.sg*(c.wNow-w)>=-.05,wk=c.slow||!(c.pace>0)?null:Math.max(0,c.sg*(w-c.wNow)/c.pace);return {w,done,d:done||wk==null?"":addDays(p.start>todayStr()?p.start:todayStr(),Math.ceil(wk*7)),k:c.guess||c.sg>0?null:(1-c.ffm/w)*100};});}
+/* ---------------- Geburtsdatum (5.132, Olivers Wunsch) ----------------
+   S.cfg.born = "JJJJ-MM-TT". S.cfg.age bleibt das Alter, das alle Formeln lesen (Pulszonen, Kalorien, Körperfett-Schätzung, VO₂max, Knie); ageSync() rechnet es bei jedem Zeichnen neu.
+   Ohne Geburtsdatum (vor 5.132 eingerichtet) gilt das früher eingetragene Alter weiter, bis man das Datum einträgt (Zeile im Profil).
+   Auswahl als drei Listen statt Kalender: im Kalender von Android müsste man Jahrzehnte zurückblättern. */
+const BORN_MIN=18,BORN_MAX=90;
+function ageAt(born,d){if(!/^\d{4}-\d\d-\d\d$/.test(born||""))return null;d=d||todayStr();const a=+d.slice(0,4)-+born.slice(0,4)-(d.slice(5)<born.slice(5)?1:0);return a>=0&&a<=120?a:null;}
+/* Alter an einem früheren Tag (Trend der VO₂max) */
+function ageOn(d){const a=ageAt(S.cfg.born,d);return a!=null?a:num(S.cfg.age);}
+function ageSync(){const a=ageAt(S.cfg.born);if(a!=null&&a!==S.cfg.age)S.cfg.age=a;}
+/* true/Text: gültiges Datum aus Tag, Monat, Jahr */
+function bornOf(p){const d=+p.d,m=+p.m,y=+p.y;if(!d||!m||!y)return "";const x=new Date(y,m-1,d);if(x.getMonth()!==m-1||x.getDate()!==d)return "bad";return y+"-"+String(m).padStart(2,"0")+"-"+String(d).padStart(2,"0");}
+function bornErr(b){if(!b)return "Bitte Tag, Monat und Jahr wählen";if(b==="bad")return "Dieses Datum gibt es nicht";const a=ageAt(b);return a==null||a<BORN_MIN?"Die App ist für Erwachsene ab 18 Jahren":a>BORN_MAX?"Bitte Geburtsdatum prüfen":"";}
+function bornParts(b){return b?{d:+b.slice(8),m:+b.slice(5,7),y:+b.slice(0,4)}:{};}
+function bornSel(p,where){const Y=+todayStr().slice(0,4),o=(v,t,s)=>'<option value="'+v+'"'+(+s===v?' selected':'')+'>'+t+'</option>',sel=(k,lab,L)=>'<select data-born="'+where+'" data-k="'+k+'" aria-label="'+tr(lab)+'"><option value="">'+tr(lab)+'</option>'+L+'</select>';
+  let D="",M="",J="";for(let i=1;i<=31;i++)D+=o(i,i+(isEN()?"":"."),p.d);MON.forEach((m,i)=>{M+=o(i+1,tr(m),p.m);});for(let y=Y-BORN_MIN;y>=Y-BORN_MAX-1;y--)J+=o(y,y,p.y);
+  return '<div class="bornp">'+sel("d","Tag",D)+sel("m","Monat",M)+sel("y","Jahr",J)+'</div>';}
+/* Profil › Körper & Ernährung */
+function bornField(){const c=S.cfg,p=S.bornTmp||bornParts(c.born),a=num(c.age);
+  return '<div class="f" style="grid-column:1/-1"><span>'+tr("Geburtsdatum")+(c.born&&a?' <span class="muted" style="font-weight:400">· '+a+' '+tr("Jahre")+'</span>':'')+'</span>'+bornSel(p,"cfg")+(!c.born&&a?'<span class="small muted keep" style="font-weight:400">'+tr("Bisher rechnet die App mit Alter {0}.").replace("{0}",a)+'</span>':'')+'</div>';}
+/* Hinweiszeile im Profil, solange nur ein festes Alter gespeichert ist */
+function bornRow(){return !S.cfg.born&&bodyOn()?'<div class="card list ilist bornopen">'+navRow('data-act="bornopen"',ICONS.profil||"","Geburtsdatum eintragen",tr("Damit dein Alter immer stimmt"))+'</div>':'';}
+/* Einrichtung */
+function obBorn(){const d=obDu();return bornOf(d.bp||{});}
+function obAge(){return ageAt(obBorn())||34;}
+function bornCard(){const b=obBorn(),a=b&&!bornErr(b)?ageAt(b):null;return '<div class="ow-mass" style="--c:#ffab3d"><div class="ow-mh"><span>'+tr("Geburtsdatum")+'</span><span id="ow-age">'+(a!=null?'<b>'+a+'</b> '+tr("Jahre"):'')+'</span></div>'+bornSel(obDu().bp||{},"ob")+'</div>';}
+document.addEventListener("change",ev=>{const t=ev.target;if(!t||!t.dataset||!t.dataset.born)return;const k=t.dataset.k;
+  if(t.dataset.born==="ob"){if(!S.ob)return;const d=obDu();d.bp=Object.assign({},d.bp||{},{[k]:+t.value||""});obSave();const b=obBorn(),e=$("ow-age"),er=b?bornErr(b):"";if(e)e.innerHTML=b&&!er?'<b>'+ageAt(b)+'</b> '+tr("Jahre"):"";if(er)toast(tr(er));return;}
+  const p=S.bornTmp=Object.assign({},S.bornTmp||bornParts(S.cfg.born),{[k]:+t.value||""}),b=bornOf(p);if(!b)return;const er=bornErr(b);if(er){toast(tr(er));return;}
+  S.cfg.born=b;S.bornTmp=null;ageSync();save("config","main",300);toast(tr("Gespeichert"));render();});
+document.addEventListener("click",ev=>{const b=ev.target.closest&&ev.target.closest('[data-act="bornopen"]');if(!b)return;S.openK=S.openK||{};S.openK.kw=true;go("kdaten");});
 /* ---------------- Speicher ---------------- */
 const LS="protocols-trainingslog-v1";
 /* 5.36: Trainingsdaten liegen in IndexedDB (Datenbank «bt-app», Speicher «kv», Schlüssel LS) – dort ist Platz für
@@ -2046,6 +2084,7 @@ function vMehr(){const row=(t,ic,l,sub)=>navRow('data-tab="'+t+'"',ICONS[ic]||""
   /* 5.87 (Olivers Wunsch): Profil zusammengefasst – alles in einer Karte, «Weitere Bereiche» (nicht in der Leiste, 5.73) einzeilig ganz unten */
   /* 5.90: Wochen-Check nur, solange er diese Woche offen ist */
   if(ciOpenWeek())h+='<div class="card list ilist ciopen">'+row("check","check","Wochen-Check",tr("diese Woche noch offen"))+'</div>';
+  h+=bornRow();
   h+='<div class="card list ilist">'+row("kdaten","gesund",area("essen")?"Körper & Ernährung":"Körperwerte",tr("Alter, Gewicht, Körperfett, Max-Puls"))+row("profil","profil","Konto & Daten",tr("Google, Health Connect, Sicherung"))+row("konfig","konfig","Einstellungen",tr("Darstellung, Erinnerungen, Funktionen"))+row("wissen","bibel","Wissen",tr("Buch «Protocols», Ergänzungen, Rundgang"))+'</div>';
   /* 5.50: Women’s Health als eigener Menüpunkt mit Schalter (Olivers Wunsch) – an = Bereich Körper heisst «Körper & Zyklus» mit Zyklus-Karte oben (5.51) */
   /* 5.80: Women’s Health an/aus nur noch unter Einstellungen › Funktionen (Olivers Wunsch) */
@@ -2221,9 +2260,10 @@ function askStart(){const id=S.active,s=S.sessions[id];if(!s||s.start||s.end||s.
   el.innerHTML='<div class="fabsheet" role="dialog" aria-modal="true"><div class="eyebrow">'+esc(today?tr("Heute"):fmtD(s.date,true))+'</div>'+
     '<h2 style="margin:4px 0 6px">'+tr(wo?"Wo trainierst du?":"Einheit starten?")+'</h2><p class="fabnext" style="margin:0 0 6px"><b>'+esc(tr(s.title||"Einheit"))+'</b></p>'+
     '<p class="small muted" style="margin:0 0 14px">'+tr(wo?"Ort antippen, dann läuft die Uhr."+(HR.st==="on"?" Puls wird aufgezeichnet.":""):today?"Die Uhr läuft ab jetzt, der Start-Knopf wird grün."+(HR.st==="on"?" Puls wird aufgezeichnet.":""):"Dieses Training ist nicht von heute. Zum Nachtragen einfach «Nur ansehen» wählen.")+'</p>'+
-    (wo?locBtns(s,'data-as="go" data-loc'):'<button class="btn primary block" data-as="go" type="button">▶ '+tr("Jetzt starten")+'</button>')+'<button class="btn ghost block" data-as="x" type="button" style="margin-top:8px">'+tr(today?"Nur ansehen":"Nur ansehen / nachtragen")+'</button></div>';
+    (wo?locBtns(s,'data-as="go" data-loc')+(s.free||s.kind==="knee"?'':'<div class="locs" style="margin-top:8px"><button type="button" class="loc" data-as="free">'+locSvg("free")+'<span><b>'+tr("Freies Training")+'</b><small>'+tr("Etwas anderes als im Plan")+'</small></span></button></div>')/* 5.132 (Olivers Wunsch) */:'<button class="btn primary block" data-as="go" type="button">▶ '+tr("Jetzt starten")+'</button>')+'<button class="btn ghost block" data-as="x" type="button" style="margin-top:8px">'+tr(today?"Nur ansehen":"Nur ansehen / nachtragen")+'</button></div>';
   document.body.appendChild(el);if(isEN())trDom(el);
   el.addEventListener("click",ev=>{const b=ev.target.closest("[data-as]");if(ev.target===el||(b&&b.dataset.as==="x")){fabClose();setTimeout(()=>whPopMaybe(id),60);return;}
+    if(b&&b.dataset.as==="free"){fabClose();S.fz=null;go("frei");return;}
     if(b&&b.dataset.as==="go"){fabClose();const x=S.sessions[id];if(!x||sessLocked(id))return;if(b.dataset.loc)locSet(x,b.dataset.loc);if(!x.start){x.start=Date.now();save("sessions",id,0);}if(HR.st==="on"&&!HR.rec)hrStart();else render();setTimeout(()=>whPopMaybe(id),60);}});}
 /* ---------------- Ziel der Einheit und «vorzeitig beendet» (5.75, Olivers Wunsch 27.12.2026) ----------------
    Ausdauer/Freies mit Dauer: Minuten (untere Grenze, z. B. 45 von 45–75; HIIT = alle Runden). Kraft: geplante Sätze, freies Krafttraining mit eigener Dauer: Minuten (optionale Übungen zählen nicht, ✓ erledigte ganz).
@@ -2245,7 +2285,7 @@ function earlyBox(s){const g=sessEarly(s);return g?'<div class="earlybox" role="
    Jeder Start (Start-Knopf, Heute, Woche, Knopf in der Einheit, freies Cardio) führt über askStart(): Ort antippen = Uhr läuft.
    Kraft: Gym · Hotel · Zuhause (s.mode, wie bisher). Ausdauer: Gym · Draussen · Zuhause/Hotel (s.cardio.loc = gym|out|home), danach passende Aktivitäten zum Antippen. */
 const LOC_IC={gym:'<path d="M4 9.500v5M7 6.500v11M17 6.500v11M20 9.500v5M7 12h10"/>',hotel:'<path d="M4 19V6M4 15h16v4M20 15v-2.500a3 3 0 0 0-3-3h-6V15M7.500 12h.01"/>',bw:'<path d="M4 11.500 12 5l8 6.500M6.500 10v9h11v-9M10.500 19v-5h3v5"/>',out:'<path d="M3 19l6-10 4 6 2-3 6 7zM17 7.500h.01"/><circle cx="17" cy="6.500" r="2"/>'};
-LOC_IC.home=LOC_IC.bw;
+LOC_IC.home=LOC_IC.bw;LOC_IC.free='<path d="M12 3.500l2.500 5.300 5.800.700-4.300 4 1.200 5.700L12 16.300l-5.200 2.900L8 13.500l-4.300-4 5.800-.700z"/>';
 const CARDIO_LOC=[["gym","Gym","Laufband, Rudergerät, Velo …"],["out","Draussen","Natur, Strasse, Laufbahn"],["home","Zuhause oder Hotel","Was gerade da ist"]];
 const LOC_ACT={gym:["Laufband mit Steigung","Rudergerät","SkiErg","Stairmaster","Velo / Ergometer","Crosstrainer","Assault-Bike","Schwimmen"],out:["Laufen","Gehen","Wandern","Rucksack-Wandern","Velo","Schwimmen"],home:["Laufband","Velo / Ergometer","Rudergerät","Crosstrainer","Seilspringen","Treppen"]};
 function locSvg(k){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+LOC_IC[k]+'</svg>';}
@@ -2338,7 +2378,7 @@ function detKeys(v){const n={};return [...v.querySelectorAll("details:not([data-
 function detOpen(v){return detKeys(v).filter(x=>x[0].open).map(x=>x[1]);}
 function detRestore(v,L){if(L.length)detKeys(v).forEach(x=>{if(L.includes(x[1]))x[0].open=true;});}
 function render(){
-  applyTheme();applyLang();buntPage();
+  ageSync();applyTheme();applyLang();buntPage();
   renderTabs();
   try{planEnsure();}catch(e){}
   const v=$("view");
@@ -4329,7 +4369,7 @@ let VO2_PA=null,VO2_PAT=0;
 function vo2PaC(){if(!VO2_PA||Date.now()-VO2_PAT>1500){VO2_PA=vo2Pa();VO2_PAT=Date.now();}return VO2_PA;}
 /* Gewicht und Bauchumfang zum Zeitpunkt d (letzter Eintrag davor). Ohne früheren Bauchumfang gilt der nächste spätere, sonst springt der Trend beim ersten Eintrag, weil die Formel wechselt */
 function vo2Body(d){const B=ciList().filter(b=>b.date<=d),w=B.filter(b=>num(b.w)!=null).pop(),ok=b=>num(b.u)>=50&&num(b.u)<=200,u=B.filter(b=>ok(b)&&b.date>=addDays(d,-120)).pop()||ciList().find(b=>ok(b)&&b.date>d&&b.date<=addDays(d,120));return {w:w?num(w.w):num(S.cfg.weight),u:u?num(u.u):null};}
-function vo2Est(rhr,d){rhr=num(rhr);const age=num(S.cfg.age);if(!rhr||rhr<30||rhr>120||!age)return null;const b=vo2Body(d||todayStr()),h=num(S.cfg.height),F=sexW(),pa=vo2PaC().i;let v;
+function vo2Est(rhr,d){rhr=num(rhr);const age=ageOn(d||todayStr());if(!rhr||rhr<30||rhr>120||!age)return null;const b=vo2Body(d||todayStr()),h=num(S.cfg.height),F=sexW(),pa=vo2PaC().i;let v;
   if(b.u)v=F?74.736-.247*age-.259*b.u-.114*rhr+.198*pa:100.27-.296*age-.369*b.u-.155*rhr+.226*pa;
   else if(b.w>0&&h>100){const m=b.w/Math.pow(h/100,2);v=F?70.77-.244*age-.749*m-.107*rhr+.213*pa:92.05-.327*age-.933*m-.167*rhr+.257*pa;}
   else return null;return Math.max(10,Math.round(v*10)/10);}
@@ -7188,6 +7228,7 @@ async function gdDelete(){S.gg.del="run";render();
   catch(e){S.gg.del=null;S.gg.state="err";S.gg.msg=String((e&&e.code)||(e&&e.message)||e).slice(0,140);render();}}
 const PRIVACY_URL="https://oloertscher-byte.github.io/body-transform-app/datenschutz.html";
 function privacyCard(){return '<div class="card stack" style="gap:6px"><h3>Datenschutz</h3><p class="small">Kein eigener Server, keine Werbung, kein Tracking. Deine Daten liegen auf dem Handy und – wenn eingeschaltet – in deinem eigenen Google Drive. Health-Connect-Daten werden nur gelesen und nur in der App angezeigt.</p>'+
+  '<h3>'+tr("Videos und Links")+'</h3><p class="small keep">'+tr("Videos und Links öffnen sich ausserhalb der App (Zeichen ↗), zum Beispiel bei YouTube. Die Videos stammen nicht von dieser App, sondern von den Kanälen, die sie veröffentlicht haben. Dort gelten deren Regeln.")+'</p>'+
   '<a class="btn sm" href="'+PRIVACY_URL+(isEN()?'#en':'#de')+'" target="_blank" rel="noopener" style="align-self:flex-start">Datenschutzerklärung öffnen</a></div>';}
 document.addEventListener("click",ev=>{const b=ev.target.closest&&ev.target.closest("[data-act]");if(!b)return;const a=b.dataset.act;
   if(a==="ggdel"){S.gg.delAsk=1;render();}else if(a==="ggdelno"){S.gg.delAsk=0;render();}else if(a==="ggdelok"){S.gg.delAsk=0;gdDelete();}});
@@ -7359,7 +7400,7 @@ function vObRing(st){
   return null;}
 /* Felder für suFinish() */
 function obHidden(){const P=obPicks(),d=obDu(),x=S.ob.x||{},i=(id,v)=>'<input id="'+id+'" value="'+esc(v==null?"":String(v))+'">',sg=(k,v)=>'<div class="seg" data-seg="'+k+'"><button type="button" class="on" data-v="'+v+'"></button></div>',V=k=>obDialV(OB_DIAL[k]);
-  return '<div hidden>'+i("su-name",S.ob.name)+i("su-age",obBody()?V(0):"")+i("su-h",obBody()?V(1):"")+i("su-w",obBody()?V(2):"")+i("su-kfa",d.kfa)+i("su-u",d.u)+i("su-act",d.act||1.375)+i("su-hf",d.hf)+i("su-off",1)+i("su-lp",x.lp)+i("su-cl",x.cl)+
+  return '<div hidden>'+i("su-name",S.ob.name)+i("su-age",obBody()?obAge():"")+i("su-born",obBody()?obBorn():"")+i("su-h",obBody()?V(1):"")+i("su-w",obBody()?V(2):"")+i("su-kfa",d.kfa)+i("su-u",d.u)+i("su-act",d.act||1.375)+i("su-hf",d.hf)+i("su-off",1)+i("su-lp",x.lp)+i("su-cl",x.cl)+
     sg("sex",d.sex||"m")+sg("knee",P.includes("knie")?1:0)+sg("ks",x.ks||1)+sg("env",(S.ob.pw&&S.ob.pw.env)||"gym")+
     '<div id="su-goals">'+[["kraft","kraft"],["ausdauer","ausdauer"],["zyklus","wh"]].filter(g=>P.includes(g[0])).map(g=>'<button type="button" class="on" data-v="'+g[1]+'"></button>').join("")+'</div></div>';}
 /* nach suFinish: Leiste, Module, Ringe und Startseite nach der Auswahl; ohne Kraft und Ausdauer kein Trainingsplan (Ziel «keins», siehe goals()) */
@@ -7394,9 +7435,9 @@ function vObWoche(st){
       '<div class="ow-hc">'+(S.ob.hcOk&&L.length?L:hcWhat().map(x=>[tr(x[0]),"",x[2]])).map((x,i)=>'<div style="--c:'+x[2]+';animation-delay:'+i*80+'ms"><span>'+x[0]+'</span><b>'+x[1]+'</b></div>').join("")+'</div>'+
       (S.ob.hcOk?'':'<p class="ow-lead">'+tr("Im nächsten Fenster «Alle zulassen» einschalten und bestätigen, fertig.")+'</p>')+(S.ob.hcOk?owGo('data-act="obnext"',"Weiter"):owGo('data-act="obhc"'+(S.ob.hcBusy?' disabled':''),S.ob.hcBusy?"lese Daten…":"Daten verbinden")+'<button type="button" class="ow-alt" data-act="obskip">'+tr("Überspringen")+'</button>')+'</div>';}
   if(st==="du"){const d=obDu();
-    return '<div class="owp">'+owHead(tr("Erzähl von dir"))+'<label class="ow-card ow-name">'+tr("Vorname")+'<input id="ob-vn" value="'+esc(S.ob.name||"")+'" placeholder="'+tr("z. B. Sandra")+'" autocomplete="given-name"></label>'+
+    return '<div class="owp">'+owHead(tr("Erzähl von dir"))+obWhy()+'<label class="ow-card ow-name">'+tr("Vorname")+'<input id="ob-vn" value="'+esc(S.ob.name||"")+'" placeholder="'+tr("z. B. Sandra")+'" autocomplete="given-name"></label>'+
       '<div class="ow-seg">'+[["w","Frau"],["m","Mann"]].map(x=>'<button type="button" data-ob="sex" data-k="'+x[0]+'" aria-pressed="'+(d.sex===x[0])+'"'+(d.sex===x[0]?' class="on"':'')+'>'+tr(x[1])+'</button>').join("")+'</div>'+
-      (!obBody()?'':OB_DIAL.map((m,i)=>'<div class="ow-mass" style="--c:'+OW_MASS[i]+'"><div class="ow-mh"><label for="ow-r'+i+'">'+tr(m[1])+'</label><span><b id="ow-v'+i+'">'+fmtKg(obDialV(m))+'</b> '+tr(m[2])+'</span></div><div class="ow-sl"><button type="button" data-ob="wstep" data-i="'+i+'" data-d="-1" aria-label="'+tr(m[1])+' −">−</button><input type="range" id="ow-r'+i+'" data-owr="'+i+'" min="'+m[3]+'" max="'+m[4]+'" step="'+m[5]+'" value="'+obDialV(m)+'"><button type="button" data-ob="wstep" data-i="'+i+'" data-d="1" aria-label="'+tr(m[1])+' +">＋</button></div></div>').join("")+
+      (!obBody()?'':OB_DIAL.map((m,i)=>i===0?bornCard()/* 5.132 */:'<div class="ow-mass" style="--c:'+OW_MASS[i]+'"><div class="ow-mh"><label for="ow-r'+i+'">'+tr(m[1])+'</label><span><b id="ow-v'+i+'">'+fmtKg(obDialV(m))+'</b> '+tr(m[2])+'</span></div><div class="ow-sl"><button type="button" data-ob="wstep" data-i="'+i+'" data-d="-1" aria-label="'+tr(m[1])+' −">−</button><input type="range" id="ow-r'+i+'" data-owr="'+i+'" min="'+m[3]+'" max="'+m[4]+'" step="'+m[5]+'" value="'+obDialV(m)+'"><button type="button" data-ob="wstep" data-i="'+i+'" data-d="1" aria-label="'+tr(m[1])+' +">＋</button></div></div>').join("")+
       '<details class="obmore"'+(S.ob.more?' open':'')+'><summary>'+tr("Genauer (freiwillig)")+'</summary>'+obMoreHtml(d)+'</details>')+owGo('data-ob="wduok"',"Weiter")+'</div>';}
   if(st==="extra"){const P=obPicks(),x=S.ob.x||(S.ob.x={ks:1});
     return '<div class="owp">'+owHead(tr("Noch kurz dazu"))+
@@ -7413,7 +7454,16 @@ document.addEventListener("input",ev=>{const t=ev.target;if(!t||!t.dataset||t.da
 function owSet(i,v){const m=OB_DIAL[i];v=Math.min(m[4],Math.max(m[3],Math.round(v/m[5])*m[5]));obDu()[m[0]]=v;obSave();const n=$("ow-v"+i),r=$("ow-r"+i);if(n)n.textContent=fmtKg(v);if(r&&+r.value!==v)r.value=v;}
 document.addEventListener("click",ev=>{const b=ev.target.closest&&ev.target.closest("[data-ob]");if(!b||!S.ob)return;const a=b.dataset.ob;
   if(a==="wstep"){const i=+b.dataset.i,m=OB_DIAL[i];owSet(i,obDialV(m)+(+b.dataset.d)*m[5]);return;}
-  if(a==="wduok"){const d=obDu();if(!String(S.ob.name||"").trim()){toast("Bitte Vornamen eintragen");$("ob-vn").focus();return;}if(!d.sex){toast(tr("Bitte Frau oder Mann wählen"));return;}OB_DIAL.forEach(m=>{if(d[m[0]]==null)d[m[0]]=m[6];});obSave();obNext();return;}});
+  if(a==="wduok"){const d=obDu();if(!String(S.ob.name||"").trim()){toast("Bitte Vornamen eintragen");$("ob-vn").focus();return;}if(!d.sex){toast(tr("Bitte Frau oder Mann wählen"));return;}if(obBody()){const er=bornErr(obBorn());if(er){toast(tr(er));return;}}OB_DIAL.forEach(m=>{if(d[m[0]]==null)d[m[0]]=m[6];});obSave();obNext();return;}});
+/* 5.132 (Olivers Wunsch): wozu die App diese Angaben braucht, je nach gewählten Bereichen, und wo sie bleiben */
+function obWhy(){const P=obPicks(),T=obTrain(),E=P.includes("essen"),B=obBody(),L=[["Vorname","Nur, damit dich die App mit Namen anspricht. Ein Spitzname geht auch."]];
+  L.push(["Frau oder Mann",B?"Die Formeln für Puls, Kalorien und Körperfett sind verschieden.":"Für Auswertungen, falls du später mehr Bereiche einschaltest."]);
+  if(B){L.push(["Geburtsdatum",T?"Aus dem Alter rechnet die App deinen Maximalpuls und die richtigen Pulsbereiche fürs Training.":"Aus dem Alter schätzt die App deinen Körperfettanteil. Den braucht sie für deine Kalorien."]);
+    L.push(["Grösse und Gewicht",E?"Daraus rechnet die App, wie viele Kalorien und wie viel Protein du brauchst.":"Daraus schätzt die App, wie viele Kalorien du beim Training verbrauchst."]);}
+  return '<p class="ow-lead">'+tr(ggOn()?"Damit rechnet die App für dich. Die Angaben bleiben auf deinem Handy und in deinem eigenen Google Drive.":"Damit rechnet die App für dich. Die Angaben bleiben auf deinem Handy.")+'</p>'+
+    '<details class="obmore obwhy"'+(S.ob.why?' open':'')+'><summary>'+tr("Wozu braucht die App das?")+'</summary><div class="ow-card">'+L.map(x=>'<p><b>'+tr(x[0])+'</b><br>'+tr(x[1])+'</p>').join("")+
+    '<p><b>'+tr("Wo landen die Daten?")+'</b><br>'+tr("Nur auf deinem Handy. Wenn du dich mit Google anmeldest, zusätzlich in deinem eigenen Google Drive. Die App hat keinen eigenen Server, keine Werbung und verkauft nichts. Auch die Entwickler sehen deine Angaben nicht.")+' <a href="'+PRIVACY_URL+(isEN()?'#en':'#de')+'" target="_blank" rel="noopener">'+tr("Datenschutz")+'</a></p></div></details>';}
+document.addEventListener("toggle",ev=>{const t=ev.target;if(t&&t.classList&&t.classList.contains("obwhy")&&S.ob)S.ob.why=t.open;},true);
 /* ---------------- Woche frei bauen + Mischform (5.101, Olivers Wunsch) ----------------
    Baustein wählen und auf Tage tippen (oder hinziehen); Baustein im Tag antippen = Schwerpunkt ändern oder entfernen. Nichts ist vorbelegt, «Vorschlag aus dem Buch» füllt die Woche.
    S.ob.wk = 7 × [{k,v,l}] (k Bereich, v Schwerpunkt, l Titel aus dem Buch), S.ob.wkH = Vorschlag unverändert → Huberman-Plan mit Phasen, sonst eigener Plan.
@@ -7558,7 +7608,7 @@ function suFinish(){const g=id=>($(id)||{}).value||"",name=g("su-name").trim(),a
   if(!ed){const lg=S.cfg.lang,th=S.cfg.theme,hc=S.cfg.hc;S.cfg=clone(DEFAULT_CFG);S.cfg.lang=lg;if(th)S.cfg.theme=th;if(hc)S.cfg.hc=hc;S.plan=Object.assign(clone(PROTO_PLAN),{active:"protocols",name:PLAN_TPL.protocols.name,phases:true,slots:{}});S.sessions={};S.body={};S.tests={};S.photos={};S.diary={};S.tomb={};
     const slug=S.ob?(S.ob.name=name,obProfId()):(slugify(name)||"person");try{localStorage.setItem(LS+"-profile",slug);localStorage.removeItem(LS+"-hrdev");}catch(e){}}
   const c=S.cfg,seg=k=>{const b=document.querySelector('.seg[data-seg="'+k+'"] button.on');return b?b.dataset.v:null;};
-  c.name=name;c.age=age||"";c.sex=seg("sex")||"m";const h=num(g("su-h"));if(h)c.height=h;else if(!ed)c.height="";c.weight=w||"";c.kfa=g("su-kfa").trim();c.act=+g("su-act")||1.375;c.actV=2;c.hfmax=g("su-hf").trim();
+  c.name=name;c.age=age||"";{const b=g("su-born");if(ageAt(b)!=null)c.born=b;}c.sex=seg("sex")||"m";const h=num(g("su-h"));if(h)c.height=h;else if(!ed)c.height="";c.weight=w||"";c.kfa=g("su-kfa").trim();c.act=+g("su-act")||1.375;c.actV=2;c.hfmax=g("su-hf").trim();
   {const st=g("su-start"),mn=suStartMin(ed?c.startDate:"");c.startDate=st?(st<mn?mn:st):(ed&&c.startDate?c.startDate:nextMonday());}c.cycleOffset=+g("su-off");if(!ed)c.seqMode="buch";/* Wochenfolge und freie Tage nicht mehr in der Einrichtung (5.30) – verwirrend ohne Buchkenntnis; Einstellung unter Konto & Daten › Programm */c.setup=Object.assign({},c.setup||{},{env:seg("env")||"gym"});
   const kOn=seg("knee")==="1";c.kneeOff=!kOn;c.coopKnee=kOn;c.knee=Object.assign({},ed?c.knee:{start:todayStr(),env:"band"},{stage:+seg("ks")||1},S.ob&&S.ob.x&&S.ob.x.kw?{where:S.ob.x.kw}:{});
   const goal=num(g("su-goal"));c.sp=ed?Object.assign({},c.sp||{},goal?{goal}:{}):{start:todayStr(),w0:w,kfa0:num(c.kfa)!=null?num(c.kfa):(c.sex==="w"?28:22),def:400,goal:goal||(c.sex==="w"?20:12),adj:0};if(!ed&&S.ob){const g=gwObSp(w);c.sp=g||{mode:"",start:todayStr(),w0:w,adj:0};}
@@ -7898,7 +7948,7 @@ function kdPage(sec){
   if(sec==="nut")return '<div class="card stack" style="gap:10px"><h3>'+tr("Kalorien & Protein")+'</h3>'+nut+'</div>';
   h='<div class="stack" style="gap:10px">'+
     '<label class="f">'+tr("Name")+'<input data-cfg="name" autocomplete="given-name" value="'+esc(c.name||"")+'"></label>'+
-    '<div class="grid2"><label class="f">Alter<input inputmode="numeric" data-cfg="age" value="'+esc(c.age)+'"></label>'+
+    '<div class="grid2">'+bornField()+
     '<label class="f">Geschlecht<select data-cfg="sex"><option value="m"'+(c.sex!=="w"?" selected":"")+'>Mann</option><option value="w"'+(c.sex==="w"?" selected":"")+'>Frau</option></select></label>'+
     '<label class="f">'+tr("Grösse cm")+'<input inputmode="numeric" data-cfg="height" value="'+esc(c.height||"")+'"></label>'+
     '<label class="f">Gewicht kg<input inputmode="decimal" data-cfg="weight" value="'+esc(c.weight)+'"></label>'+
