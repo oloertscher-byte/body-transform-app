@@ -270,7 +270,7 @@ details.card > summary::after{content:"+";font:700 1.3rem/1 var(--f-display);col
 details.card[open] > summary::after{content:"–"}
 details.card[open] > summary{margin-bottom:10px}
 
-.pap tr td:first-child{border-left:4px solid transparent}.pap tr.b-g td:first-child{border-left-color:#7cc46a}.pap tr.b-y td:first-child{border-left-color:#e3c84a}.pap tr.b-o td:first-child{border-left-color:#e8a25c}.pap tr.b-r td:first-child{border-left-color:#e06a6a}.pap tr.is-me td{background:var(--accent-soft,rgba(60,100,220,.12));font-weight:700}.pill.pme,.pill.pbest,.pill.pgoal{font-size:.7rem;padding:1px 6px;margin-left:2px}.pill.pme{background:var(--accent);color:#fff}.pill.pgoal{background:#7cc46a;color:#123}
+.pap tr td:first-child{border-left:4px solid transparent}.pap tr.b-g td:first-child{border-left-color:#7cc46a}.pap tr.b-y td:first-child{border-left-color:#e3c84a}.pap tr.b-o td:first-child{border-left-color:#e8a25c}.pap tr.b-r td:first-child{border-left-color:#e06a6a}.pap tr.is-me td{background:var(--accent-soft,rgba(60,100,220,.12));font-weight:700}.pill.pme,.pill.pbest,.pill.pgoal{font-size:.7rem;padding:1px 6px;margin-left:2px}.pill.pme{background:var(--accent);color:var(--accent-ink)}.pill.pgoal{background:#7cc46a;color:#123}
 .ctbl td,.ctbl th{white-space:nowrap;padding-left:5px;padding-right:5px}.ctbl{font-size:.92em}
 .confirm{display:flex;gap:8px;flex-wrap:wrap;align-items:center;background:var(--cardio-soft);border-radius:8px;padding:8px 10px}
 .edit-ex{display:grid;grid-template-columns:1fr;gap:8px;padding:10px 0;border-bottom:1px solid var(--line)}
@@ -1055,6 +1055,8 @@ html[data-look="bunt"][data-theme="light"] .wkhero{background:color-mix(in srgb,
 html[data-look="bunt"][data-theme="light"] .hero-today{background:color-mix(in srgb,var(--tc) 45%,#fff)}
 .obtop{flex-wrap:wrap;gap:8px}.obswl{margin-left:auto}
 html[data-look="bunt"][data-theme="light"] :is(.wkhero,.hero-today){--kraft:#ff7a70;--cardio:#ffab3d;--mob:#5cc6f7}
+/* 5.131 Regler in Bunt: Punkt dunkel auf heller Fläche statt weiss auf weiss */
+html[data-look="bunt"] .swrow input:checked+.sw::after{background:var(--accent-ink)}
 </style>
 
 <header class="top"><div class="wrap">
@@ -1080,7 +1082,7 @@ html[data-look="bunt"][data-theme="light"] :is(.wkhero,.hero-today){--kraft:#ff7
 <script>
 (function(){
 "use strict";
-const APP_VERSION="5.130";
+const APP_VERSION="5.131";
 /* Netz: normal über fetch; schlägt das fehl, über den Browser-fetch der WebView (CORS-fähige Ziele) */
 function xfetch(u,o){return fetch(u,o).catch(e=>{if(window.CapacitorWebFetch&&window.CapacitorWebFetch!==fetch)return window.CapacitorWebFetch(u,o);throw e;});}
 /* ---------------- Grunddaten aus dem Buch ---------------- */
