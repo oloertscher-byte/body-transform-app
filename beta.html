@@ -1075,6 +1075,10 @@ html[data-look="bunt"] .swrow input:checked+.sw::after{background:var(--accent-i
 @media (max-height:700px){.obcenter h1{font-size:2.1rem;margin-top:6px}.obcenter .oblead{font-size:.95rem}.obcenter .obfoot{gap:8px}.obcenter :is(.gbtn,.obalt){min-height:48px}}
 @media (max-height:700px){.obrw.wahl{min-height:226px;margin:6px 0 0}.obrw.wahl~.oblast{margin-top:4px;min-height:54px}.obrw.wahl~.obnote{margin:6px 0 4px;font-size:.88rem}.obp:has(.obrw.wahl)>.obback{height:36px;padding:6px 10px}}
 /* 5.136 */#ci .wvnote{flex-wrap:wrap;margin:0}#ci .wvnote>span{flex:1 1 0;min-width:0}#ci .wvnote>details{margin:0}#ci .wvnote>details[open]{flex:1 1 100%}
+/* 5.137 Einrichtung: Platz für beide Sprachen, Einfarbig = Ring in der Akzentfarbe */
+.obboth{display:grid}.obboth>span,.obboth::after{grid-area:1/1}.obboth::after{content:attr(data-o);visibility:hidden}
+html:not([data-look="bunt"]) .obring>svg path{stroke:var(--accent)}html:not([data-look="bunt"]) .obring .spin path:nth-child(4n+2){opacity:.72}html:not([data-look="bunt"]) .obring .spin path:nth-child(4n+3){opacity:.46}html:not([data-look="bunt"]) .obring .spin path:nth-child(4n){opacity:.72}
+html:not([data-look="bunt"]) .obseg.on{color:var(--accent-ink)}html:not([data-look="bunt"]) .oblast i{background:var(--accent)!important}html:not([data-look="bunt"]) .obih i{background:var(--accent);color:var(--accent-ink)}
 </style>
 
 <header class="top"><div class="wrap">
@@ -1100,7 +1104,7 @@ html[data-look="bunt"] .swrow input:checked+.sw::after{background:var(--accent-i
 <script>
 (function(){
 "use strict";
-const APP_VERSION="5.136";
+const APP_VERSION="5.137";
 /* Netz: normal über fetch; schlägt das fehl, über den Browser-fetch der WebView (CORS-fähige Ziele) */
 function xfetch(u,o){return fetch(u,o).catch(e=>{if(window.CapacitorWebFetch&&window.CapacitorWebFetch!==fetch)return window.CapacitorWebFetch(u,o);throw e;});}
 /* ---------------- Grunddaten aus dem Buch ---------------- */
@@ -7389,7 +7393,9 @@ function obIc(d,w){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentC
 /* Bogen von/bis in Grad, 0 = oben; Radius 128 in einem Feld von 342 */
 function obArc(a,b){const p=g=>{const r=(g-90)*Math.PI/180;return (171+128*Math.cos(r)).toFixed(1)+" "+(171+128*Math.sin(r)).toFixed(1);};
   if(b-a>=359)return "M"+p(0)+"A128 128 0 1 1 "+p(180)+"A128 128 0 1 1 "+p(360);return "M"+p(a)+"A128 128 0 "+(b-a>180?1:0)+" 1 "+p(b);}
-function obRingSvg(L,cls){return '<svg class="'+(cls||"")+'" viewBox="0 0 342 342" aria-hidden="true">'+L.map(x=>'<path d="'+x[0]+'" stroke="'+x[1]+'"'+(x[2]?' data-obarc="'+x[2]+'" class="'+(x[3]?"on":"")+'"':'')+'/>').join("")+'</svg>';}
+/* 5.137 (Olivers Wünsche): Der Ring dreht beim Umschalten weiter (Drehung aus der Uhrzeit, nicht ab 0) und behält in beiden Sprachen die Grösse: obBoth hält den Platz für den längeren der beiden Texte frei */
+function obBoth(cls,keys,html){const o=keys.map(k=>isEN()?k:I18N_EN[k]||k).join(" ");return '<p class="'+cls+' obboth" data-o="'+esc(o)+'"><span>'+(html||keys.map(k=>tr(k)).join(" "))+'</span></p>';}
+function obRingSvg(L,cls){return '<svg class="'+(cls||"")+'"'+(cls==="spin"?' style="animation-delay:-'+Date.now()%48000+'ms"':'')+' viewBox="0 0 342 342" aria-hidden="true">'+L.map(x=>'<path d="'+x[0]+'" stroke="'+x[1]+'"'+(x[2]?' data-obarc="'+x[2]+'" class="'+(x[3]?"on":"")+'"':'')+'/>').join("")+'</svg>';}
 function obDu(){const p=S.ob.pre||{},d=S.ob.du||(S.ob.du={i:0});if(d.groesse==null&&p.h)d.groesse=p.h;if(d.gewicht==null&&p.w!=null)d.gewicht=p.w;if(d.kfa==null&&p.kfa!=null)d.kfa=fmtKg(p.kfa);
   if(!d.sex&&obPicks().includes("zyklus"))d.sex="w";return d;}
 function obDialV(m){const v=obDu()[m[0]];return v==null?m[6]:v;}
@@ -7423,8 +7429,8 @@ function obIcons(h,ic){let i=0;return h.replace(/<button([^>]*)>([^<]*)<\/button
 function obTop(){return '<div class="obtop"><div class="obsw"><button type="button" data-act="setlang" data-l=""'+(isEN()?'':' class="on"')+'>DE</button><button type="button" data-act="setlang" data-l="en"'+(isEN()?' class="on"':'')+'>EN</button></div>'+
         '<div class="obsw obswi">'+obIcons(themeBtns(),[OB_SW.sun,OB_SW.moon])+'</div><div class="obsw obswi">'+obIcons(lookBtns(),[OB_SW.uni,OB_SW.mix])+'</div></div>';}
 function obLogin(){const rd=ggReady(),busy=S.gg.state==="login";return '<div class="obfoot">'+(rd?'<button class="btn block gbtn" data-act="gglogin" type="button"'+(busy?' disabled':'')+'>'+(busy?tr("verbinde…"):G_LOGO+'<span>'+tr("Weiter mit Google")+'</span>')+'</button>'+
-          (S.gg.state==="err"?'<p class="small" style="color:var(--cardio);margin:0">'+esc(S.gg.msg)+'</p>':'')+'<p class="signnote">'+tr("Neu oder schon dabei. Deine Daten liegen in deinem eigenen Google Drive.")+'</p>':
-          '<p class="signnote">'+tr("Die Anmeldung mit Google braucht die neueste Version der App.")+'</p>')+
+          (S.gg.state==="err"?'<p class="small" style="color:var(--cardio);margin:0">'+esc(S.gg.msg)+'</p>':'')+obBoth("signnote",["Neu oder schon dabei. Deine Daten liegen in deinem eigenen Google Drive."]):
+          obBoth("signnote",["Die Anmeldung mit Google braucht die neueste Version der App."]))+
         '<div class="obtwo"><button class="btn obalt" data-ob="local" type="button">'+tr("Ohne Konto")+'</button>'+
         '<label class="btn obalt" style="display:flex;align-items:center;justify-content:center">'+tr("Sicherung laden")+'<input type="file" id="obimp" hidden></label></div>'+
         '<p class="signnote">🔒 '+tr("Kein eigener Server, keine Werbung.")+' <a href="'+PRIVACY_URL+'" target="_blank" rel="noopener">'+tr("Datenschutz")+'</a></p></div>';}
@@ -7435,7 +7441,7 @@ function vObRing(st){
   if(st==="start"){
     return '<div class="obp obcenter">'+obTop()+
       '<div class="obrw"><div class="obring">'+obRingSvg(OB_AREAS.map((a,i)=>[obArc(i*45-21,i*45+21),a[4]]),"spin")+'<div class="obmid" data-act="devtap">'+obIc(OB_AREAS[0][5],1.8)+'</div></div></div>'+
-      '<h1>Body Transform</h1><p class="oblead">'+tr("Training, Puls und Gesundheit an einem Ort.")+' '+tr("Angelehnt an das Buch «Protocols» von Andrew D. Huberman. Keine offizielle App zum Buch.")+'</p>'+
+      '<h1>Body Transform</h1>'+obBoth("oblead",["Training, Puls und Gesundheit an einem Ort.","Angelehnt an das Buch «Protocols» von Andrew D. Huberman. Keine offizielle App zum Buch."])+
       obLogin()+'</div>';}
   if(st==="wahl"){const P=obPicks();
     return '<div class="obp">'+OB_BACK+'<h1>'+tr("Was gehört zu dir?")+'</h1><p class="oblead">'+tr("Tippe alles an, was du nutzen willst.")+' '+tr("Gedrückt halten zeigt mehr dazu.")+'</p>'+
