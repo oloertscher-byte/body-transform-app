@@ -1079,6 +1079,8 @@ html[data-look="bunt"] .swrow input:checked+.sw::after{background:var(--accent-i
 .obboth{display:grid}.obboth>span,.obboth::after{grid-area:1/1}.obboth::after{content:attr(data-o);visibility:hidden}
 html:not([data-look="bunt"]) .obring>svg path{stroke:var(--accent)}html:not([data-look="bunt"]) .obring .spin path:nth-child(4n+2){opacity:.72}html:not([data-look="bunt"]) .obring .spin path:nth-child(4n+3){opacity:.46}html:not([data-look="bunt"]) .obring .spin path:nth-child(4n){opacity:.72}
 html:not([data-look="bunt"]) .obseg.on{color:var(--accent-ink)}html:not([data-look="bunt"]) .oblast i{background:var(--accent)!important}html:not([data-look="bunt"]) .obih i{background:var(--accent);color:var(--accent-ink)}
+/* 5.138 Farbring: Felder breiter, Schrift wächst mit dem Ring */
+.obring .pick path{stroke-width:78}.obring .pick path.on{stroke-width:85}.obseg{font-size:clamp(.62rem,calc(var(--rs)*.0385),.82rem)}.obseg svg{width:calc(var(--rs)*.078);height:calc(var(--rs)*.078)}.obseg{gap:0}
 </style>
 
 <header class="top"><div class="wrap">
@@ -1104,7 +1106,7 @@ html:not([data-look="bunt"]) .obseg.on{color:var(--accent-ink)}html:not([data-lo
 <script>
 (function(){
 "use strict";
-const APP_VERSION="5.137";
+const APP_VERSION="5.138";
 /* Netz: normal über fetch; schlägt das fehl, über den Browser-fetch der WebView (CORS-fähige Ziele) */
 function xfetch(u,o){return fetch(u,o).catch(e=>{if(window.CapacitorWebFetch&&window.CapacitorWebFetch!==fetch)return window.CapacitorWebFetch(u,o);throw e;});}
 /* ---------------- Grunddaten aus dem Buch ---------------- */
@@ -7446,7 +7448,7 @@ function vObRing(st){
   if(st==="wahl"){const P=obPicks();
     return '<div class="obp">'+OB_BACK+'<h1>'+tr("Was gehört zu dir?")+'</h1><p class="oblead">'+tr("Tippe alles an, was du nutzen willst.")+' '+tr("Gedrückt halten zeigt mehr dazu.")+'</p>'+
       '<div class="obrw wahl"><div class="obring">'+obRingSvg(OB_AREAS.map((a,i)=>[obArc(i*45-21,i*45+21),a[4],a[0],P.includes(a[0])]),"pick")+
-        OB_AREAS.map((a,i)=>{const w=(i*45-90)*Math.PI/180;return '<button type="button" class="obseg'+(P.includes(a[0])?' on':'')+'" data-ob="pick" data-k="'+a[0]+'" aria-pressed="'+P.includes(a[0])+'" style="left:'+(50+37.4*Math.cos(w)).toFixed(1)+'%;top:'+(50+37.4*Math.sin(w)).toFixed(1)+'%">'+obIc(a[5])+'<span>'+tr(a[1])+'</span></button>';}).join("")+
+        OB_AREAS.map((a,i)=>{const w=(i*45-90)*Math.PI/180,R=i%2?39.4:37.6;/* 5.138: schräge Felder etwas weiter aussen, damit der Text in der Fläche bleibt */return '<button type="button" class="obseg'+(P.includes(a[0])?' on':'')+'" data-ob="pick" data-k="'+a[0]+'" aria-pressed="'+P.includes(a[0])+'" style="left:'+(50+R*Math.cos(w)).toFixed(1)+'%;top:'+(50+R*Math.sin(w)).toFixed(1)+'%">'+obIc(a[5])+'<span>'+tr(a[1])+'</span></button>';}).join("")+
         '<div class="obmid"><b id="ob-n">'+P.length+'</b><span>'+tr("von 8 gewählt")+'</span></div></div></div>'+
       '<div class="oblast" id="ob-last">'+obLast()+'</div><p class="obnote keep">'+tr("Du kannst alles später ein- und ausschalten: Profil › Einstellungen › Funktionen.")+'</p><div class="obfoot"><button type="button" class="btn primary block obgo" data-ob="wahlok">'+tr("Weiter")+'</button></div></div>';}
   return null;}
