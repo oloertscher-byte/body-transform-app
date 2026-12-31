@@ -1071,7 +1071,7 @@ td.num{white-space:nowrap}
 <script>
 (function(){
 "use strict";
-const APP_VERSION="5.126";
+const APP_VERSION="5.127";
 /* Netz: normal über fetch; schlägt das fehl, über den Browser-fetch der WebView (CORS-fähige Ziele) */
 function xfetch(u,o){return fetch(u,o).catch(e=>{if(window.CapacitorWebFetch&&window.CapacitorWebFetch!==fetch)return window.CapacitorWebFetch(u,o);throw e;});}
 /* ---------------- Grunddaten aus dem Buch ---------------- */
@@ -1404,6 +1404,7 @@ Object.assign(I18N_EN,{"Tendenz ab 4 Werten": "Trend from 4 values", "(dein geme
 Object.assign(I18N_EN,{"Punkte aus deinem Log: Kraft = Arbeitssätze × 3, Cardio = Minuten × 1 (Zone 2), × 2 (Zone 3–4), × 3 (HIIT). Verhältnis = letzte 7 Tage ÷ Wochenschnitt der letzten 4 Wochen. Es zeigt nur, ob du mehr oder weniger machst als sonst. Verletzungen lassen sich damit nicht vorhersagen. Beim Laufen zählt eher die einzelne Einheit: In einer Studie mit 5205 Personen gab es mehr Verletzungen, wenn ein Lauf über 10 % länger war als der längste der letzten 30 Tage (Frandsen 2025). Nicht aus dem Buch; das Buch empfiehlt alle 12–16 Wochen eine Pausenwoche – die ist im Plan.": "Points from your log: strength = working sets × 3, cardio = minutes × 1 (zone 2), × 2 (zone 3–4), × 3 (HIIT). Ratio = last 7 days ÷ weekly average of the last 4 weeks. It only shows whether you are doing more or less than usual. It cannot predict injuries. In running, the single session matters more: in a study of 5205 people there were more injuries when a run was more than 10% longer than the longest of the last 30 days (Frandsen 2025). Not from the book; the book recommends a break week every 12–16 weeks – it is in the plan."});
 Object.assign(I18N_EN,{"Punkte aus deinem Log: Kraft = Arbeitssätze × 3, Cardio = Minuten × 1 (Zone 2), × 2 (Zone 3–4), × 3 (HIIT). Verhältnis = letzte 7 Tage ÷ Wochenschnitt der letzten 4 Wochen. Es zeigt nur, ob du mehr oder weniger machst als sonst. Ein Zusammenhang mit Verletzungen ist umstritten: in Mannschaftssportarten leicht vorhanden (Ding 2026), bei 5205 Läufern nicht (Frandsen 2025). Für eine Vorhersage oder feste Grenzen reicht es nicht. Beim Laufen zählt eher die einzelne Einheit: In derselben Studie gab es mehr Verletzungen, wenn ein Lauf über 10 % länger war als der längste der letzten 30 Tage. Nicht aus dem Buch; das Buch empfiehlt alle 12–16 Wochen eine Pausenwoche – die ist im Plan.": "Points from your log: strength = working sets × 3, cardio = minutes × 1 (zone 2), × 2 (zone 3–4), × 3 (HIIT). Ratio = last 7 days ÷ weekly average of the last 4 weeks. It only shows whether you are doing more or less than usual. A link with injuries is disputed: slight in team sports (Ding 2026), none in 5205 runners (Frandsen 2025). It is not enough for a prediction or fixed limits. In running, the single session matters more: in the same study there were more injuries when a run was more than 10% longer than the longest of the last 30 days. Not from the book; the book recommends a break week every 12–16 weeks – it is in the plan.", "«Tendenz» vergleicht den Durchschnitt der letzten Werte mit dem der ersten im gewählten Zeitraum, je höchstens 7 Werte. Grün ist die gute Richtung, orange die schlechte, grau ist stabil oder neutral.": "“Trend” compares the average of the last values with that of the first in the chosen period, at most 7 values each. Green is the good direction, orange the bad one, grey is stable or neutral.", "Schlafziel 7 Stunden: Das ist die allgemeine Empfehlung für Erwachsene, mindestens 7 Stunden. Wie viel du brauchst, ist verschieden. Bist du tagsüber wach und fit, passt deine Menge.": "Sleep goal 7 hours: this is the general recommendation for adults, at least 7 hours. How much you need varies. If you are awake and fit during the day, your amount is right.", "Referenztabelle Frauen": "Reference table women"});
 Object.assign(I18N_EN,{"Die HRV misst, wie stark die Abstände zwischen deinen Herzschlägen schwanken. Sie ist sehr persönlich: Vergleiche sie nur mit deinen eigenen Werten, nicht mit anderen.": "HRV measures how much the gaps between your heartbeats vary. It is very personal: compare it only with your own values, not with other people’s.", "Warum? Wie hoch sie ist, hängt stark von den Genen und vom Alter ab, dazu von der Fitness. Mit den Jahren sinkt sie bei allen. Zwei gesunde, gleich alte Menschen können darum ganz verschiedene Werte haben. Auch Uhren messen nicht alle gleich.": "Why? How high it is depends strongly on genes and age, and also on fitness. It falls with the years in everyone. Two healthy people of the same age can therefore have very different values. Watches do not all measure the same way either.", "Bei dir selbst ist der Vergleich sinnvoll: Gene und Alter bleiben gleich. Sinkt dein Schnitt über mehrere Tage, steckt oft etwas dahinter, zum Beispiel wenig Schlaf, Alkohol, Stress, hartes Training oder eine Krankheit.": "Comparing with yourself makes sense: your genes and age stay the same. If your average drops over several days, there is often a reason, for example little sleep, alcohol, stress, hard training or an illness."});
+Object.assign(I18N_EN,{"Kraft, Ausdauer, Bestwerte": "Strength, endurance, records", "Schlaf, Puls und Bewegung pro Tag": "Sleep, heart rate and activity per day", "Verläufe über Wochen und Monate": "Trends over weeks and months", "Höchstens 5 auswählen. Alles andere findest du im Profil. Auswertungen wie Fortschritt und Gesundheit stehen immer dort.": "Choose up to 5. Everything else is in your profile. Evaluations such as progress and health are always there.", "Hier sind deine Auswertungen, Angaben, Sicherung, Erinnerungen und Einstellungen. Deine Bereiche änderst du unter Einstellungen › Funktionen.": "Here are your evaluations, details, backup, reminders and settings. You change your areas under Settings › Features."});
 /* ---------------- Übersetzen: tr() für Texte, trDom() nach jedem Rendern ---------------- */
 function isEN(){return S&&S.cfg&&S.cfg.lang==="en";}
 function applyLang(){const L=isEN()?L_EN:L_DE;WD.splice(0,7,...L.WD);WDM.splice(0,7,...L.WDM);MON.splice(0,12,...L.MON);document.documentElement.lang=isEN()?"en":"de";}
@@ -1993,15 +1994,15 @@ const BAR_FIX=["start","training","verlauf","gesund"];
 const BAR_LBL={start:"Dashboard",training:"Training",verlauf:"Fortschritt",gesund:"Gesundheit",werte:"Werte & Trends",mehr:"Profil",zyklus:"Zyklus",essen:"Ernährung",fasz:"Faszien & Yoga",knie:"Knie-Reha"};
 function lblOf(k){return k==="fasz"?fzName():BAR_LBL[k];}
 /* 5.73 (Olivers Wunsch): Leiste unten wählbar – höchstens 5 von 7, Reihenfolge fest. S.cfg.nav = Liste, fehlt = Standard. «Heute» bleibt immer (Startseite). */
-const /* 5.124 (Olivers Wunsch): Werte & Trends als eigener Bereich wie Gesundheit und Fortschritt */NAV_ALL=["start","training","fab","verlauf","gesund","werte","zyklus","essen","fasz","knie"],NAV_DEF=["start","training","fab","verlauf","gesund"],NAV_MAX=5;
+const /* 5.127 (Olivers Wunsch): Fortschritt, Gesundheit, Werte & Trends stehen fest im Profil, nie in der Leiste; sie fehlen nur, wenn kein gewählter Bereich sie braucht (PAGE_AREA) */PROF_FIX=[["verlauf","Kraft, Ausdauer, Bestwerte"],["gesund","Schlaf, Puls und Bewegung pro Tag"],["werte","Verläufe über Wochen und Monate"]],NAV_ALL=["start","training","fab","zyklus","essen","fasz","knie"],NAV_DEF=["start","training","fab","essen","fasz"],NAV_MAX=5;
 /* 5.80 (Olivers Wunsch): auch Heute lässt sich aus der Leiste nehmen – mindestens ein Bereich bleibt */
 function navList(){const c=Array.isArray(S.cfg.nav)?S.cfg.nav:S.cfg.auto?navAuto():NAV_DEF;let L=NAV_ALL.filter(k=>c.includes(k)&&pageOn(k==="fab"?"training":k)).slice(0,NAV_MAX);if(!L.some(k=>k!=="fab"))L=["start"].concat(L).slice(0,NAV_MAX);return L;}
-const HUB={exlog:"training",fasz:"training",essen:"gesund",planed:"plaene",orte:"plaene",werte:"mehr",form:"start",nacht:"start",quellen:"khc",heute:"training",plan:"training",frei:"training",plaene:"plan",uebungen:"training",kraft:"training",ausdauer:"training",cooper:"ausdauer",knie:"training",
-  programm:"plaene",planwiz:"programm",check:"mehr",sixpack:"essen",puls:"training",zyklus:"gesund",konfig:"mehr",kgoogle:"profil",khc:"profil",ksave:"profil",ktest:"profil",kpriv:"profil",kreset:"profil",darst:"konfig",signale:"konfig",funkt:"konfig",profil:"mehr",kdaten:"mehr",wissen:"mehr",buecher:"wissen",erg:"wissen",bibel:"buecher",buch:"buecher",qv:"buecher"};
+const HUB={exlog:"training",fasz:"training",essen:"mehr",planed:"plaene",orte:"plaene",werte:"mehr",form:"start",nacht:"start",quellen:"khc",heute:"training",plan:"training",frei:"training",plaene:"plan",uebungen:"training",kraft:"training",ausdauer:"training",cooper:"ausdauer",knie:"training",
+  programm:"plaene",planwiz:"programm",check:"mehr",sixpack:"essen",puls:"training",zyklus:"mehr",konfig:"mehr",kgoogle:"profil",khc:"profil",ksave:"profil",ktest:"profil",kpriv:"profil",kreset:"profil",darst:"konfig",signale:"konfig",funkt:"konfig",profil:"mehr",kdaten:"mehr",wissen:"mehr",buecher:"wissen",erg:"wissen",bibel:"buecher",buch:"buecher",qv:"buecher"};
 function barTabs(){return navList().filter(k=>k!=="fab");}
 /* übergeordnete Seite: in der Leiste = keine; Bereich nicht in der Leiste → Profil › Weitere Bereiche */
 function upOf(t){if(barTabs().includes(t)||t==="mehr")return null;const h=BAR_FIX.includes(t)?"mehr":HUB[t]||null;return h&&!pageOn(h)?pageUp(t):h;}
-function barLabel(k){return k==="fasz"?(area("faszien")?"Faszien":"Yoga"):k==="knie"?"Reha":k==="werte"?"Werte":BAR_LBL[k]||k;}/* 5.83: kurz, damit es in die Leiste passt */
+function barLabel(k){return k==="fasz"?(area("faszien")?"Faszien":"Yoga"):k==="knie"?"Reha":BAR_LBL[k]||k;}/* 5.83: kurz, damit es in die Leiste passt */
 function hubOf(t){if(t==="log")t="training";if(t==="werte"&&S.tab==="werte"&&!barTabs().includes(t)){const f=navFrom();if(f&&f!=="werte")t=f;}/* 5.124: hervorgehoben ist der Bereich, aus dem man kommt */for(let i=0;i<5;i++){const h=upOf(t);if(!h)break;t=h;}return barTabs().includes(t)||t==="mehr"?t:null;}
 function inMehr(t){return hubOf(t)==="mehr";}
 /* 5.37: Brotkrumen in der Kopfzeile statt «← Bereich»-Knopf im Inhalt (Olivers Wunsch): «‹  Körper › Schlaf».
@@ -2035,8 +2036,8 @@ function vMehr(){const row=(t,ic,l,sub)=>navRow('data-tab="'+t+'"',ICONS[ic]||""
   /* 5.50: Women’s Health als eigener Menüpunkt mit Schalter (Olivers Wunsch) – an = Bereich Körper heisst «Körper & Zyklus» mit Zyklus-Karte oben (5.51) */
   /* 5.80: Women’s Health an/aus nur noch unter Einstellungen › Funktionen (Olivers Wunsch) */
   /* 5.50: Kurzfassung, Original und Quellen unter einem Menüpunkt «Buch» (Olivers Wunsch) */
-  const off=NAV_ALL.filter(k=>k!=="fab"&&pageOn(k)&&!barTabs().includes(k)&&(upOf(k)==="mehr"||((k==="essen"||k==="zyklus")&&!barTabs().includes("gesund"))));
-  if(off.length)h+='<div class="eyebrow" style="margin-top:6px">'+tr("Weitere Bereiche")+'</div><div class="card list ilist">'+off.map(k=>row(k,k==="training"?"heute":k,lblOf(k),"")).join("")+'</div>';
+  const off=NAV_ALL.filter(k=>k!=="fab"&&pageOn(k)&&!barTabs().includes(k)&&upOf(k)==="mehr"),fix=PROF_FIX.filter(x=>pageOn(x[0]));
+  if(off.length||fix.length)h+='<div class="eyebrow" style="margin-top:6px">'+tr("Weitere Bereiche")+'</div><div class="card list ilist">'+fix.map(x=>row(x[0],x[0],lblOf(x[0]),tr(x[1]))).join("")+off.map(k=>row(k,k==="training"?"heute":k,lblOf(k),"")).join("")+'</div>';
   return h+'<p class="small muted" style="text-align:center">Version '+APP_VERSION+(betaOn()?' · <b style="color:var(--pause)">BETA</b>':'')+' · Updates kommen automatisch</p>';}
 const SUBTABS={};
 /* 5.90 (Olivers Wunsch): Buch und Ergänzungen unter einem Hauptpunkt «Wissen», inhaltlich weiter getrennt */
@@ -2083,7 +2084,7 @@ function pageOn(t){const f=PAGE_AREA[t];return !f||!!f();}
 /* übergeordnete Seite, wenn die übliche fehlt */
 function pageUp(t){if(t==="werte")return area("essen")?"essen":trainOn()?"verlauf":"start";return "mehr";}
 /* Standard-Leiste nach Bereichen; Knie-Reha nur ohne Training (sonst steht sie dort) */
-function navAuto(){const T=trainOn();return ["start"].concat(T?["training","fab"]:[],whOn()?["zyklus"]:[],area("essen")?["essen"]:[],fzOn()?["fasz"]:[],area("knie")&&!T?["knie"]:[],area("schlaf")?["gesund"]:[],T?["verlauf"]:[]).slice(0,NAV_MAX);}
+function navAuto(){const T=trainOn();return ["start"].concat(T?["training","fab"]:[],whOn()?["zyklus"]:[],area("essen")?["essen"]:[],fzOn()?["fasz"]:[],area("knie")&&!T?["knie"]:[]).slice(0,NAV_MAX);}
 const RING_AREA={cmw:trainOn,train:trainOn,sleep:()=>area("schlaf"),food:()=>area("essen"),prot:()=>area("essen"),fib:()=>area("essen"),ferm:()=>area("essen")};
 function ringOn(m){const f=RING_AREA[m];return !f||!!f();}
 function ringAuto(){const hc=hcOn();return (hc?["steps"]:[]).concat(area("schlaf")&&hc?["sleep"]:[],trainOn()?["train"]:[],area("essen")?["prot","food","fib"]:[]).slice(0,RING_MAX);}
@@ -2103,7 +2104,7 @@ function areaSet(k,v){const c=S.cfg,on=OB_AREAS.filter(a=>area(a[0])).length;if(
   else if(k==="knie"||k==="zyklus"){modSet(k==="knie"?"knee":"wh",v);}
   else c.areas=Object.assign({},c.areas||{},{[k]:v?1:0});
   /* selbst gewählte Leiste: neuer Bereich kommt dazu, solange Platz ist */
-  const nk={kraft:"training",ausdauer:"training",faszien:"fasz",yoga:"fasz",essen:"essen",schlaf:"gesund",zyklus:"zyklus"}[k];
+  const nk={kraft:"training",ausdauer:"training",faszien:"fasz",yoga:"fasz",essen:"essen",zyklus:"zyklus"}[k];
   if(v&&nk&&Array.isArray(c.nav)&&!navList().includes(nk)&&navList().length<NAV_MAX)c.nav=NAV_ALL.filter(x=>x===nk||navList().includes(x));
   save("config","main",0);notifQueue();
   if(v&&bodyOn()&&!num(c.weight)){S.openK=S.openK||{};S.openK.kw=true;go("kdaten");toast(tr("Bitte noch Alter und Gewicht eintragen"));return;}render();}
@@ -5974,12 +5975,12 @@ function vStart(){const o=dbBuild(),t=o.t;
   if(o.gate)return h+ck+cy+hero+(dashOn("fzcard")?fzMini(t):"")+(dashOn("kneecard")?kneeMini(t):"")+o.gate;
   return h+ck+o.ban+dashLayout(o);}
 /* 5.66/5.67 (Olivers Entscheid «übersichtlich, einfach, nicht zu viel»): Gesundheit = der Tag (Datum ‹ ›, Wischen, Wochenstreifen, Werte des Tages,
-   Wert antippen → Werte & Trends). Unten nur 3 Kacheln: Werte & Trends · Wochen-Check · Körperfett-Ziel.
+   Wert antippen → Werte & Trends). Unten keine Links mehr (5.127).
    Tagesform und Nacht-Check sind eigene Seiten unter Heute, Datenquellen unter Profil › Konto & Daten, Belastung im Fortschritt. */
 function vGesund(){S.hsub="erholung";const o=dbBuild(),t=o.t;let h='';
   if(whOn())h+=whBig(t);/* 5.63: Women’s Health an → grosse Zyklus-Karte ganz oben */
   const d=tgDay();h+=(o.gate?'':o.ban)+tgHead()+tgBody('');if(o.gate&&d===t)h+=o.gate;
-  h+='<div class="eyebrow" style="margin-top:6px">'+tr("Verläufe & Werkzeuge")+'</div>'+hubTiles([["werte","Werte & Trends","Gewicht, Schlaf, Puls …"],barTabs().includes("essen")||!area("essen")?null:["essen","Ernährung","Kalorien & Protein"]]);
+  /* 5.127 (Olivers Wunsch): keine Links zu Werte & Trends und Ernährung mehr, beides steht im Profil bzw. in der Leiste; einzelne Werte antippen führt weiter dorthin */
   return h+(o.gate?'':o.stand);}
 document.addEventListener("click",ev=>{const b=ev.target.closest&&ev.target.closest('[data-tab="gesund"][data-hsub]');if(b)S.hsub=b.dataset.hsub;},true);
 document.addEventListener("click",ev=>{const b=ev.target.closest&&ev.target.closest('[data-act="hsub"]');if(b){S.hsub=b.dataset.s;render();window.scrollTo(0,0);}});
@@ -6634,7 +6635,7 @@ async function whSync(loud){const P=hcP();if(!P){toast("Braucht die neue APK");r
   if(!nr){try{const by={};(await hcRead("HeartRateSeries",new Date(end.getTime()-60*864e5),end)).forEach(r=>(r.samples||[]).forEach(x=>{const d=dKey(new Date(x.time));(by[d]=by[d]||[]).push(+x.beatsPerMinute);}));Object.entries(by).forEach(([d,a])=>{if(a.length>=20){a.sort((x,y)=>x-y);put(d,"r",a[Math.floor(a.length*.05)]);}});}catch(e){}}
   C.at=new Date().toISOString();cycSave(C);S.whSyncing=0;render();if(loud)toast("Health Connect: "+(np?np+" Perioden neu · ":"")+(nt?"Temperatur ✓ · ":"")+Object.keys(D).length+" Tage mit Werten");}
 
-/* ---------- 5.67: Werte & Trends (Gesundheit › Werte & Trends) – nach Olivers Screenshots seiner Waagen-App ----------
+/* ---------- 5.67: Werte & Trends (Profil › Werte & Trends) – nach Olivers Screenshots seiner Waagen-App ----------
    Reiter oben, aktueller Wert mit Datum, Zeitraum W / M / 3M / J / Alle mit ‹ ›, Linie mit Punkten (Zahl an jedem Punkt, solange es wenige sind),
    Ziellinie wo es eine gibt, darunter 4 Zahlen. Schlaf: Balken mit Phasen + Schlafzeiten (wie vorher Schlaf-Verlauf). Keine farbige Skala (keine Quelle im Buch). */
 const WV_M=[["w","Gewicht","kg",1],["kf","Körperfett","%",1],["sl","Schlaf","h",1],["r","Ruhepuls","bpm",0],["pu","Puls","bpm",0],["v","HRV","ms",0],["st","Schritte","",0],["nk","Gegessen","kcal",0],["np","Protein","g",0],["vo","VO₂max","",0]];
@@ -7497,7 +7498,7 @@ function tourSteps(){const T=trainOn(),K=area("kraft"),A=area("ausdauer"),E=area
     on(bodyOn(),"check","#view .card","Der Wochen-Check","Einmal pro Woche trägst du Gewicht, Bauchumfang und ein paar weitere Werte ein. Das dauert etwa eine Minute. So sieht die App, ob du auf Kurs bist. Am Montag erscheint er auf dem Dashboard, danach im Profil, bis du ihn gemacht hast."),
     on((T||bodyOn())&&pageOn("signale"),"signale","#view .card","Erinnerungen",T&&bodyOn()?"Die App meldet sich an Trainingstagen und am Montag für den Wochen-Check. Nach einer Pause vibriert das Handy, auch wenn es gesperrt ist. Beim Einschalten fragt Android, ob die App Mitteilungen senden darf.":T?"Die App meldet sich an Trainingstagen. Nach einer Pause vibriert das Handy, auch wenn es gesperrt ist. Beim Einschalten fragt Android, ob die App Mitteilungen senden darf.":"Die App meldet sich am Montag für den Wochen-Check. Beim Einschalten fragt Android, ob die App Mitteilungen senden darf.",tourNotif),
     on(N.includes("start"),"start","","Woher kommen die Werte?",hcOn()?"Manche Werte sind schon da, weil du Health Connect verbunden hast. Dort legen deine Uhr und andere Apps ihre Daten ab, auch die der letzten Tage.":"Das Dashboard füllt sich mit dem, was du einträgst.",tourSrc),
-    [["start","#menubtn","Dein Profil","Hier sind deine Angaben, Sicherung, Erinnerungen und Einstellungen. Deine Bereiche änderst du unter Einstellungen › Funktionen."],
+    [["start","#menubtn","Dein Profil","Hier sind deine Auswertungen, Angaben, Sicherung, Erinnerungen und Einstellungen. Deine Bereiche änderst du unter Einstellungen › Funktionen."],
      ["start","","Das war’s","Du findest den Rundgang jederzeit wieder unter Profil › Wissen. Viel Spass!"]]);}
 function tourEl(){let e=$("tour");if(!e){e=document.createElement("div");e.id="tour";e.setAttribute("role","dialog");e.setAttribute("aria-modal","true");e.innerHTML='<i class="tourh"></i><div class="tourc"></div>';document.body.appendChild(e);}return e;}
 function tourFind(s){return s?[...document.querySelectorAll(s)].find(e=>e.getClientRects().length):null;}
@@ -8558,7 +8559,7 @@ function vDarst(){const en=isEN();
     '<div class="seg">'+themeBtns()+'</div><p class="small muted keep" style="margin:0">'+tr("Bunt: jeder Bereich hat seine eigene Farbe, wie in der Einrichtung.")+'</p>'+
     '</div>';
   /* 5.73: Leiste unten */
-  const nl=navList();h+='<div class="card stack" style="gap:4px"><h3>'+tr("Leiste unten")+'</h3><p class="small muted keep" style="margin:0">'+tr("Höchstens 5 auswählen. Was nicht in der Leiste steht, findest du im Profil oder unter Gesundheit.")+'</p>'+
+  const nl=navList();h+='<div class="card stack" style="gap:4px"><h3>'+tr("Leiste unten")+'</h3><p class="small muted keep" style="margin:0">'+tr("Höchstens 5 auswählen. Alles andere findest du im Profil. Auswertungen wie Fortschritt und Gesundheit stehen immer dort.")+'</p>'+
     /* 5.89 (Olivers Wunsch): eingeschaltete oben, ausgeschaltete darunter; Zyklus schaltet hier Women’s Health gleich mit ein */
     [NAV_ALL.filter(k=>nl.includes(k)),NAV_ALL.filter(k=>!nl.includes(k)&&(k==="zyklus"||pageOn(k==="fab"?"training":k)))].map((G,gi)=>(gi&&G.length?'<div class="eyebrow" style="margin-top:12px">'+tr("Nicht in der Leiste")+'</div>':'')+G.map(k=>{const sub=k==="zyklus"&&!whOn()?"schaltet Women’s Health mit ein":k==="fab"?"erscheint immer, wenn ein Training läuft":"";
       return '<label class="swrow navrow"><span><b>'+tr(k==="fab"?"Start-Knopf ▶":lblOf(k))+'</b>'+(sub?'<br><span class="small muted">'+tr(sub)+'</span>':'')+'</span><input type="checkbox" data-nav="'+k+'"'+(gi?'':' checked')+'><i class="sw"></i></label>';}).join("")).join("")+'</div>';
