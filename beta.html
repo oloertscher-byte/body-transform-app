@@ -200,7 +200,7 @@ label.f{display:flex;flex-direction:column;gap:4px;font-size:.84rem;color:var(--
 .dayrow{appearance:none;display:grid;grid-template-columns:46px 1fr auto;gap:10px;align-items:center;text-align:left;width:100%;border:1px solid var(--line);border-left:5px solid var(--accent);background:var(--surface);color:var(--fg);border-radius:8px;padding:9px 10px;cursor:pointer;font:inherit;min-height:54px}
 .dayrow.t-cardio{border-left-color:var(--cardio)}
 .dayrow.t-rest{border-left-color:var(--line);background:var(--surface-2);cursor:default}
-.dayrow.is-today{border-color:var(--fg);border-left-width:5px;box-shadow:0 0 0 1px var(--fg)}
+.dayrow.is-today{border-color:var(--td);border-left-width:5px;box-shadow:0 0 0 1.5px var(--td)}.dayrow.is-today.tdrest{--td:var(--fg)}
 .dayrow.is-done .dr-main b{color:var(--muted)}
 .dr-date{display:flex;flex-direction:column;line-height:1.1}
 .dr-date b{font:700 1.05rem/1 var(--f-display)}
@@ -305,7 +305,9 @@ details.card[open] > summary{margin-bottom:10px}
 .wd.done i{background:var(--c);color:#fff}
 .wd.miss i{opacity:.45}
 .wd.today b{color:var(--fg)}
-.wd.today i{box-shadow:0 0 0 4px var(--accent-soft)}
+.wd.today i{box-shadow:0 0 0 2.5px var(--tdbg,var(--surface)),0 0 0 5.5px var(--td)}.wd{gap:8px}.wd.today>span{color:var(--fg);font-weight:600}
+:root{--tdo:#e06c00}:root[data-theme="dark"],:root[data-look="bunt"]:not([data-theme="light"]){--tdo:#ff9a2e}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--tdo:#ff9a2e}}
+.tdopen{--td:var(--tdo)}.tddone{--td:var(--ok)}.tdrest{--td:var(--line)}.wd.today.rest i{opacity:1}
 .wd>span{font-weight:500;font-size:.66rem;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .tile{appearance:none;text-align:left;border:1px solid var(--line);background:var(--surface);border-radius:var(--r);padding:12px 12px 10px;display:flex;flex-direction:column;gap:3px;color:var(--fg);cursor:pointer;min-width:0;font:inherit}
@@ -1142,7 +1144,7 @@ html:not([data-look="bunt"]) .obseg.on{color:var(--accent-ink)}html:not([data-lo
 <script>
 (function(){
 "use strict";
-const APP_VERSION="5.147";
+const APP_VERSION="5.148";
 /* Netz: normal über fetch; schlägt das fehl, über den Browser-fetch der WebView (CORS-fähige Ziele) */
 function xfetch(u,o){return fetch(u,o).catch(e=>{if(window.CapacitorWebFetch&&window.CapacitorWebFetch!==fetch)return window.CapacitorWebFetch(u,o);throw e;});}
 /* ---------------- Grunddaten aus dem Buch ---------------- */
@@ -3030,10 +3032,12 @@ function ringBig(frac,col,val,sub,label){const r=40,c=2*Math.PI*r,f=Math.max(0,M
   return '<div class="rb"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="'+r+'" fill="none" stroke="var(--surface-2)" stroke-width="9"/><circle cx="50" cy="50" r="'+r+'" fill="none" stroke="'+col+'" stroke-width="9" stroke-linecap="round" stroke-dasharray="'+(c*f).toFixed(1)+' '+c.toFixed(1)+'" transform="rotate(-90 50 50)" style="filter:drop-shadow(0 0 6px '+col+'55)"/></svg><div class="rbc"><b class="num">'+val+'</b>'+(sub?'<span>'+sub+'</span>':'')+'</div><div class="rbl">'+String(label).replace(" · ",' <br class="rbbr">')+'</div></div>';}
 function weekStats(t){const ws=mondayOf(t),wi=info(ws);let plan=0,done=0;for(let k=0;k<7;k++){const dt=addDays(ws,k),d=dayF(dayNFor(dt));if(d.type==="rest"||(!wi.before&&wi.pause&&d.type==="kraft"))continue;const ok=hasData(S.sessions[sessId(dt,d.n)]);if(!ok&&sickAt(dt))continue;plan++;if(ok)done++;}return {plan,done,ws};}
 function shortT(d,rest){if(rest)return "Ruhe";if(d.type==="cardio")return {z2:"Locker",z34:"Zügig",z5:"Intervall"}[d.cardio]||"Cardio";return String(d.title||"Kraft").split(/[\/ ,·]/)[0].slice(0,8);}
+/* 5.148 (Olivers Wunsch): heutiger Tag mit Ring – orange = Training noch offen (auch solange es läuft), grün = erledigt; Ruhetag und krank ohne Farbe */
+function tdCls(s,rest,sick){if(rest)return " tdrest";const fin=hasData(s)&&(s.end||!s.start);return fin?" tddone":sick?" tdrest":" tdopen";}
 function weekStrip(t){const ws=mondayOf(t),wi=info(ws),pause=!wi.before&&wi.pause;let h='<div class="wstrip">';
   for(let k=0;k<7;k++){const dt=addDays(ws,k),d=dayF(dayNFor(dt)),s=S.sessions[sessId(dt,d.n)],rest=d.type==="rest"||(pause&&d.type==="kraft"),done=!rest&&hasData(s),sick=!done&&!!sickAt(dt),miss=!rest&&!done&&!sick&&dt<t,col=rest?"var(--muted)":d.type==="cardio"?"var(--cardio)":"var(--accent)";
     const ico=done?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>':sick?'<span>✚</span>':rest?'<span>·</span>':d.type==="cardio"?ICONS.ausdauer:ICONS.kraft;
-    h+='<button type="button" class="wd'+(done?" done":"")+(dt===t?" today":"")+(rest?" rest":"")+(miss?" miss":"")+(sick?" sick":"")+'" style="--c:'+col+'" '+(rest?'disabled':'data-act="open" data-date="'+dt+'" data-n="'+d.n+'"')+' aria-label="'+WD[parseD(dt).getDay()]+' '+esc(d.title||"")+'"><b>'+WD[parseD(dt).getDay()]+'</b><i>'+ico+'</i><span>'+esc(sick?tr("Krank"):shortT(d,rest))+'</span></button>';}
+    h+='<button type="button" class="wd'+(done?" done":"")+(dt===t?" today"+tdCls(s,rest,sick):"")+(rest?" rest":"")+(miss?" miss":"")+(sick?" sick":"")+'" style="--c:'+col+'" '+(rest?'disabled':'data-act="open" data-date="'+dt+'" data-n="'+d.n+'"')+' aria-label="'+WD[parseD(dt).getDay()]+' '+esc(d.title||"")+'"><b>'+WD[parseD(dt).getDay()]+'</b><i>'+ico+'</i><span>'+esc(sick?tr("Krank"):shortT(d,rest))+'</span></button>';}
   return h+'</div>';}
 function mrow(tab,col,ico,label,sub,val){return '<button type="button" class="mrow" data-tab="'+tab+'"><span class="mi" style="--c:'+col+'">'+ico+'</span><span class="mt"><b>'+label+'</b><span>'+sub+'</span></span><b class="mv num">'+val+'</b><span class="chev">›</span></button>';}
 function dashList(t){
@@ -3101,7 +3105,7 @@ function weekCard(i,ws0,t){
     else if(past){st="offen";stc="st-miss";}
     else {st="";stc="";}
     const kp='';
-    rows+='<button type="button" class="dayrow t-'+(pz?"rest":d.type)+(today?" is-today":"")+(done?" is-done":"")+'" data-act="open" data-date="'+date+'" data-n="'+d.n+'"'+(rest||pz?' aria-disabled="true"':'')+'>'+
+    rows+='<button type="button" class="dayrow t-'+(pz?"rest":d.type)+(today?" is-today"+tdCls(s,rest||pz,!!sickAt(date)):"")+(done?" is-done":"")+'" data-act="open" data-date="'+date+'" data-n="'+d.n+'"'+(rest||pz?' aria-disabled="true"':'')+'>'+
       '<span class="dr-date"><b>'+WD[parseD(date).getDay()]+'</b><span>'+parseD(date).getDate()+'.</span></span>'+
       '<span class="dr-main"><b>'+esc(pz?"Pause – kein Krafttraining":d.title)+'</b><span>'+esc(rest?"Erholung":subFor(d,date))+kp+'</span>'+(fzMarks(k,date)?'<span class="fzws">'+fzMarks(k,date)+'</span>':'')+'</span>'+
       (st?'<span class="dr-st '+stc+'">'+st+'</span>':'<span class="dr-st"></span>')+'</button>';
