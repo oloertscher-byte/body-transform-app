@@ -1100,7 +1100,7 @@ html:not([data-look="bunt"]) .obseg.on{color:var(--accent-ink)}html:not([data-lo
 <script>
 (function(){
 "use strict";
-const APP_VERSION="5.170";
+const APP_VERSION="5.171";
 /* Netz: normal über fetch; schlägt das fehl, über den Browser-fetch der WebView (CORS-fähige Ziele) */
 function xfetch(u,o){return fetch(u,o).catch(e=>{if(window.CapacitorWebFetch&&window.CapacitorWebFetch!==fetch)return window.CapacitorWebFetch(u,o);throw e;});}
 /* ---------------- Grunddaten aus dem Buch ---------------- */
@@ -6861,7 +6861,9 @@ function arcDay(d){return ((S.diary||{})[d]||{}).hc||{};}
 /* ---------- Tagesansicht «Tage» (Gesundheit › Tage): durch die Tage blättern, alle Werte eines Tages ---------- */
 const TG_PH=[["d","Tief","#3b82f6"],["r","REM","#a78bfa"],["l","Leicht","#4cc9f0"],["w","Wach","#ff8a5b"]];
 function tgDay(){const t=todayStr();let d=S.tgD||t;if(d>t)d=t;return d;}
-function tgHas(d){const a=arcDay(d),e=(S.diary||{})[d]||{};return !!(Object.keys(a).length||(Array.isArray(e.food)&&e.food.length)||Object.values(S.sessions||{}).some(s=>s&&s.date===d));}
+/* 5.171 (Olivers Fund): eine nur geöffnete Einheit ohne Werte zählt nicht, kommende Tage haben nie einen Punkt */
+function tgSess(d){return Object.values(S.sessions||{}).filter(s=>s&&s.date===d&&(s.start||s.end||hasData(s)||tlDone(s)));}
+function tgHas(d){if(d>todayStr())return false;const a=arcDay(d),e=(S.diary||{})[d]||{};return !!(Object.keys(a).length||(Array.isArray(e.food)&&e.food.length)||tgSess(d).length);}
 function tgTime(iso){return iso?new Date(iso).toLocaleTimeString(isEN()?"en-GB":"de-CH",{hour:"2-digit",minute:"2-digit"}):"";}
 function tgSleep(d){const a=arcDay(d),s=a.sl,N=nightsGet()[d];
   if(!s&&!(N&&N.s))return dbCard("#a78bfa","☾",tr("Schlaf"),'<p class="small muted" style="margin:0">'+tr(d===todayStr()?"Werte von heute fehlen noch":"keine Daten")+'</p>');
@@ -6911,7 +6913,7 @@ function tgAct(d){const a=arcDay(d),e=(S.diary||{})[d]||{},f=Array.isArray(e.foo
   if(fk||fp){T.push([tr("Gegessen"),Math.round(fk)+' kcal',"nk"]);T.push([tr("Protein"),Math.round(fp)+' g',"np"]);}
   if(!T.length)return '';return '<div class="tggrid">'+T.map(x=>x[2]?'<button type="button" class="tgm" data-act="wv" data-m="'+x[2]+'"><span>'+x[0]+' ›</span><b>'+x[1]+'</b></button>':'<div class="tgm"><span>'+x[0]+'</span><b>'+x[1]+'</b></div>').join("")+'</div>';}
 function tgTrain(d){const a=arcDay(d),L=[];
-  Object.values(S.sessions||{}).filter(s=>s&&s.date===d).forEach(s=>{const ms=sessMs(s),hr=(s.hr&&s.hr.hr)||(s.cardio&&s.cardio.hr)||"";L.push('<div class="tgtr"><b>'+esc(s.title||tr("Einheit"))+'</b><span>'+(ms?Math.round(ms/6e4)+' '+tr("Min"):'')+(hr?' · Ø '+esc(String(hr))+' bpm':'')+'</span></div>');});
+  tgSess(d).forEach(s=>{const ms=sessMs(s),hr=(s.hr&&s.hr.hr)||(s.cardio&&s.cardio.hr)||"";L.push('<div class="tgtr"><b>'+esc(s.title||tr("Einheit"))+'</b><span>'+(ms?Math.round(ms/6e4)+' '+tr("Min"):'')+(hr?' · Ø '+esc(String(hr))+' bpm':'')+'</span></div>');});
   (a.ex||[]).forEach(x=>{const m=Math.round((new Date(x.e)-new Date(x.s))/6e4);L.push('<div class="tgtr"><b>'+esc(x.t||tr("Training der Uhr"))+'</b><span>'+tgTime(x.s)+(m>0?' · '+m+' '+tr("Min"):'')+' · '+tr("Uhr")+'</span></div>');});
   return L.length?dbCard("var(--accent)","▲",tr("Training"),L.join("")):'';}
 /* 5.66: Gesundheit-Hauptseite = Tagesansicht (Olivers Entscheid) – Kopf mit Datum, ‹ ›, Wochenstreifen */
