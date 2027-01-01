@@ -1097,7 +1097,7 @@ html:not([data-look="bunt"]) .obseg.on{color:var(--accent-ink)}html:not([data-lo
 <script>
 (function(){
 "use strict";
-const APP_VERSION="5.166";
+const APP_VERSION="5.167";
 /* Netz: normal über fetch; schlägt das fehl, über den Browser-fetch der WebView (CORS-fähige Ziele) */
 function xfetch(u,o){return fetch(u,o).catch(e=>{if(window.CapacitorWebFetch&&window.CapacitorWebFetch!==fetch)return window.CapacitorWebFetch(u,o);throw e;});}
 /* ---------------- Grunddaten aus dem Buch ---------------- */
@@ -1492,6 +1492,8 @@ Object.assign(I18N_EN,{"Übungen ändern: Training › Plan › Pläne. Den Verl
 Object.assign(I18N_EN,{"Tippe auf einen Tag, um das Training anzusehen. Über «Plan» siehst und änderst du alle Tage. Bist du krank, ruht der Plan mit einem Tipp und nichts zählt als ausgefallen.":"Tap a day to look at the workout. «Plan» shows all days and lets you change them. If you are ill, one tap puts the plan on hold and nothing counts as missed.","Unter «Mehr» findest du Puls, Rekorde und alle Übungen.":"Under «More» you will find heart rate, records and all exercises.","Unter «Mehr» findest du Puls und Lauftest.":"Under «More» you will find heart rate and the running test.","Die Übungen wählt die App passend zum Fokus. Austauschen kannst du sie später unter Training › Plan › Pläne.":"The app picks exercises to match the focus. You can swap them later under Training › Plan › Plans."});
 /* 5.166 */
 Object.assign(I18N_EN,{"Du startest mit deiner jetzigen Woche und stellst sie um, wie du willst.":"You start with your current week and rearrange it as you like.","Übungen aus deinem jetzigen Plan bleiben. Für neue Tage schlägt die App passende vor.":"Exercises from your current plan stay. For new days the app suggests suitable ones.","Ersetzt deinen Plan «{0}».":"Replaces your plan «{0}».","Dein jetziger Plan bleibt unter Pläne gespeichert.":"Your current plan stays saved under Plans.","Deine Trainings bleiben erhalten.":"Your workouts are kept."});
+/* 5.167 */
+Object.assign(I18N_EN,{"Was gibt es wo?":"What is available where?","Pro Ort antippen, was es dort gibt. Die Übungen in deinem Training richten sich danach. Im Hotelzimmer rechnet die App ohne Geräte. Hast du dort etwas, wähle es in der Einheit.":"Tap what is available at each place. The exercises in your training adapt to it. For a hotel room the app assumes no equipment. If you have something there, choose it in the workout.","Freie Gewichte":"Free weights","Stangen & Kleingeräte":"Bars & small equipment","Maschinen":"Machines","Eigene Geräte":"Own equipment","{0} von {1} Übungen machbar":"{0} of {1} exercises possible","Eigenes Gerät & Name":"Own equipment & name"});
 /* ---------------- Übersetzen: tr() für Texte, trDom() nach jedem Rendern ---------------- */
 function isEN(){return S&&S.cfg&&S.cfg.lang==="en";}
 function applyLang(){const L=isEN()?L_EN:L_DE;WD.splice(0,7,...L.WD);WDM.splice(0,7,...L.WDM);MON.splice(0,12,...L.MON);document.documentElement.lang=isEN()?"en":"de";}
@@ -2395,14 +2397,15 @@ const OUT_ACT=["Gehen","Laufen","Wandern","Rucksack-Wandern","Velo","Schwimmen"]
 const FREE_ACT={z2:["Marschieren mit hohen Knien","Step-ups auf einer Stufe","Schattenboxen","Treppen"],z34:["Step-ups auf einer Stufe","Schattenboxen","Treppen","Kniehebelauf"],z5:["Kniehebelauf","Treppen","Schattenboxen","Hampelmänner","Burpees"]};
 const JUMP_ACT=["Kniehebelauf","Hampelmänner","Burpees","Seilspringen"];
 function jumpOk(){return !kneeReady()||rehaCfg().stage>=3;}
-function hotelName(){const n=placeName("hotel");return n===tr("Hotel")?tr("Hotel-Gym"):n;}
+function hotelName(){return placeName("hotel");}
 function locSvg(k){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+LOC_IC[k]+'</svg>';}
 /* Auswahl für eine Einheit: [Kennung, Name, Kurzinfo] – leer = kein Ort nötig (Knie, Achtsamkeit, freie Kraft: Ort steht schon fest) */
 function locOpts(s){if(!s)return [];if(s.kind==="knee")return s.ktype?knLocs(s):[];if(s.kind!=="cardio"&&(s.kind!=="kraft"||s.free))return [];
   return (s.kind==="cardio"?CARDIO_LOC:[["gym"],["bw"],["hotel"],["room"]]).map(x=>{const k=x[0];return [k,k==="room"?tr("Hotelzimmer"):k==="hotel"?hotelName():k==="out"?tr("Draussen"):placeName(k==="home"?"bw":k),k==="out"?tr("Gehen, Laufen, Wandern, Velo"):eqTxt(s,eqFor(s,k)),!sessPast(s)&&(fitAt(s,k)||{}).lv===2];});}
 /* Geräte an einem Ort: wie letztes Mal dort, sonst Vorgabe */
-function eqDef(s,k){return s.kind==="knee"?knEqOf(k):s.kind==="cardio"?CARDIO_DEF[k]||[]:k==="room"?[]:placesCfg()[placeOf(k)].eq;}
-function eqFor(s,k){const l=sessionsSorted().find(x=>x!==s&&x.kind===s.kind&&Array.isArray(x.keq)&&locOf(x)===k);return l?l.keq:eqDef(s,k);}
+function eqDef(s,k){return s.kind==="knee"?knEqOf(k):k==="out"?[]:s.kind==="cardio"?k==="room"?[]:placesCfg()[k==="home"?"bw":placeOf(k)].ce:k==="room"?[]:placesCfg()[placeOf(k)].eq;}
+function eqLast(s,k){const at=k==="room"||k==="out"?0:+placesCfg()[k==="home"?"bw":placeOf(k)].at||0;return sessionsSorted().find(x=>x!==s&&x.kind===s.kind&&Array.isArray(x.keq)&&locOf(x)===k&&(x.kqt||parseD(x.date).getTime())>at);}
+function eqFor(s,k){const l=eqLast(s,k);return l?l.keq:eqDef(s,k);}
 function eqCur(s){return Array.isArray(s.keq)?s.keq:eqDef(s,locOf(s)||"gym");}
 function eqOpts(s){return s.kind==="knee"?KN_EQ.map(k=>[k,eqN(k)]):s.kind==="cardio"?CARDIO_EQ.map(x=>[x[0],tr(x[1])]):eqAll().map(x=>[x[0],eqN(x[0])]);}
 function eqTxt(s,L){const n=L.length,A=eqOpts(s);if(!n)return tr("Ohne Geräte");if(n>=(s.kind==="cardio"?CARDIO_DEF.gym.length:s.kind==="knee"?KN_EQ.length:EQUIP.length))return tr("Alle Geräte");if(n<=2)return A.filter(x=>L.includes(x[0])).map(x=>x[1]).join(", ");return tr("{0} Geräte").replace("{0}",n);}
@@ -2418,11 +2421,11 @@ function eqSheet(A,cur,cb){fabClose();const E=cur.slice(),el=document.createElem
   draw();document.body.appendChild(el);el.addEventListener("click",ev=>{const b=ev.target.closest("[data-ke]");if(ev.target===el||(b&&b.dataset.ke==="x")){fabClose();return;}if(!b)return;const k=b.dataset.ke;if(k==="ok"){cb(E);fabClose();render();return;}
     if(k==="*"||k==="-"){E.length=0;if(k==="*")A.forEach(x=>E.push(x[0]));}else{const i=E.indexOf(k);if(i<0)E.push(k);else E.splice(i,1);}draw();});}
 document.addEventListener("click",ev=>{const b=ev.target.closest&&ev.target.closest("[data-eqs]");if(!b)return;const id=S.active,s=S.sessions[id];if(!s)return;
-  eqSheet(eqOpts(s),eqCur(s),E=>{const k=locOf(s);if(s.kind==="knee")s.kp=k;else if(s.kind==="cardio"&&k)s.cardio=Object.assign({},s.cardio||{},{loc:k});s.keq=E;save("sessions",id,0);});});
+  eqSheet(eqOpts(s),eqCur(s),E=>{const k=locOf(s);if(s.kind==="knee")s.kp=k;else if(s.kind==="cardio"&&k)s.cardio=Object.assign({},s.cardio||{},{loc:k});s.keq=E;s.kqt=Date.now();save("sessions",id,0);});});
 function placeOpts(){const P=placesCfg();return PLACE_IDS.map(k=>{const n=P[k].eq.length;return [k,placeName(k),!n?tr("Ohne Geräte"):n>=EQUIP.length?tr("Alle Geräte"):tr(n===1?"1 Gerät":"{0} Geräte").replace("{0}",n)];});}
 function locOf(s){if(s.kind==="knee")return knPlace(s);if(s.kind==="cardio"){if(s.cardio&&s.cardio.loc)return s.cardio.loc;if(s.start)return "";const l=sessionsSorted().find(x=>x.kind==="cardio"&&x.cardio&&x.cardio.loc);return l?l.cardio.loc:"gym";}return s.rm&&s.mode==="bw"?"room":placeOf(s.mode);}
 function locSet(s,k){const old=Array.isArray(s.keq)&&locOf(s)===k?s.keq:null;if(s.kind==="knee")s.kp=k;else if(s.kind==="cardio")s.cardio=Object.assign({},s.cardio||{},{loc:k});else{s.mode=k==="gym"?"":k==="room"?"bw":k;if(k==="room")s.rm=1;else delete s.rm;}
-  delete s.keq;const l=old?null:sessionsSorted().find(x=>x!==s&&x.kind===s.kind&&Array.isArray(x.keq)&&locOf(x)===k);if(old)s.keq=old;else if(l)s.keq=l.keq.slice();}
+  delete s.keq;const l=old?null:eqLast(s,k);if(old)s.keq=old;else{delete s.kqt;if(l){s.keq=l.keq.slice();if(l.kqt)s.kqt=l.kqt;}}}
 function locBtns(s,attr){return locList(locOpts(s),locOf(s),attr);}
 function locList(L,cur,attr){return '<div class="locs">'+L.map(x=>'<button type="button" class="loc'+(x[0]===cur?' on':'')+'" '+attr+'="'+x[0]+'">'+locSvg(x[0])+'<span><b>'+esc(x[1])+'</b><small>'+esc(x[2])+(x[3]?' <i class="locno">'+tr("macht hier keinen Sinn")+'</i>':'')+'</small></span></button>').join("")+'</div>';}
 /* in der Einheit: kleiner Knopf mit dem Ort, antippen = wechseln */
@@ -3826,7 +3829,7 @@ function frDay(c,n){const f={n,cat:c.cat,title:frTitle(c)};
 function frCfg(){const z=S.fz||{};return {cat:z.cat,groups:z.groups||[],place:z.place||"gym",rm:z.rm?1:undefined,keq:Array.isArray(z.keq)?z.keq:undefined,ex:z.ex||[],key:z.key||"z2",dev:z.dev||"",dur:num(z.dur)!=null?num(z.dur):undefined,hrLo:z.hrLo,hrHi:z.hrHi,opt:z.opt};}
 function frNew(c,startNow){if(sessLocked(null))return;const t=todayStr(),id="f_"+t+"_"+Date.now().toString(36),n="F:"+id,i=info(t),f=frDay(c,n);
   const s=S.sessions[id]={date:t,dayN:n,kind:f.type,title:f.title,week:i.week||0,phase:i.phase||"basis",start:startNow?Date.now():null,ex:{},cardio:{},note:"",free:f};
-  if(f.type==="kraft"){s.mode=c.place||"gym";if(c.rm)s.rm=1;if(c.keq)s.keq=c.keq.slice();}
+  if(f.type==="kraft"){s.mode=c.place||"gym";if(c.rm)s.rm=1;if(c.keq){s.keq=c.keq.slice();s.kqt=Date.now();}}
   if(startNow&&f.type==="cardio"){s.start=null;save("sessions",id,0);S.fz=null;S.active=id;go("log");askStart(1);return;}/* 5.99: Ort wählen, dann läuft die Uhr */
   save("sessions",id,0);S.fz=null;S.active=id;go("log");if(startNow&&HR.st==="on"&&!HR.rec)hrStart();}
 function frOk(z){if(!z||!z.cat)return false;if(z.cat==="kraft")return (z.groups||[]).length>0;if(z.cat==="cardio")return true;return !!z.opt;}
@@ -3946,7 +3949,7 @@ function vPlan(){
 /* 5.68: Übungen eines Krafttags bearbeiten – nur noch auf der Seite «Plan bearbeiten» (Pläne › aktiver Plan) */
 function dayExEdit(d){let h='';
   const ev=S.editVar||"ex",L=varEx(d,ev),dv=' data-v="'+ev+'"';
-  h+='<div class="seg" style="margin:8px 0">'+[["ex"],["hotel"],["bw"]].map(x=>'<button type="button" data-act="x-editvar" data-v="'+x[0]+'"'+(ev===x[0]?' class="on"':'')+'>'+esc(placeName(x[0]))+'</button>').join("")+'</div>';
+  h+='<div class="seg" style="margin:8px 0">'+[["ex"],["bw"],["hotel"]].map(x=>'<button type="button" data-act="x-editvar" data-v="'+x[0]+'"'+(ev===x[0]?' class="on"':'')+'>'+esc(placeName(x[0]))+'</button>').join("")+'</div>';
   h+=L.map((e,k)=>'<div class="edit-ex"><input data-pe="name" data-n="'+d.n+'" data-k="'+k+'"'+dv+' value="'+esc(e.name)+'" aria-label="Übungsname">'+
           '<div class="row"><input data-pe="group" data-n="'+d.n+'" data-k="'+k+'"'+dv+' value="'+esc(e.group)+'" aria-label="Muskelgruppe" style="flex:1"><input data-pe="nr" data-n="'+d.n+'" data-k="'+k+'"'+dv+' value="'+esc(e.nr||"")+'" placeholder="GYM80-Nr." aria-label="GYM80-Gerätenummer" style="width:96px;flex:none">'+
           '<select data-pe="kind" data-n="'+d.n+'" data-k="'+k+'"'+dv+' aria-label="Art">'+Object.entries(KINDS).map(([kk,l])=>'<option value="'+kk+'"'+(e.kind===kk?" selected":"")+'>'+l+'</option>').join("")+'</select></div>'+
@@ -4161,8 +4164,10 @@ document.addEventListener("click",ev=>{const b=ev.target.closest&&ev.target.clos
    Pro Ort eine Geräteliste (S.cfg.places). Die Übungsauswahl zeigt nur, was dort machbar ist;
    in der Einheit steht bei Übungen ohne passendes Gerät ein Hinweis. */
 const EQUIP=[["lh","Langhantel & Rack"],["kh","Kurzhanteln"],["bank","Hantelbank"],["stange","Klimmzugstange / Rig"],["dip","Dip-Barren"],["kabel","Kabelzug"],["latzug","Latzug"],
-  ["band","Widerstandsband"],["kb","Kettlebell"],["schlinge","Schlingentrainer"],["beinpresse","Beinpresse / Hackenschmidt"],["beinmasch","Beinstrecker & Beinbeuger"],["wade","Wadenmaschine"],
+  ["band","Widerstandsband"],["kb","Kettlebell"],["beinpresse","Beinpresse / Hackenschmidt"],["beinmasch","Beinstrecker & Beinbeuger"],["wade","Wadenmaschine"],
   ["hueft","Abduktoren-Maschine"],["ghd","GHD / Rückenstrecker-Bank"],["obmasch","Oberkörper-Maschinen"],["tbar","T-Bar / Rudermaschine"],["bosu","Halbball (BOSU)"]];
+/* 5.167 (Olivers Ja): gleiche Orte wie im Training, Liste in Gruppen, Ausdauergeräte fest pro Ort (S.cfg.places[ort].ce, Liste CARDIO_EQ in 116). Schlingentrainer entfernt (keine Übung brauchte ihn). */
+const EQ_GRP=[["Freie Gewichte",["lh","kh","kb","bank"]],["Stangen & Kleingeräte",["stange","dip","band","bosu"]],["Maschinen",["kabel","latzug","tbar","obmasch","beinpresse","beinmasch","wade","hueft","ghd"]]];
 const EQ_NAME=Object.fromEntries(EQUIP);
 /* 5.68: eigene Geräte (S.cfg.eqx = [[id,name],…]) – kommen zu EQUIP dazu */
 function eqAll(){return EQUIP.concat(Array.isArray(S.cfg&&S.cfg.eqx)?S.cfg.eqx.filter(x=>x&&x[0]&&x[1]):[]);}
@@ -4176,13 +4181,13 @@ const EQ_NEED={legpress:["beinpresse"],lunge:["kh|lh"],legext:["beinmasch"],legc
   h_ohp:["kh"],h_latr:["kh|band"],h_facepb:["band"],h_chinb:["kh|stange"],h_curl:["kh"],h_trib:["kh|band"]};
 /* Gleiche Kennung, anderes Gerät (Protocols pur nutzt freie Gewichte statt Maschinen) – nach Name */
 const EQ_BY_NAME={"Fliegende auf leichter Schrägbank (Kurzhantel)":["kh|kabel","bank"],"Schulterdrücken (Langhantel)":["lh|kh"],"Seitheben (Kurzhantel)":["kh|band|kabel"],"Klimmzüge (Obergriff)":["stange"],"Trizepsdrücken über Kopf am Kabel":["kabel"]};
-const PLACE_IDS=["gym","hotel","bw"];
-function placesCfg(){const d={gym:{name:"Gym",eq:EQUIP.map(x=>x[0])},hotel:{name:"Hotel",eq:["kh","bank","band"]},bw:{name:"Zuhause",eq:[]}},p=(S.cfg&&S.cfg.places)||{};
-  const o={};PLACE_IDS.forEach(k=>{o[k]=Object.assign({},d[k],p[k]||{});if(!Array.isArray(o[k].eq))o[k].eq=d[k].eq.slice();});return o;}
+const PLACE_IDS=["gym","bw","hotel"];
+function placesCfg(){const d={gym:{name:"Gym",eq:EQUIP.map(x=>x[0]),ce:CARDIO_DEF.gym},hotel:{name:"Hotel-Gym",eq:["kh","bank","band"],ce:CARDIO_DEF.hotel},bw:{name:"Zuhause",eq:[],ce:CARDIO_DEF.home}},p=(S.cfg&&S.cfg.places)||{};
+  const o={};PLACE_IDS.forEach(k=>{const z=o[k]=Object.assign({},d[k],p[k]||{});if(z.name==="Hotel")z.name="Hotel-Gym";["eq","ce"].forEach(l=>{z[l]=(Array.isArray(z[l])?z[l]:d[k][l]).filter(x=>x!=="schlinge");});});return o;}
 function placeOf(v){return v==="hotel"?"hotel":v==="bw"?"bw":"gym";}
 function placeName(v){return tr(placesCfg()[placeOf(v)].name);}
 function eqN(x){if(EQ_NAME[x])return tr(EQ_NAME[x]);const c=eqAll().find(e=>e[0]===x);return c?c[1]:x;}
-function eqNeed(e){if(!e)return [];if(e.eq!=null&&e.eq!=="")return e.eq==="none"?[]:String(e.eq).split(",").filter(Boolean);return EQ_BY_NAME[e.name]||EQ_NEED[e.id]||[];}
+function eqNeed(e){if(!e)return [];if(e.eq!=null&&e.eq!=="")return e.eq==="none"?[]:String(e.eq).split(",").filter(x=>x&&x!=="schlinge");return EQ_BY_NAME[e.name]||EQ_NEED[e.id]||[];}
 /* fehlende Geräte (Namen) für Übung e am Ort v – leer = machbar */
 function eqMissing(e,v){const have=Array.isArray(v)?v:placesCfg()[placeOf(v)].eq;/* Liste = Geräte dieser Einheit (5.156) */return eqNeed(e).filter(g=>!g.split("|").some(x=>have.includes(x))).map(g=>g.split("|").map(eqN).join(" "+tr("oder")+" "));}
 function eqOk(e,v){return !eqMissing(e,v).length;}
@@ -4190,21 +4195,25 @@ function eqLabel(e){const n=eqNeed(e);return n.length?n.map(g=>g.split("|").map(
 function eqSelect(e,n,k,v){const cur=e.eq==null?"":String(e.eq);
   return '<select data-pe="eq" data-n="'+n+'" data-k="'+k+'" data-v="'+v+'" aria-label="Gerät"><option value=""'+(cur===""?" selected":"")+'>'+tr("Gerät: automatisch")+' ('+esc(eqLabel(Object.assign({},e,{eq:""})))+')</option><option value="none"'+(cur==="none"?" selected":"")+'>'+tr("Gerät: keins")+'</option>'+
     eqAll().map(([id])=>'<option value="'+id+'"'+(cur===id?" selected":"")+'>'+tr("Gerät")+': '+esc(eqN(id))+'</option>').join("")+'</select>';}
-function placesCard(){const P=placesCfg(),cur=PLACE_IDS.includes(S.placeEd)?S.placeEd:"gym",p=P[cur],nAll=exCatalog().length,nOk=exCatalog().filter(e=>eqOk(e,cur)).length;
-  return '<div class="card stack" id="orte" style="gap:8px"><h3>Orte & Geräte</h3><p class="small muted" style="margin:0">Pro Ort ankreuzen, was es dort gibt. «+ Übung» zeigt dann nur passende Übungen, und in der Einheit steht ein Hinweis, wenn ein Gerät fehlt.</p>'+
-    '<div class="seg">'+PLACE_IDS.map(k=>'<button type="button" data-act="x-placeed" data-p="'+k+'"'+(k===cur?' class="on"':'')+'>'+esc(P[k].name)+'</button>').join("")+'</div>'+
-    '<label class="f">Name des Orts<input id="pl-name" data-place="'+cur+'" value="'+esc(tr(p.name))+'" maxlength="24"></label>'+
-    '<div class="tagchips">'+eqAll().map(([id])=>'<button type="button" class="tagc'+(p.eq.includes(id)?' on':'')+'" data-act="x-eqtog" data-p="'+cur+'" data-e="'+id+'">'+esc(eqN(id))+'</button>').join("")+'</div>'+
-    '<div class="row" style="gap:6px"><input id="eq-new" placeholder="'+tr("Eigenes Gerät, z. B. Smith-Maschine")+'" maxlength="32" style="flex:1"><button class="btn sm primary" data-act="x-eqadd" data-p="'+cur+'" type="button">+ '+tr("Gerät")+'</button></div>'+
-    '<div class="row" style="gap:6px"><button class="btn sm ghost" data-act="x-eqall" data-p="'+cur+'" type="button">Alle</button><button class="btn sm ghost" data-act="x-eqnone" data-p="'+cur+'" type="button">Keine</button><span class="small muted" style="margin-left:auto">'+nOk+' von '+nAll+' Übungen machbar</span></div></div>';}
+function placesCard(){const P=placesCfg(),cur=PLACE_IDS.includes(S.placeEd)?S.placeEd:"gym",p=P[cur],nAll=exCatalog().length,nOk=exCatalog().filter(e=>eqOk(e,cur)).length,K=area("kraft")||kneeOn(),own=eqAll().slice(EQUIP.length);
+  const chip=(id,n,l)=>'<button type="button" class="tagc'+(p[l].includes(id)?' on':'')+'" aria-pressed="'+p[l].includes(id)+'" data-act="x-eqtog" data-p="'+cur+'" data-l="'+l+'" data-e="'+id+'">'+esc(n)+'</button>',
+    grp=(ti,inner)=>'<div class="eyebrow" style="margin-top:6px">'+tr(ti)+'</div><div class="tagchips">'+inner+'</div>';
+  return '<div class="card stack" id="orte" style="gap:8px"><h3>'+tr("Was gibt es wo?")+'</h3><p class="small muted" style="margin:0">'+tr("Pro Ort antippen, was es dort gibt. Die Übungen in deinem Training richten sich danach. Im Hotelzimmer rechnet die App ohne Geräte. Hast du dort etwas, wähle es in der Einheit.")+'</p>'+
+    '<div class="seg">'+PLACE_IDS.map(k=>'<button type="button" data-act="x-placeed" data-p="'+k+'"'+(k===cur?' class="on"':'')+'>'+esc(tr(P[k].name))+'</button>').join("")+'</div>'+
+    (K?EQ_GRP.map(g=>grp(g[0],g[1].map(id=>chip(id,eqN(id),"eq")).join(""))).join("")+(own.length?grp("Eigene Geräte",own.map(x=>chip(x[0],x[1],"eq")).join("")):""):"")+
+    (area("ausdauer")?grp("Ausdauer",CARDIO_EQ.map(x=>chip(x[0],tr(x[1]),"ce")).join("")):"")+
+    '<div class="row" style="gap:6px;margin-top:6px"><button class="btn sm ghost" data-act="x-eqall" data-p="'+cur+'" type="button">'+tr("Alle")+'</button><button class="btn sm ghost" data-act="x-eqnone" data-p="'+cur+'" type="button">'+tr("Keine")+'</button>'+(K?'<span class="small muted" style="margin-left:auto">'+tr("{0} von {1} Übungen machbar").replace("{0}",nOk).replace("{1}",nAll)+'</span>':'')+'</div></div>'+
+    uiMore("ortmore",tr("Eigenes Gerät & Name"),"",(K?'<div class="row" style="gap:6px"><input id="eq-new" placeholder="'+tr("Eigenes Gerät, z. B. Smith-Maschine")+'" maxlength="32" style="flex:1"><button class="btn sm primary" data-act="x-eqadd" data-p="'+cur+'" type="button">+ '+tr("Gerät")+'</button></div>':'')+
+      '<label class="f">'+tr("Name des Orts")+'<input id="pl-name" data-place="'+cur+'" value="'+esc(tr(p.name))+'" maxlength="24"></label>');}
+/* at = wann die Geräte zuletzt hier geändert wurden: ältere Angaben aus Einheiten gelten dann nicht mehr (eqLast, 116) */
 function placesSet(k,o){S.cfg.places=placesCfg();Object.assign(S.cfg.places[k],o);save("config","main",0);}
 document.addEventListener("click",ev=>{const b=ev.target.closest&&ev.target.closest("[data-act]");if(!b)return;const a=b.dataset.act;
   if(a==="x-placeed"){S.placeEd=b.dataset.p;render();}
-  else if(a==="x-eqtog"){const k=b.dataset.p,id=b.dataset.e,eq=placesCfg()[k].eq.slice(),i=eq.indexOf(id);if(i<0)eq.push(id);else eq.splice(i,1);placesSet(k,{eq});render();}
-  else if(a==="x-eqall"){placesSet(b.dataset.p,{eq:eqAll().map(x=>x[0])});render();}
+  else if(a==="x-eqtog"){const k=b.dataset.p,l=b.dataset.l==="ce"?"ce":"eq",id=b.dataset.e,eq=placesCfg()[k][l].slice(),i=eq.indexOf(id);if(i<0)eq.push(id);else eq.splice(i,1);placesSet(k,{[l]:eq,at:Date.now()});render();}
+  else if(a==="x-eqall"){placesSet(b.dataset.p,{eq:eqAll().map(x=>x[0]),ce:CARDIO_EQ.map(x=>x[0]),at:Date.now()});render();}
   else if(a==="x-eqadd"){const v=(($("eq-new")||{}).value||"").trim();if(!v){toast(tr("Name des Geräts eingeben"));return;}if(eqAll().some(x=>eqN(x[0]).toLowerCase()===v.toLowerCase())){toast(tr("Gibt es schon"));return;}
-    const id="x"+Date.now().toString(36);S.cfg.eqx=(Array.isArray(S.cfg.eqx)?S.cfg.eqx:[]).concat([[id,v]]);const k=b.dataset.p,eq=placesCfg()[k].eq.slice();eq.push(id);placesSet(k,{eq});toast("+ "+v);render();}
-  else if(a==="x-eqnone"){placesSet(b.dataset.p,{eq:[]});render();}
+    const id="x"+Date.now().toString(36);S.cfg.eqx=(Array.isArray(S.cfg.eqx)?S.cfg.eqx:[]).concat([[id,v]]);const k=b.dataset.p,eq=placesCfg()[k].eq.slice();eq.push(id);placesSet(k,{eq,at:Date.now()});toast("+ "+v);render();}
+  else if(a==="x-eqnone"){placesSet(b.dataset.p,{eq:[],ce:[],at:Date.now()});render();}
   else if(a==="x-pickall"){S.pickAll=!S.pickAll;render();}});
 document.addEventListener("change",ev=>{const t=ev.target;if(t&&t.id==="pl-name"&&t.dataset.place){const v=t.value.trim();if(v){placesSet(t.dataset.place,{name:v});const b=document.querySelector('[data-act="x-placeed"][data-p="'+t.dataset.place+'"]');if(b)b.textContent=v;}}});
 /* ---------------- Geräte-Ersatz (5.54, Olivers Wunsch vom 20.12.2026) ----------------
@@ -4518,7 +4527,7 @@ function fitAt(s,k){if(!s||s.free||!["kraft","cardio"].includes(s.kind)||k==="ou
     return {lv:2,w:key==="z2"?"Der Puls soll 45–75 Minuten am Stück gleichmässig bleiben. Ohne Gerät ist das drinnen kaum zu schaffen.":"Der Puls soll 25–30 Minuten hoch und gleichmässig bleiben. Ohne Gerät ist das drinnen kaum zu schaffen."};}
   const md=f.mode==="hotel"?"hotel":f.mode==="bw"?"bw":"gym",L=sessEx(f,d,md),soll=(d.ex||[]).filter(e=>!e.opt),W=["kh","lh","kb","beinpresse","beinmasch","obmasch","kabel"];
   if(soll.length&&!L.length)return {lv:2,w:"Für diesen Tag gibt es hier keine passende Übung."};
-  if(soll.some(e=>e.group==="Rücken")&&!["stange","latzug","tbar","kabel","obmasch","kh","lh","kb","band","schlinge"].some(x=>E.includes(x)))return {lv:1,w:"Dem Rücken fehlt hier etwas zum Ziehen: eine Stange, ein Band oder Hanteln. Rudern unter dem Tisch geht nur, wenn ein stabiler Tisch da ist."};
+  if(soll.some(e=>e.group==="Rücken")&&!["stange","latzug","tbar","kabel","obmasch","kh","lh","kb","band"].some(x=>E.includes(x)))return {lv:1,w:"Dem Rücken fehlt hier etwas zum Ziehen: eine Stange, ein Band oder Hanteln. Rudern unter dem Tisch geht nur, wenn ein stabiler Tisch da ist."};
   if(swPhase(f)==="kraft"&&!W.some(x=>E.includes(x)))return {lv:1,w:"In der Kraftphase zählen schwere Gewichte mit wenigen Wiederholungen. Ohne Gewichte hältst du die Muskeln, wirst aber weniger stark."};
   return null;}
 function fitOpen(s){return !!s&&!s.start&&!s.end&&s.date===todayStr()&&!hasData(s);}
