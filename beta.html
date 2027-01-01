@@ -1075,6 +1075,7 @@ html:not([data-look="bunt"]) .obseg.on{color:var(--accent-ink)}html:not([data-lo
 
 /* 5.168: einzeilige Listen (Profil, Einstellungen) */
 .ilist.slim .irow.it{min-height:54px;padding-top:6px;padding-bottom:6px}.irv{margin-right:4px;text-align:right;white-space:nowrap}
+/* 5.181 Community */.cmr{display:flex;flex-direction:column}.cmr>div{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--line)}.cmr>div:first-child{border-top:0}.cmr b{text-align:right}
 </style>
 
 <header class="top"><div class="wrap">
@@ -1100,7 +1101,7 @@ html:not([data-look="bunt"]) .obseg.on{color:var(--accent-ink)}html:not([data-lo
 <script>
 (function(){
 "use strict";
-const APP_VERSION="5.180";
+const APP_VERSION="5.181";
 /* Netz: normal über fetch; schlägt das fehl, über den Browser-fetch der WebView (CORS-fähige Ziele) */
 function xfetch(u,o){return fetch(u,o).catch(e=>{if(window.CapacitorWebFetch&&window.CapacitorWebFetch!==fetch)return window.CapacitorWebFetch(u,o);throw e;});}
 /* ---------------- Grunddaten aus dem Buch ---------------- */
@@ -1517,6 +1518,7 @@ Object.assign(I18N_EN,{"moderate Intensität":"moderate intensity","Nase ein, Mu
 Object.assign(I18N_EN,{"Lang": "Long", "Kurz": "Short", "{0}× kurz": "{0}× short", "{0}× lang, Ziel 2–4×": "{0}× long, goal 2–4×", "Nachtragen": "Add later", "Die Tage wählst du unter Training › Plan.": "Choose the days under Training › Plan.", "Worauf du achten solltest und was Faszien sind": "What to watch for and what fascia is", "Oben steht, was heute dran ist. Hake ab, was du gemacht hast. Das ⓘ zeigt dir, wie die Übung geht, mit Video.": "At the top you see what is due today. Tick off what you have done. The ⓘ shows you how the exercise works, with a video."});
 Object.assign(I18N_EN,{"Gemeinsam": "Together", "Community": "Community", "in Vorbereitung": "in preparation", "In Vorbereitung": "In preparation", "Hier ist erst die Idee festgehalten. Es funktioniert noch nichts, und die App teilt nichts mit anderen.": "This is only the idea so far. Nothing works yet, and the app shares nothing with others.", "Gemeinsam dranbleiben": "Keep going together", "Freunde einladen und kleine Gruppen bilden": "Invite friends and form small groups", "Sehen, wer heute trainiert hat, und einander anfeuern": "See who trained today and cheer each other on", "Challenges, zum Beispiel Schritte oder Trainings pro Woche": "Challenges, such as steps or workouts per week", "Zum Training verabreden, zum Beispiel Yoga oder Gym": "Arrange to train together, for example yoga or the gym", "Inhalte teilen": "Share content", "Einzelne Bereiche mit einer bestimmten Person teilen": "Share individual areas with a specific person", "Zum Beispiel den Zyklus mit dem Partner, damit er weiss, welche Phase gerade ist und was guttut": "For example your cycle with your partner, so they know which phase it is and what helps", "Auch möglich: Training, Plan, eigene Gerichte": "Also possible: training, plan, your own dishes", "Du bestimmst, was jemand sieht, und kannst es jederzeit beenden": "You decide what someone sees and can stop it at any time"});
 Object.assign(I18N_EN,{"Yoga starten": "Start yoga", "Starten oder abhaken": "Start or tick off", "Nimm dir die Zeit, die du hast. Beim Beenden hakt die App Yoga ab und trägt die Minuten ein.": "Take the time you have. When you finish, the app ticks off yoga and enters the minutes.", "Ohne Uhr: hier abhaken und die Minuten unten eintragen. Mit «Yoga starten» macht die App beides beim Beenden.": "Without the clock: tick it here and enter the minutes below. With “Start yoga” the app does both when you finish."});
+Object.assign(I18N_EN,{"Keine Werbung, kein Tracking. Deine Daten liegen auf dem Handy und, wenn eingeschaltet, in deinem eigenen Google Drive. Health-Connect-Daten werden nur gelesen. Nur was du in der Community selber freigibst, geht verschlüsselt an die Person, mit der du verbunden bist.": "No ads, no tracking. Your data is stored on the phone and, if turned on, in your own Google Drive. Health Connect data is only read. Only what you share yourself in Community goes, encrypted, to the person you are connected with.", "Keine Werbung. Geteilt wird nur, was du selber teilst.": "No ads. Only what you choose to share is shared.", "von {0} gewählt": "of {0} chosen", "Dranbleiben mit Menschen, die du kennst": "Keep going with people you know", "Wähle neben Community noch mindestens einen Bereich": "Choose at least one more area besides Community", "Nur auf deinem Handy. Wenn du dich mit Google anmeldest, zusätzlich in deinem eigenen Google Drive. Die App hat keine Werbung und verkauft nichts. Auch die Entwickler sehen deine Angaben nicht.": "Only on your phone. If you sign in with Google, also in your own Google Drive. The app has no ads and sells nothing. Not even the developers see your details.", "In der Community teilst du nur, was du dort selber einschaltest, und nur verschlüsselt.": "In Community you only share what you turn on there yourself, and only encrypted.", "Du verbindest dich mit einer Person, zum Beispiel deinem Partner oder einer Freundin. Ihr seht voneinander, was jede Person selber freigibt, zum Beispiel ob sie heute trainiert hat.": "You connect with one person, for example your partner or a friend. You see what each of you chooses to share, for example whether they trained today.", "Um einander zu motivieren und gemeinsam dranzubleiben.": "To motivate each other and keep going together.", "Vielen hilft es, wenn jemand mitmacht oder nachfragt. Setzt es dich unter Druck, lass den Bereich weg. Du kannst das Teilen jederzeit beenden.": "Many people find it helps when someone joins in or asks. If it puts you under pressure, leave this area out. You can stop sharing at any time.", "Deine Community": "Your community", "Lade eine Person ein und teile zum Beispiel, ob du heute trainiert hast. Ihr seht nur, was jede Person selber freigibt.": "Invite one person and share, for example, whether you trained today. You only see what each of you chooses to share.", "Hier kannst du dich bald mit einer Person verbinden und einzelne Werte teilen.": "Soon you can connect with one person here and share individual values.", "Kleine Gruppen mit Freunden bilden": "Form small groups with friends", "Einander anfeuern": "Cheer each other on", "Ob du heute trainiert hast und wie oft diese Woche": "Whether you trained today and how often this week", "Deine Schritte von heute": "Your steps today", "Nur die Phase und der Zyklustag, keine Beschwerden": "Only the phase and cycle day, no symptoms", "Deine Verbindung": "Your connection", "Einladung offen": "Invitation open", "Sobald die andere Person den Code eingegeben hat, seid ihr verbunden. Der Code gilt 24 Stunden.": "As soon as the other person has entered the code, you are connected. The code is valid for 24 hours.", "Einladung nochmals senden": "Send invitation again", "Einladung zurückziehen": "Withdraw invitation", "Diese Verbindung gibt es nicht mehr. Die geteilten Werte sind gelöscht.": "This connection no longer exists. The shared values have been deleted.", "Heute nichts geplant": "Nothing planned today", "Heute gemacht ✓": "Done today ✓", "Heute noch offen": "Still to do today", "Verbunden. Es ist noch nichts da.": "Connected. Nothing here yet.", "Teilt gerade nichts mit dir.": "Is not sharing anything with you right now.", "Heute noch nichts Neues.": "Nothing new today yet.", "Was du teilst": "What you share", "nichts": "nothing", "Kommt später": "Coming later", "Gruppen und Challenges": "Groups and challenges", "Bald kannst du dich hier mit einer Person verbinden und einzelne Werte teilen. Noch ist nichts aktiv, und die App teilt nichts mit anderen.": "Soon you can connect with one person here and share individual values. Nothing is active yet, and the app shares nothing with others.", "Zu zweit dranbleiben": "Keep going as a pair", "Verbinde dich mit einer Person, zum Beispiel deinem Partner oder einer Freundin. Ihr seht voneinander nur, was jede Person selber freigibt.": "Connect with one person, for example your partner or a friend. You only see what each of you chooses to share.", "Gerade keine Verbindung zum Server. Die Werte können veraltet sein.": "No connection to the server right now. The values may be out of date.", "Nochmals versuchen": "Try again", "Jemanden einladen": "Invite someone", "Code eingeben": "Enter code", "Was passiert mit den Werten?": "What happens to the values?", "Geteilt wird nur, was du einschaltest, und nur der Stand von heute.": "Only what you turn on is shared, and only today’s status.", "Die Werte sind verschlüsselt. Nur ihr zwei könnt sie lesen, auch die Entwickler nicht.": "The values are encrypted. Only the two of you can read them, not even the developers.", "Sie liegen auf einem Server von Google in Zürich. Dein Name steht dort nur verschlüsselt, deine E-Mail gar nicht.": "They are stored on a Google server in Zurich. Your name is only there in encrypted form, your email not at all.", "Beendest du die Verbindung, werden sie auf dem Server gelöscht.": "If you end the connection, they are deleted from the server.", "Ich möchte mich in Body Transform mit dir verbinden. Öffne in der App Community › «Code eingeben» und füge diese ganze Nachricht ein. Der Code gilt 24 Stunden und nur für dich.": "I’d like to connect with you in Body Transform. In the app, open Community › “Enter code” and paste this whole message. The code is valid for 24 hours and only for you.", "Einladung": "Invitation", "Einladung kopiert": "Invitation copied", "Dein Code": "Your code", "Das ist dein eigener Code, oder er wurde schon benutzt.": "This is your own code, or it has already been used.", "Diesen Code gibt es nicht, er wurde schon benutzt oder ist abgelaufen.": "This code does not exist, has already been used or has expired.", "Das hat nicht geklappt. Bist du mit dem Internet verbunden?": "That didn’t work. Are you connected to the internet?", "Wähle, was die andere Person von dir sehen darf. Du kannst es jederzeit ändern.": "Choose what the other person may see. You can change it at any time.", "Einladung erstellen": "Create invitation", "Füge die Nachricht ein, die du bekommen hast.": "Paste the message you received.", "Das sieht {0} von dir.": "This is what {0} sees.", "Code oder ganze Nachricht": "Code or whole message", "Das sieht die andere Person von dir": "What the other person sees", "Schick den Code nur der einen Person. Wer ihn zuerst eingibt, ist mit dir verbunden.": "Send the code only to that one person. Whoever enters it first is connected with you.", "Verbindung beenden": "End connection", "Darin steckt kein gültiger Code.": "There is no valid code in this.", "Wirklich beenden? Nochmals tippen": "Really end it? Tap again", "Einen Moment…": "One moment…"});/* 5.181 Community */
 /* ---------------- Übersetzen: tr() für Texte, trDom() nach jedem Rendern ---------------- */
 function isEN(){return S&&S.cfg&&S.cfg.lang==="en";}
 function applyLang(){const L=isEN()?L_EN:L_DE;WD.splice(0,7,...L.WD);WDM.splice(0,7,...L.WDM);MON.splice(0,12,...L.MON);document.documentElement.lang=isEN()?"en":"de";}
@@ -1889,7 +1891,7 @@ S.gh={state:"off",msg:"",last:0,code:null,uri:""}; S.tomb=S.tomb||{};
 function ghTok(){try{return localStorage.getItem(LS+"-ghtok")||"";}catch(e){return "";}}
 function ghCid(){try{return localStorage.getItem(LS+"-ghcid")||GH.clientId;}catch(e){return GH.clientId;}}
 let ghTimer=null,ghBusy=false,ghAgain=false;
-function ghQueue(){if(S.wipe||(!ghTok()&&!ggOn()))return;clearTimeout(ghTimer);ghTimer=setTimeout(ghSync,2500);}
+function ghQueue(){cmQueue();if(S.wipe||(!ghTok()&&!ggOn()))return;clearTimeout(ghTimer);ghTimer=setTimeout(ghSync,2500);}
 function b64e(str){return btoa(unescape(encodeURIComponent(str)));}
 function b64d(b){return decodeURIComponent(escape(atob(String(b).replace(/\s/g,""))));}
 function ghApi(path,opt){opt=opt||{};return xfetch("https://api.github.com/repos/"+GH.owner+"/"+GH.repo+path,Object.assign({},opt,{headers:Object.assign({"Accept":"application/vnd.github+json","Authorization":"Bearer "+ghTok(),"Content-Type":"application/json"},opt.headers||{})}));}
@@ -2200,7 +2202,7 @@ function vMehr(){/* 5.169 (Olivers Wunsch): Deine Angaben zuoberst */let h='<div
   const off=NAV_ALL.filter(k=>k!=="fab"&&k!=="comm"&&pageOn(k)&&!barTabs().includes(k)&&upOf(k)==="mehr"),fix=PROF_FIX.filter(x=>pageOn(x[0])&&!(x[0]==="werte"&&pageOn("gesund")));
   h+=slimList("Auswertung",fix.map(x=>slimRow(x[0],x[0],lblOf(x[0]),x[0]==="verlauf"?"":tr(pageOn("gesund")&&pageOn("werte")?x[1]:"Trends"))).concat(off.includes("zyklus")?slimRow("zyklus","zyklus","Zyklus"):""));
   h+=slimList("Weitere Bereiche",off.filter(k=>k!=="zyklus").map(k=>slimRow(k,k==="training"?"heute":k,lblOf(k))));
-  if(commOn()&&!barTabs().includes("comm"))h+=slimList("Gemeinsam",[slimRow("comm","comm","Community",tr("in Vorbereitung"))]);
+  if(pageOn("comm")&&!barTabs().includes("comm"))h+=slimList("Gemeinsam",[slimRow("comm","comm","Community",cmReady()?"":tr("in Vorbereitung"))]);
   h+=slimList("App",[slimRow("konfig","konfig","Einstellungen",tr("auch Konto & Daten")),slimRow("wissen","bibel","Wissen")]);
   return h+'<p class="small muted" style="text-align:center;margin:0">Version '+APP_VERSION+(betaOn()?' · <b style="color:var(--pause)">BETA</b>':'')+' · '+(ggOn()?tr("gesichert in Google Drive"):ghTok()&&devOn()?"GitHub":tr("nur auf diesem Handy"))+'</p>';}
 const SUBTABS={};
@@ -2234,7 +2236,7 @@ function navTrack(to){const a=S.tab==="heute"?"start":S.tab;if(!a||a===to){if(!N
 function go(tab){if(tab==="profil")tab="konfig";/* 5.168 */if(tab==="frei"&&sessLocked(null))return;if(tab==="kwerte")tab="kdaten";if(tab==="ausdauer")tab="cooper";/* 5.173 */if(tab==="heute")tab="training";if(tab==="training"&&NAVK===""&&S.tab==="training")/* 5.150: Training in der Leiste nochmals tippen = was heute dran ist */if(!pageOn(tab))tab=tab==="training"&&kneeOn()?"knie":barTabs()[0]||"start";/* 5.86: «heute» war die Training-Seite ohne die Liste darunter */navTrack(tab);if(S.tab==="log"&&tab!=="log"&&S.active&&S.sessions[S.active]&&S.sessions[S.active].kind==="cardio")S.hrSid=S.active;if(tab==="log")S.hrSid=null;S.tab=tab;S.confirm=null;if(tab!=="log")S.active=null;try{localStorage.setItem(LS+"-tab",tab==="log"?"training":tab);}catch(e){}render();window.scrollTo(0,0);}
 ICONS.buecher=ICONS.buch=ICONS.qv=ICONS.bibel;ICONS.erg='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>';
 /* ---------------- Bereiche (5.101, Olivers Regel: «Es soll nur das vorhanden sein, was der User will») ----------------
-   8 Bereiche wie in der Einrichtung. Eine Quelle für alles: area(k). Kraft/Ausdauer = Ziele (cfg.goals), Knie = kneeOn(), Zyklus = whOn(),
+   9 Bereiche wie in der Einrichtung. Eine Quelle für alles: area(k). Kraft/Ausdauer = Ziele (cfg.goals), Knie = kneeOn(), Zyklus = whOn(),
    Faszien/Yoga/Ernährung/Schlaf = cfg.areas[k] (0 = aus, fehlt = an, damit sich für bestehende Nutzer nichts ändert).
    cfg.auto = neu eingerichtet: Leiste, Ringe und Dashboard richten sich nach den Bereichen, solange man sie nicht selbst anpasst.
    Neue Seiten in PAGE_AREA eintragen; umschalten unter Einstellungen › Funktionen (einzige Stelle). */
@@ -2244,7 +2246,7 @@ function bodyOn(){return trainOn()||area("essen");}/* Bereiche, die Alter und Ge
 function fzOn(){return area("faszien")||area("yoga");}
 function fzName(){return area("faszien")?area("yoga")?"Faszien & Yoga":"Faszien":"Yoga";}
 /* 5.142 (Olivers Fund): Dashboard ausgeschaltet = es ist ganz weg, auch aus der Leiste; vorher stand an seinem Platz die alte Trainingsseite «heute» */
-const PAGE_AREA={comm:()=>commOn(),start:()=>modOn("dash")||!trainOn(),training:trainOn,heute:trainOn,plan:trainOn,plaene:trainOn,planed:trainOn,orte:trainOn,programm:trainOn,planwiz:trainOn,frei:trainOn,verlauf:trainOn,exlog:trainOn,puls:trainOn,
+const PAGE_AREA={comm:()=>area("comm"),start:()=>modOn("dash")||!trainOn(),training:trainOn,heute:trainOn,plan:trainOn,plaene:trainOn,planed:trainOn,orte:trainOn,programm:trainOn,planwiz:trainOn,frei:trainOn,verlauf:trainOn,exlog:trainOn,puls:trainOn,
   kraft:()=>area("kraft")&&ktOn(),uebungen:()=>area("kraft"),cooper:()=>area("ausdauer"),gesund:()=>area("schlaf"),form:()=>area("schlaf"),nacht:()=>area("schlaf"),
   essen:()=>area("essen"),sixpack:bodyOn,check:bodyOn,fasz:fzOn,knie:()=>area("knie"),zyklus:whOn,signale:()=>bodyOn()||area("knie"),werte:()=>hcOn()||bodyOn()||area("schlaf")};
 /* 5.172 (Olivers Fund): auch gespeicherte Einheiten gehören zu einem Bereich. Ist er aus, kommt man nirgends mehr hinein und sie stehen in keiner Liste; die Daten bleiben.
@@ -2268,14 +2270,14 @@ function fzMini(t){const f=fzDay(t),w=fzWeek(fzWeekStart(t)),C=[];
   if(area("faszien"))C.push(fzDone(f,"k")?uiChip("✓ "+tr("Täglich kurz"),"ok"):uiChip(tr("Täglich kurz")+" "+fzCount(f,"k")+" / "+fzTot("k")));
   if(area("yoga"))C.push(uiChip(tr("Yoga")+" "+w.y+"× "+tr("diese Woche"),w.y?"ok":""));
   return '<div class="card stack" style="gap:12px"><div><div class="eyebrow">'+tr("Heute")+(fzToday(t).length?' · '+tr("geplant"):'')+'</div><h3 style="margin-top:2px">'+(fzToday(t).length?fzToday(t).map(k=>tr(k==="yoga"?"Yoga":"Faszien")).join(" & "):tr(fzName()))+'</h3>'+(fzPlanTxt()&&!fzToday(t).length?'<span class="small muted">'+fzPlanTxt()+'</span>':'')+'</div><div class="uchips">'+C.join("")+'</div><button type="button" class="btn primary block" data-tab="fasz">'+tr("Öffnen")+'</button></div>';}
-function areaSet(k,v){const c=S.cfg,on=OB_AREAS.filter(a=>area(a[0])).length;if(!v&&on<=1){toast(tr("Mindestens ein Bereich muss an bleiben"));render();return;}
+function areaSet(k,v){const c=S.cfg,on=OB_AREAS.filter(a=>a[0]!=="comm"&&area(a[0])).length;if(!v&&k!=="comm"&&on<=1){toast(tr("Mindestens ein Bereich muss an bleiben"));render();return;}
   const T0=trainOn(),NB=navBase();
   if(k==="kraft"||k==="ausdauer"){let g=goals().filter(x=>x!=="keins"&&x!==k);if(v)g.push(k);if(!g.includes("kraft")&&!g.includes("ausdauer"))g.push("keins");c.goals=g;
     if(v&&!T0){c.startDate=nextMonday();save("config","plan",0);}}
   else if(k==="knie"||k==="zyklus"){modSet(k==="knie"?"knee":"wh",v);}
   else c.areas=Object.assign({},c.areas||{},{[k]:v?1:0});
   /* 5.142 (Olivers Fund): ist die Leiste voll, verdrängt ein neuer Bereich nie still einen anderen – Leiste bleibt, Fenster fragt */
-  const fb=trainOn()?undefined:"fasz",nn={faszien:fb,yoga:fb,essen:"essen",zyklus:"zyklus"}[k],full=v&&nn&&!NB.includes(nn)&&NB.length>=NAV_MAX;if(full)c.nav=NB;
+  const fb=trainOn()?undefined:"fasz",nn={faszien:fb,yoga:fb,essen:"essen",zyklus:"zyklus",comm:"comm"}[k],full=v&&nn&&!NB.includes(nn)&&NB.length>=NAV_MAX;if(full)c.nav=NB;
   /* wieder ausgeschaltet: was dafür weichen musste, kommt zurück */
   if(!v&&nn&&c.navP&&c.navP[0]===nn&&!pageOn(nn)){if(Array.isArray(c.nav))c.nav=NAV_ALL.filter(q=>q!==nn&&(q===c.navP[1]||c.nav.includes(q)));delete c.navP;}
   /* selbst gewählte Leiste: neuer Bereich kommt dazu, solange Platz ist */
@@ -2286,7 +2288,7 @@ function areaSet(k,v){const c=S.cfg,on=OB_AREAS.filter(a=>area(a[0])).length;if(
 function navAsk(k){return new Promise(done=>{fabClose();const L=navBase().filter(x=>!["start","training","fab"].includes(x)),n=tr(barLabel(k)),el=document.createElement("div");el.id="fabsheet";el.className="fabback";
   el.innerHTML='<div class="fabsheet" role="dialog" aria-modal="true"><h2 style="margin:0 0 6px">'+tr("{0} ist eingeschaltet").replace("{0}",n)+'</h2><p class="keep" style="margin:0 0 16px">'+tr("Die Leiste unten ist voll. Du findest {0} im Profil. Oder soll es in der Leiste etwas ersetzen?").replace("{0}",n)+'</p><div class="stack" style="gap:10px"><button type="button" class="btn primary block" data-nask="">'+tr("Leiste so lassen")+'</button>'+
     L.map(x=>'<button type="button" class="btn block" data-nask="'+x+'">'+tr("{0} ersetzen").replace("{0}",tr(barLabel(x)))+'</button>').join("")+'</div></div>';
-  el.addEventListener("click",ev=>{const b=ev.target.closest("[data-nask]");if(ev.target!==el&&!b)return;const x=b?b.dataset.nask:"";fabClose();if(x){const N=navBase();S.cfg.nav=NAV_ALL.filter(q=>q===k||(N.includes(q)&&q!==x));S.cfg.navP=[k,x];save("config","main",0);render();}done();});
+  el.addEventListener("click",ev=>{const b=ev.target.closest("[data-nask]");if(ev.target!==el&&!b)return;const x=b?b.dataset.nask:"";fabClose();if(x){const N=navBase();if(k==="comm")S.cfg.navC=1;S.cfg.nav=NAV_ALL.filter(q=>q===k||(N.includes(q)&&q!==x));S.cfg.navP=[k,x];save("config","main",0);render();}done();});
   document.body.appendChild(el);});}
 function areaCard(){return '<div class="card stack" style="gap:2px"><div class="eyebrow">'+tr("Deine Bereiche")+'</div>'+OB_AREAS.map(a=>'<label class="swrow"><span><b>'+tr(a[2])+'</b><br><span class="small muted">'+tr(a[3])+'</span></span><input type="checkbox" data-area="'+a[0]+'"'+(area(a[0])?' checked':'')+'><i class="sw"></i></label>').join("")+'</div>';}
 document.addEventListener("change",ev=>{const t=ev.target;if(t&&t.dataset&&t.dataset.area){const b=hcOn()?hcTypes():[];const on=t.checked;Promise.resolve(areaSet(t.dataset.area,on)).then(()=>{if(on)hcMore(b);});/* Health Connect fragt erst danach */}});
@@ -2634,7 +2636,7 @@ function applyTheme(){document.documentElement.setAttribute("data-nav","bottom")
    Hintergrund Hell/Dunkel (data-theme) und Farben Einfarbig/Bunt (data-look="bunt"). Gespeichert in einem Feld:
    S.cfg.theme = "light" | "" / "dark" | "bunt" (dunkel + bunt, wie bisher) | "bunthell" (hell + bunt).
    Eine Palette für alles: OB_AREAS (252). Regel: Farbe = Bereich. Kraft/Training rot · Ausdauer und Puls orange · Faszien gelb · Yoga grün · Ernährung, Gewicht, Körper mint ·
-   Schlaf & Erholung blau · Knie violett · Zyklus rosa · alles Übrige neutral. Flächen nehmen die Palette (arC), Schrift und Linien arI: auf hellem Grund ein dunklerer Ton (AR_INK), sonst unlesbar.
+   Schlaf & Erholung blau · Knie violett · Zyklus rosa · Community indigo · alles Übrige neutral. Flächen nehmen die Palette (arC), Schrift und Linien arI: auf hellem Grund ein dunklerer Ton (AR_INK), sonst unlesbar.
    Einfarbig: auch die Einrichtung ist ruhig (CSS am Schluss von app.css). */
 function bunt(){return S.cfg.theme==="bunt"||S.cfg.theme==="bunthell";}
 function lightOn(){return S.cfg.theme==="light"||S.cfg.theme==="bunthell";}
@@ -2642,10 +2644,10 @@ function themeVal(l,b){return b?(l?"bunthell":"bunt"):l?"light":"dark";}
 function segBtns(L){return L.map(x=>'<button type="button" data-act="settheme" data-t="'+x[0]+'" aria-pressed="'+x[2]+'"'+(x[2]?' class="on"':'')+'>'+tr(x[1])+'</button>').join("");}
 function themeBtns(){const l=lightOn(),b=bunt();return segBtns([[themeVal(true,b),"Hell",l],[themeVal(false,b),"Dunkel",!l]]);}
 function lookBtns(){const l=lightOn(),b=bunt();return segBtns([[themeVal(l,false),"Einfarbig",!b],[themeVal(l,true),"Bunt",b]]);}
-const AR_INK={kraft:"#c2362c",ausdauer:"#a35400",faszien:"#806000",yoga:"#3a7a1c",essen:"#0a7a50",schlaf:"#0b6a9e",knie:"#6a4fc4",zyklus:"#b52f79"};
+const AR_INK={kraft:"#c2362c",ausdauer:"#a35400",faszien:"#806000",yoga:"#3a7a1c",essen:"#0a7a50",schlaf:"#0b6a9e",knie:"#6a4fc4",zyklus:"#b52f79",comm:"#3f55c9"};
 function arI(k){return k&&lightOn()?AR_INK[k]||"":arC(k);}
 const TAB_AR={werte:"schlaf",training:"kraft",heute:"kraft",plan:"kraft",plaene:"kraft",planed:"kraft",orte:"kraft",programm:"kraft",planwiz:"kraft",frei:"kraft",verlauf:"kraft",exlog:"kraft",kraft:"kraft",uebungen:"kraft",
-  puls:"ausdauer",cooper:"ausdauer",essen:"essen",sixpack:"essen",check:"essen",gesund:"schlaf",form:"schlaf",nacht:"schlaf",fasz:"faszien",knie:"knie",zyklus:"zyklus"};
+  puls:"ausdauer",cooper:"ausdauer",essen:"essen",sixpack:"essen",check:"essen",gesund:"schlaf",form:"schlaf",nacht:"schlaf",fasz:"faszien",knie:"knie",zyklus:"zyklus",comm:"comm"};
 const WV_AR={w:"essen",kf:"essen",nk:"essen",np:"essen",sl:"schlaf",r:"ausdauer",v:"ausdauer",pu:"ausdauer",vo:"ausdauer",st:"ausdauer"};
 const TILE_AR={form:"schlaf",night:"schlaf",sleep:"schlaf",rhr:"ausdauer",hrv:"ausdauer",vo2:"ausdauer",cooper:"ausdauer",weight:"essen",waist:"essen",load:"kraft",week:"kraft",exlog:"kraft",cycle:"zyklus"};
 const RING_BUNT={steps:"#ffab3d",dist:"#ffd08a",floors:"#ffe0b3",akcal:"#ff9466",cmw:"#ffab3d",train:"#ff7a70",sleep:"#5cc6f7",food:"#45dca0",prot:"#9af0cf",fib:"#22a873",ferm:"#c6ecc0"};
@@ -6497,7 +6499,7 @@ function dashAvail(id){{const f=DASH_AREA[id];if(f&&!f())return false;}if(id==="
 const DASH_DEF=["cyclecard","rings","form","sleep","weight","rhr","hrv","vo2","workout"];
 const DASH_HC=["form","night","sleep","rhr","hrv","stand"];
 /* 5.106 (Olivers Wunsch): Trainings-Log steht unter Training › Mehr, nicht mehr im Standard des Dashboards (als Kachel weiter wählbar) */
-function dashIds(){const c=S.cfg.dash;return (Array.isArray(c)?c.filter(id=>DASH_W.some(w=>w[0]===id)):(S.cfg.auto?DASH_DEF.concat(OB_AREAS.some(x=>x[0]!=="faszien"&&x[0]!=="yoga"&&area(x[0]))?[]:["fzcard"],trainOn()?[]:["kneecard"])/* 5.116: Faszien-Karte nur, wenn sonst nichts gewählt ist (Olivers Wunsch 5.106) */:DASH_DEF).filter(id=>hcOn()||!DASH_HC.includes(id))).filter(dashAvail);}
+function dashIds(){const c=S.cfg.dash;return (Array.isArray(c)?c.filter(id=>DASH_W.some(w=>w[0]===id)):(S.cfg.auto?DASH_DEF.concat(OB_AREAS.some(x=>x[0]!=="faszien"&&x[0]!=="yoga"&&x[0]!=="comm"&&area(x[0]))?[]:["fzcard"],trainOn()?[]:["kneecard"])/* 5.116: Faszien-Karte nur, wenn sonst nichts gewählt ist (Olivers Wunsch 5.106) */:DASH_DEF).filter(id=>hcOn()||!DASH_HC.includes(id))).filter(dashAvail);}
 function dashOn(id){return dashIds().includes(id);}
 function dashKind(id){const w=DASH_W.find(x=>x[0]===id);return w?w[2]:"tile";}
 function dashLayout(o){const t=o.t;let h='',tiles=[];const flush=()=>{if(tiles.length)h+='<div class="dtiles">'+tiles.join("")+'</div>';tiles=[];};
@@ -7674,7 +7676,7 @@ async function gdDelete(){S.gg.del="run";render();
     try{localStorage.removeItem(LS+"-ggmig");}catch(e){}S.gg.del=null;await ggLogout();toast(isEN()?"Data on Google Drive deleted":"Daten auf Google Drive gelöscht");}
   catch(e){S.gg.del=null;S.gg.state="err";S.gg.msg=String((e&&e.code)||(e&&e.message)||e).slice(0,140);render();}}
 const PRIVACY_URL="https://oloertscher-byte.github.io/body-transform-app/datenschutz.html";
-function privacyCard(){return '<div class="card stack" style="gap:6px"><h3>Datenschutz</h3><p class="small">Kein eigener Server, keine Werbung, kein Tracking. Deine Daten liegen auf dem Handy und – wenn eingeschaltet – in deinem eigenen Google Drive. Health-Connect-Daten werden nur gelesen und nur in der App angezeigt.</p>'+
+function privacyCard(){return '<div class="card stack" style="gap:6px"><h3>Datenschutz</h3><p class="small">Keine Werbung, kein Tracking. Deine Daten liegen auf dem Handy und, wenn eingeschaltet, in deinem eigenen Google Drive. Health-Connect-Daten werden nur gelesen. Nur was du in der Community selber freigibst, geht verschlüsselt an die Person, mit der du verbunden bist.</p>'+
   '<h3>'+tr("Videos und Links")+'</h3><p class="small keep">'+tr("Videos und Links öffnen sich ausserhalb der App (Zeichen ↗), zum Beispiel bei YouTube. Die Videos stammen nicht von dieser App, sondern von den Kanälen, die sie veröffentlicht haben. Dort gelten deren Regeln.")+'</p>'+
   '<a class="btn sm" href="'+PRIVACY_URL+(isEN()?'#en':'#de')+'" target="_blank" rel="noopener" style="align-self:flex-start">Datenschutzerklärung öffnen</a></div>';}
 document.addEventListener("click",ev=>{const b=ev.target.closest&&ev.target.closest("[data-act]");if(!b)return;const a=b.dataset.act;
@@ -7711,7 +7713,7 @@ async function kvWipe(pre){const db=await kvDb();if(!db)return;await new Promise
 async function resetAll(){if(S.rst==="run")return;S.rst="run";S.rstErr="";render();const wasMain=isMain()&&!!profId();
   S.wipe=1;clearTimeout(ghTimer);for(let i=0;i<60&&(ghBusy||gdBusy);i++)await new Promise(r=>setTimeout(r,200));
   /* 5.68: die GitHub-Kopie bleibt (Olivers Wunsch) – gelöscht wird sie nur im Entwicklermodus */
-  try{await gdWipeRemote();if(devOn())await ghWipeRemote();}
+  try{await cmWipe();await gdWipeRemote();if(devOn())await ghWipeRemote();}
   catch(e){S.wipe=0;S.rst=0;S.rstErr=String((e&&e.code)||(e&&e.message)||e).slice(0,160);render();ghSync();return;}/* gleich wieder hochladen, falls ein Teil schon gelöscht war */
   clearTimeout(lsTimer);lsTimer=null;
   try{if(NAT.fgs)await fgsStop();}catch(e){}
@@ -7754,7 +7756,7 @@ function obNext(){let i=OB_STEPS.indexOf(S.ob.step)+1;while(i<OB_STEPS.length-1&
   if(st==="fertig"&&S.ob.found){obFinishExisting();return;}obGo(st);}
 function obBack(){if(S.tab==="planwiz"){pwBack();return;}/* 5.108: von der Woche zuerst zurück zur Wahl «Angelehnt ans Buch / Selber», die gebaute Woche bleibt */if(S.ob.step==="woche"&&obTrain()&&S.ob.wkM){S.ob.wkP=S.ob.wkM;S.ob.wkM="";S.ob.sel=null;obSave();render();window.scrollTo(0,0);return;}let i=OB_STEPS.indexOf(S.ob.step)-1;while(i>0&&obSkip(OB_STEPS[i]))i--;if(i<0)return;obGo(OB_STEPS[i]);}
 const G_LOGO='<svg class="glogo" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.6 13.3l7.9 6.1C12.4 13.7 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.4c-.5 2.9-2.2 5.3-4.6 6.9l7.4 5.7c4.3-4 6.9-9.9 6.9-17.1z"/><path fill="#FBBC05" d="M10.5 28.6c-.5-1.4-.8-3-.8-4.6s.3-3.2.8-4.6l-7.9-6.1C1 16.6 0 20.2 0 24s1 7.4 2.6 10.7l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.8-5.8l-7.4-5.7c-2.1 1.4-4.8 2.3-8.4 2.3-6.3 0-11.6-4.2-13.5-9.9l-7.9 6.1C6.6 42.6 14.6 48 24 48z"/></svg>';
-function obHead(){const L=OB_STEPS.filter(x=>x!=="start"&&x!=="konto"&&!obSkip(x)),i=L.indexOf(S.ob.step);if(i<0||S.ob.found)return "";return '<div class="obdots">'+L.map((x,k)=>'<i style="background:'+(k<=i?(bunt()?OB_AREAS[k%8][4]:'var(--accent)'):'var(--surface-2)')+'"'+(k===i?' class="now"':'')+'></i>').join("")+'</div>';}
+function obHead(){const L=OB_STEPS.filter(x=>x!=="start"&&x!=="konto"&&!obSkip(x)),i=L.indexOf(S.ob.step);if(i<0||S.ob.found)return "";return '<div class="obdots">'+L.map((x,k)=>'<i style="background:'+(k<=i?(bunt()?OB_AREAS[k%OB_N][4]:'var(--accent)'):'var(--surface-2)')+'"'+(k===i?' class="now"':'')+'></i>').join("")+'</div>';}
 async function obAfterGoogle(acc){if(!S.ob)return;if(!S.ob.name&&acc&&(acc.given||acc.name))S.ob.name=acc.given||String(acc.name).split(" ")[0];S.ob.gcheck="busy";if(S.ob.step==="start")S.ob.step="konto";obSave();render();const has=await gdHasData();S.ob.found=!!has;S.ob.gcheck=has===null?"err":"ok";obSave();render();}
 async function obHc(){const ok=await hcConnect();if(!ok){render();return;}S.ob.hcBusy=1;render();const now=new Date(),P={},rd=async(t,days)=>{try{return await hcRead(t,new Date(now.getTime()-days*864e5),now);}catch(e){return [];}},last=R=>R.slice().sort((a,b)=>String(a.time)<String(b.time)?1:-1)[0];
   const W=last(await rd("Weight",365));if(W){const g=W.weight||{};P.w=Math.round((g.unit==="kilogram"?g.value:g.value/1000)*10)/10;}
@@ -7794,7 +7796,7 @@ async function pvEnd(){let P=null;try{const m=localStorage.getItem(LS+"-park");P
 function pvBanner(){return pvOn()?'<div class="pvbar" role="status"><span>🧪 <b>Testmodus</b> · nichts wird gesichert</span><button class="btn sm primary" data-act="pvend" type="button">Beenden</button></div>':'';}
 function pvCard(){return '<div class="card stack" style="gap:12px"><div><span class="small"><b>Ersteinrichtung testen</b><br><span class="muted">Die App startet wie bei einer neuen Person. Deine Daten werden geparkt und mit «Beenden» zurückgeholt.</span></span></div><button class="btn" data-act="pvstart" type="button"'+(pvOn()?' disabled':'')+'>▶ '+tr("Ersteinrichtung starten")+'</button></div>';}
 /* ---------------- Ersteinrichtung, Teil Farbring (5.96, seit 5.109 Teil der einzigen Einrichtung) ----------------
-   Hier: die 8 Bereiche mit Farbe und Symbol (OB_AREAS, eine Palette für die ganze App), Startseite und Auswahl am Ring, Anmeldung, versteckte Felder.
+   Hier: die 9 Bereiche mit Farbe und Symbol (OB_AREAS, eine Palette für die ganze App), Startseite und Auswahl am Ring, Anmeldung, versteckte Felder.
    Gespeichert wird am Schluss über suFinish() (260), das die Felder aus obHidden() liest; obPickApply() setzt danach Leiste, Module und Ringe passend zur Auswahl. */
 const OB_AREAS=[
   ["kraft","Kraft","Krafttraining","Plan mit Übungen, Gewichten und Pausen","#ff7a70","M3 10v4M6 7v10M18 7v10M21 10v4M6 12h12"],
@@ -7804,7 +7806,9 @@ const OB_AREAS=[
   ["essen","Ernährung","Ernährung","Kalorien, Protein und Ballaststoffe","#45dca0","M12 8c-1.500-1.500-7-1.800-7 4 0 4.500 3 8 5 8 .9 0 1.300-.5 2-.5s1.100.5 2 .5c2 0 5-3.500 5-8 0-5.800-5.500-5.500-7-4zM12 8c0-2.500 1-4.500 3-5"],
   ["schlaf","Schlaf","Schlaf & Erholung","Wie fit du heute bist, aus Schlaf und Puls","#5cc6f7","M20 14.500A8.500 8.500 0 1 1 9.500 4a7 7 0 0 0 10.500 10.500z"],
   ["knie","Knie","Knie-Reha","Schritt für Schritt bei Schmerzen am Knie","#b7a1fa","M7 3l1 7 5 3-1 8M12 3l1 5 4 4-1 9"],
-  ["zyklus","Zyklus","Women’s Health","Training passend zu deinem Zyklus","#f68cc3","M19 8a8 8 0 1 0 1 4M20 4v4h-4M12 8.500c1.500 2 2.500 3 2.500 4.500a2.500 2.500 0 0 1-5 0c0-1.500 1-2.500 2.500-4.500z"]];
+  ["zyklus","Zyklus","Women’s Health","Training passend zu deinem Zyklus","#f68cc3","M19 8a8 8 0 1 0 1 4M20 4v4h-4M12 8.500c1.500 2 2.500 3 2.500 4.500a2.500 2.500 0 0 1-5 0c0-1.500 1-2.500 2.500-4.500z"],
+  /* 5.181 (Olivers Auftrag): Community = neunter Bereich */["comm","Community","Community","Dranbleiben mit Menschen, die du kennst","#8ea2ff","M9 5a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM3 19c0-3.300 2.700-5.500 6-5.500s6 2.200 6 5.500M15.500 5.300a3 3 0 0 1 0 5.400M17.500 14c2.100.700 3.500 2.500 3.500 5"]];
+const OB_N=OB_AREAS.length,OB_G=360/OB_N;/* Grad pro Feld */
 const OB_DIAL=[["alter","Alter","Jahre",14,90,1,34,"#ffab3d"],["groesse","Grösse","cm",130,215,1,174,"#45dca0"],["gewicht","Gewicht","kg",35,200,.5,72,"#45dca0"]];
 const OB_BACK='<button type="button" class="obback" data-act="obback" aria-label="Zurück"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>';
 function obPicks(){if(S.tab==="planwiz")return OB_SCHED.filter(k=>area(k));/* 5.166 */return S.ob.pick||(S.ob.pick=[]);}
@@ -7853,21 +7857,21 @@ function obLogin(){const rd=ggReady(),busy=S.gg.state==="login";return '<div cla
           obBoth("signnote",["Die Anmeldung mit Google braucht die neueste Version der App."]))+
         '<div class="obtwo"><button class="btn obalt" data-ob="local" type="button">'+tr("Ohne Konto")+'</button>'+
         '<label class="btn obalt" style="display:flex;align-items:center;justify-content:center">'+tr("Sicherung laden")+'<input type="file" id="obimp" hidden></label></div>'+
-        '<p class="signnote">🔒 '+tr("Kein eigener Server, keine Werbung.")+' <a href="'+PRIVACY_URL+'" target="_blank" rel="noopener">'+tr("Datenschutz")+'</a></p></div>';}
+        '<p class="signnote">🔒 '+tr("Keine Werbung. Geteilt wird nur, was du selber teilst.")+' <a href="'+PRIVACY_URL+'" target="_blank" rel="noopener">'+tr("Datenschutz")+'</a></p></div>';}
 /* Plan-Assistent an die Auswahl anpassen; ohne Kraft und Ausdauer kein Plan */
 function obPwSync(){if(Array.isArray(S.ob.wk))obWkSync();}
-function obWahlOk(){if(!obPicks().length){toast(tr("Wähle mindestens einen Bereich"));return false;}obPwSync();obNext();return true;}
+function obWahlOk(){if(!obPicks().length){toast(tr("Wähle mindestens einen Bereich"));return false;}if(obPicks().every(k=>k==="comm")){toast(tr("Wähle neben Community noch mindestens einen Bereich"));return false;}obPwSync();obNext();return true;}
 function vObRing(st){
   if(st==="start"){
     return '<div class="obp obcenter">'+obTop()+
-      '<div class="obrw"><div class="obring">'+obRingSvg(OB_AREAS.map((a,i)=>[obArc(i*45-21,i*45+21),a[4]]),"spin")+'<div class="obmid" data-act="devtap">'+obIc(OB_AREAS[0][5],1.8)+'</div></div></div>'+
+      '<div class="obrw"><div class="obring">'+obRingSvg(OB_AREAS.map((a,i)=>[obArc(i*OB_G-OB_G/2+2.5,i*OB_G+OB_G/2-2.5),a[4]]),"spin")+'<div class="obmid" data-act="devtap">'+obIc(OB_AREAS[0][5],1.8)+'</div></div></div>'+
       '<h1>Body Transform</h1>'+obBoth("oblead",["Training, Puls und Gesundheit an einem Ort."])+
       obLogin()+'</div>';}
   if(st==="wahl"){const P=obPicks();
     return '<div class="obp">'+OB_BACK+'<h1>'+tr("Was gehört zu dir?")+'</h1><p class="oblead">'+tr("Tippe alles an, was du nutzen willst.")+'<br>'+tr("Gedrückt halten zeigt mehr dazu.")+'</p>'+
-      '<div class="obrw wahl"><div class="obring">'+obRingSvg(OB_AREAS.map((a,i)=>[obArc(i*45-21,i*45+21),a[4],a[0],P.includes(a[0])]),"pick")+
-        OB_AREAS.map((a,i)=>{const w=(i*45-90)*Math.PI/180,R=i%2?39.2:37.6;/* 5.138: schräge Felder etwas weiter aussen, damit der Text in der Fläche bleibt */return '<button type="button" class="obseg'+(P.includes(a[0])?' on':'')+'" data-ob="pick" data-k="'+a[0]+'" aria-pressed="'+P.includes(a[0])+'" style="left:'+(50+R*Math.cos(w)).toFixed(1)+'%;top:'+(50+R*Math.sin(w)).toFixed(1)+'%">'+obIc(a[5])+'<span>'+tr(a[1])+'</span></button>';}).join("")+
-        '<div class="obmid"><b id="ob-n">'+P.length+'</b><span>'+tr("von 8 gewählt")+'</span></div></div></div>'+
+      '<div class="obrw wahl"><div class="obring">'+obRingSvg(OB_AREAS.map((a,i)=>[obArc(i*OB_G-OB_G/2+1.5,i*OB_G+OB_G/2-1.5),a[4],a[0],P.includes(a[0])]),"pick")+
+        OB_AREAS.map((a,i)=>{const g=i*OB_G,w=(g-90)*Math.PI/180,R=37.6+1.6*Math.abs(Math.sin(2*w));/* 5.138: schräge Felder etwas weiter aussen, damit der Text in der Fläche bleibt */return '<button type="button" class="obseg'+(P.includes(a[0])?' on':'')+'" data-ob="pick" data-k="'+a[0]+'" aria-pressed="'+P.includes(a[0])+'" style="left:'+(50+R*Math.cos(w)).toFixed(1)+'%;top:'+(50+R*Math.sin(w)).toFixed(1)+'%">'+obIc(a[5])+'<span>'+tr(a[1])+'</span></button>';}).join("")+
+        '<div class="obmid"><b id="ob-n">'+P.length+'</b><span>'+tr("von {0} gewählt").replace("{0}",OB_N)+'</span></div></div></div>'+
       '<div class="oblast" id="ob-last">'+obLast()+'</div><p class="obnote keep">'+tr("Du kannst alles später ein- und ausschalten: Profil › Einstellungen › Funktionen.")+'</p><div class="obfoot"><button type="button" class="btn primary block obgo" data-ob="wahlok">'+tr("Weiter")+'</button></div></div>';}
   return null;}
 /* Felder für suFinish() */
@@ -7879,7 +7883,7 @@ function obHidden(){const P=obPicks(),d=obDu(),x=S.ob.x||{},i=(id,v)=>'<input id
 function obPickApply(P){const c=S.cfg,has=k=>P.includes(k),T=has("kraft")||has("ausdauer"),wh=has("zyklus");
   if(!T){c.goals=["keins"].concat(wh?["wh"]:[]);c.offDays="frei";}
   /* 5.101: nur die gewählten Bereiche; Leiste, Ringe und Dashboard ergeben sich daraus (113-bereiche.js) */
-  c.areas={};["faszien","yoga","essen","schlaf"].forEach(k=>{c.areas[k]=has(k)?1:0;});c.auto=1;if(S.ob&&Array.isArray(S.ob.wk)){c.areaDays={};["faszien","yoga"].forEach(k=>{if(has(k))c.areaDays[k]=S.ob.wk.map((d,w)=>d.some(b=>b.k===k)?w:-1).filter(w=>w>=0);});}delete c.nav;delete c.rings;delete c.dash;}
+  c.areas={};["faszien","yoga","essen","schlaf","comm"].forEach(k=>{c.areas[k]=has(k)?1:0;});c.auto=1;if(S.ob&&Array.isArray(S.ob.wk)){c.areaDays={};["faszien","yoga"].forEach(k=>{if(has(k))c.areaDays[k]=S.ob.wk.map((d,w)=>d.some(b=>b.k===k)?w:-1).filter(w=>w>=0);});}delete c.nav;delete c.navC;delete c.rings;delete c.dash;}
 /* Alter, Grösse, Gewicht nur fragen, wenn ein Bereich sie braucht; Uhr nur, wenn ein Bereich Daten davon zeigt */
 function obBody(){return obPicks().some(k=>k==="kraft"||k==="ausdauer"||k==="essen");}
 function obHcNeed(){return obBody()||obPicks().some(k=>k==="schlaf"||k==="zyklus");}
@@ -7915,7 +7919,7 @@ function vObWoche(st){
       (P.includes("knie")?'<div class="ow-mass ow-x" style="--c:'+owC("knie")+'"><h2>'+tr("Wo schmerzt dein Knie?")+'</h2>'+kneeWhereBtns(x.kw||"",'data-ob="kw" data-k="$"')+(x.kw==="sehne"||x.kw==="pfs"?'<h2>'+tr("Wie geht es deinem Knie gerade?")+'</h2>'+kneeChoices(x.kw).map(k=>'<button type="button" data-ob="ks" data-i="'+k[0]+'" aria-pressed="'+(x.ks===k[0])+'"'+(x.ks===k[0]?' class="on"':'')+'><b>'+tr(k[1])+'</b><span>'+tr(k[2])+'</span></button>').join(""):x.kw?'<p>'+tr(x.kw==="warn"?"Lass das Knie zuerst abklären. Die App zeigt dir dafür keine Übungen.":"Dafür hat die App kein Programm. Am besten schaut sich das jemand aus der Physiotherapie an.")+'</p>':'')+'</div>':'')+
       (P.includes("zyklus")?'<div class="ow-mass ow-x" style="--c:'+owC("zyklus")+'"><h2>'+tr("Dein Zyklus")+'</h2><div class="grid2"><label>'+tr("Letzte Periode (Start)")+'<input type="date" data-obx="lp" max="'+todayStr()+'" value="'+esc(x.lp||"")+'"></label><label>'+tr("Zykluslänge Tage")+'<input inputmode="numeric" data-obx="cl" value="'+esc(x.cl||"")+'" placeholder="'+tr("z. B. 28")+'"></label></div><p>'+tr("Beides kannst du auch später eintragen.")+'</p></div>':'')+owGo('data-act="obnext"',"Weiter")+'</div>';}
   if(st==="woche")return vObBau();
-  if(st==="fertig"){const P=obPicks(),W=obWeek(),any=W.some(d=>d.length),by=P.filter(k=>["essen","schlaf","knie","zyklus"].includes(k));
+  if(st==="fertig"){const P=obPicks(),W=obWeek(),any=W.some(d=>d.length),by=P.filter(k=>["essen","schlaf","knie","zyklus","comm"].includes(k));
     return '<div class="owp">'+OB_BACK+'<div class="ow-endh">'+'<div class="obring done">'+obRingSvg(P.map((k,i)=>[P.length===1?obArc(0,360):obArc(i*360/P.length+3,(i+1)*360/P.length-3),owC(k)]),"grow")+'</div>'+'<h1 class="ow-end">'+tr(any?"{0}, das ist deine Woche":"Los geht’s, {0}!").replace("{0}",esc(String(S.ob.name||"").trim().split(/\s+/)[0]))+'</h1></div>'+
       (any?'<div class="ow-fin">'+W.map((d,w)=>'<div style="animation-delay:'+w*60+'ms"><b>'+tr(WDM[w])+'</b>'+(d.length?d.map(k=>owBrick(k,"",d.length<3)).join(""):'<small>'+tr("Frei")+'</small>')+'</div>').join("")+'</div>':'')+
       (by.length?(any?'<h2>'+tr("Läuft nebenbei mit")+'</h2>':'')+'<div class="ow-by'+(any?'':' big')+'">'+by.map(k=>owBrick(k,"",1)).join("")+'</div>':'')+
@@ -7933,7 +7937,7 @@ function obWhy(){const P=obPicks(),T=obTrain(),E=P.includes("essen"),B=obBody(),
     L.push(["Grösse und Gewicht",E?"Daraus rechnet die App, wie viele Kalorien und wie viel Protein du brauchst.":"Daraus schätzt die App, wie viele Kalorien du beim Training verbrauchst."]);}
   return '<p class="ow-lead">'+tr(ggOn()?"Damit rechnet die App für dich. Die Angaben bleiben auf deinem Handy und in deinem eigenen Google Drive.":"Damit rechnet die App für dich. Die Angaben bleiben auf deinem Handy.")+'</p>'+
     '<details class="obmore obwhy"'+(S.ob.why?' open':'')+'><summary>'+tr("Wozu braucht die App das?")+'</summary><div class="ow-card">'+L.map(x=>'<p><b>'+tr(x[0])+'</b><br>'+tr(x[1])+'</p>').join("")+
-    '<p><b>'+tr("Wo landen die Daten?")+'</b><br>'+tr("Nur auf deinem Handy. Wenn du dich mit Google anmeldest, zusätzlich in deinem eigenen Google Drive. Die App hat keinen eigenen Server, keine Werbung und verkauft nichts. Auch die Entwickler sehen deine Angaben nicht.")+' <a href="'+PRIVACY_URL+(isEN()?'#en':'#de')+'" target="_blank" rel="noopener">'+tr("Datenschutz")+'</a></p></div></details>';}
+    '<p><b>'+tr("Wo landen die Daten?")+'</b><br>'+tr("Nur auf deinem Handy. Wenn du dich mit Google anmeldest, zusätzlich in deinem eigenen Google Drive. Die App hat keine Werbung und verkauft nichts. Auch die Entwickler sehen deine Angaben nicht.")+(P.includes("comm")?" "+tr("In der Community teilst du nur, was du dort selber einschaltest, und nur verschlüsselt."):"")+' <a href="'+PRIVACY_URL+(isEN()?'#en':'#de')+'" target="_blank" rel="noopener">'+tr("Datenschutz")+'</a></p></div></details>';}
 document.addEventListener("toggle",ev=>{const t=ev.target;if(t&&t.classList&&t.classList.contains("obwhy")&&S.ob)S.ob.why=t.open;},true);
 /* ---------------- Woche frei bauen + Mischform (5.101, Olivers Wunsch) ----------------
    Baustein wählen und auf Tage tippen (oder hinziehen); Baustein im Tag antippen = Schwerpunkt ändern oder entfernen. Nichts ist vorbelegt, «Vorschlag aus dem Buch» füllt die Woche.
@@ -8061,6 +8065,7 @@ function tourSteps(){const T=trainOn(),K=area("kraft"),A=area("ausdauer"),E=area
     on(area("knie"),"knie","#view .card","Knie-Reha","Dein Programm Schritt für Schritt. Trage nach jeder Einheit ein, wie stark das Knie schmerzt."),
     on(area("schlaf"),"gesund","#view .tghead","Deine Körperwerte","Schlaf, Puls und Bewegung für jeden Tag. Wische nach links oder rechts, um den Tag zu wechseln. Oben schaltest du auf Trends um, dort siehst du Wochen und Monate."),
     on(whOn(),"zyklus","#view .card","Dein Zyklus","Trage deine Periode ein. Die App zeigt dir die Phase und passende Tipps."),
+    on(pageOn("comm"),"comm","#view .card","Deine Community",cmReady()?"Lade eine Person ein und teile zum Beispiel, ob du heute trainiert hast. Ihr seht nur, was jede Person selber freigibt.":"Hier kannst du dich bald mit einer Person verbinden und einzelne Werte teilen."),
     on(T,"verlauf","#view .card","Dein Fortschritt","Hier siehst du, wie oft du trainiert hast und wie du dich verbesserst."),
     on(bodyOn(),"check","#view .card","Der Wochen-Check","Einmal pro Woche trägst du Gewicht, Bauchumfang und ein paar weitere Werte ein. Das dauert etwa eine Minute. So sieht die App, ob du auf Kurs bist. Am Montag erscheint er auf dem Dashboard, danach im Profil, bis du ihn gemacht hast."),
     on((T||bodyOn())&&pageOn("signale"),"signale","#view .card","Erinnerungen",T&&bodyOn()?"Die App meldet sich an Trainingstagen und am Montag für den Wochen-Check. Nach einer Pause vibriert das Handy, auch wenn es gesperrt ist. Beim Einschalten fragt Android, ob die App Mitteilungen senden darf.":T?"Die App meldet sich an Trainingstagen. Nach einer Pause vibriert das Handy, auch wenn es gesperrt ist. Beim Einschalten fragt Android, ob die App Mitteilungen senden darf.":"Die App meldet sich am Montag für den Wochen-Check. Beim Einschalten fragt Android, ob die App Mitteilungen senden darf.",tourNotif),
@@ -8099,7 +8104,8 @@ const OB_INFO={kraft:["Training mit Gewichten oder dem eigenen Körper. Die App 
   essen:["Du trägst ein, was du isst: suchen, scannen oder eigene Gerichte. Die App rechnet Kalorien, Protein und Ballaststoffe.","Um abzunehmen, dein Gewicht zu halten oder Muskeln aufzubauen.","Ob du zu- oder abnimmst, entscheiden die Kalorien. Genug Protein hilft deinen Muskeln, Ballaststoffe sind gut für Darm und Herz."],
   schlaf:["Die App liest Schlaf und Puls deiner Uhr und zeigt dir jeden Morgen, wie erholt du bist. Dafür brauchst du eine Uhr oder ein Armband.","Um zu sehen, ob du genug schläfst und wann du es im Training ruhiger angehen solltest.","Schlaf ist die Grundlage für Körper, Kopf und Leistung. Zu wenig Schlaf schwächt Aufmerksamkeit, Gedächtnis und Reaktion."],
   knie:["Ein Übungsprogramm in Stufen bei Schmerzen direkt unter, um oder hinter der Kniescheibe. Du brauchst es nur, wenn dir das Knie weh tut.","Damit dein Knie nach und nach wieder mehr aushält.","Studien zeigen, dass gezielte Übungen bei diesen Schmerzen helfen, wenn man sie langsam steigert. Nach einem Unfall, bei starker Schwellung oder wenn das Knie blockiert: zuerst abklären lassen."],
-  zyklus:["Ein Kalender für deine Periode, Beschwerden und Phasen. Dazu bekommst du Hinweise fürs Training.","Um deinen Körper besser zu kennen und an schlechten Tagen das Training anzupassen.","Jede Frau erlebt den Zyklus anders. Studien finden im Schnitt kaum einen Unterschied bei der Leistung. Darum zählt, was du bei dir selbst beobachtest. Als Verhütung ist der Kalender nicht geeignet."]};
+  zyklus:["Ein Kalender für deine Periode, Beschwerden und Phasen. Dazu bekommst du Hinweise fürs Training.","Um deinen Körper besser zu kennen und an schlechten Tagen das Training anzupassen.","Jede Frau erlebt den Zyklus anders. Studien finden im Schnitt kaum einen Unterschied bei der Leistung. Darum zählt, was du bei dir selbst beobachtest. Als Verhütung ist der Kalender nicht geeignet."],
+  comm:["Du verbindest dich mit einer Person, zum Beispiel deinem Partner oder einer Freundin. Ihr seht voneinander, was jede Person selber freigibt, zum Beispiel ob sie heute trainiert hat.","Um einander zu motivieren und gemeinsam dranzubleiben.","Vielen hilft es, wenn jemand mitmacht oder nachfragt. Setzt es dich unter Druck, lass den Bereich weg. Du kannst das Teilen jederzeit beenden."]};
 function obInfo(k){const a=OB_AREAS.find(x=>x[0]===k),t=OB_INFO[k];if(!a||!t)return;fabClose();const el=document.createElement("div");el.id="fabsheet";el.className="fabback";
   el.innerHTML='<div class="fabsheet obinfo" role="dialog" aria-modal="true" aria-label="'+tr(a[2])+'" style="--c:'+a[4]+'"><div class="obih"><i>'+obIc(a[5])+'</i><h2>'+tr(a[2])+'</h2></div>'+
     ["Was ist das?","Wofür ist es?","Warum ist es wichtig?"].map((q,i)=>'<h3>'+tr(q)+'</h3><p class="keep">'+tr(t[i])+'</p>').join("")+'<button type="button" class="btn primary block" data-obix>'+tr("Schliessen")+'</button></div>';
@@ -8956,7 +8962,7 @@ $("tstop").addEventListener("click",()=>{stopTimer();});
 const BK_APP="body-transform-sicherung",BK_CH=5e5;
 let BK_BUSY=0;
 function bkData(){const C=cyc(),o={cfg:S.cfg,plan:S.plan,sessions:S.sessions,body:S.body,tests:S.tests,photos:S.photos,diary:S.diary||{},hrfree:hrFree(),nights:nightsGet()};
-  if(C.periods.length||Object.keys(C.d).length||Object.keys(C.sym||{}).length||C.len||C.plen||C.hc)o.cycle=C;return o;}
+  if(C.periods.length||Object.keys(C.d).length||Object.keys(C.sym||{}).length||C.len||C.plen||C.hc)o.cycle=C;const cm=cmGet();if(cm.L.length)o.comm=cm;/* 5.181 */return o;}
 /* Foto lesen: Arbeitsspeicher, Handy, sonst Google Drive */
 async function bkPhoto(k){const m=phMeta(k);if(!m)return null;if(PH[k]&&PH[k].v===m.v)return PH[k].d;
   try{const r=JSON.parse(await kvGet(phDb(k))||"null");if(r&&r.v===m.v&&r.d)return r.d;}catch(e){}
@@ -9012,6 +9018,7 @@ function bkApply(d){
   if(Array.isArray(d.hrfree)&&d.hrfree.length){const L=hrFree(),seen=new Set(L.map(x=>x.d+"|"+x.t0));d.hrfree.forEach(x=>{if(x&&!seen.has(x.d+"|"+x.t0))L.push(x);});L.sort((a,b)=>(b.d+(b.t0||0))>(a.d+(a.t0||0))?1:-1);try{localStorage.setItem(LS+"-hrfree",JSON.stringify(L.slice(0,60)));}catch(e){}}
   if(d.nights&&typeof d.nights==="object")try{localStorage.setItem(nightsKey(),JSON.stringify(Object.assign({},nightsGet(),d.nights)));}catch(e){}
   if(d.cycle&&Array.isArray(d.cycle.periods)){const C=cyc(),rd=d.cycle.del||{};d.cycle.periods.forEach(p=>{if(p&&!rd[p.s])cycUndel(C,p.s);});cycSave(cycMerge(C,d.cycle));}
+  if(d.comm&&Array.isArray(d.comm.L)&&!cmGet().L.length)cmPut(d.comm);
   cfgRepair();applyTheme();}
 async function bkPhotoIn(x){if(!x||typeof x.k!=="string"||typeof x.d!=="string"||!/^data:image\/[a-z]+;base64,[A-Za-z0-9+/=]+$/.test(x.d))return 0;
   const m=phMeta(x.k);if(!m||m.v!==x.v)return 0;if(!await kvPut(phDb(x.k),JSON.stringify({v:x.v,d:x.d})))return 0;
@@ -9033,17 +9040,135 @@ async function doImport(file,first){if(!file||BK_BUSY)return;BK_BUSY=1;let n=0,w
   el.innerHTML='<div class="fabsheet" role="dialog" aria-modal="true"><h2 style="margin:0 0 8px">'+tr(cut?"Sicherung ist unvollständig":"Sicherung zurückgeholt")+'</h2><p style="margin:0 0 14px">'+L.join(" · ")+'</p>'+
     (cut?'<p class="small" style="margin:0 0 14px">'+tr("Die Datei bricht mitten drin ab. Alles Lesbare ist zurück.")+'</p>':n<want?'<p class="small" style="margin:0 0 14px">'+tr("In der Datei fehlen {0} Fotos.").replace("{0}",want-n)+'</p>':'')+'<button type="button" class="btn primary block" data-bkx="1">OK</button></div>';
   el.addEventListener("click",ev=>{if(ev.target===el||ev.target.closest("[data-bkx]"))fabClose();});document.body.appendChild(el);}
-/* ---------------- Community (5.177, Olivers Gedankenstütze vom 1.1.2027) ----------------
-   Nur eine Vorschau: keine Funktion, kein Konto, es wird nichts übertragen. Seit 5.179 in der Leiste unten wählbar, sonst Zeile im Profil; nur auf Olivers Handy oder mit Beta-Updates (commOn).
-   Idee: Gruppen mit gegenseitiger Unterstützung und einzelne Inhalte gezielt mit einer Person teilen (z. B. Zyklus mit dem Partner).
-   Vor dem Bauen klären: gemeinsamer Server, Datenschutzerklärung, Einwilligung pro Inhalt und Person, Widerruf. Entwürfe: Projekt-Notiz › Offen (Ideen). */
-function commOn(){return isMain()||betaOn();}
+/* ---------------- Community (Vorschau 5.177, seit 5.181 mit Verbindung zu zweit, Olivers Auftrag 1.1.2027) ----------------
+   Zwei Personen verbinden sich mit einem Code und sehen voneinander nur, was jede ausdrücklich freigibt (Training, Schritte, Zyklus-Phase).
+   Server = Firebase (Firestore, Zürich), direkt über REST, ohne SDK. Anmeldung anonym: kein Name, keine E-Mail bei Firebase.
+   Alles Geteilte ist Ende-zu-Ende verschlüsselt: Aus dem Code (128 Bit Zufall, geht nie an den Server) entstehen per HKDF die Kennung der Verbindung und der AES-Schlüssel.
+   Auf dem Server liegt nur der Stand von heute, kein Verlauf. Regeln: firebase/firestore.rules (in der Firebase-Konsole eintragen, Änderungen dort nachführen).
+   Gespeichert in LS-comm (nur Handy und Sicherungsdatei, nie Google Drive oder GitHub): {uid, rt, L:[{s,pid,o,st,t,sh,nm,last,sent}]}. */
+const CM_FB={key:"",pid:""};/* öffentliche Kennung des Firebase-Projekts, kein Geheimnis. Leer = Seite zeigt nur die Vorschau */
+const CM_AB="0123456789ABCDEFGHJKMNPQRSTVWXYZ",CM_DAY=864e5;
 ICONS.comm='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 19c0-3.300 2.700-5.500 6-5.500s6 2.200 6 5.500"/><path d="M15.500 5.300a3 3 0 0 1 0 5.400M17.500 14c2.100.700 3.500 2.500 3.500 5"/></svg>';
 const COMM=[
-  ["Gemeinsam dranbleiben",["Freunde einladen und kleine Gruppen bilden","Sehen, wer heute trainiert hat, und einander anfeuern","Challenges, zum Beispiel Schritte oder Trainings pro Woche","Zum Training verabreden, zum Beispiel Yoga oder Gym"]],
-  ["Inhalte teilen",["Einzelne Bereiche mit einer bestimmten Person teilen","Zum Beispiel den Zyklus mit dem Partner, damit er weiss, welche Phase gerade ist und was guttut","Auch möglich: Training, Plan, eigene Gerichte","Du bestimmst, was jemand sieht, und kannst es jederzeit beenden"]]];
-function vComm(){return '<div class="card stack" style="gap:6px"><div>'+uiChip(tr("In Vorbereitung"),"warn")+'</div><p class="small keep" style="margin:0">'+tr("Hier ist erst die Idee festgehalten. Es funktioniert noch nichts, und die App teilt nichts mit anderen.")+'</p></div>'+
-  COMM.map(x=>'<div class="card stack" style="gap:8px"><h3 style="margin:0">'+tr(x[0])+'</h3><ul class="small klist">'+x[1].map(y=>'<li>'+tr(y)+'</li>').join("")+'</ul></div>').join("");}
+  ["Gemeinsam dranbleiben",["Kleine Gruppen mit Freunden bilden","Einander anfeuern","Challenges, zum Beispiel Schritte oder Trainings pro Woche","Zum Training verabreden, zum Beispiel Yoga oder Gym"]]];
+const CM_SH=[["tr","Training","Ob du heute trainiert hast und wie oft diese Woche",()=>trainOn()],["st","Schritte","Deine Schritte von heute",()=>hcOn()],["cy","Zyklus","Nur die Phase und der Zyklustag, keine Beschwerden",()=>whOn()]];
+function cmReady(){return !!(CM_FB.key&&CM_FB.pid)&&!pvOn();}
+function cmGet(){let c=null;try{c=JSON.parse(localStorage.getItem(LS+"-comm")||"null");}catch(e){}c=c&&typeof c==="object"?c:{};c.L=Array.isArray(c.L)?c.L:[];return c;}
+function cmPut(c){try{if(!c.L.length&&!c.uid)localStorage.removeItem(LS+"-comm");else localStorage.setItem(LS+"-comm",JSON.stringify(c));}catch(e){toast("Speichern fehlgeschlagen");}}
+/* eine Verbindung ändern: immer frisch lesen, weil zwischendurch gespeichert worden sein kann */
+function cmEdit(s,f){const c=cmGet(),x=c.L.find(y=>y.s===s);if(x){f(x);cmPut(c);}return x;}
+/* ---------- Code und Verschlüsselung ---------- */
+function cmEnc32(b){let o="",v=0,n=0;b.forEach(x=>{v=(v<<8)|x;n+=8;while(n>=5){o+=CM_AB[(v>>>(n-5))&31];n-=5;}v&=(1<<n)-1;});if(n)o+=CM_AB[(v<<(5-n))&31];return o;}
+function cmDec32(t){const o=[];let v=0,n=0;for(const ch of t){v=(v<<5)|CM_AB.indexOf(ch);n+=5;if(n>=8){o.push((v>>>(n-8))&255);n-=8;}v&=(1<<n)-1;}return new Uint8Array(o);}
+function cmCode(s){return "BT-"+s.match(/.{1,5}/g).join("-");}
+/* findet den Code auch mitten in der ganzen Nachricht; O/I/L werden wie 0/1 gelesen */
+function cmParse(t){const m=String(t||"").toUpperCase().match(/BT[-\s]*((?:[0-9A-Z][-\s]?){26})(?![0-9A-Z])/);if(!m)return "";const s=m[1].replace(/[-\s]/g,"").replace(/O/g,"0").replace(/[IL]/g,"1");return [...s].every(c=>CM_AB.includes(c))?s:"";}
+const CM_K={};
+async function cmKeys(s){if(CM_K[s])return CM_K[s];const te=new TextEncoder(),k=await crypto.subtle.importKey("raw",cmDec32(s),"HKDF",false,["deriveBits","deriveKey"]),h=i=>({name:"HKDF",hash:"SHA-256",salt:te.encode("body-transform-community"),info:te.encode(i)});
+  const id=new Uint8Array(await crypto.subtle.deriveBits(h("id"),k,128)),key=await crypto.subtle.deriveKey(h("key"),k,{name:"AES-GCM",length:256},false,["encrypt","decrypt"]);
+  return CM_K[s]={pid:[...id].map(x=>x.toString(16).padStart(2,"0")).join(""),key};}
+/* uid als Zusatz: ein Inhalt lässt sich nicht der anderen Person unterschieben */
+async function cmSeal(s,uid,o){const K=await cmKeys(s),iv=crypto.getRandomValues(new Uint8Array(12)),c=new Uint8Array(await crypto.subtle.encrypt({name:"AES-GCM",iv,additionalData:new TextEncoder().encode(uid)},K.key,new TextEncoder().encode(JSON.stringify(o)))),a=new Uint8Array(12+c.length);a.set(iv);a.set(c,12);return b64u(a);}
+async function cmOpen(s,uid,t){const K=await cmKeys(s),a=u8b(t);return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:a.slice(0,12),additionalData:new TextEncoder().encode(uid)},K.key,a.slice(12))));}
+/* ---------- Firebase ---------- */
+const CM={t:"",x:0,p:null,busy:0,err:"",at:0,q:0};
+async function cmPost(u,b,form){const r=await xfetch(u+"?key="+CM_FB.key,{method:"POST",headers:{"Content-Type":form?"application/x-www-form-urlencoded":"application/json"},body:form?b:JSON.stringify(b)}),j=await r.json().catch(()=>({}));if(!r.ok)throw {code:(j.error&&j.error.message)||"HTTP "+r.status,s:r.status};return j;}
+/* gültiger Ausweis; ohne Konto wird ein anonymes angelegt (mk), aber nur, wenn jemand wirklich einlädt oder verbindet */
+async function cmTok(mk){if(CM.t&&Date.now()<CM.x)return CM.t;if(CM.p)return CM.p;
+  CM.p=(async()=>{const c=cmGet();let j;
+    if(c.rt){j=await cmPost("https://securetoken.googleapis.com/v1/token","grant_type=refresh_token&refresh_token="+encodeURIComponent(c.rt),1);j={idToken:j.id_token,refreshToken:j.refresh_token,expiresIn:j.expires_in,localId:j.user_id};}
+    else if(mk)j=await cmPost("https://identitytoolkit.googleapis.com/v1/accounts:signUp",{returnSecureToken:true});else throw {code:"NO_ACCOUNT"};
+    const n=cmGet();n.uid=j.localId;n.rt=j.refreshToken;cmPut(n);CM.t=j.idToken;CM.x=Date.now()+(+j.expiresIn-120)*1e3;return CM.t;})();
+  try{return await CM.p;}finally{CM.p=null;}}
+function cmName(p){return "projects/"+CM_FB.pid+"/databases/(default)/documents/"+p;}
+async function cmFs(path,body){const t=await cmTok(),r=await xfetch("https://firestore.googleapis.com/v1/"+(body?cmName("").slice(0,-1)+":commit":cmName(path)),{method:body?"POST":"GET",headers:{"Authorization":"Bearer "+t,"Content-Type":"application/json"},body:body?JSON.stringify({writes:body}):undefined}),j=await r.json().catch(()=>({}));
+  if(!r.ok)throw {code:(j.error&&j.error.status)||"HTTP "+r.status,s:r.status};return j;}
+const cmStr=a=>({arrayValue:{values:a.map(x=>({stringValue:x}))}}),cmMem=d=>((((d.fields||{}).m||{}).arrayValue||{}).values||[]).map(x=>x.stringValue);
+/* ---------- Verbinden, teilen, beenden ---------- */
+async function cmInvite(sh){await cmTok(1);const c0=cmGet(),s=cmEnc32(crypto.getRandomValues(new Uint8Array(16))),K=await cmKeys(s);
+  await cmFs("",[{update:{name:cmName("pairs/"+K.pid),fields:{m:cmStr([c0.uid])}},updateTransforms:[{fieldPath:"t",setToServerValue:"REQUEST_TIME"}],currentDocument:{exists:false}}]);
+  const c=cmGet();c.L.push({s,pid:K.pid,st:"wait",t:Date.now(),sh});cmPut(c);return s;}
+async function cmJoin(s,sh){await cmTok(1);const uid=cmGet().uid,K=await cmKeys(s);if(cmGet().L.some(x=>x.s===s))throw {code:"own"};
+  const d=await cmFs("pairs/"+K.pid),m=cmMem(d);if(m.length!==1||m[0]===uid)throw {code:"own"};
+  await cmFs("",[{update:{name:cmName("pairs/"+K.pid),fields:{m:cmStr([m[0],uid])}},updateMask:{fieldPaths:["m"]},currentDocument:{exists:true}}]);
+  const c=cmGet();c.L.push({s,pid:K.pid,o:m[0],st:"on",t:Date.now(),sh});cmPut(c);}
+/* Inhalt von heute, nur was freigegeben ist und wessen Bereich an ist. Krank und Ruhetag sehen gleich aus */
+function cmMine(x){const t=todayStr(),h=x.sh||{},on=k=>h[k]&&CM_SH.find(y=>y[0]===k)[3](),o={v:1,n:String(S.cfg.name||"").trim().slice(0,40),d:t};
+  if(on("tr")){const L=Object.values(S.sessions||{}).filter(s=>sessOn(s)&&tlDone(s)),d=dayF(dayNFor(t)),i=info(t),ws=mondayOf(t);o.tr=L.some(s=>s.date===t)?1:!i.before&&!sickAt(t)&&(d.type==="kraft"&&!i.pause||d.type==="cardio")?2:0;o.wk=new Set(L.filter(s=>s.date>=ws&&s.date<=t).map(s=>s.date)).size;}
+  if(on("st")){const v=num((((S.diary||{})[t]||{}).hc||{}).st);if(v!=null)o.st=Math.round(v);}
+  if(on("cy")){const I=cycInfo(t);if(I){o.ph=I.ph;o.cd=I.day;}}
+  return o;}
+function cmDoc(x,u){return cmName("pairs/"+x.pid+"/d/"+u);}
+async function cmPush(x){const uid=cmGet().uid;if(x.st!=="on"||!uid)return;
+  if(!area("comm")){if(x.sent){await cmFs("",[{delete:cmDoc(x,uid)}]);cmEdit(x.s,y=>{y.sent="";});}return;}/* ausgeschaltet = nichts bleibt liegen */
+  const o=cmMine(x),k=JSON.stringify(o);if(k===x.sent)return;
+  await cmFs("",[{update:{name:cmDoc(x,uid),fields:{c:{stringValue:await cmSeal(x.s,uid,Object.assign({at:Date.now()},o))}}}}]);cmEdit(x.s,y=>{y.sent=k;});}
+function cmClean(o){const n=(v,a,b)=>typeof v==="number"&&isFinite(v)&&v>=a&&v<=b?Math.round(v):null,r={n:String(o.n||"").replace(/[<>]/g,"").slice(0,40),d:/^\d{4}-\d\d-\d\d$/.test(o.d)?o.d:"",at:n(o.at,0,1e14)};[["tr",0,2],["wk",0,7],["st",0,2e5],["cd",1,400]].forEach(q=>{const v=n(o[q[0]],q[1],q[2]);if(v!=null)r[q[0]]=v;});if(Object.keys(WH_PH).includes(o.ph))r.ph=o.ph;return r;}
+async function cmPull(x){
+  if(x.st==="wait"){const m=cmMem(await cmFs("pairs/"+x.pid));if(m.length===2){cmEdit(x.s,y=>{y.o=m.find(u=>u!==cmGet().uid);y.st="on";});return cmPull(cmGet().L.find(y=>y.s===x.s));}
+    if(Date.now()-x.t>CM_DAY)await cmEnd(x);return;}
+  if(x.st!=="on")return;
+  try{const d=await cmFs("pairs/"+x.pid+"/d/"+x.o),o=cmClean(await cmOpen(x.s,x.o,d.fields.c.stringValue));cmEdit(x.s,y=>{y.last=o;if(o.n)y.nm=o.n;});}
+  catch(e){if(e&&e.s===404)cmEdit(x.s,y=>{delete y.last;});else if(e&&e.s===403)cmEdit(x.s,y=>{y.st="end";delete y.last;});else throw e;}}
+/* beide Inhalte und die Verbindung löschen; gab es sie schon nicht mehr, reicht das Entfernen auf dem Handy */
+async function cmEnd(x){if(x.st!=="end"){try{await cmFs("",[x.o&&{delete:cmDoc(x,x.o)},{delete:cmDoc(x,cmGet().uid)},{delete:cmName("pairs/"+x.pid)}].filter(Boolean));}catch(e){if(!e||e.s!==403&&e.s!==404)throw e;}}
+  const c=cmGet();c.L=c.L.filter(y=>y.s!==x.s);cmPut(c);if(!c.L.length)await cmBye();}
+/* keine Verbindung mehr = auch das anonyme Konto löschen */
+async function cmBye(){const c=cmGet();if(!c.uid||c.L.length)return;try{await cmPost("https://identitytoolkit.googleapis.com/v1/accounts:delete",{idToken:await cmTok()});}catch(e){}CM.t="";CM.x=0;const n=cmGet();if(!n.L.length){delete n.uid;delete n.rt;cmPut(n);}}
+/* «Alles zurücksetzen»: zuerst auf dem Server löschen */
+async function cmWipe(){if(!cmReady())return;for(const x of cmGet().L){try{await cmEnd(x);}catch(e){throw {code:"Community: "+((e&&(e.code||e.message))||"Netz")};}}}
+async function cmSync(pull){if(!cmReady()||CM.busy||S.wipe||S.ob)return;if(!cmGet().L.length)return;CM.busy=1;CM.err="";
+  try{for(const x of cmGet().L){if(pull&&area("comm"))await cmPull(x);const y=cmGet().L.find(z=>z.s===x.s);if(y)await cmPush(y);}CM.at=Date.now();}
+  catch(e){CM.err=String((e&&(e.code||e.message))||e).slice(0,80);}
+  finally{CM.busy=0;if(pull&&S.tab==="comm"&&!$("fabsheet"))render();}}
+/* nach jedem Speichern (ghQueue, 100) höchstens alle 20 s, beim Öffnen und Verlassen der App, auf der Seite jede Minute */
+function cmQueue(){if(!CM_FB.key||CM.q||!cmGet().L.length)return;CM.q=setTimeout(()=>{CM.q=0;cmSync(false);},20000);}
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)cmSync(true);else cmSync(false);});
+setInterval(()=>{if(!document.hidden&&S.tab==="comm")cmSync(true);},60000);
+setTimeout(()=>cmSync(true),6000);
+/* ---------- Seite ---------- */
+function cmWho(x){return x.nm||tr("Deine Verbindung");}
+function cmTime(at){const d=new Date(at),z=n=>String(n).padStart(2,"0");return dKey(d)===todayStr()?z(d.getHours())+":"+z(d.getMinutes()):fmtD(dKey(d));}
+function cmCard(x){const btn=(a,t,c)=>'<button type="button" class="btn block'+(c||"")+'" data-cm="'+a+'" data-s="'+x.s+'">'+t+'</button>';
+  if(x.st==="wait")return '<div class="card stack" style="gap:10px"><div>'+uiChip(tr("Einladung offen"),"warn")+'</div><p style="margin:0">'+tr("Sobald die andere Person den Code eingegeben hat, seid ihr verbunden. Der Code gilt 24 Stunden.")+'</p>'+btn("send",tr("Einladung nochmals senden")," primary")+btn("end",tr("Einladung zurückziehen")," ghost")+'</div>';
+  if(x.st==="end")return '<div class="card stack" style="gap:10px"><h3 style="margin:0">'+esc(cmWho(x))+'</h3><p style="margin:0">'+tr("Diese Verbindung gibt es nicht mehr. Die geteilten Werte sind gelöscht.")+'</p>'+btn("end",tr("Entfernen"))+'</div>';
+  const o=x.last,now=o&&o.d===todayStr(),R=[];
+  if(now){if(o.tr!=null)R.push([tr("Training"),tr(["Heute nichts geplant","Heute gemacht ✓","Heute noch offen"][o.tr])]);if(o.wk!=null)R.push([tr("Diese Woche"),o.wk+"× "+tr("trainiert")]);if(o.st!=null)R.push([tr("Schritte"),o.st.toLocaleString("de-CH")]);if(o.ph)R.push([tr("Zyklus"),tr(WH_PH[o.ph][0])+(o.cd?' · '+tr("Tag {0}").replace("{0}",o.cd):'')]);}
+  return '<div class="card stack" style="gap:10px"><h3 style="margin:0">'+esc(cmWho(x))+'</h3>'+(R.length?'<div class="cmr">'+R.map(r=>'<div><span class="muted">'+r[0]+'</span><b>'+r[1]+'</b></div>').join("")+'</div>':'<p style="margin:0">'+tr(!o?"Verbunden. Es ist noch nichts da.":now?"Teilt gerade nichts mit dir.":"Heute noch nichts Neues.")+'</p>')+
+    (o&&o.at?'<span class="small muted">'+tr("Stand")+' '+cmTime(o.at)+'</span>':'')+btn("share",tr("Was du teilst")+': '+(CM_SH.filter(q=>(x.sh||{})[q[0]]&&q[3]()).map(q=>tr(q[1])).join(", ")||tr("nichts")))+'</div>';}
+function cmLater(){return COMM.map(x=>uiMore("cmlater",tr("Kommt später"),tr("Gruppen und Challenges"),'<ul class="small klist">'+x[1].map(y=>'<li>'+tr(y)+'</li>').join("")+'</ul>')).join("");}
+function vComm(){if(!cmReady())return '<div class="card stack" style="gap:6px"><div>'+uiChip(tr("In Vorbereitung"),"warn")+'</div><p class="keep" style="margin:0">'+tr("Bald kannst du dich hier mit einer Person verbinden und einzelne Werte teilen. Noch ist nichts aktiv, und die App teilt nichts mit anderen.")+'</p></div>'+cmLater();
+  const L=cmGet().L;if(CM.at<Date.now()-55000&&!CM.busy&&!CM.err)setTimeout(()=>cmSync(true),0);
+  return (L.length?L.map(cmCard).join(""):'<div class="card stack" style="gap:8px"><h3 style="margin:0">'+tr("Zu zweit dranbleiben")+'</h3><p class="keep" style="margin:0">'+tr("Verbinde dich mit einer Person, zum Beispiel deinem Partner oder einer Freundin. Ihr seht voneinander nur, was jede Person selber freigibt.")+'</p></div>')+
+    (CM.err?'<div class="card stack" style="gap:8px"><p style="margin:0">'+tr("Gerade keine Verbindung zum Server. Die Werte können veraltet sein.")+'</p><span class="small muted">'+esc(CM.err)+'</span><button type="button" class="btn block" data-cm="retry">'+tr("Nochmals versuchen")+'</button></div>':'')+
+    '<div class="stack" style="gap:8px"><button type="button" class="btn block'+(L.length?'':' primary')+'" data-cm="new">'+tr("Jemanden einladen")+'</button><button type="button" class="btn block" data-cm="join">'+tr("Code eingeben")+'</button></div>'+
+    uiMore("cmsafe",tr("Was passiert mit den Werten?"),"",'<ul class="small klist">'+["Geteilt wird nur, was du einschaltest, und nur der Stand von heute.","Die Werte sind verschlüsselt. Nur ihr zwei könnt sie lesen, auch die Entwickler nicht.","Sie liegen auf einem Server von Google in Zürich. Dein Name steht dort nur verschlüsselt, deine E-Mail gar nicht.","Beendest du die Verbindung, werden sie auf dem Server gelöscht."].map(y=>'<li>'+tr(y)+'</li>').join("")+'</ul>')+cmLater();}
+/* ---------- Fenster: einladen, Code eingeben, was du teilst ---------- */
+function cmTog(sh){return '<div class="stack" style="gap:2px;margin:0 0 14px">'+CM_SH.filter(q=>q[3]()).map(q=>'<label class="swrow"><span><b>'+tr(q[1])+'</b><br><span class="small muted">'+tr(q[2])+'</span></span><input type="checkbox" data-cmsh="'+q[0]+'"'+(sh[q[0]]?' checked':'')+'><i class="sw"></i></label>').join("")+'</div>';}
+function cmSend(s){const t=tr("Ich möchte mich in Body Transform mit dir verbinden. Öffne in der App Community › «Code eingeben» und füge diese ganze Nachricht ein. Der Code gilt 24 Stunden und nur für dich.")+"\n\n"+cmCode(s),SH=capP("Share"),cp=()=>navigator.clipboard.writeText(t).then(()=>toast(tr("Einladung kopiert"))).catch(()=>cmShow(s));
+  if(SH)SH.share({text:t,dialogTitle:tr("Einladung")}).catch(e=>{if(!/cancel/i.test(String(e&&e.message||e)))cp();});else if(navigator.share)navigator.share({text:t}).catch(()=>{});else cp();}
+function cmShow(s){fabClose();const el=document.createElement("div");el.id="fabsheet";el.className="fabback";el.innerHTML='<div class="fabsheet" role="dialog" aria-modal="true"><h2 style="margin:0 0 10px">'+tr("Dein Code")+'</h2><p style="overflow-wrap:anywhere;user-select:text;-webkit-user-select:text"><b>'+cmCode(s)+'</b></p><button type="button" class="btn block" data-cmx="x">'+tr("Schliessen")+'</button></div>';el.addEventListener("click",ev=>{if(ev.target.closest("[data-cmx]"))fabClose();});document.body.appendChild(el);}
+function cmErr(e){const c=(e&&e.code)||"",s=e&&e.s;return c==="own"?"Das ist dein eigener Code, oder er wurde schon benutzt.":s===403||s===404?"Diesen Code gibt es nicht, er wurde schon benutzt oder ist abgelaufen.":"Das hat nicht geklappt. Bist du mit dem Internet verbunden?";}
+function cmSheet(k,x){fabClose();const el=document.createElement("div");let busy=0;el.id="fabsheet";el.className="fabback";
+  const H={new:["Jemanden einladen","Wähle, was die andere Person von dir sehen darf. Du kannst es jederzeit ändern.","Einladung erstellen"],join:["Code eingeben","Füge die Nachricht ein, die du bekommen hast.","Verbinden"],share:["Was du teilst",tr("Das sieht {0} von dir.").replace("{0}",x?cmWho(x):""),"Speichern"]}[k];
+  el.innerHTML='<div class="fabsheet" role="dialog" aria-modal="true"><h2 style="margin:0 0 6px">'+tr(H[0])+'</h2><p class="keep" style="margin:0 0 12px">'+(k==="share"?esc(H[1]):tr(H[1]))+'</p>'+
+    (k==="join"?'<label class="f" style="margin-bottom:12px">'+tr("Code oder ganze Nachricht")+'<textarea id="cm-code" rows="3" placeholder="BT-…" autocapitalize="characters" autocomplete="off"></textarea></label><b>'+tr("Das sieht die andere Person von dir")+'</b>':'')+cmTog(x?x.sh||{}:{tr:1})+
+    (k==="new"?'<p class="small muted keep" style="margin:0 0 12px">'+tr("Schick den Code nur der einen Person. Wer ihn zuerst eingibt, ist mit dir verbunden.")+'</p>':'')+
+    '<p class="small" id="cm-e" style="color:var(--cardio);margin:0 0 10px" hidden></p><button type="button" class="btn primary block" data-cmx="ok">'+tr(H[2])+'</button><button type="button" class="btn ghost block" data-cmx="x" style="margin-top:8px">'+tr("Abbrechen")+'</button>'+
+    (k==="share"?'<button type="button" class="btn danger block" data-cmx="end" style="margin-top:18px">'+tr("Verbindung beenden")+'</button>':'')+'</div>';
+  const er=t=>{const p=el.querySelector("#cm-e");p.textContent=tr(t);p.hidden=!t;};
+  el.addEventListener("click",async ev=>{const b=ev.target.closest("[data-cmx]");if(!b||busy)return;const a=b.dataset.cmx;if(a==="x"){fabClose();return;}
+    const sh={};el.querySelectorAll("[data-cmsh]").forEach(i=>{if(i.checked)sh[i.dataset.cmsh]=1;});
+    if(a==="end"&&!b.dataset.sure){b.dataset.sure=1;b.textContent=tr("Wirklich beenden? Nochmals tippen");return;}
+    const code=k==="join"?cmParse(el.querySelector("#cm-code").value):"";if(k==="join"&&!code){er("Darin steckt kein gültiger Code.");return;}
+    busy=1;er("");const t0=b.textContent;b.textContent=tr("Einen Moment…");
+    try{if(a==="end")await cmEnd(x);else if(k==="new"){const s=await cmInvite(sh);if(el.isConnected)fabClose();render();cmSend(s);return;}else if(k==="join"){await cmJoin(code,sh);toast(tr("Verbunden"));}else cmEdit(x.s,y=>{y.sh=sh;});
+      if(el.isConnected)fabClose();CM.at=0;CM.err="";render();cmSync(true);}
+    catch(e){busy=0;b.textContent=t0;er(cmErr(e));}});
+  document.body.appendChild(el);}
+document.addEventListener("click",ev=>{const b=ev.target.closest&&ev.target.closest("[data-cm]");if(!b)return;const a=b.dataset.cm,x=cmGet().L.find(y=>y.s===b.dataset.s);
+  if(a==="new"||a==="join")cmSheet(a);else if(a==="retry"){CM.err="";CM.at=0;render();cmSync(true);}else if(x&&a==="send")cmSend(x.s);else if(x&&a==="share")cmSheet("share",x);
+  else if(x&&a==="end"){b.disabled=true;cmEnd(x).then(()=>render()).catch(e=>{toast(tr(cmErr(e)));render();});}});
 /* ---------------- Konfigurator: Module ein/aus, Navigationsleiste, Sprache & Design ---------------- */
 const MODS=[
  ["dash","Dashboard","Schritte, Schlaf, Puls & Gewicht aus Health Connect","Gesundheit"],
@@ -9073,7 +9198,7 @@ function modSw(k,on,lab,sub){return '<label class="swrow"><span><b>'+lab+'</b>'+
 /* 5.77 (Olivers Wunsch): Einstellungen = kurze Übersicht mit 3 Zeilen, je eine kleine Seite – keine Endlosseite */
 function vKonfig(){const n=notifCfg(),fOn=OB_AREAS.filter(a=>area(a[0])).length;
   return slimList("App",[slimRow("darst","darst","Darstellung",tr(lightOn()?"Hell":"Dunkel")+" · "+tr(bunt()?"Bunt":"Einfarbig")),pageOn("signale")?slimRow("signale","signale","Erinnerungen & Signale",n.on?tr("an"):tr("aus")):"",
-    slimRow("funkt","funkt","Funktionen",tr("{0} von {1}").replace("{0}",fOn).replace("{1}",8))])+kontoList();}
+    slimRow("funkt","funkt","Funktionen",tr("{0} von {1}").replace("{0}",fOn).replace("{1}",OB_N))])+kontoList();}
 function vDarst(){const en=isEN();
   let h='<div class="card stack" style="gap:10px"><h3>'+tr("Sprache & Darstellung")+'</h3>'+
     '<div class="seg"><button type="button"'+(en?' data-act="lang"':' class="on"')+'>Deutsch</button><button type="button"'+(en?' class="on"':' data-act="lang"')+'>English</button></div>'+
@@ -9082,7 +9207,7 @@ function vDarst(){const en=isEN();
   /* 5.73: Leiste unten */
   const nl=navList();h+='<div class="card stack" style="gap:4px"><h3>'+tr("Leiste unten")+'</h3><p class="small muted keep" style="margin:0">'+tr("Höchstens 5 auswählen. Alles andere findest du im Profil. Trainings-Fortschritt und Körperwerte stehen immer dort.")+'</p>'+
     /* 5.89 (Olivers Wunsch): eingeschaltete oben, ausgeschaltete darunter; Zyklus schaltet hier Women’s Health gleich mit ein */
-    [NAV_ALL.filter(k=>nl.includes(k)),NAV_ALL.filter(k=>!nl.includes(k)&&(k==="zyklus"||navCan(k)))].map((G,gi)=>(gi&&G.length?'<div class="eyebrow" style="margin-top:12px">'+tr("Nicht in der Leiste")+'</div>':'')+G.map(k=>{const sub=k==="zyklus"&&!whOn()?"schaltet Women’s Health mit ein":k==="fab"?"erscheint immer, wenn ein Training läuft":k==="comm"?"in Vorbereitung":"";
+    [NAV_ALL.filter(k=>nl.includes(k)),NAV_ALL.filter(k=>!nl.includes(k)&&(k==="zyklus"||navCan(k)))].map((G,gi)=>(gi&&G.length?'<div class="eyebrow" style="margin-top:12px">'+tr("Nicht in der Leiste")+'</div>':'')+G.map(k=>{const sub=k==="zyklus"&&!whOn()?"schaltet Women’s Health mit ein":k==="fab"?"erscheint immer, wenn ein Training läuft":k==="comm"&&!cmReady()?"in Vorbereitung":"";
       return '<label class="swrow navrow"><span><b>'+tr(k==="fab"?"Start-Knopf ▶":lblOf(k))+'</b>'+(sub?'<br><span class="small muted">'+tr(sub)+'</span>':'')+'</span><input type="checkbox" data-nav="'+k+'"'+(gi?'':' checked')+'><i class="sw"></i></label>';}).join("")).join("")+'</div>';
   return h;}
 /* Funktionen: «Wozu?» als kleines ⓘ im Titel (aufklappen), damit die Seite kurz bleibt; Erinnerungen stehen nur noch unter «Erinnerungen & Signale» */
@@ -9303,4 +9428,4 @@ document.addEventListener("visibilitychange",()=>{if(!document.hidden)appUpdateC
 </script>
 
 </body></html>
-<!--bt-sig:pJCjDC4TB3vCDIX278g2cHFEJWuVu1pEJQrFUffbp3s9ninC2QYw7A6PHyjAsN2HFEDJ6Xe4oywLeKML1PgAerqSZwf+5yQU8vXvNhkFc4CIdUk8rdJlQEMdAOfvabb/PZBWv84U2IPDmGBUg3+80H93yJwu7JhlnfSJI7pWYRcbr4eUXPmMAE4PqPB8KuA3I10uuKc88izQDduLcqXb84h1QhMoesI4oZcq10MysJfQT5F8az7vKigTsPPVVZgG7aNPoRSI2UbYpPJBJt916TaH/DTzQz2ennSKp0DVJPstw/KedK3Z2zZRMfJVAx1rscfdJMYoTqF+HTS84n2i9Q==-->
+<!--bt-sig:mWJpKOcxS36L6C35g6KdfmWJLrPK6X/2Y97bcerTjfPoDSxHa3Et66XEdFLCxGdzdTjpEXV3wRbom4BWCJz5vuMg0ssBnxABEx2jjzKJsmecVnxmXGOgowAGUeNzZ/3gb5/AixPOVK9e3xmS7qXepslcppkQ3MmcA0B2v/fTBfcGqE0Iy5U6qDgML5IPCIXMGLd6X/VinZn0VHIqA4CUfln2CeCPPXM51POq5Fqg0AuAwjlXdgRJ4uwK2JDqCv4qM4mvz2exVtTXTnxIVzzZO4ebJ9B53SF2dTu92+0oxGr0FiDx+XxmS3in8VaPM3jvYL0gCpQ8V9aw+SKzAC/Jwg==-->
