@@ -1095,7 +1095,7 @@ html:not([data-look="bunt"]) .obseg.on{color:var(--accent-ink)}html:not([data-lo
 <script>
 (function(){
 "use strict";
-const APP_VERSION="5.163";
+const APP_VERSION="5.164";
 /* Netz: normal über fetch; schlägt das fehl, über den Browser-fetch der WebView (CORS-fähige Ziele) */
 function xfetch(u,o){return fetch(u,o).catch(e=>{if(window.CapacitorWebFetch&&window.CapacitorWebFetch!==fetch)return window.CapacitorWebFetch(u,o);throw e;});}
 /* ---------------- Grunddaten aus dem Buch ---------------- */
@@ -2561,7 +2561,7 @@ function detKeys(v){const n={};return [...v.querySelectorAll("details:not([data-
 function detOpen(v){return detKeys(v).filter(x=>x[0].open).map(x=>x[1]);}
 function detRestore(v,L){if(L.length)detKeys(v).forEach(x=>{if(L.includes(x[1]))x[0].open=true;});}
 function render(){
-  ageSync();applyTheme();applyLang();buntPage();
+  ageSync();bookSeqFix();applyTheme();applyLang();buntPage();
   renderTabs();
   try{planEnsure();}catch(e){}
   const v=$("view");
@@ -4571,6 +4571,13 @@ function varFit(d,base){const X=(d.ex||[]).filter(e=>e.kind!=="K");if(!base)retu
 /* Untertitel, die etwas nennen, was nicht (mehr) im Tag steht */
 function subFix(d){if(!d||d.type!=="kraft"||typeof d.sub!=="string"||!d.ex||!d.ex.length)return d;let t=d.sub.replace(/^Sensopro \+ Step-down · /,"");
   if(t==="+ Nacken"&&!d.ex.some(e=>e.group==="Nacken"))t=d.ex.some(e=>e.group==="Unterer Rücken")?"+ unterer Rücken":"";if(t!==d.sub)d.sub=t;return d;}
+/* 5.164 (Olivers Auftrag): in seinem Plan einmal Donnerstag und Freitag tauschen – zügige Ausdauer vor Intervallen, wie im Buch (engl. S. 211–212).
+   Nur auf seinem Handy und nur, wenn die Woche noch genau so steht. Ist diese Woche einer der beiden Tage schon gemacht, gilt die neue Folge ab nächster Woche (S.cfg.dsw hält die alten Tage). */
+function bookSeqFix(){const c=S.cfg,P=S.plan;if(!c||!P||c.bookSeq||!isMain()||P.active!=="s1")return;
+  if(JSON.stringify(P.wmap)!=="[2,3,4,6,5,7,1]"||day(5).cardio!=="z34"||day(6).cardio!=="z5"){if(wmapOn())c.bookSeq=1;return;}
+  c.bookSeq=1;const ws=mondayOf(todayStr()),D=addDays(ws,3),F=addDays(ws,4),on=(dt,n)=>{const s=S.sessions[sessId(dt,n)];return !!s&&(!!s.start||hasData(s)||tlDone(s));},keep=on(D,6)||on(F,5);
+  P.wmap=[2,3,4,5,6,7,1];c.dsw=Object.assign({},c.dsw||{});if(keep){c.dsw[D]=[6,5,F];c.dsw[F]=[5,6,D];}else{delete c.dsw[D];delete c.dsw[F];swapEmpty(D,6);swapEmpty(F,5);}
+  planSyncSlot();setTimeout(()=>save("config","main",0),0);setTimeout(()=>save("config","plan",0),50);}
 /* ---------------- Lauf / Cooper-Test: Test, Bewertung, Intervalle, Verlauf ---------------- */
 /* Cooper-Test (nicht im Buch) */
 function coopList(){return Object.values(S.tests).filter(x=>x&&num(x.cooper)!=null).sort((a,b)=>a.date<b.date?1:-1);}
@@ -8280,6 +8287,8 @@ const QV_BOOK=[["Wochenplan","S. 224, 276"],["Krafttraining – die Regeln","S. 
   ["Kalorienbedarf und Körperfett schätzen","engl. S. 201–203"],["HRV: höher ist besser","engl. S. 244"]];
 /* Übungen, die das Buch nennt (englische Seite) */
 const QV_EXB={squat:"190–191",hack:"190–192",legpress:"190–192",legext:"190, 194",legcurl:"194",lunge:"191",bss:"191",h_bss:"191",b_bss:"191",h_rdl:"225",deadlift:"208",calfstand:"168, 171",bbbench:"185, 192",dips:"187, 190",pullup:"187, 190, 208",chinup:"187, 208",dbrow:"208",row:"208",h_row1:"208",ohp:"187, 189",h_ohp:"187, 189",lateral:"190, 194",h_latr:"190, 194",facepull:"210",h_facepb:"210",scott:"194",curl:"189",h_curl:"189",triover:"189",h_trib:"189",hang1:"209"};
+/* Alternativen, die in den Videos zum Buch vorkommen (Notizen in 175-plaene.js), auch wenn e.src etwas anderes nennt */
+const QV_EXV=["ghr","fly","revfly"];
 const QV_EXT=[
   {t:"Faszien & Yoga",on:()=>area("faszien")||area("yoga"),l:[["Faszien: Huberman-Podcast «Improve Fascia for Health, Mobility & Pain Relief»", ""],["Yoga: Auswahl der App", ""],["Wirkung von Yoga: NCCIH (US-Gesundheitsbehörde)", "https://www.nccih.nih.gov/health/yoga-effectiveness-and-safety"]]},
   {t:"Knie-Reha",on:()=>kneeOn(),l:[["Schmerz unter der Kniescheibe: Breda 2021", "https://doi.org/10.1136/bjsports-2020-103403"],["Schmerz um die Kniescheibe: Leitlinie Willy 2019", "https://doi.org/10.2519/jospt.2019.0302"],["Schmerz um die Kniescheibe: Neal 2024", "https://doi.org/10.1136/bjsports-2024-108110"],["Stufen, Schmerz-Regel und Übungen ohne Geräte: von der App vereinfacht", ""]]},
@@ -8292,7 +8301,7 @@ const QV_EXT=[
 /* Übungen der App in drei Gruppen: im Buch genannt · in den Videos zum Buch gezeigt · von der App dazugenommen */
 function qvEx(){const M={},b=[],v=[],o=[];const add=e=>{if(e&&e.id&&e.name&&!M[e.id])M[e.id]=e;};
   try{S.plan.days.forEach(d=>["ex","hotel","bw"].forEach(k=>(d[k]||[]).forEach(add)));[HOTEL_ALL,BW_ALL,exCatalog()].forEach(L=>L.forEach(add));}catch(e){}
-  Object.values(M).forEach(e=>{const n=tr(e.name);if(QV_EXB[e.id])b.push([n,"engl. S. "+QV_EXB[e.id]]);else if(/Video Tag/.test(e.src||""))v.push(n);else o.push(n);});
+  Object.values(M).forEach(e=>{const n=tr(e.name);if(QV_EXB[e.id])b.push([n,"engl. S. "+QV_EXB[e.id]]);else if(QV_EXV.includes(e.id)||/Video Tag/.test(e.src||""))v.push(n);else o.push(n);});
   const s=(x,y)=>String(x).localeCompare(String(y),isEN()?"en":"de"),u=L=>[...new Set(L)].sort(s);return {b:b.sort((x,y)=>s(x[0],y[0])),v:u(v),o:u(o)};}
 function vQuellen(){const X=qvEx(),kr=area("kraft"),row=x=>'<div class="it"><div style="min-width:0"><b>'+esc(tr(x[0]))+'</b><div class="src">'+esc(isEN()?x[1].replace(/engl\. S\./g,"Engl. p.").replace(/S\. /g,"p. "):x[1])+'</div></div></div>',
     box=(t,inner)=>'<details class="card bible"><summary><h3 style="margin:0">'+tr(t)+'</h3></summary>'+inner+'</details>',ul=L=>'<ul>'+L.map(x=>'<li>'+esc(x)+'</li>').join("")+'</ul>',
