@@ -1100,7 +1100,7 @@ html:not([data-look="bunt"]) .obseg.on{color:var(--accent-ink)}html:not([data-lo
 <script>
 (function(){
 "use strict";
-const APP_VERSION="5.179";
+const APP_VERSION="5.180";
 /* Netz: normal über fetch; schlägt das fehl, über den Browser-fetch der WebView (CORS-fähige Ziele) */
 function xfetch(u,o){return fetch(u,o).catch(e=>{if(window.CapacitorWebFetch&&window.CapacitorWebFetch!==fetch)return window.CapacitorWebFetch(u,o);throw e;});}
 /* ---------------- Grunddaten aus dem Buch ---------------- */
@@ -1516,6 +1516,7 @@ Object.assign(I18N_EN,{"Worum geht es?": "What is it about?", "«Protocols» ist
 Object.assign(I18N_EN,{"moderate Intensität":"moderate intensity","Nase ein, Mund aus":"In through the nose, out through the mouth"});
 Object.assign(I18N_EN,{"Lang": "Long", "Kurz": "Short", "{0}× kurz": "{0}× short", "{0}× lang, Ziel 2–4×": "{0}× long, goal 2–4×", "Nachtragen": "Add later", "Die Tage wählst du unter Training › Plan.": "Choose the days under Training › Plan.", "Worauf du achten solltest und was Faszien sind": "What to watch for and what fascia is", "Oben steht, was heute dran ist. Hake ab, was du gemacht hast. Das ⓘ zeigt dir, wie die Übung geht, mit Video.": "At the top you see what is due today. Tick off what you have done. The ⓘ shows you how the exercise works, with a video."});
 Object.assign(I18N_EN,{"Gemeinsam": "Together", "Community": "Community", "in Vorbereitung": "in preparation", "In Vorbereitung": "In preparation", "Hier ist erst die Idee festgehalten. Es funktioniert noch nichts, und die App teilt nichts mit anderen.": "This is only the idea so far. Nothing works yet, and the app shares nothing with others.", "Gemeinsam dranbleiben": "Keep going together", "Freunde einladen und kleine Gruppen bilden": "Invite friends and form small groups", "Sehen, wer heute trainiert hat, und einander anfeuern": "See who trained today and cheer each other on", "Challenges, zum Beispiel Schritte oder Trainings pro Woche": "Challenges, such as steps or workouts per week", "Zum Training verabreden, zum Beispiel Yoga oder Gym": "Arrange to train together, for example yoga or the gym", "Inhalte teilen": "Share content", "Einzelne Bereiche mit einer bestimmten Person teilen": "Share individual areas with a specific person", "Zum Beispiel den Zyklus mit dem Partner, damit er weiss, welche Phase gerade ist und was guttut": "For example your cycle with your partner, so they know which phase it is and what helps", "Auch möglich: Training, Plan, eigene Gerichte": "Also possible: training, plan, your own dishes", "Du bestimmst, was jemand sieht, und kannst es jederzeit beenden": "You decide what someone sees and can stop it at any time"});
+Object.assign(I18N_EN,{"Yoga starten": "Start yoga", "Starten oder abhaken": "Start or tick off", "Nimm dir die Zeit, die du hast. Beim Beenden hakt die App Yoga ab und trägt die Minuten ein.": "Take the time you have. When you finish, the app ticks off yoga and enters the minutes.", "Ohne Uhr: hier abhaken und die Minuten unten eintragen. Mit «Yoga starten» macht die App beides beim Beenden.": "Without the clock: tick it here and enter the minutes below. With “Start yoga” the app does both when you finish."});
 /* ---------------- Übersetzen: tr() für Texte, trDom() nach jedem Rendern ---------------- */
 function isEN(){return S&&S.cfg&&S.cfg.lang==="en";}
 function applyLang(){const L=isEN()?L_EN:L_DE;WD.splice(0,7,...L.WD);WDM.splice(0,7,...L.WDM);MON.splice(0,12,...L.MON);document.documentElement.lang=isEN()?"en":"de";}
@@ -2248,7 +2249,7 @@ const PAGE_AREA={comm:()=>commOn(),start:()=>modOn("dash")||!trainOn(),training:
   essen:()=>area("essen"),sixpack:bodyOn,check:bodyOn,fasz:fzOn,knie:()=>area("knie"),zyklus:whOn,signale:()=>bodyOn()||area("knie"),werte:()=>hcOn()||bodyOn()||area("schlaf")};
 /* 5.172 (Olivers Fund): auch gespeicherte Einheiten gehören zu einem Bereich. Ist er aus, kommt man nirgends mehr hinein und sie stehen in keiner Liste; die Daten bleiben.
    Eine laufende Einheit bleibt offen, sonst könnte man sie nicht beenden. */
-function sessOn(s){if(!s)return false;if(s.free)return trainOn();const a={kraft:"kraft",cardio:"ausdauer",knee:"knie"}[s.kind];return !a||area(a);}
+function sessOn(s){if(!s)return false;if(s.free)return yogaOf(s)?area("yoga"):trainOn();const a={kraft:"kraft",cardio:"ausdauer",knee:"knie"}[s.kind];return !a||area(a);}
 function sessOpen(s){return sessOn(s)||!!(s&&s.start&&!s.end);}
 function pageOn(t){const f=PAGE_AREA[t];return !f||!!f();}
 /* übergeordnete Seite, wenn die übliche fehlt */
@@ -2375,10 +2376,11 @@ function stopSheet(step){fabClose();const id=S.active,s=S.sessions[id];if(!s)ret
       /* 5.75: Ausdauer ohne Pulsaufzeichnung – Minuten aus der Uhr, sonst fehlt die Einheit im Verlauf */
       if(s.kind==="cardio"&&num((s.cardio||{}).min)==null){const m=Math.round(sessMs(s)/60000);if(m>0)s.cardio=Object.assign({},s.cardio||{},{min:String(m)});}
       if(s.kind==="frei"&&num(s.min)==null){const m=Math.round(sessMs(s)/60000);if(m>0)s.min=m;}
+      fzYoga(s);
       save("sessions",id,0);toast(tr("Einheit gespeichert"));partAfter(id);}
     else if(a==="drop"){if(sessSets(s))stopSheet("drop");else{fabClose();sessDrop(id);}}
     else if(a==="dropok"){fabClose();sessDrop(id);}});}
-function sessDrop(id){if(HR.rec&&HR.rec.sid===id)hrCancel();else if(HR.rec)hrStop();else liveReset();try{stopTimer();}catch(e){}delete S.sessions[id];save("sessions",id,0);toast(tr("Einheit abgebrochen – nichts gespeichert"));go("heute");}
+function sessDrop(id){const yo=yogaOf(S.sessions[id]);if(HR.rec&&HR.rec.sid===id)hrCancel();else if(HR.rec)hrStop();else liveReset();try{stopTimer();}catch(e){}delete S.sessions[id];save("sessions",id,0);toast(tr("Einheit abgebrochen – nichts gespeichert"));go(yo?"fasz":"heute");}
 /* 5.61: Beenden läuft nur noch über den Start-Knopf (Menü › Beenden) – kein eigener Knopf mehr in der Einheit */
 function stopBtn(){return '';}
 document.addEventListener("click",ev=>{const b=ev.target.closest&&ev.target.closest('[data-act="sessstop"]');if(b){ev.preventDefault();stopSheet();}});
@@ -2536,7 +2538,7 @@ function partNext(){const m=partMain();if(!m)return null;const L=partList(m),i=L
 function partNextBtn(){const n=partNext();return '<button type="button" class="btn primary block" data-part="next">'+(n?tr("Weiter")+': '+n.l+' →':tr("Fertig"))+'</button>';}
 function partLeave(){const id=S.active,s=S.sessions[id];if(s&&s.kind==="knee"){swCommitDrafts(id);if(hasData(s)){if(!s.end)s.end=Date.now();save("sessions",id,0);}}const n=partNext();if(n)partGo(n.k);else go("heute");}
 /* nach dem Training: am gleichen Tag weiter zum nächsten offenen Teil */
-function partAfter(id){const s=S.sessions[id];if(s&&s.date===todayStr()&&["kraft","cardio"].includes(s.kind)){const L=partList(id),i=L.findIndex(x=>x.k==="tr"),n=L.slice(i+1).find(x=>!x.done);if(n){S.active=id;S.part={m:id,k:"tr"};partGo(n.k);return;}}go("heute");}
+function partAfter(id){const s=S.sessions[id];if(yogaOf(s)){go("fasz");return;}if(s&&s.date===todayStr()&&["kraft","cardio"].includes(s.kind)){const L=partList(id),i=L.findIndex(x=>x.k==="tr"),n=L.slice(i+1).find(x=>!x.done);if(n){S.active=id;S.part={m:id,k:"tr"};partGo(n.k);return;}}go("heute");}
 function partFz(k){const m=partMain(),s=S.sessions[m],d=s.date,pl=fzToday(d).includes("faszien");
   const body=plCard("",[partNote()])+(k==="yoga"?fzPartCard("y",d):fzPartCard("k",d)+(pl?fzPartCard("l",d):''));
   const end=partNextBtn();
@@ -3777,7 +3779,7 @@ const FR_OPT={
   nsdr:["NSDR / Yoga Nidra","10, 20 oder 30 Min","Hinlegen, Augen zu, lange ausatmen und die Aufmerksamkeit Körperteil für Körperteil wandern lassen. 10 Min reichen für einen kurzen Reset, 20–30 Min wenn Zeit ist oder nach einer schlechten Nacht. Einschlafen ist ok – Wecker stellen.","engl. S. 99–103",[10,20,30]],
   med:["Meditation","5–20 Min","Bequem sitzen oder liegen, auf den Atem achten; schweift der Kopf ab, zurück zum Atem. Mit 5 Min starten, dann monatlich auf 10, 15, 20 Min steigern, 3–7× pro Woche.","engl. S. 274–275, 458–459",[5,10,15,20]],
   sigh:["Physiologischer Seufzer","1–3 Atemzüge · sofort ruhiger","Tief durch die Nase einatmen, kurz ein zweites Mal nachziehen, bis die Lunge voll ist, dann lange durch den Mund ausatmen. 1–3× hintereinander.","engl. S. 247–252",[1]],
-  yoga:["Yoga","Freie Einheit","Freie Yoga-Einheit mit Puls und Notiz. Das Buch beschreibt kein Yoga-Programm – nur Yoga Nidra (siehe Achtsamkeit › NSDR).","nicht aus dem Buch",[15,30,45,60]],
+  yoga:["Yoga","Freie Einheit","Nimm dir die Zeit, die du hast. Beim Beenden hakt die App Yoga ab und trägt die Minuten ein.","",[15,30,45,60]],
   /* 5.61: beliebiges Training – Titel (z. B. «Klettern») und Notiz trägst du in der Einheit ein */
   own:["Eigenes Training","Was du willst – mit Notiz","Egal was – Klettern, Tennis, Wandern … In der Einheit gibst du einen Titel und eine Notiz ein, was du gemacht hast.","",[]]};
 /* 5.88 (Olivers Wunsch): Video zu jedem Punkt der Achtsamkeit, gesucht am 30.12.2026 */
@@ -3818,6 +3820,7 @@ function frDay(c,n){const f={n,cat:c.cat,title:frTitle(c)};
   if(c.cat==="kraft"){const ex=(c.ex||[]).map(id=>findEx(id)).filter(Boolean).map(e=>clone(e));Object.assign(f,{type:"kraft",sub:(c.groups||[]).join(" · "),ex,hotel:clone(ex),bw:clone(ex)});if(num(c.dur)>0)f.dur=num(c.dur);}
   else if(c.cat==="cardio"){const own=c.key==="own";Object.assign(f,{type:"cardio",cardio:own?frZone(c):c.key||"z2"});if(own)f.ownc=1;if(c.dev)f.dev=c.dev;if(c.key!=="z5"&&num(c.dur)!=null)f.dur=num(c.dur);}
   else{const o=FR_OPT[c.opt]||FR_OPT.yoga;Object.assign(f,{type:"frei",opt:c.opt||"yoga",sub:o[1]});if(num(c.dur)!=null&&c.opt!=="sigh"){f.dur=num(c.dur);f.sub=f.dur+" Min";}}
+  if(c.opt==="yoga")f.title="Yoga";/* 5.180 */
   const hr=c.key&&c.cat==="cardio"&&c.key!=="own"?null:frHr(c);if(hr){f.hrLo=hr[0];f.hrHi=hr[1];}
   return f;}
 function frCfg(){const z=S.fz||{};return {cat:z.cat,groups:z.groups||[],place:z.place||"gym",rm:z.rm?1:undefined,keq:Array.isArray(z.keq)?z.keq:undefined,ex:z.ex||[],key:z.key||"z2",dev:z.dev||"",dur:num(z.dur)!=null?num(z.dur):undefined,hrLo:z.hrLo,hrHi:z.hrHi,opt:z.opt};}
@@ -3876,6 +3879,7 @@ function vFrei(){const z=S.fz=S.fz||{};let h='<div class="dhead"><div class="eye
 function frLog(s,d){const o=FR_OPT[d.opt]||FR_OPT.yoga;
   let h='<div class="card stack" style="gap:8px"><h3>'+tr(o[0])+'</h3><p class="small">'+tr(o[2])+(o[3]?' <span class="pg">'+tr(o[3])+'</span>':'')+'</p>';
   if(d.opt!=="sigh")h+='<label class="f">'+tr("Dauer (Min)")+'<input inputmode="numeric" data-fr="min" value="'+esc(s.min!=null?s.min:"")+'" placeholder="'+(d.dur||"")+'"></label>';
+  if(d.opt==="yoga")h+='<div>'+fzVid("yoga")+'</div>';
   h+='</div>';
   if(d.opt==="own")h+='<label class="f">'+tr("Titel")+'<input id="fr-title" value="'+esc(s.title&&s.title!==frTitle({cat:"own",opt:"own"})?s.title:"")+'" placeholder="'+tr("z. B. Klettern, Tennis, Wandern")+'"></label>'+
     '<label class="f">'+tr("Was hast du gemacht?")+'<textarea id="s-note" rows="4" placeholder="'+tr("z. B. 2 Std. Bouldern, 3 schwere Routen")+'">'+esc(s.note||"")+'</textarea></label>';
@@ -3906,7 +3910,7 @@ document.addEventListener("change",ev=>{const t=ev.target;if(!t)return;
   else if(t.id==="fz-dev"&&S.fz)S.fz.dev=t.value;
   else if(t.id==="fz-dur"&&S.fz)S.fz.dur=num(t.value);
   else if(t.id==="fr-title"&&S.active&&S.sessions[S.active]){const s=S.sessions[S.active],v=t.value.trim()||frTitle({cat:"own",opt:"own"});s.title=v;if(s.free)s.free.title=v;save("sessions",S.active,0);render();}
-  else if(t.dataset&&t.dataset.fr&&S.active&&S.sessions[S.active]){const s=S.sessions[S.active];s[t.dataset.fr]=num(t.value);save("sessions",S.active,0);}});
+  else if(t.dataset&&t.dataset.fr&&S.active&&S.sessions[S.active]){const s=S.sessions[S.active];s[t.dataset.fr]=num(t.value);fzYoga(s);save("sessions",S.active,0);}});
 /* Zielfelder nur merken, nicht neu zeichnen – sonst ginge der Tipp auf «Jetzt starten» verloren */
 document.addEventListener("input",ev=>{const t=ev.target;if(t&&t.dataset&&t.dataset.fzi&&S.fz)S.fz[t.dataset.fzi]=t.value;});
 /* ---------------- WOCHENPLAN ---------------- */
@@ -4779,7 +4783,7 @@ function vo2(m){return Math.round((m-504.9)/44.73*10)/10;}
 const HUNT={m:[54.4,49.1,47.2,42.6,39.2,35.3],w:[43.0,40.0,38.4,34.4,31.1,28.3]},HUNT_A=[25,35,45,55,65,75];
 function sexW(){return S.cfg.sex==="w";}
 /* Trainings-Index der HUNT-Studie, 0–45: Häufigkeit (0–3) × Anstrengung (5 = ausser Atem, schwitzen) × Dauer (1 / 1,5 ab 30 Min). Aus den letzten 28 Tagen, bei weniger als 4 Wochen Aufzeichnung aus dem Plan */
-function vo2Pa(){const t=todayStr(),L=Object.values(S.sessions||{}).filter(s=>s&&["kraft","cardio","frei"].includes(s.kind)&&s.date<=t&&tkDone(s)),old=L.some(s=>s.date<=addDays(t,-27));let f=0,m=45,plan=false;
+function vo2Pa(){const t=todayStr(),L=Object.values(S.sessions||{}).filter(s=>s&&["kraft","cardio","frei"].includes(s.kind)&&s.date<=t&&!yogaOf(s)&&tkDone(s)),old=L.some(s=>s.date<=addDays(t,-27));let f=0,m=45,plan=false;
   if(old){const R=L.filter(s=>s.date>addDays(t,-28)),D=new Set(R.map(s=>s.date)),M=R.map(tkMin).filter(x=>x);f=D.size/4;m=M.length?M.reduce((a,b)=>a+b,0)/M.length:0;}
   else if(trainOn()){plan=true;for(let k=0;k<7;k++)if(dayF(dayNFor(addDays(mondayOf(t),k))).type!=="rest")f++;}
   return {f,plan,i:(f<.75?0:f<1.75?1:f<4.5?2:3)*5*(m>=30?1.5:1)};}
@@ -4872,7 +4876,7 @@ const FZ_PARTS=[
    "Zuerst lockern (5–8 Min: am Ende der Bewegung sanft spielen, dann ca. 30 s halten), danach die Linien-Übungen, zum Schluss federn. Am besten vor dem Training oder getrennt davon.","Podcast Min. 31–37, 70 · Buch S. 294"],
   ["r","Sanft rollen","bei Bedarf · 5–15 Min pro Stelle",
    "Mit etwas Weichem beginnen (weicher Ball, Sofakante), erst später härter. Nur bis leichtes Unbehagen. Bei Schmerzen auch darüber und darunter rollen.","Podcast Min. 45–46, 51–52, 56–58"],
-  ["y","Yoga","frei · Minuten eintragen",
+  ["y","Yoga","Starten oder abhaken",
    "Freie Yoga-Einheit. Yoga allein reicht nicht – Federn und die Linien gehören dazu.","Podcast Min. 94 · nicht aus dem Buch"]];
 /* [id, Teil, Gruppe, Name, Anleitung, Quelle] */
 const FZ_EX=[
@@ -4891,7 +4895,7 @@ const FZ_EX=[
   ["l10","l","Anleiten · Linien","Founder-Pose","Hüfte zurück, Fersen in den Boden, Arme mit Daumen aussen heben. 5 s + 5 s halten, 1–2× wiederholen.","Buch S. 303–305"],
   ["l11","l","Federn","Federn 30–60 s","Hopserlauf, auf den Zehen federn oder Seilspringen. Keine Sprünge mit voller Kraft.","Podcast Min. 71–76"],
   ["r1","r","","Gerollt","Problemstelle sanft gerollt – und darüber und darunter.","Podcast Min. 51–52"],
-  ["y1","y","","Yoga gemacht","Minuten unten eintragen.",""]];
+  ["y1","y","","Yoga gemacht","Ohne Uhr: hier abhaken und die Minuten unten eintragen. Mit «Yoga starten» macht die App beides beim Beenden.",""]];
 /* 5.84 (Olivers Wunsch): ein Video pro Übung – zuerst Huberman selbst bzw. was er zur Faszien-Folge verlinkt
    (hubermanlab.com, Folge «Improve Fascia…»: Mobilitätsvideo zum Buch, Skipping mit Stuart McMillan, Jill Miller),
    sonst Yoga With Adriene (Foundations of Yoga). Geprüft am 29.12.2026. */
@@ -4943,15 +4947,27 @@ function fzRows(p,d){const f=fzDay(d),L=FZ_EX.filter(x=>x[1]===p);let g="",body=
       body+='<div class="fzrow"><label class="check fzit"><input type="checkbox" data-fz="'+x[0]+'" data-date="'+d+'"'+(f[x[0]]?' checked':'')+'><b>'+tr(x[3])+'</b></label><button type="button" class="fzib" data-act="fzhow" data-id="'+x[0]+'" aria-label="'+tr("So geht’s")+': '+tr(x[3])+'"><span class="ib">i</span></button></div>';});
     if(p==="y")body+='<label class="f" style="margin-top:6px">'+tr("Minuten Yoga")+'<input type="number" inputmode="numeric" min="0" max="300" data-fzmin="'+d+'" value="'+(num(f.ymin)!=null?esc(String(f.ymin)):'')+'"></label>';
     return body;}
+/* ---- 5.180 (Olivers Wunsch): «Yoga starten» = eigene Einheit (kind "frei", opt "yoga") mit Uhr, Pause und Puls wie beim Training.
+   Beim Beenden: Yoga abgehakt, Minuten dazugezählt. s.fy/s.fyd = was diese Einheit wo eingetragen hat, damit Ändern, Verschieben und Löschen stimmen.
+   Zählt nicht als Training (tlDone), ersetzt also keinen Plan-Tag. Ohne Start bleibt das Abhaken von Hand. */
+function yogaOf(s){return !!(s&&s.free&&s.free.opt==="yoga");}
+function fzYoga(s,del){if(!yogaOf(s))return;
+  if(s.fyd){const f=fzDay(s.fyd),y=(num(f.ymin)||0)-(s.fy||0);fzSet(s.fyd,"ymin",y>0?y:null);if(!(y>0))fzSet(s.fyd,"y1",null);delete s.fy;delete s.fyd;}
+  const m=Math.round(num(s.min)||0);if(del||!s.end||m<1)return;
+  fzSet(s.date,"ymin",(num(fzDay(s.date).ymin)||0)+m);fzSet(s.date,"y1",1);s.fy=m;s.fyd=s.date;}
+function yogaTop(d){const run=fabRunning(),on=run&&yogaOf(S.sessions[run]),L=sessionsSorted().filter(s=>yogaOf(s)&&s.date===d&&s.end),op=(s,c,t)=>'<button type="button" class="btn block'+c+'" data-act="open" data-date="'+s.date+'" data-n="'+esc(s.dayN)+'">'+t+'</button>';
+  return (d!==todayStr()?'':on?op(S.sessions[run]," primary",tr("Zur laufenden Einheit")):'<button type="button" class="btn primary block" data-act="yogago">▶ '+tr("Yoga starten")+'</button>')+
+    L.map(s=>op(s," ghost",[tr("Yoga"),(num(s.min)||0)+" Min",(s.hr||{}).hr?"♥ Ø "+esc(String(s.hr.hr)):""].filter(Boolean).join(" · ")+' ›')).join("")+'<div>'+fzVid("yoga")+'</div>';}
+document.addEventListener("click",ev=>{const b=ev.target.closest&&ev.target.closest('[data-act="yogago"]');if(!b)return;ev.preventDefault();frNew({cat:"yoga",opt:"yoga"},true);});
 /* Karte mit Kopf: in der Einheit (119) und oben auf der Seite genau gleich */
 function fzPartCard(p,d){
   const [,t,sub]=FZ_PARTS.find(x=>x[0]===p),f=fzDay(d),L=FZ_EX.filter(x=>x[1]===p);
-    return '<div class="card stack fzpart" data-p="'+p+'" style="gap:6px"><div class="row between" style="align-items:flex-start;flex-wrap:nowrap"><div><h3 style="margin:0">'+tr(t)+'</h3><div class="small muted">'+tr(sub)+'</div></div>'+(fzDone(f,p)?uiChip('✓','ok'):L.length>1?'<span class="small muted num">'+fzCount(f,p)+' / '+L.length+'</span>':'')+'</div>'+(p==="y"?fzVid("yoga"):'')+fzRows(p,d)+'</div>';}
+    return '<div class="card stack fzpart" data-p="'+p+'" style="gap:6px"><div class="row between" style="align-items:flex-start;flex-wrap:nowrap"><div><h3 style="margin:0">'+tr(t)+'</h3><div class="small muted">'+tr(sub)+'</div></div>'+(fzDone(f,p)?uiChip('✓','ok'):L.length>1?'<span class="small muted num">'+fzCount(f,p)+' / '+L.length+'</span>':'')+'</div>'+(p==="y"?yogaTop(d):'')+fzRows(p,d)+'</div>';}
 /* 5.176 (Olivers Ja): Heute · Diese Woche (Kreise, antippen = nachtragen) · übrige Teile zugeklappt · Mehr.
    5.178 (Olivers Wunsch): unter «Heute» offen «Täglich kurz», direkt darunter «Faszien & Mobilität» und «Yoga» als zwei gleiche Karten zum Aufklappen; «Diese Woche» erst danach. */
 function fzFold(p,d){const x=FZ_PARTS.find(y=>y[0]===p),f=fzDay(d),n=fzCount(f,p),ok=fzDone(f,p),plan=fzToday(d).includes(p==="y"?"yoga":p==="l"?"faszien":""),S2=[];
   if(plan&&!ok)S2.push(tr("Geplant"));S2.push(tr(x[2]));if(n&&!ok)S2.push(n+" / "+fzTot(p));
-  return uiMore("fz_"+p,tr(x[1])+(ok?' ✓':''),S2.join(" · "),'<div class="fzpart" data-p="'+p+'">'+(p==="y"?fzVid("yoga"):'<p class="small muted keep" style="margin:0 0 6px">'+tr(x[3])+'</p>')+fzRows(p,d)+'</div>');}
+  return uiMore("fz_"+p,tr(x[1])+(ok?' ✓':''),S2.join(" · "),'<div class="fzpart'+(p==="y"?' stack':'')+'" data-p="'+p+'">'+(p==="y"?yogaTop(d):'<p class="small muted keep" style="margin:0 0 6px">'+tr(x[3])+'</p>')+fzRows(p,d)+'</div>');}
 function fzWeekCard(d){const t=todayStr(),ws=fzWeekStart(t),w=fzWeek(ws),FA=area("faszien"),YO=area("yoga"),m=FA?"k":"y",WD=["So","Mo","Di","Mi","Do","Fr","Sa"];let h="";
   for(let i=0;i<7;i++){const dt=addDays(ws,i),f=fzDay(dt),P=fzToday(dt),done=fzDone(f,m),lo=FA&&(P.includes("faszien")||fzDone(f,"l")),yo=FA&&YO&&(P.includes("yoga")||fzDone(f,"y")),wd=tr(WD[parseD(dt).getDay()]);
     const lab=!FA?(P.includes("yoga")?tr("Geplant"):""):lo?tr("Lang")+(fzDone(f,"l")?" ✓":""):tr("Kurz");
@@ -7346,8 +7362,8 @@ function tkMin(s){let m=null;if(s.kind==="cardio"&&num((s.cardio||{}).min)>0)m=n
 /* Schätzung: {k:zusätzliche kcal, min, src:"puls"|"met"} oder null (zu wenig bekannt) */
 function tkEst(s){const c=S.cfg,w=num(c.weight),min=tkMin(s);if(!w||!min||!["kraft","cardio","frei","knee"].includes(s.kind)||s.free&&["nsdr","med","sigh"].includes(s.free.opt))return null;
   const hr=num(s.kind==="cardio"?(s.cardio||{}).hr:(s.hr||{}).hr),age=num(c.age)||35,d=s.kind==="knee"?{}:day(s.dayN)||{};let g=null,src="met";
-  if((s.kind==="cardio"||s.kind==="frei")&&hr>=100&&hr<=210){/* 5.120: Fassung mit VO₂max, wenn die App sie schätzen kann (dieselbe Studie) */const vo=(vo2Now()||{}).v,kj=vo?(sexW()?-59.3954+.45*hr+.103*w+.38*vo+.274*age:-95.7735+.634*hr+.394*w+.404*vo+.271*age):sexW()?-20.4022+.4472*hr-.1263*w+.074*age:-55.0969+.6309*hr+.1988*w+.2017*age;if(kj>0){g=kj/4.184*min;src="puls";}}
-  if(g==null){let met=null;if(s.kind==="kraft")met=3.5;else if(s.kind==="knee")met=3;else if(s.kind==="cardio"){const a=String((s.cardio||{}).act||d.dev||""),x=a&&TK_ACT.find(y=>y[0].test(a));met=x?x[1]:d.cardio==="z5"?7:d.cardio==="z34"?7.3:5;}
+  if((s.kind==="cardio"||s.kind==="frei")&&!yogaOf(s)/* 5.180: Keytel gilt für Ausdauer, bei Yoga steigt der Puls ohne gleich viel Verbrauch → Compendium 2024, Yoga allgemein 2,3 MET */&&hr>=100&&hr<=210){/* 5.120: Fassung mit VO₂max, wenn die App sie schätzen kann (dieselbe Studie) */const vo=(vo2Now()||{}).v,kj=vo?(sexW()?-59.3954+.45*hr+.103*w+.38*vo+.274*age:-95.7735+.634*hr+.394*w+.404*vo+.271*age):sexW()?-20.4022+.4472*hr-.1263*w+.074*age:-55.0969+.6309*hr+.1988*w+.2017*age;if(kj>0){g=kj/4.184*min;src="puls";}}
+  if(g==null){let met=null;if(s.kind==="kraft")met=3.5;else if(yogaOf(s))met=2.3;else if(s.kind==="knee")met=3;else if(s.kind==="cardio"){const a=String((s.cardio||{}).act||d.dev||""),x=a&&TK_ACT.find(y=>y[0].test(a));met=x?x[1]:d.cardio==="z5"?7:d.cardio==="z34"?7.3:5;}
     if(met==null)return null;g=met*w*min/60;}
   const kf=num(c.kfa),ffm=w*(1-(kf!=null?kf:kfaEst(w))/100),rest=(370+21.6*ffm)*Math.min(1.55,+c.act||1.375)/1440*min;
   return {k:Math.max(0,Math.round((g-rest)/10)*10),min:Math.round(min),src};}
@@ -8825,7 +8841,7 @@ document.addEventListener("click",ev=>{const mgb=ev.target.closest("#view .mseg 
   else if(a==="finish"){const s=S.sessions[S.active];if(HR.rec&&HR.rec.sid===S.active)hrStop();if(s){sessEnd(s);save("sessions",S.active,0);toast("Einheit gespeichert");}if(s&&s.kind!=="knee")partAfter(S.active);else go("heute");}
   else if(a==="askdel"){S.confirm="del-"+b.dataset.id;render();}
   else if(a==="cancel"){S.confirm=null;render();}
-  else if(a==="delsess"){const id=b.dataset.id;delete S.sessions[id];save("sessions",id,0);S.confirm=null;toast("Einheit gelöscht");go("heute");}
+  else if(a==="delsess"){const id=b.dataset.id,yo=yogaOf(S.sessions[id]);fzYoga(S.sessions[id],1);delete S.sessions[id];save("sessions",id,0);S.confirm=null;toast("Einheit gelöscht");go(yo?"fasz":"heute");}
   else if(a==="addset"){const s=S.sessions[S.active];const id=b.dataset.ex;const e=findEx(id);s.ex=s.ex||{};const ex=s.ex[id]||(s.ex[id]={name:e?e.name:id,sets:[]});const want=(+b.dataset.rows||ex.sets.length)+1;while(ex.sets.length<want)ex.sets.push({w:"",r:""});save("sessions",S.active);render();}
   else if(a==="rest"){startTimer(+b.dataset.sec,"Pause");}
   else if(a==="savecoop"){const pfx=b.dataset.pfx;const r=coopCalc(pfx,"");if(!r||r.dist<300||r.dist>8000){toast("Dauer und Distanz oder Tempo eintragen");return;}
@@ -8916,7 +8932,7 @@ document.addEventListener("change",ev=>{
 function findEx(id){for(const d of S.plan.days)for(const k of ["ex","hotel","bw"])for(const e of (d[k]||[]))if(e.id===id)return e;return KNEE.find(e=>e.id===id)||HOTEL_ALL.find(e=>e.id===id)||BW_ALL.find(e=>e.id===id)||exCatalog().find(e=>e.id===id)||null;}
 function moveSession(date){
   const old=S.active,s=S.sessions[old]; if(!s||!date||date===s.date) return;
-  if(s.free){const fi=info(date);s.date=date;s.week=fi.week||0;s.phase=fi.phase||"basis";save("sessions",old,0);render();return;}
+  if(s.free){const fi=info(date);s.date=date;s.week=fi.week||0;s.phase=fi.phase||"basis";fzYoga(s);save("sessions",old,0);render();return;}
   const nid=s.kind==="knee"?"knee_"+date:sessId(date,s.dayN); if(S.sessions[nid]&&nid!==old){toast("An diesem Datum gibt es diese Einheit schon.");render();return;}
   const i=info(date); s.date=date; s.week=i.week||0; s.phase=i.phase||"basis";
   S.sessions[nid]=s; delete S.sessions[old]; save("sessions",old,0); save("sessions",nid,0); S.active=nid; render();
@@ -9287,4 +9303,4 @@ document.addEventListener("visibilitychange",()=>{if(!document.hidden)appUpdateC
 </script>
 
 </body></html>
-<!--bt-sig:pr/fVqkcjjN7uQUrWb+MeFhZesB8N7/CAMBhkf3xhJ5B7tHF4a82s0eTXCG0QIvtUa32ATgXSW2ChhyPYbjLSMfpJ1qBsuCjRHslRhX9ONeGYRpHvBzhM1BymrRgNjzvvs8X+Hsitg3dep7wIocX7ldjJf09uXVmfx0IfA8fq+s+qVvdnRL5zvL0cKHaNy/HFNE9hvCg/wYk56NaAYCl7XQ1HuaaeBb6+fEAA0GFzOgizSwD8WMxZq9EHB5NM9CsIcEoG4mXPVZhDwUgd6ddIHP1mHw+MJNSNZcIVZrF5YH+dFYG3xQfXXdneUOAXQ7fjzIMpyYv+BPH8sY/ehULfw==-->
+<!--bt-sig:pJCjDC4TB3vCDIX278g2cHFEJWuVu1pEJQrFUffbp3s9ninC2QYw7A6PHyjAsN2HFEDJ6Xe4oywLeKML1PgAerqSZwf+5yQU8vXvNhkFc4CIdUk8rdJlQEMdAOfvabb/PZBWv84U2IPDmGBUg3+80H93yJwu7JhlnfSJI7pWYRcbr4eUXPmMAE4PqPB8KuA3I10uuKc88izQDduLcqXb84h1QhMoesI4oZcq10MysJfQT5F8az7vKigTsPPVVZgG7aNPoRSI2UbYpPJBJt916TaH/DTzQz2ennSKp0DVJPstw/KedK3Z2zZRMfJVAx1rscfdJMYoTqF+HTS84n2i9Q==-->
