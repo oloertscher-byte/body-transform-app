@@ -26,7 +26,7 @@ a{color:var(--accent)}
 <body>
 <main>
 <h1>Body Transform</h1>
-<p class="muted">Trainings-App (Android) · Stand / Last updated: 31.12.2026</p>
+<p class="muted">Trainings-App (Android) · Stand / Last updated: 1.1.2027</p>
 <nav><a href="#de">Deutsch</a><a href="#en">English</a></nav>
 
 <section id="de" lang="de">
@@ -37,8 +37,8 @@ a{color:var(--accent)}
 
 <h3>2. Das Wichtigste in Kürze</h3>
 <ul>
-<li>Die App hat <b>keinen eigenen Server</b>. Deine Daten liegen auf deinem Handy und – wenn du es einschaltest – in <b>deinem eigenen Google Drive</b>.</li>
-<li><b>Keine Werbung, kein Tracking, keine Analyse-Dienste, kein Verkauf</b> von Daten. Deine Gesundheits- und Trainingsdaten werden an niemanden weitergegeben.</li>
+<li>Deine Daten liegen auf deinem Handy und, wenn du es einschaltest, in <b>deinem eigenen Google Drive</b>. Einen Server nutzt die App nur für die Community, und nur wenn du dich dort mit jemandem verbindest (Punkt 6).</li>
+<li><b>Keine Werbung, kein Tracking, keine Analyse-Dienste, kein Verkauf</b> von Daten. Deine Gesundheits- und Trainingsdaten bekommt niemand, ausser du gibst in der Community einzelne Werte für eine bestimmte Person frei.</li>
 <li>Gesundheitsdaten aus <b>Health Connect</b> liest die App nur mit deiner Erlaubnis und nur, um sie dir in der App anzuzeigen und dein Training zu steuern.</li>
 <li>Du kannst alles jederzeit löschen (siehe Punkt 8).</li>
 </ul>
@@ -74,6 +74,7 @@ a{color:var(--accent)}
 <li><b>Lebensmittel:</b> Die Schweizer Nährwertdatenbank (Bundesamt für Lebensmittelsicherheit und Veterinärwesen BLV) ist in der App eingebaut. Nur wenn du eine Produktnummer nachschlägst oder «Markenprodukte suchen» antippst, geht diese Nummer bzw. der Suchbegriff an <a href="https://world.openfoodfacts.org">Open Food Facts</a> (gemeinnütziger Verein, Frankreich). Wie bei jeder Internet-Abfrage wird dabei deine IP-Adresse übermittelt, aber kein Name, keine Mengen und keine Gesundheitsdaten. Daten von Open Food Facts: Lizenz ODbL.</li>
 <li><b>Kamera-Scanner:</b> Zum Scannen von Strichcodes, QR-Codes und DataMatrix öffnet die App den Scanner der Google-Play-Dienste (Google ML Kit). Die App selbst hat keinen Zugriff auf die Kamera und bekommt kein Bild, sondern nur den Inhalt des Codes. Google erhebt dabei Diagnose- und Nutzungsdaten (z. B. Gerätemodell, App-Version, Kennung der Installation oder des Geräts, Fehlercodes), siehe <a href="https://developers.google.com/ml-kit/android-data-disclosure">Angaben von Google</a>.</li>
 <li><b>Videos und Links</b> (YouTube, Buchhandel, Studien) öffnen sich ausserhalb der App und sind mit ↗ gekennzeichnet. Es wird nichts in die App eingebettet; erst wenn du einen Link antippst, erfährt die andere Seite von deinem Besuch. Die Videos stammen nicht von dieser App, sondern von den Kanälen, die sie veröffentlicht haben. Dort gelten die Bestimmungen der jeweiligen Seite.</li>
+<li><b>Community</b> (freiwillig): Erst wenn du jemanden einlädst oder einen Code eingibst, legt die App bei Google Firebase ein anonymes Konto an, ohne Name und E-Mail. Was du freigibst (Name aus dem Profil und je nach Wahl Training heute und diese Woche, Schritte von heute, Zyklus-Phase und Zyklustag), wird auf deinem Handy verschlüsselt. Nur die verbundene Person kann es lesen, weder Google noch der Entwickler. Gespeichert wird nur der aktuelle Stand, in der Datenbank Cloud Firestore von Google. Die Anmeldung (Firebase Authentication) läuft über Rechenzentren in den USA; dabei verarbeitet Google IP-Adresse und Gerätekennung des Browsers, siehe <a href="https://firebase.google.com/support/privacy">Angaben von Google</a>. Sichtbar für den Betreiber ist, dass zwei anonyme Kennungen verbunden sind und wann. Zyklus-Daten und Schritte sind ausgeschaltet, bis du sie einschaltest. Beendest du die Verbindung, löscht die App die Werte, die Verbindung und, wenn es die letzte war, das anonyme Konto. Was die andere Person schon gesehen hat, lässt sich nicht zurückholen.</li>
 <li><b>Erinnerungen</b> werden direkt auf dem Handy geplant, ohne Server.</li>
 </ul>
 
@@ -109,8 +110,8 @@ a{color:var(--accent)}
 
 <h3>2. In short</h3>
 <ul>
-<li>The app has <b>no server of its own</b>. Your data is stored on your phone and – if you turn it on – in <b>your own Google Drive</b>.</li>
-<li><b>No ads, no tracking, no analytics, no selling</b> of data. Your health and training data is not shared with anyone.</li>
+<li>Your data is stored on your phone and, if you turn it on, in <b>your own Google Drive</b>. The app uses a server only for Community, and only if you connect with someone there (section 6).</li>
+<li><b>No ads, no tracking, no analytics, no selling</b> of data. Nobody receives your health and training data unless you choose to share individual values with a specific person in Community.</li>
 <li>The app reads health data from <b>Health Connect</b> only with your permission and only to show it to you in the app and to guide your training.</li>
 <li>You can delete everything at any time (see section 8).</li>
 </ul>
@@ -146,6 +147,7 @@ a{color:var(--accent)}
 <li><b>Foods:</b> the Swiss Food Composition Database (Federal Food Safety and Veterinary Office FSVO) is built into the app. Only when you look up a product number or tap “Search branded products” is that number or search term sent to <a href="https://world.openfoodfacts.org">Open Food Facts</a> (non-profit association, France). As with any internet request, your IP address is transmitted, but no name, no amounts and no health data. Open Food Facts data: ODbL licence.</li>
 <li><b>Camera scanner:</b> to scan barcodes, QR codes and DataMatrix codes the app opens the Google Play services scanner (Google ML Kit). The app itself has no access to the camera and receives no image, only the content of the code. Google collects diagnostic and usage data in the process (e.g. device model, app version, an installation or device identifier, error codes), see <a href="https://developers.google.com/ml-kit/android-data-disclosure">Google’s disclosure</a>.</li>
 <li><b>Videos and links</b> (YouTube, book shops, studies) open outside the app and are marked with ↗. Nothing is embedded in the app; the other site only learns of your visit when you tap a link. The videos are not from this app but from the channels that published them. The terms of those sites apply there.</li>
+<li><b>Community</b> (optional): only when you invite someone or enter a code does the app create an anonymous account with Google Firebase, without name or email. What you share (your profile name and, depending on your choice, training today and this week, today’s steps, cycle phase and cycle day) is encrypted on your phone. Only the connected person can read it, neither Google nor the developer. Only the current status is stored, in Google’s Cloud Firestore database. Sign-in (Firebase Authentication) runs in data centres in the USA; Google processes the IP address and user agent there, see <a href="https://firebase.google.com/support/privacy">Google’s information</a>. The operator can see that two anonymous identifiers are connected, and when. Cycle data and steps are off until you turn them on. If you end the connection, the app deletes the values, the connection and, if it was the last one, the anonymous account. What the other person has already seen cannot be taken back.</li>
 <li><b>Reminders</b> are scheduled on the phone itself, without a server.</li>
 </ul>
 
