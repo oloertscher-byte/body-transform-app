@@ -2260,6 +2260,7 @@ function area(k){if(k==="kraft"||k==="ausdauer")return hasGoal(k);if(k==="knie")
 function trainOn(){return hasGoal("kraft")||hasGoal("ausdauer");}
 function bodyOn(){return trainOn()||area("essen");}/* Bereiche, die Alter und Gewicht brauchen */
 /* 5.191 (Olivers Wunsch, 1.1.2027): goldene Schrift (Klasse .pro) = später kostenpflichtig, nichts ist gesperrt. Nur für uns sichtbar: Olivers Handy, PC-Seite, Handys mit Beta-Updates */
+const PROC=["","pro"].join(" ");
 function proSee(){const p=profId();return p==="oliver"||p==="pc"||!!(S.cfg&&S.cfg.main)||betaOn()||devOn();}
 function fzOn(){return area("faszien")||area("yoga");}
 function fzName(){return area("faszien")?area("yoga")?"Faszien & Yoga":"Faszien":"Yoga";}
@@ -7347,8 +7348,8 @@ function slPage(all,W){const L=slNightList(W),o=slStats(L,W),have=L.filter(x=>x.
   /* 1 · Antwort */
   if(sel){const prev=addDays(sel.k,-1),lbl=(sel.k===todayStr()?tr("Letzte Nacht"):(!wvSelD()&&!(S.wo>0)?tr("Letzte Nacht fehlt")+' · ':'')+fmtD(sel.k,true))+' · '+tr(WD[parseD(prev).getDay()])+' → '+tr(WD[parseD(sel.k).getDay()]),C=[];
     C.push(sel.m>=420?uiChip('✓ '+tr("Ziel 7 h erreicht"),'ok'):uiChip((420-sel.m<60?(420-sel.m)+' '+tr("Min"):hm((420-sel.m)*6e4))+' '+tr("unter 7 h"),'warn'));
-    if(o.ms!=null&&sel.s&&sel.e){const dv=Math.max(Math.abs(slMin(sel.s)-o.ms),Math.abs(slMin(sel.e)-o.me));C.push(dv<=30?uiChip('✓ '+tr("Regelmässig ±30 Min"),'ok'+' pro'):uiChip(tr("Abweichend")+' '+Math.round(dv)+' '+tr("Min"),'warn'+' pro'));}
-    if(o.d7n)C.push(o.debt>0?uiChip(tr("Schlafschuld")+' '+hm(o.debt*6e4),(o.debt>=180?'warn':'')+' pro'):uiChip('✓ '+tr("Keine Schlafschuld"),'ok'+' pro'));
+    if(o.ms!=null&&sel.s&&sel.e){const dv=Math.max(Math.abs(slMin(sel.s)-o.ms),Math.abs(slMin(sel.e)-o.me));C.push(dv<=30?uiChip('✓ '+tr("Regelmässig ±30 Min"),'ok'+PROC):uiChip(tr("Abweichend")+' '+Math.round(dv)+' '+tr("Min"),'warn'+PROC));}
+    if(o.d7n)C.push(o.debt>0?uiChip(tr("Schlafschuld")+' '+hm(o.debt*6e4),(o.debt>=180?'warn':'')+PROC):uiChip('✓ '+tr("Keine Schlafschuld"),'ok'+PROC));
     h+='<div class="card stack uhero" style="gap:6px"><div class="small muted">'+lbl+'</div><div class="row between" style="align-items:flex-end;flex-wrap:nowrap"><span class="wvbig num">'+hm(sel.m*6e4)+'</span><span class="small muted" style="text-align:right">'+tr("Ziel")+' 7 h'+(sel.o?'<br>'+esc(sel.o):'')+'</span></div><div class="uchips">'+C.join("")+'</div></div>';
     /* 2 · Nacht-Grafik */
     if(sel.s&&sel.e)h+='<div class="card stack" style="gap:8px"><b>'+tr("Verlauf der Nacht")+'</b>'+slHypno(sel)+'</div>';
@@ -9480,4 +9481,4 @@ document.addEventListener("visibilitychange",()=>{if(!document.hidden)appUpdateC
 </script>
 
 </body></html>
-<!--bt-sig:J/oGab8QiZelwpOv5oPNrrGdxBjd2fhmau853Gr1F90fJAKiDnHyYxHMnavOj3DGopuNPl1k3IUT+6yCWxV4AiFkg9+2iJcZhGmcnu3rryD9lFFHso+B3AnojiuGp8YWRvV9nouRAr0y3dQTAMl5yO6xo7ZHXgJrdn23iIYLjpnAa0nSxhwdrR/KCzajoYaYCXShl+u3VLi9x4E8Q0OTeSe1YRfg1t+c7bIY1wtkWUL82ZBf9n2mnASjbX68hYz4yhEcJJQiErjoaGoyBitkOGA7Rc95W7Loo9vV/N3nauTkYpcCbtd4fhpJRHKs0nfQzgdYj4FguP3XW6yBXrq6+Q==-->
+<!--bt-sig:NZE6mgt9r+cYSs7sm9Vi7z8F6LXu4E7G8eMYH9VvgXZQV42szcIA3fwLtl+/NkA9WESAtYVxq0M/MGrTfIX1/MgnIRZoR7oEZpwIfR3aCvCE/VUiHK5ctHqskt5rrb9bQNO7Kbwf+f3Gldhdj8h+xIitaeJMw1OKUxjZABZMbqZb8xPyKo2/qgOHgxTJrPXamMp4IwYTek5lR9qGcQ1d68mF5OWgbPVpPtn23jwy5/TtR39BRWATeXTbnTW0YESl6hxF8MRuHTGKoVYaktclCjdYWwt3o837HvkZwqC8xxKNnCxoWE6VwgXiQWM/QEY5LSZMatjZ4sRoRFf3XWKndg==-->
