@@ -1080,6 +1080,11 @@ html:not([data-look="bunt"]) .obseg.on{color:var(--accent-ink)}html:not([data-lo
 /* 5.190: Faszien lang oder kurz */
 .fzk{margin:0;font-weight:400}.fzk-o{display:grid;grid-template-columns:1fr 1fr;gap:8px}.fzk-o button{text-align:left;border:2px solid transparent;border-radius:14px;padding:10px 12px;background:var(--surface-2);color:var(--fg);font:inherit;cursor:pointer;display:flex;flex-direction:column;gap:4px}.fzk-o .on{border-color:var(--c)}.fzk b,.fzk-h b{font-size:.95rem}.fzk small,.fzk-h small{display:block;font-size:.85rem;line-height:1.35;color:var(--muted)}.fzk p{margin:10px 0 8px;font-size:.88rem;line-height:1.4;color:var(--muted)}.fzk-s{width:100%;min-height:44px;border:0;border-radius:12px;background:var(--surface-2);color:var(--fg);font:600 .92rem var(--f-body);cursor:pointer}.fzk-h{margin-top:10px}
 .fabsheet .fzk{margin-bottom:18px}
+
+/* 5.191: Gold = später kostenpflichtig (nur mit data-pro sichtbar) */
+html{--gold:#f2c14e}html[data-theme="light"]{--gold:#876000}.prow{display:contents}
+[data-pro] .pro,[data-pro] .prow h3,[data-pro] .slmore h4,[data-pro] .seg button.pro,[data-pro] .wvtabs button.pro{color:var(--gold)}
+[data-pro] .seg button.pro.on,[data-pro] .wvtabs button.pro.on{background:var(--gold);border-color:var(--gold);color:#1a1300}html[data-pro][data-theme="light"] :is(.seg,.wvtabs) button.pro.on{color:#fff}
 </style>
 
 <header class="top"><div class="wrap">
@@ -1105,7 +1110,7 @@ html:not([data-look="bunt"]) .obseg.on{color:var(--accent-ink)}html:not([data-lo
 <script>
 (function(){
 "use strict";
-const APP_VERSION="5.190";
+const APP_VERSION="5.191";
 /* Netz: normal über fetch; schlägt das fehl, über den Browser-fetch der WebView (CORS-fähige Ziele) */
 function xfetch(u,o){return fetch(u,o).catch(e=>{if(window.CapacitorWebFetch&&window.CapacitorWebFetch!==fetch)return window.CapacitorWebFetch(u,o);throw e;});}
 /* ---------------- Grunddaten aus dem Buch ---------------- */
@@ -1529,6 +1534,7 @@ Object.assign(I18N_EN,{"Yoga öffnen":"Open yoga","Danach startest du selbst ode
 Object.assign(I18N_EN,{"Faszien {0}×, Ziel 2–4×":"Fascia {0}×, goal 2–4×","Deine Übungen":"Your exercises","Hier stehen deine Übungen. Hake ab, was du gemacht hast. Das ⓘ zeigt dir, wie die Übung geht, mit Video.":"Here are your exercises. Tick what you have done. The ⓘ shows you how the exercise works, with a video."});
 Object.assign(I18N_EN,{"Faszien kurz":"Fascia short","Faszien lang":"Fascia long","2–3 Min · an Tagen ohne den langen Teil":"2–3 min · on days without the long part","2–3 Min":"2–3 min","an Tagen ohne den langen Teil":"on days without the long part","Drei Übungen für zwischendurch: Hüftbeuger dehnen, kurz federn und eine Dehnung über mehrere Gelenke. Alle drei stecken auch im langen Teil.":"Three exercises for in between: stretch the hip flexors, bounce briefly and one stretch across several joints. All three are also in the long part.","Lang, ca. 15 Min":"Long, approx. 15 min","Kurz, 2–3 Min":"Short, 2–3 min","Für mehr Beweglichkeit. 2–4× pro Woche, zu jeder Tageszeit.":"For more mobility. 2–4× per week, at any time of day.","Gegen langes Sitzen. An den Tagen ohne «Lang».":"Against long sitting. On the days without “long”.","Beides geht auch: ein paar Tage lang, sonst kurz. Pro Tag reicht eines, in «Lang» stecken die kurzen Übungen schon drin.":"You can do both: long on a few days, short on the others. One per day is enough, “long” already includes the short exercises.","Verteilen: 3× lang, 4× kurz":"Spread out: 3× long, 4× short","{0}× lang":"{0}× long","{0}× kurz":"{0}× short"});
 Object.assign(I18N_EN,{"Mobilität 2–4× pro Woche, ca. 10 Min, vor oder nach dem Training oder irgendwann am Tag – die 4 Buch-Übungen stecken in «Faszien lang».":"Mobility 2–4× a week, about 10 min, before or after training or any time of day – the 4 book exercises are part of “Fascia long”."});
+Object.assign(I18N_EN,{"Goldene Schrift = später kostenpflichtig":"Gold text = paid later"});
 /* ---------------- Übersetzen: tr() für Texte, trDom() nach jedem Rendern ---------------- */
 function isEN(){return S&&S.cfg&&S.cfg.lang==="en";}
 function applyLang(){const L=isEN()?L_EN:L_DE;WD.splice(0,7,...L.WD);WDM.splice(0,7,...L.WDM);MON.splice(0,12,...L.MON);document.documentElement.lang=isEN()?"en":"de";}
@@ -2214,7 +2220,7 @@ function vMehr(){/* 5.169 (Olivers Wunsch): Deine Angaben zuoberst */let h='<div
   h+=slimList("Weitere Bereiche",off.filter(k=>k!=="zyklus").map(k=>slimRow(k,k==="training"?"heute":k,lblOf(k))));
   if(pageOn("comm")&&!barTabs().includes("comm"))h+=slimList("Gemeinsam",[slimRow("comm","comm","Community",cmReady()?"":tr("in Vorbereitung"))]);
   h+=slimList("App",[slimRow("konfig","konfig","Einstellungen",tr("auch Konto & Daten")),slimRow("wissen","bibel","Wissen")]);
-  return h+'<p class="small muted" style="text-align:center;margin:0">Version '+APP_VERSION+(betaOn()?' · <b style="color:var(--pause)">BETA</b>':'')+' · '+(ggOn()?tr("gesichert in Google Drive"):ghTok()&&devOn()?"GitHub":tr("nur auf diesem Handy"))+'</p>';}
+  return h+'<p class="small muted" style="text-align:center;margin:0">Version '+APP_VERSION+(betaOn()?' · <b style="color:var(--pause)">BETA</b>':'')+' · '+(ggOn()?tr("gesichert in Google Drive"):ghTok()&&devOn()?"GitHub":tr("nur auf diesem Handy"))+'</p>'+(proSee()?'<p class="small keep" style="text-align:center;margin:0"><span class="pro">'+tr("Goldene Schrift = später kostenpflichtig")+'</span></p>':'');}
 const SUBTABS={};
 /* 5.90 (Olivers Wunsch): Buch und Ergänzungen unter einem Hauptpunkt «Wissen», inhaltlich weiter getrennt */
 function vWissen(){return hubTiles([["buecher","Buch «Protocols»","Kurzfassung, Original, Quellen"],["erg","Ergänzungen der App","Lauftest, eigene Ziele und mehr – nicht aus «Protocols»"]])+'<div class="card list ilist">'+navRow('data-tour="go"',ICONS.start||"","Rundgang durch die App",tr("Alles kurz gezeigt, Schritt für Schritt"))+'</div>';}
@@ -2253,6 +2259,8 @@ ICONS.buecher=ICONS.buch=ICONS.qv=ICONS.bibel;ICONS.erg='<svg viewBox="0 0 24 24
 function area(k){if(k==="kraft"||k==="ausdauer")return hasGoal(k);if(k==="knie")return kneeOn();if(k==="zyklus")return whOn();return (S.cfg.areas||{})[k]!==0;}
 function trainOn(){return hasGoal("kraft")||hasGoal("ausdauer");}
 function bodyOn(){return trainOn()||area("essen");}/* Bereiche, die Alter und Gewicht brauchen */
+/* 5.191 (Olivers Wunsch, 1.1.2027): goldene Schrift (Klasse .pro) = später kostenpflichtig, nichts ist gesperrt. Nur für uns sichtbar: Olivers Handy, PC-Seite, Handys mit Beta-Updates */
+function proSee(){const p=profId();return p==="oliver"||p==="pc"||!!(S.cfg&&S.cfg.main)||betaOn()||devOn();}
 function fzOn(){return area("faszien")||area("yoga");}
 function fzName(){return area("faszien")?area("yoga")?"Faszien & Yoga":"Faszien":"Yoga";}
 /* 5.142 (Olivers Fund): Dashboard ausgeschaltet = es ist ganz weg, auch aus der Leiste; vorher stand an seinem Platz die alte Trainingsseite «heute» */
@@ -2600,7 +2608,7 @@ function detKeys(v){const n={};return [...v.querySelectorAll("details:not([data-
 function detOpen(v){return detKeys(v).filter(x=>x[0].open).map(x=>x[1]);}
 function detRestore(v,L){if(L.length)detKeys(v).forEach(x=>{if(L.includes(x[1]))x[0].open=true;});}
 function render(){
-  ageSync();bookSeqFix();frTidy();applyTheme();applyLang();buntPage();
+  ageSync();bookSeqFix();frTidy();applyTheme();document.documentElement.toggleAttribute("data-pro",proSee());applyLang();buntPage();
   renderTabs();
   try{planEnsure();}catch(e){}
   const v=$("view");
@@ -4374,7 +4382,7 @@ function vVerlauf(){
     }).join("")+'</div>'+moreBtn("vs",Math.min(80,all.length),3);
   h+='</div>';
   if(area("kraft")||withData.length){h+='<div class="eyebrow pgsec">'+tr("Kraft")+'</div>';
-  h+='<div class="card"><h3>'+tr("Wie entwickelt sich eine Übung?")+'</h3>';
+  h+='<div class="card"><h3 class="pro">'+tr("Wie entwickelt sich eine Übung?")+'</h3>';
   if(withData.length){
     h+='<label class="f" style="margin-top:8px">Übung<select id="histex">'+withData.map(id=>'<option value="'+id+'"'+(id===S.histEx?" selected":"")+'>'+esc(exNames[id])+'</option>').join("")+'</select></label>'+
        histModeSeg()+'<div style="height:8px"></div>'+hperSeg("kr")+'<div id="chart1" style="margin-top:10px"></div>'+histSummary(S.histEx,1);
@@ -4611,7 +4619,7 @@ function bookSeqFix(){const c=S.cfg,P=S.plan;if(!c||!P||c.bookSeq||!isMain()||P.
    Ausdauer: pro Art UND Gerät eine Kurve, nie Velo gegen Laufband. Meter pro Herzschlag (Distanz + Puls), sonst Tempo, sonst Dauer; Intervalle = Runden. */
 const HPER=[[91,"3 Monate"],[365,"1 Jahr"],[0,"Alles"]];
 function hperOf(k){const v=(S.hper||{})[k];return v==null?0:v;}
-function hperSeg(k){const c=hperOf(k);return '<div class="seg" style="margin:0">'+HPER.map(x=>'<button type="button" data-act="hper" data-k="'+k+'" data-v="'+x[0]+'"'+(x[0]===c?' class="on"':'')+'>'+tr(x[1])+'</button>').join("")+'</div>';}
+function hperSeg(k){const c=hperOf(k);return '<div class="seg" style="margin:0">'+HPER.map(x=>'<button type="button" data-act="hper" data-k="'+k+'" data-v="'+x[0]+'" class="pro'+(x[0]===c?' on':'')+'">'+tr(x[1])+'</button>').join("")+'</div>';}
 function hperCut(k,P){const n=hperOf(k);if(!n)return P;const s=addDays(todayStr(),-n);return P.filter(p=>p.date>=s);}
 document.addEventListener("click",ev=>{const b=ev.target.closest&&ev.target.closest('[data-act="hper"]');if(!b)return;S.hper=Object.assign({},S.hper,{[b.dataset.k]:+b.dataset.v});render();});
 document.addEventListener("change",ev=>{if(ev.target&&ev.target.id==="histca"){S.histCa=ev.target.value;render();}});
@@ -4629,7 +4637,7 @@ function caSeries(g){const val={rn:s=>num(s.cardio.rounds),mb:s=>{const c=s.card
 function caPick(G){return G.find(g=>g.k===S.histCa)||G.slice().sort((a,b)=>b.L.length-a.L.length)[0];}
 function caCard(){const G=caGroups();if(!G.length)return '<div class="card"><p class="muted small" style="margin:0">'+tr("Noch keine Ausdauer-Einheit mit Dauer eingetragen.")+'</p></div>';
   const g=caPick(G),X=caSeries(g),P=hperCut("ca",X.P),u=CA_U[X.m],f=P[0],l=P[P.length-1],ch=P.length>1?Math.round((l.y-f.y)/f.y*100):null,good=X.m==="mi"?0:ch>=2?1:ch<=-2?-1:0;
-  let h='<div class="card stack" style="gap:10px"><h3>'+tr("Wie entwickelt sich deine Ausdauer?")+'</h3><label class="f">'+tr("Art und Gerät")+'<select id="histca">'+G.map(x=>'<option value="'+esc(x.k)+'"'+(x===g?' selected':'')+'>'+esc(caName(x))+' ('+x.L.length+')</option>').join("")+'</select></label>'+hperSeg("ca");
+  let h='<div class="card stack" style="gap:10px"><h3 class="pro">'+tr("Wie entwickelt sich deine Ausdauer?")+'</h3><label class="f">'+tr("Art und Gerät")+'<select id="histca">'+G.map(x=>'<option value="'+esc(x.k)+'"'+(x===g?' selected':'')+'>'+esc(caName(x))+' ('+x.L.length+')</option>').join("")+'</select></label>'+hperSeg("ca");
   h+='<div class="row between" style="align-items:baseline"><b>'+tr(u[0])+'</b>'+(l?'<span><b class="num" style="font-size:1.3rem">'+fmtKg(l.y)+'</b>'+u[1]+'</span>':'')+'</div>'+
     (P.length>1?'<div id="chartca"></div><p class="small keep" style="margin:0">'+(ch?'<b class="num" style="color:'+(good>0?'var(--ok)':good<0?'var(--pause)':'var(--muted)')+'">'+(ch>0?'+':'')+ch+' %</b> ':tr("gleich")+' ')+tr("seit")+' '+fmtDY(f.date)+'</p>':'<p class="small muted keep" style="margin:0">'+tr(P.length?"Ab der zweiten Einheit dieser Art erscheint hier die Kurve.":"Keine Werte in diesem Zeitraum.")+'</p>');
   if(X.m!=="mb"&&g.z!=="z5")h+='<p class="small muted keep" style="margin:0">'+tr("Trag Distanz und Puls ein. Dann siehst du, ob du mit gleich vielen Herzschlägen weiter kommst.")+'</p>';
@@ -7221,7 +7229,7 @@ function wvSlope(P){if(P.length<4)return null;const x=P.map(p=>dDiff(P[0][0],p[0
 function wvGK(g){return g>0?'ok':g<0?'warn':'';}
 function wvGC(g,t){return g?'<span class="wv'+wvGK(g)+'">'+t+'</span>':t;}
 function wvPeriod(all,W){const older=all.length&&all[0][0]<W.s;
-  return '<div class="seg" style="margin:0">'+WV_P.map(p=>'<button type="button" data-act="wvp" data-p="'+p[0]+'"'+(p[0]===S.wp?' class="on"':'')+'>'+tr(p[0]==="J"?"J":p[0]==="A"?"Alle":p[0])+'</button>').join("")+'</div>'+
+  return '<div class="seg" style="margin:0">'+WV_P.map(p=>'<button type="button" data-act="wvp" data-p="'+p[0]+'" class="'+(["W","M"].includes(p[0])?'':'pro')+(p[0]===S.wp?' on':'')+'">'+tr(p[0]==="J"?"J":p[0]==="A"?"Alle":p[0])+'</button>').join("")+'</div>'+
   '<div class="row between" style="align-items:center;flex-wrap:nowrap"><button type="button" class="btn ghost sm" data-act="wvo" data-n="1" aria-label="'+tr("Zeitraum davor")+'"'+(W.all||!older?' disabled':'')+'>‹</button><b>'+wvRange(W)+'</b><button type="button" class="btn ghost sm" data-act="wvo" data-n="-1" aria-label="'+tr("Zeitraum danach")+'"'+(W.all||!(S.wo>0)?' disabled':'')+'>›</button></div>';}
 function wvUnit(m){const u=wvDef(m)[2];return u&&m!=="sl"&&m!=="st"?' '+u:'';}
 /* 5.123 (Olivers Wunsch): auf allen Reitern dieselbe Zeile – Werte sind Tendenzen, keine Messung im Labor */
@@ -7231,10 +7239,10 @@ function wtTip(){return tip(tr("Warum schwankt mein Gewicht?"),'<ul class="tight
 function wtNote(){return '<div class="wvnote small muted"><span>'+tr("Schau beim Gewicht auf Monate, nicht auf Tage.")+'</span>'+wtTip()+'</div>';}
 function wvNote(m){if(m==="w")return wtNote();return '<div class="wvnote small muted"><span>'+tr("Die Tendenz zählt, nicht der einzelne Wert.")+'</span>'+tip("So liest du die Werte",'<ul class="tight"><li>'+(m==="v"?["Die HRV misst, wie stark die Abstände zwischen deinen Herzschlägen schwanken. Sie ist sehr persönlich: Vergleiche sie nur mit deinen eigenen Werten, nicht mit anderen.","Warum? Wie hoch sie ist, hängt stark von den Genen und vom Alter ab, dazu von der Fitness. Mit den Jahren sinkt sie bei allen. Zwei gesunde, gleich alte Menschen können darum ganz verschiedene Werte haben. Auch Uhren messen nicht alle gleich.","Bei dir selbst ist der Vergleich sinnvoll: Gene und Alter bleiben gleich. Sinkt dein Schnitt über mehrere Tage, steckt oft etwas dahinter, zum Beispiel wenig Schlaf, Alkohol, Stress, hartes Training oder eine Krankheit."].map(x=>tr(x)+'</li><li>').join(""):'')/* 5.126 */+tr("Uhr, Waage und App messen nicht wie ein Labor. Vieles ist geschätzt, zum Beispiel Körperfett, Schlafphasen, Kalorien und VO₂max.")+'</li><li>'+tr("Vergleiche dich mit dir selbst, über mehrere Wochen. Ein einzelner Tag sagt wenig.")+'</li><li>'+tr("«Tendenz» vergleicht den Durchschnitt der letzten Werte mit dem der ersten im gewählten Zeitraum, je höchstens 7 Werte. Grün ist die gute Richtung, orange die schlechte, grau ist stabil oder neutral.")+'</li><li>'+(m==="sl"?tr("Schlafziel 7 Stunden: Das ist die allgemeine Empfehlung für Erwachsene, mindestens 7 Stunden. Wie viel du brauchst, ist verschieden. Bist du tagsüber wach und fit, passt deine Menge.")+'</li><li>':'')+tr("Miss immer gleich: gleiches Gerät, gleiche Tageszeit. Nach einem Gerätewechsel können die Werte springen.")+'</li><li>'+tr("Die Werte ersetzen keine ärztliche Untersuchung. Wenn dich etwas beunruhigt oder du Beschwerden hast, frag eine Ärztin oder einen Arzt.")+'</li></ul>')+'</div>';}
 function vWerte(){if(!WV_M.some(x=>x[0]===S.wm)||!wvOn(S.wm))S.wm=(WV_M.find(x=>wvOn(x[0]))||WV_M[0])[0];if(!S.wpU||!WV_P.some(x=>x[0]===S.wp))S.wp=S.wm==="w"||S.wm==="kf"?"3M":"W";/* 5.136: Gewicht und Körperfett öffnen mit 3 Monaten */const m=S.wm,def=wvDef(m),all=wvSeries(m),W=wvWin(all),P=all.filter(x=>x[0]>=W.s&&x[0]<=W.e),goal=wvGoal(m),last=all[all.length-1];
-  let h=kwSeg()+'<div class="wvtabs" role="tablist">'+WV_M.filter(x=>wvOn(x[0])).filter(x=>x[0]!=="pu"||m==="pu"||puAny()).map(x=>'<button type="button" role="tab" data-act="wv" data-m="'+x[0]+'" aria-selected="'+(x[0]===m)+'"'+(x[0]===m?' class="on"':'')+'>'+tr(x[1])+'</button>').join("")+'</div>';
+  let h=kwSeg()+'<div class="wvtabs" role="tablist">'+WV_M.filter(x=>wvOn(x[0])).filter(x=>x[0]!=="pu"||m==="pu"||puAny()).map(x=>'<button type="button" role="tab" data-act="wv" data-m="'+x[0]+'" aria-selected="'+(x[0]===m)+'" class="'+(x[0]==="pu"?'pro':'')+(x[0]===m?' on':'')+'">'+tr(x[1])+'</button>').join("")+'</div>';
   h+=wvNote(m);/* 5.123 */
   const tapHint='<p class="small muted" style="margin:0">'+tr("Punkt oder Balken antippen = Wert anzeigen.")+'</p>';
-  if(m==="sl")return h+slPage(all,W,P);if(m==="pu")return h+puPage();/* 5.122 */
+  if(m==="sl")return h+slPage(all,W,P);if(m==="pu")return h+'<div class="prow">'+puPage()+'</div>';/* 5.122 */
   /* 1 · Antwort */
   const vs=P.map(x=>x[1]),f=P[0],l=P[P.length-1],chg=["w","kf"].includes(m),U=wvUnit(m),C=[];
   /* 5.121: was sich über den Tag erst füllt (Schritte, Gegessen, Protein), vergleicht bis gestern – sonst sähe jeder Morgen schlecht aus */
@@ -7339,8 +7347,8 @@ function slPage(all,W){const L=slNightList(W),o=slStats(L,W),have=L.filter(x=>x.
   /* 1 · Antwort */
   if(sel){const prev=addDays(sel.k,-1),lbl=(sel.k===todayStr()?tr("Letzte Nacht"):(!wvSelD()&&!(S.wo>0)?tr("Letzte Nacht fehlt")+' · ':'')+fmtD(sel.k,true))+' · '+tr(WD[parseD(prev).getDay()])+' → '+tr(WD[parseD(sel.k).getDay()]),C=[];
     C.push(sel.m>=420?uiChip('✓ '+tr("Ziel 7 h erreicht"),'ok'):uiChip((420-sel.m<60?(420-sel.m)+' '+tr("Min"):hm((420-sel.m)*6e4))+' '+tr("unter 7 h"),'warn'));
-    if(o.ms!=null&&sel.s&&sel.e){const dv=Math.max(Math.abs(slMin(sel.s)-o.ms),Math.abs(slMin(sel.e)-o.me));C.push(dv<=30?uiChip('✓ '+tr("Regelmässig ±30 Min"),'ok'):uiChip(tr("Abweichend")+' '+Math.round(dv)+' '+tr("Min"),'warn'));}
-    if(o.d7n)C.push(o.debt>0?uiChip(tr("Schlafschuld")+' '+hm(o.debt*6e4),o.debt>=180?'warn':''):uiChip('✓ '+tr("Keine Schlafschuld"),'ok'));
+    if(o.ms!=null&&sel.s&&sel.e){const dv=Math.max(Math.abs(slMin(sel.s)-o.ms),Math.abs(slMin(sel.e)-o.me));C.push(dv<=30?uiChip('✓ '+tr("Regelmässig ±30 Min"),'ok'+' pro'):uiChip(tr("Abweichend")+' '+Math.round(dv)+' '+tr("Min"),'warn'+' pro'));}
+    if(o.d7n)C.push(o.debt>0?uiChip(tr("Schlafschuld")+' '+hm(o.debt*6e4),(o.debt>=180?'warn':'')+' pro'):uiChip('✓ '+tr("Keine Schlafschuld"),'ok'+' pro'));
     h+='<div class="card stack uhero" style="gap:6px"><div class="small muted">'+lbl+'</div><div class="row between" style="align-items:flex-end;flex-wrap:nowrap"><span class="wvbig num">'+hm(sel.m*6e4)+'</span><span class="small muted" style="text-align:right">'+tr("Ziel")+' 7 h'+(sel.o?'<br>'+esc(sel.o):'')+'</span></div><div class="uchips">'+C.join("")+'</div></div>';
     /* 2 · Nacht-Grafik */
     if(sel.s&&sel.e)h+='<div class="card stack" style="gap:8px"><b>'+tr("Verlauf der Nacht")+'</b>'+slHypno(sel)+'</div>';
@@ -7358,7 +7366,7 @@ function slPage(all,W){const L=slNightList(W),o=slStats(L,W),have=L.filter(x=>x.
   const P=all.filter(x=>x[0]>=W.s&&x[0]<=W.e);let grid='';
   if(P.length){const vs=P.map(x=>x[1]),avg=vs.reduce((a,b)=>a+b,0)/vs.length;grid='<div class="tggrid">'+[["Ø",wvFmt("sl",avg)],[tr("Trend"),(T=>T?wvGC(T.g,wvFmt("sl",T.d,1)):"–")(wvTrend("sl",P))],[tr("Höchster"),wvFmt("sl",Math.max(...vs))],[tr("Tiefster"),wvFmt("sl",Math.min(...vs))]].map(k=>'<div class="tgm"><span>'+k[0]+'</span><b>'+k[1]+'</b></div>').join("")+'</div>';}
   const inner=grid+slTimes(L)+slMore(L,W,o);
-  if(inner)h+=uiMore("slmehr",tr("Mehr Auswertungen"),tr("Schlafzeiten · Regelmässigkeit · Werktag/Wochenende · Phasen · Puls & HRV"),inner);
+  if(inner)h+=uiMore("slmehr",'<span class="pro">'+tr("Mehr Auswertungen")+'</span>',tr("Schlafzeiten · Regelmässigkeit · Werktag/Wochenende · Phasen · Puls & HRV"),inner);
   return h;}
 /* ---------- 5.119 (Olivers Wunsch): verbrannte Kalorien pro Einheit, zählen am selben Tag zum Kalorienziel ----------
    Die Stufe «Alltag» (cfg.act) meint darum nur noch den Alltag OHNE Training, sonst zählt Training doppelt. cfg.actV=2 = so gewählt.
@@ -9472,4 +9480,4 @@ document.addEventListener("visibilitychange",()=>{if(!document.hidden)appUpdateC
 </script>
 
 </body></html>
-<!--bt-sig:n8lvDshcYcJcAzOF0b8V4N7f0Nhzw/1jUOBJIlR7gffJZ+c/qLOZjg8A7AiffGujQ/INhi1bNnnu+SCCAxwKwGVwrQ+0U8F1q0zbuVn+E6A7olKjOdHKx9o+rKyUl3ulg9zvYyf/RoMC14DT9V389qS/+rwAGd2nKMRCTou17CpNVQphVHUvz63IpNCrbb3gUVxzI+D/yi1xcxt/khbJMgQ0QD+TU22FfvijELVj8CvKExvJrLD4kqsNaCJQNT+N+nkf0aslaZ0yjQ9bhm4ipj3gUTkCLzUOG4w407gWbyQ7lNd9giZkKmN4/JG05RROisejTwhCBdfXaAsQVLQqDg==-->
+<!--bt-sig:J/oGab8QiZelwpOv5oPNrrGdxBjd2fhmau853Gr1F90fJAKiDnHyYxHMnavOj3DGopuNPl1k3IUT+6yCWxV4AiFkg9+2iJcZhGmcnu3rryD9lFFHso+B3AnojiuGp8YWRvV9nouRAr0y3dQTAMl5yO6xo7ZHXgJrdn23iIYLjpnAa0nSxhwdrR/KCzajoYaYCXShl+u3VLi9x4E8Q0OTeSe1YRfg1t+c7bIY1wtkWUL82ZBf9n2mnASjbX68hYz4yhEcJJQiErjoaGoyBitkOGA7Rc95W7Loo9vV/N3nauTkYpcCbtd4fhpJRHKs0nfQzgdYj4FguP3XW6yBXrq6+Q==-->
