@@ -1142,7 +1142,7 @@ html[data-sz]:is([data-szt="log"],[data-szt="szdone"]) #hdr{visibility:hidden}
 <script>
 (function(){
 "use strict";
-const APP_VERSION="5.153";
+const APP_VERSION="5.154";
 /* Netz: normal über fetch; schlägt das fehl, über den Browser-fetch der WebView (CORS-fähige Ziele) */
 function xfetch(u,o){return fetch(u,o).catch(e=>{if(window.CapacitorWebFetch&&window.CapacitorWebFetch!==fetch)return window.CapacitorWebFetch(u,o);throw e;});}
 /* ---------------- Grunddaten aus dem Buch ---------------- */
@@ -1503,6 +1503,8 @@ Object.assign(I18N_EN,{"Beine waren seit {0} Tagen nicht dran":"You have not tra
 Object.assign(I18N_EN,{"Dieses Training ist nicht von heute. Ort antippen startet die Uhr, zum Nachtragen «Nur ansehen» wählen.":"This session is not from today. Tap a place to start the clock, or choose “View only” to add it later."});
 /* 5.153 */
 Object.assign(I18N_EN,{"Zusätzlich geplant":"Also planned","Ziel 2–4× pro Woche, je etwa 15 Min":"Goal 2–4× per week, about 15 min each","Dein Programm: jeden Tag":"Your programme: every day","Dein Programm: 2× pro Woche":"Your programme: twice a week","Dein Programm: 3× pro Woche, dazwischen 1 Tag Pause":"Your programme: 3× per week with 1 rest day in between","{0} von {1} gemacht":"{0} of {1} done","{0}× gemacht":"Done {0}×","Keine Tage gewählt":"No days chosen","Heute ist kein Knie-Tag in deinem Plan.":"Today is not a knee day in your plan.","Knie":"Knee","in der Einheit den Ort auf Hotel ändern":"change the place to Hotel in the session"});
+/* 5.154 */
+Object.assign(I18N_EN,{"Wo hast du trainiert?":"Where did you train?","Ort antippen, dann deine Werte eintragen. Es läuft keine Uhr.":"Tap the place, then enter your values. No clock is running.","Nicht gemacht? Heute nachholen":"Missed it? Do it today","Nachgetragen":"Added later","Nachtragen, ohne Uhr":"Added later, no clock","Dieses Training ist erst später geplant. Ort antippen startet es schon heute, es wird heute eingetragen.":"This session is planned for later. Tap a place to start it today. It is logged for today.","Dieses Training ist erst später geplant.":"This session is planned for later."});
 /* ---------------- Übersetzen: tr() für Texte, trDom() nach jedem Rendern ---------------- */
 function isEN(){return S&&S.cfg&&S.cfg.lang==="en";}
 function applyLang(){const L=isEN()?L_EN:L_DE;WD.splice(0,7,...L.WD);WDM.splice(0,7,...L.WDM);MON.splice(0,12,...L.MON);document.documentElement.lang=isEN()?"en":"de";}
@@ -2283,6 +2285,7 @@ function sessLocked(id){const run=fabRunning();if(!run||run===id)return false;co
   el.addEventListener("click",ev=>{const b=ev.target.closest("[data-lk]");if(ev.target===el){fabClose();return;}if(!b)return;fabClose();
     if(b.dataset.lk==="open"){S.active=run;go("log");}else if(b.dataset.lk==="end"){S.active=run;stopSheet();}});
   return true;}
+function goAs(loc){const id=S.active,x=S.sessions[id];if(!x)return;if(loc)locSet(x,loc);if(!x.start)x.start=Date.now();save("sessions",id,0);if(HR.st==="on"&&!HR.rec)hrStart();else render();}
 function fabTap(){const run=fabRunning();if(run){fabRunSheet(run);return;}fabGo();}
 function fabNext(){const t=todayStr();
   const n=dayNFor(t),d=dayF(n),s=S.sessions[sessId(t,n)];
@@ -2341,16 +2344,25 @@ function sessDrop(id){if(HR.rec&&HR.rec.sid===id)hrCancel();else if(HR.rec)hrSto
 function stopBtn(){return '';}
 document.addEventListener("click",ev=>{const b=ev.target.closest&&ev.target.closest('[data-act="sessstop"]');if(b){ev.preventDefault();stopSheet();}});
 /* Einheit über Plan/Woche/Liste geöffnet, noch nicht gestartet → fragen «Einheit starten?» */
-function askStart(){const id=S.active,s=S.sessions[id];if(!s||s.start||s.end||s.kind==="mob")return;fabClose();
+/* 5.154 (Olivers Fund): vergangener Tag, nie gestartet = nachtragen. Keine Uhr, kein Start, Frage «Wo hast du trainiert?» */
+function sessPast(s){return !!s&&!s.start&&s.date<todayStr();}
+function askPast(id,s){if(hasData(s)||!locOpts(s).length)return;const re=!s.free&&!fabRunning(),el=document.createElement("div");el.id="fabsheet";el.className="fabback";
+  el.innerHTML='<div class="fabsheet" role="dialog" aria-modal="true"><div class="eyebrow">'+esc(fmtD(s.date,true))+' · '+tr("Nachtragen")+'</div><h2 style="margin:4px 0 6px">'+tr("Wo hast du trainiert?")+'</h2><p class="fabnext" style="margin:0 0 6px"><b>'+esc(tr(s.title||"Einheit"))+'</b></p>'+
+    '<p class="small muted" style="margin:0 0 14px">'+tr("Ort antippen, dann deine Werte eintragen. Es läuft keine Uhr.")+'</p>'+locBtns(s,'data-ap="loc" data-loc')+
+    (re?'<button class="btn block" data-ap="today" type="button" style="margin-top:16px">'+tr("Nicht gemacht? Heute nachholen")+'</button>':'')+'<button class="btn ghost block" data-ap="x" type="button" style="margin-top:8px">'+tr("Nur ansehen")+'</button></div>';
+  document.body.appendChild(el);if(isEN())trDom(el);
+  el.addEventListener("click",ev=>{const b=ev.target.closest("[data-ap]");if(ev.target!==el&&!b)return;fabClose();const a=b?b.dataset.ap:"x";
+    if(a==="loc"){locSet(s,b.dataset.loc);save("sessions",id,0);render();}else if(a==="today"){fabStart(todayStr(),s.dayN);}});}
+function askStart(){const id=S.active,s=S.sessions[id];if(!s||s.start||s.end||s.kind==="mob")return;fabClose();if(sessPast(s)){askPast(id,s);return;}
   const today=s.date===todayStr(),wo=locOpts(s).length,el=document.createElement("div");el.id="fabsheet";el.className="fabback";
   el.innerHTML='<div class="fabsheet" role="dialog" aria-modal="true"><div class="eyebrow">'+esc(today?tr("Heute"):fmtD(s.date,true))+'</div>'+
     '<h2 style="margin:4px 0 6px">'+tr(wo?"Wo trainierst du?":"Einheit starten?")+'</h2><p class="fabnext" style="margin:0 0 6px"><b>'+esc(tr(s.title||"Einheit"))+'</b></p>'+
-    '<p class="small muted" style="margin:0 0 14px">'+tr(wo&&!today?"Dieses Training ist nicht von heute. Ort antippen startet die Uhr, zum Nachtragen «Nur ansehen» wählen.":wo?"Ort antippen, dann läuft die Uhr."+(HR.st==="on"?" Puls wird aufgezeichnet.":""):today?"Die Uhr läuft ab jetzt, der Start-Knopf wird grün."+(HR.st==="on"?" Puls wird aufgezeichnet.":""):"Dieses Training ist nicht von heute. Zum Nachtragen einfach «Nur ansehen» wählen.")+'</p>'+
-    (wo?locBtns(s,'data-as="go" data-loc')+(!today||s.free||s.kind==="knee"?'':'<div class="locs" style="margin-top:8px"><button type="button" class="loc" data-as="free">'+locSvg("free")+'<span><b>'+tr("Freies Training")+'</b><small>'+tr("Etwas anderes als im Plan")+'</small></span></button></div>')/* 5.132 (Olivers Wunsch) */:'<button class="btn primary block" data-as="go" type="button">▶ '+tr("Jetzt starten")+'</button>')+'<button class="btn ghost block" data-as="x" type="button" style="margin-top:8px">'+tr(today?"Nur ansehen":"Nur ansehen / nachtragen")+'</button></div>';
+    '<p class="small muted" style="margin:0 0 14px">'+tr(wo&&!today?"Dieses Training ist erst später geplant. Ort antippen startet es schon heute, es wird heute eingetragen.":wo?"Ort antippen, dann läuft die Uhr."+(HR.st==="on"?" Puls wird aufgezeichnet.":""):today?"Die Uhr läuft ab jetzt, der Start-Knopf wird grün."+(HR.st==="on"?" Puls wird aufgezeichnet.":""):"Dieses Training ist erst später geplant.")+'</p>'+
+    (wo?locBtns(s,'data-as="go" data-loc')+(!today||s.free||s.kind==="knee"?'':'<div class="locs" style="margin-top:8px"><button type="button" class="loc" data-as="free">'+locSvg("free")+'<span><b>'+tr("Freies Training")+'</b><small>'+tr("Etwas anderes als im Plan")+'</small></span></button></div>')/* 5.132 (Olivers Wunsch) */:'<button class="btn primary block" data-as="go" type="button">▶ '+tr("Jetzt starten")+'</button>')+'<button class="btn ghost block" data-as="x" type="button" style="margin-top:8px">'+tr("Nur ansehen")+'</button></div>';
   document.body.appendChild(el);if(isEN())trDom(el);
   el.addEventListener("click",ev=>{const b=ev.target.closest("[data-as]");if(ev.target===el||(b&&b.dataset.as==="x")){fabClose();setTimeout(()=>whPopMaybe(id),60);return;}
     if(b&&b.dataset.as==="free"){fabClose();S.fz=null;go("frei");return;}
-    if(b&&b.dataset.as==="go"){fabClose();const x=S.sessions[id];if(!x||sessLocked(id))return;if(b.dataset.loc)locSet(x,b.dataset.loc);if(!x.start){x.start=Date.now();save("sessions",id,0);}if(HR.st==="on"&&!HR.rec)hrStart();else render();setTimeout(()=>whPopMaybe(id),60);}});}
+    if(b&&b.dataset.as==="go"){fabClose();let x=S.sessions[id];if(!x||sessLocked(id))return;/* 5.154: späteres Training vorziehen = heute eintragen, wie beim Start-Knopf */if(!today&&!x.free&&x.kind!=="knee"&&!hasData(x)&&openSession(todayStr(),x.dayN)){delete S.sessions[id];save("sessions",id,0);goAs(b.dataset.loc);return;}if(b.dataset.loc)locSet(x,b.dataset.loc);if(!x.start){x.start=Date.now();save("sessions",id,0);}if(HR.st==="on"&&!HR.rec)hrStart();else render();setTimeout(()=>whPopMaybe(id),60);}});}
 /* ---------------- Ziel der Einheit und «vorzeitig beendet» (5.75, Olivers Wunsch 27.12.2026) ----------------
    Ausdauer/Freies mit Dauer: Minuten (untere Grenze, z. B. 45 von 45–75; HIIT = alle Runden). Kraft: geplante Sätze, freies Krafttraining mit eigener Dauer: Minuten (optionale Übungen zählen nicht, ✓ erledigte ganz).
    Knie und Einheiten ohne Ziel: null. Beim Beenden vor dem Ziel fragt stopSheet nach und merkt sich s.early={u:"min"|"set",z:Ziel}; der Vermerk
@@ -2385,11 +2397,11 @@ function locBtns(s,attr){return locList(locOpts(s),locOf(s),attr);}
 function locList(L,cur,attr){return '<div class="locs">'+L.map(x=>'<button type="button" class="loc'+(x[0]===cur?' on':'')+'" '+attr+'="'+x[0]+'">'+locSvg(x[0])+'<span><b>'+esc(x[1])+'</b><small>'+esc(x[2])+'</small></span></button>').join("")+'</div>';}
 /* in der Einheit: kleiner Knopf mit dem Ort, antippen = wechseln */
 function locChip(s){const o=locOpts(s);if(!o.length)return "";const x=o.find(y=>y[0]===locOf(s));return '<button type="button" class="locchip" data-act="locchg">'+locSvg(x?x[0]:"gym")+'<span>'+(x?esc(x[1]):tr("Ort wählen"))+'</span><small>'+tr("ändern")+'</small></button>';}
-function locSheet(){const id=S.active,s=S.sessions[id];if(s)locPick(locOpts(s),locOf(s),k=>{locSet(s,k);save("sessions",id,0);});}
+function locSheet(){const id=S.active,s=S.sessions[id];if(s)S.locPast=sessPast(s),locPick(locOpts(s),locOf(s),k=>{locSet(s,k);save("sessions",id,0);});}
 /* 5.152: dasselbe Fenster für alle Orte – Einheit, freies Krafttraining, Kraft & Rekorde */
 function locPick(L,cur,cb){fabClose();const el=document.createElement("div");el.id="fabsheet";el.className="fabback";
-  el.innerHTML='<div class="fabsheet" role="dialog" aria-modal="true"><h2 style="margin:0 0 12px">'+tr("Wo trainierst du?")+'</h2>'+locList(L,cur,"data-loc")+'<button class="btn ghost block" data-lx="1" type="button" style="margin-top:10px">'+tr("Abbrechen")+'</button></div>';
-  document.body.appendChild(el);el.addEventListener("click",ev=>{const b=ev.target.closest("[data-loc]");if(b){cb(b.dataset.loc);fabClose();render();return;}if(ev.target===el||ev.target.closest("[data-lx]"))fabClose();});}
+  el.innerHTML='<div class="fabsheet" role="dialog" aria-modal="true"><h2 style="margin:0 0 12px">'+tr(S.locPast?"Wo hast du trainiert?":"Wo trainierst du?")+'</h2>'+locList(L,cur,"data-loc")+'<button class="btn ghost block" data-lx="1" type="button" style="margin-top:10px">'+tr("Abbrechen")+'</button></div>';
+  S.locPast=false;document.body.appendChild(el);el.addEventListener("click",ev=>{const b=ev.target.closest("[data-loc]");if(b){cb(b.dataset.loc);fabClose();render();return;}if(ev.target===el||ev.target.closest("[data-lx]"))fabClose();});}
 function placeChip(cur,attrs){const k=placeOf(cur);return '<button type="button" class="locchip" '+attrs+'>'+locSvg(k)+'<span>'+esc(placeName(k))+'</span><small>'+tr("ändern")+'</small></button>';}
 document.addEventListener("click",ev=>{const b=ev.target.closest&&ev.target.closest("[data-pl]");if(!b)return;const n=b.dataset.n;
   locPick(placeOpts(),placeOf(b.dataset.m),b.dataset.pl==="kv"?k=>{S.kView=S.kView||{};S.kView[n]=k;}:k=>{const z=S.fz=S.fz||{};z.place=k;z.groups=(z.groups||[]).filter(g=>frGroups(k).includes(g));z.man=[];z.off=[];z.ex=frPick(z);});});
@@ -2497,7 +2509,7 @@ function szLogPage(){const s=S.sessions[S.active];if(!s)return '<div class="szfu
       (z5?'<button type="button" class="szgo o" data-act="'+(tm?"hiitpz":"hiit")+'">'+tr(tm?T.paused?"Timer fortsetzen":"Timer pausieren":"Intervall-Timer starten")+'</button>':'')+szPzEnd(pz)+'</div>'+
       '<div class="szin">'+uiMore("szcd",tr("Werte und Hinweise"),tr("Aktivität, Distanz, Zielpuls"),inner)+'</div></div>';}
   return '<div class="szfull szl'+(sw?' szw':'')+(live?' live':'')+'"><div class="szsc low">'+szSvg(SZ_C[k][0],{kraft:"0 118 390 250",knie:"0 190 390 250",yoga:"0 190 390 250"}[k]||"0 190 390 250",true,"YMid")+'<button type="button" class="szback" data-act="back" aria-label="'+tr("Zurück")+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>'+(sw?locChip(s).replace('class="locchip','class="locchip szloc'):'')+clock+'</div>'+
-    '<div class="szs"><div class="szh1"><span>'+title+'</span>'+(live?'<button type="button" class="szlink" data-szend="1">'+tr("Beenden")+'</button>':'<span>'+fmtD(s.date)+'</span>')+'</div>'+(!s.start&&!s.end?szGo('data-act="startsess"',"Starten"):'')+'<div class="stack szinner">'+inner+'</div></div></div>';}
+    '<div class="szs"><div class="szh1"><span>'+title+'</span>'+(live?'<button type="button" class="szlink" data-szend="1">'+tr("Beenden")+'</button>':'<span>'+fmtD(s.date)+'</span>')+'</div>'+(!s.start&&!s.end&&!sessPast(s)?szGo('data-act="startsess"',"Starten"):'')+'<div class="stack szinner">'+inner+'</div></div></div>';}
 function szPzEnd(pz){return '<div class="sz2"><button type="button" class="szgo" data-szpz="1">'+tr(pz?"Fortsetzen":"Pausieren")+'</button><button type="button" class="szgo o" data-szend="1">'+tr("Beenden")+'</button></div>';}
 function szLeft(z,n){return n>=z?tr("Ziel erreicht"):tr("Noch {0} Min bis zum Ziel").replace("{0}",Math.max(1,Math.round(z-n)));}
 /* jede Sekunde aus der Uhr (160): Balken nachführen, ohne neu zu zeichnen */
@@ -3135,7 +3147,7 @@ function vLogStd(){
   let h='<div class="row between"><button class="btn ghost sm" data-act="back" type="button">← Zurück</button><span class="typebadge t-'+s.kind+'">'+(s.kind==="knee"?"Knie":s.free?"Frei":"Tag "+s.dayN)+'</span></div>';
   h+='<div class="card"><h2>'+esc(d.title)+'</h2><p class="muted small">'+esc(d.type==="cardio"&&cardioCustom(d)?cardioLine(d):(d.sub||""))+'</p>'+
      '<div class="grid2" style="margin-top:10px"><label class="f">Datum<input type="date" id="s-date" value="'+s.date+'"></label>'+
-     '<div><div class="small muted">Dauer · Ziel '+(s.kind==="cardio"?cardioDur(d):s.kind==="knee"?"ca. 10":s.kind==="frei"?(d.dur||"–"):(s.free&&d.dur)||"60 ± 20")+' Min</div>'+(s.start?'<div class="row" style="gap:8px;align-items:center"><div class="clock" id="sclock">0:00</div>'+stopBtn(s)+'</div>':'<button class="btn primary" data-act="startsess" type="button">▶ Training starten</button>')+'</div></div>'+
+     '<div><div class="small muted">Dauer · Ziel '+(s.kind==="cardio"?cardioDur(d):s.kind==="knee"?"ca. 10":s.kind==="frei"?(d.dur||"–"):(s.free&&d.dur)||"60 ± 20")+' Min</div>'+(s.start?'<div class="row" style="gap:8px;align-items:center"><div class="clock" id="sclock">0:00</div>'+stopBtn(s)+'</div>':sessPast(s)?'<b>'+tr(s.end?"Nachgetragen":"Nachtragen, ohne Uhr")+'</b>':'<button class="btn primary" data-act="startsess" type="button">▶ Training starten</button>')+'</div></div>'+
      (s.kind==="kraft"?'<p class="small muted" style="margin-top:8px">'+phaseName(phase)+' · Grundübungen '+rangeTxt("V",phase)+' · Einzelübungen '+rangeTxt("I",phase)+'. Erst 5 Min Ganzkörper-Warm-up (S. 233).</p>':'')+earlyBox(s)+tkLine(s)+'</div>';
   h+=whLogCard(s);
   if(s.kind!=="cardio")h+=hrSessBox(s);
@@ -3286,7 +3298,7 @@ function cardioCard(s,d){
   if(!d.ownc&&key==="z34"&&!kneeMode()) h+='<p class="small">🏃 <b>Cooper-Tipp:</b> als Tempolauf auf dem Laufband (1 % Steigung). Tempo so wählen, dass der Puls bei ~'+tgt+' bpm liegt und notieren. Wird das Tempo bei gleichem Puls über die Wochen höher, wirst du schneller. <span class="pg">nicht im Buch</span></p>';
   if(!d.ownc&&key==="z2"&&!kneeMode()) h+='<p class="small muted">Optional fürs Laufen: Teil der Einheit lockerer Lauf oder Gehen mit Steigung – Umfang vor Tempo steigern. <span class="pg">nicht im Buch</span></p>';
   if(key==="z2") h+='<label class="check"><input type="checkbox" data-c="nasal"'+(c.nasal?" checked":"")+'><span>Durchgehend Nasenatmung geschafft</span></label>';
-  if(key==="z5") h+='<div class="row"><label class="f" style="flex:1">Arbeit (s)<input inputmode="numeric" id="hiit-w" value="'+(c.hw||cardioIv(d).w)+'"></label><label class="f" style="flex:1">Erholung (s)<input inputmode="numeric" id="hiit-r" value="'+(c.hr2||cardioIv(d).r)+'"></label><label class="f" style="flex:1">Runden<input inputmode="numeric" id="hiit-n" value="'+(c.hn||cardioIv(d).n)+'"></label></div>'+(T.hiit===S.active&&timerLive()?'<div class="row" style="gap:8px"><button class="btn primary" style="flex:1" data-act="hiitpz" type="button">'+(T.paused?'▶ '+tr("Timer fortsetzen"):'⏸ '+tr("Timer pausieren"))+'</button><button class="btn" style="flex:1" data-act="hiitstop" type="button">■ '+tr("Timer beenden")+'</button></div>':'<button class="btn primary" data-act="hiit" type="button">Intervall-Timer starten</button>')+'<p class="small muted">Mit 3 Min Einfahren davor und 3 Min Ausfahren danach.</p>';
+  if(key==="z5") h+='<div class="row"><label class="f" style="flex:1">Arbeit (s)<input inputmode="numeric" id="hiit-w" value="'+(c.hw||cardioIv(d).w)+'"></label><label class="f" style="flex:1">Erholung (s)<input inputmode="numeric" id="hiit-r" value="'+(c.hr2||cardioIv(d).r)+'"></label><label class="f" style="flex:1">Runden<input inputmode="numeric" id="hiit-n" value="'+(c.hn||cardioIv(d).n)+'"></label></div>'+(T.hiit===S.active&&timerLive()?'<div class="row" style="gap:8px"><button class="btn primary" style="flex:1" data-act="hiitpz" type="button">'+(T.paused?'▶ '+tr("Timer fortsetzen"):'⏸ '+tr("Timer pausieren"))+'</button><button class="btn" style="flex:1" data-act="hiitstop" type="button">■ '+tr("Timer beenden")+'</button></div>':sessPast(s)?'':'<button class="btn primary" data-act="hiit" type="button">Intervall-Timer starten</button>')+(sessPast(s)?'':'<p class="small muted">Mit 3 Min Einfahren davor und 3 Min Ausfahren danach.</p>');
   return h+'</div>';
 }
 function lastCardio(key,before){return sessionsSorted().filter(s=>s.kind==="cardio"&&s.date<before&&day(s.dayN).cardio===key&&num(s.cardio&&s.cardio.min)!=null);}
@@ -3517,7 +3529,7 @@ function hrLive(page,s){
 function hrBox(key,s){return hrSummary(s.cardio||{},key,day(s.dayN))+hrLive(false,s)+'<button class="btn sm ghost" data-tab="puls" type="button" style="align-self:flex-start">♥ Herzfrequenz-Monitor öffnen →</button>';}
 /* Puls in Kraft-, Knie- und anderen Einheiten: kompakt; Ø/max landen in s.hr */
 function hrSessBox(s){const on=HR.st==="on"||HR.st==="lost",rec=HR.rec&&HR.rec.sid===S.active,dd=s.free?day(s.dayN):null,zr=zoneFor(null,dd),sum=(zr?'<div class="card row between" style="padding:12px 16px"><span class="small"><b>'+tr("Zielpuls")+'</b></span><b class="num">'+Math.round(zr[0])+"–"+Math.round(zr[1])+' bpm</b></div>':"")+(s.hr&&s.hr.hrz?hrSummary(s.hr,null,dd):"");
-  if(!bleP())return sum;
+  if(!bleP()||sessPast(s))return sum;
   if(!on)return sum+'<div class="card hrsess"><div class="row between" style="gap:8px;flex-wrap:nowrap"><span class="small"><b>♥ '+tr("Puls")+'</b> <span class="muted">· '+tr("Uhr nicht verbunden")+'</span></span><span class="row" style="gap:6px;flex-wrap:nowrap"><button class="btn sm" data-act="hrcon" type="button"'+(HR.st==="conn"?' disabled':'')+'>'+(HR.st==="conn"?tr("verbinde…"):tr("Verbinden"))+'</button><button class="btn sm ghost" data-tab="puls" type="button" aria-label="'+tr("Hilfe")+'">?</button></span></div>'+(HR.err?'<p class="small" style="color:var(--warn);margin:6px 0 0">'+esc(HR.err)+'</p>':'')+'</div>';
   return sum+'<div class="card hrsess on"><div class="row between" style="gap:8px;flex-wrap:nowrap"><div class="hrbig" style="margin:0"><span class="bpm hr-bpm">'+(HR.bpm||"–")+'</span><span class="small">bpm</span>'+(zr?'<span class="st hr-st"></span>':'')+'</div>'+
     (rec?'<span class="chip hrrecchip">● '+tr("Aufzeichnung läuft")+'</span>':'')+'</div>'+hrSessState(s)+'</div>';}
@@ -3749,7 +3761,7 @@ function swCtaLabel(s){const L=swList(s);if(!L.length)return '';const i=Math.min
   const f=swFilled(swSets(s,e).saved[k]);return SW_I.check+'<span>'+tr("Satz "+(k+1)+(f?" ändern":" fertig"))+'</span>';}
 function vLogSwipe(s,d){const L=swList(s),st=swSt(),i=Math.min(st.idx[S.active]||0,Math.max(0,L.length-1)),ph=swPhase(s),md=s.mode==="hotel"?"hotel":s.mode==="bw"?"bw":"gym";
   let h='<div class="row between" style="flex-wrap:nowrap;gap:8px"><button class="btn ghost sm" data-act="back" type="button">← '+tr("Zurück")+'</button><div style="text-align:center;min-width:0;flex:1"><div class="eyebrow">'+phaseName(ph)+' · '+(s.free?tr("Frei"):tr("Tag")+' '+s.dayN)+'</div><h2 class="swtitle">'+esc(d.title)+'</h2></div>'+
-    (s.start?'<div class="swhead-r"><span class="clock swclock" id="sclock">0:00</span></div>':'<button class="btn sm" data-act="startsess" type="button">▶ '+tr("Start")+'</button>')+'</div>';
+    (s.start?'<div class="swhead-r"><span class="clock swclock" id="sclock">0:00</span></div>':sessPast(s)?'<div class="swhead-r small muted">'+fmtD(s.date)+'</div>':'<button class="btn sm" data-act="startsess" type="button">▶ '+tr("Start")+'</button>')+'</div>';
   if(!s.free)h+=locChip(s);
   h+=earlyBox(s)+tkLine(s)+whLogCard(s)+hrSessBox(s);
   if(!L.length)return h+'<div class="card">'+tr("Keine Übungen für diesen Ort.")+'</div>';
@@ -3774,11 +3786,11 @@ function swGo(){const s=S.sessions[S.active];if(!s)return;const L=swList(s),st=s
   if(L.every(x=>swDone(s,x.e))){if(!s.end)s.end=Date.now();save("sessions",S.active,0);toast("Einheit gespeichert");if(szOn())szFinish(S.active);else go("heute");return;}
   if(swDone(s,e)){st.idx[S.active]=swNextOpen(s,L,i);swScroll("log",st.idx[S.active],true);return;}
   const {saved,n}=swSets(s,e),k=swCur(s,e);s.ex=s.ex||{};const X=s.ex[e.id]||(s.ex[e.id]={name:e.name,sets:[]});X.name=e.name;
-  if(k>=n){X.done=true;if(!s.start)s.start=Date.now();save("sessions",S.active,0);toast("✓ "+tr(e.name)+(isEN()?" done":" erledigt"));st.idx[S.active]=swNextOpen(s,L,i);render();return;}
+  if(k>=n){X.done=true;if(!s.start&&!sessPast(s))s.start=Date.now();save("sessions",S.active,0);toast("✓ "+tr(e.name)+(isEN()?" done":" erledigt"));st.idx[S.active]=swNextOpen(s,L,i);render();return;}
   const dr=swDraft(s,e,k);if(num(dr.r)==null){toast(tr(SECONDS[e.id]?"Sekunden eintragen":"Wiederholungen eintragen"));const inp=document.querySelector('[data-swin="'+e.id+'"][data-f="r"]');if(inp)inp.focus();return;}
   const was=swFilled(saved[k]);while(X.sets.length<=k)X.sets.push({w:"",r:""});X.sets[k]={w:num(dr.w)?String(num(dr.w)):"",r:String(num(dr.r))};
-  delete st.draft[S.active+"|"+e.id+"|"+k];delete st.sel[S.active+"|"+e.id];if(!s.start)s.start=Date.now();save("sessions",S.active,0);prCelebrate(s,e.id);
-  const rest=e.rest||REST[e.kind]||[120,180];if(!was&&k+1<n)startTimer(rest[0],"Pause");
+  delete st.draft[S.active+"|"+e.id+"|"+k];delete st.sel[S.active+"|"+e.id];if(!s.start&&!sessPast(s))s.start=Date.now();save("sessions",S.active,0);prCelebrate(s,e.id);
+  const rest=e.rest||REST[e.kind]||[120,180];if(!was&&k+1<n&&!sessPast(s))startTimer(rest[0],"Pause");
   try{navigator.vibrate&&navigator.vibrate(40);}catch(x){}
   render();}
 document.addEventListener("click",ev=>{const b=ev.target.closest&&ev.target.closest('[data-act^="sw"]');if(!b)return;const a=b.dataset.act;
