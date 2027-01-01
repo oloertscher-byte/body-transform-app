@@ -1100,7 +1100,7 @@ html:not([data-look="bunt"]) .obseg.on{color:var(--accent-ink)}html:not([data-lo
 <script>
 (function(){
 "use strict";
-const APP_VERSION="5.171";
+const APP_VERSION="5.172";
 /* Netz: normal über fetch; schlägt das fehl, über den Browser-fetch der WebView (CORS-fähige Ziele) */
 function xfetch(u,o){return fetch(u,o).catch(e=>{if(window.CapacitorWebFetch&&window.CapacitorWebFetch!==fetch)return window.CapacitorWebFetch(u,o);throw e;});}
 /* ---------------- Grunddaten aus dem Buch ---------------- */
@@ -1571,7 +1571,7 @@ function subFor(d,date){if(d.type==="cardio"&&cardioCustom(d))return cardioLine(
 function phaseName(p){if(!planPhases())return "Ohne Phasen";return p==="kraft"?"Kraftphase":p==="pause"?"Pausenwoche":"Basisphase";}
 function rangeTxt(kind,phase){const r=RANGES[phase==="kraft"?"kraft":"basis"][kind];return r?r[0]+"–"+r[1]+" Wdh.":"Wdh. frei";}
 function sessId(date,n){return "s_"+date+"_d"+n;}
-function sessionsSorted(){return Object.values(S.sessions).filter(s=>s&&s.date).sort((a,b)=>a.date<b.date?1:a.date>b.date?-1:sessT(b)-sessT(a)||((+b.dayN)||0)-((+a.dayN)||0));}
+function sessionsSorted(){return Object.values(S.sessions).filter(s=>s&&s.date&&sessOn(s)).sort((a,b)=>a.date<b.date?1:a.date>b.date?-1:sessT(b)-sessT(a)||((+b.dayN)||0)-((+a.dayN)||0));}
 /* 5.75: Zeitpunkt am Tag – Start, sonst Ende, sonst Anlegezeit der freien Einheit */
 function sessT(s){if(s.start||s.end)return s.start||s.end;const m=/_([0-9a-z]{8,})$/.exec(String(s.dayN||""));return m?parseInt(m[1],36)||0:0;}
 function hasData(s){
@@ -2218,6 +2218,10 @@ function fzName(){return area("faszien")?area("yoga")?"Faszien & Yoga":"Faszien"
 const PAGE_AREA={start:()=>modOn("dash")||!trainOn(),training:trainOn,heute:trainOn,plan:trainOn,plaene:trainOn,planed:trainOn,orte:trainOn,programm:trainOn,planwiz:trainOn,frei:trainOn,verlauf:trainOn,exlog:trainOn,puls:trainOn,
   kraft:()=>area("kraft"),uebungen:()=>area("kraft"),ausdauer:()=>area("ausdauer"),cooper:()=>area("ausdauer"),gesund:()=>area("schlaf"),form:()=>area("schlaf"),nacht:()=>area("schlaf"),
   essen:()=>area("essen"),sixpack:bodyOn,check:bodyOn,fasz:fzOn,knie:()=>area("knie"),zyklus:whOn,signale:()=>bodyOn()||area("knie"),werte:()=>hcOn()||bodyOn()||area("schlaf")};
+/* 5.172 (Olivers Fund): auch gespeicherte Einheiten gehören zu einem Bereich. Ist er aus, kommt man nirgends mehr hinein und sie stehen in keiner Liste; die Daten bleiben.
+   Eine laufende Einheit bleibt offen, sonst könnte man sie nicht beenden. */
+function sessOn(s){if(!s)return false;if(s.free)return trainOn();const a={kraft:"kraft",cardio:"ausdauer",knee:"knie"}[s.kind];return !a||area(a);}
+function sessOpen(s){return sessOn(s)||!!(s&&s.start&&!s.end);}
 function pageOn(t){const f=PAGE_AREA[t];return !f||!!f();}
 /* übergeordnete Seite, wenn die übliche fehlt */
 function pageUp(t){if(t==="werte")return area("essen")?"essen":trainOn()?"verlauf":"start";return "mehr";}
@@ -2592,6 +2596,7 @@ function render(){
   if(S.tab==="heute")S.tab="training";if(S.tab==="profil")S.tab="konfig";
   if(S.tab==="start"&&!pageOn("start"))S.tab=barTabs()[0]||"training";
   if(!pageOn(S.tab))S.tab=barTabs()[0]||"start";/* 5.101: Bereich ausgeschaltet */
+  if(S.tab==="log"&&S.active&&S.sessions[S.active]&&!sessOpen(S.sessions[S.active])){S.active=null;S.part=null;S.tab=trainOn()?"training":barTabs()[0]||"start";}/* 5.172: Einheit eines ausgeschalteten Bereichs */
   if(S.tab==="setup"&&!S.setupEdit&&profId()&&!S.ob)S.tab="start";
   document.documentElement.classList.toggle("insetup",S.tab==="planwiz"||(S.tab==="setup"&&!S.setupEdit));
   const views={exlog:vExlog,fasz:vFasz,erg:vErg,wissen:vWissen,kgoogle:()=>kontoPage("google"),khc:()=>kontoPage("hc"),ksave:()=>kontoPage("save"),ktest:()=>kontoPage("test"),kpriv:()=>kontoPage("priv"),kreset:()=>kontoPage("reset"),darst:vDarst,signale:vSignale,funkt:vFunkt,essen:vEssen,planed:vPlanEd,orte:()=>placesCard(),werte:vWerte,form:()=>formCard(todayStr()),nacht:()=>nightCard(todayStr()),quellen:()=>{const o=dbBuild();return o.gate?o.gate:frCard(o.D)+srcPrefCard()+o.stand;},start:vStart,gesund:vGesund,zyklus:vZyklus,konfig:vKonfig,plaene:vPlaene,setup:()=>S.ob?vOnboard():"",check:vCheck,heute:vHeute,log:vLog,plan:vPlan,uebungen:vUebungen,knie:vKnie,kraft:vKraft,ausdauer:vAusdauer,puls:vPuls,cooper:vCooper,sixpack:vSixpack,verlauf:vVerlauf,bibel:vBibel,buecher:vBuecher,planwiz:vPlanWiz,programm:vProgramm,mehr:vMehr,buch:vBuch,frei:vFrei,qv:vQuellen,kdaten:vKoerperDaten,training:vTraining};
@@ -6862,7 +6867,7 @@ function arcDay(d){return ((S.diary||{})[d]||{}).hc||{};}
 const TG_PH=[["d","Tief","#3b82f6"],["r","REM","#a78bfa"],["l","Leicht","#4cc9f0"],["w","Wach","#ff8a5b"]];
 function tgDay(){const t=todayStr();let d=S.tgD||t;if(d>t)d=t;return d;}
 /* 5.171 (Olivers Fund): eine nur geöffnete Einheit ohne Werte zählt nicht, kommende Tage haben nie einen Punkt */
-function tgSess(d){return Object.values(S.sessions||{}).filter(s=>s&&s.date===d&&(s.start||s.end||hasData(s)||tlDone(s)));}
+function tgSess(d){return Object.values(S.sessions||{}).filter(s=>s&&s.date===d&&sessOpen(s)&&(s.start||s.end||hasData(s)||tlDone(s)));}
 function tgHas(d){if(d>todayStr())return false;const a=arcDay(d),e=(S.diary||{})[d]||{};return !!(Object.keys(a).length||(Array.isArray(e.food)&&e.food.length)||tgSess(d).length);}
 function tgTime(iso){return iso?new Date(iso).toLocaleTimeString(isEN()?"en-GB":"de-CH",{hour:"2-digit",minute:"2-digit"}):"";}
 function tgSleep(d){const a=arcDay(d),s=a.sl,N=nightsGet()[d];
@@ -7326,7 +7331,8 @@ function tkDay(d){return tkList(d).reduce((a,[,s])=>a+((tkOf(s)||{}).k||0),0);}
 function kcalGoal(d,T){T=T||nutrTarget();return T?T.kcal+(actIncl()?0:tkDay(d)):null;}
 function tkName(s){return s.kind==="knee"?tr("Knie-Reha"):tr(String((s.free&&s.free.title)||(day(s.dayN)||{}).title||s.title||"Training").replace(/^Frei · /,""));}
 /* Karte auf der Ernährungsseite */
-function tkCard(d){const L=tkList(d);if(!L.length)return "";const sum=tkDay(d),inc=actIncl();
+/* Einheiten ausgeschalteter Bereiche nur, wenn sie Kalorien beisteuern (sonst stimmt die Summe nicht), ohne Weg in die Einheit */
+function tkCard(d){const L=tkList(d).filter(([,s])=>sessOn(s)||(tkOf(s)||{}).k>0);if(!L.length)return "";const sum=tkDay(d),inc=actIncl();
   return '<div class="card esmeal tkcard"><div><h3 style="margin:0">'+tr("Training")+'</h3><span class="small muted">'+(inc?tr("Schon in deiner Aktivität enthalten"):'<b class="num">+'+sum+'</b> kcal '+tr("zu deinem Tagesziel"))+'</span></div><div class="list">'+
     L.map(([id,s])=>{const x=tkOf(s),m=tkMin(s);return '<button type="button" class="it row between esit" data-act="tk-info" data-id="'+esc(id)+'"><span class="esn">'+esc(tkName(s))+'<small>'+[m?Math.round(m)+" Min":"",x?(x.own?tr("selber eingetragen"):tr("geschätzt")):tr("nicht berechnet")].filter(Boolean).join(" · ")+'</small></span><b class="num">'+(x?(inc?'':'+')+x.k:'–')+'</b></button>';}).join("")+'</div>'+
     (inc?'<p class="small muted keep" style="margin:0">'+tr("Aktivität neu wählen: Profil › Deine Angaben")+'</p>':'')+'</div>';}
@@ -7336,10 +7342,10 @@ function tkLine(s){if(!tkDone(s)||S.sessions[S.active]!==s)return "";const x=tkO
 function tkSheet(id,ed){fabClose();const s=S.sessions[id];if(!s)return;const e=tkEst(s),x=tkOf(s),own=!!(x&&x.own),pu=ed&&s.kind==="frei"&&!(s.hr&&s.hr.hrz),el=document.createElement("div");el.id="fabsheet";el.className="fabback";
   const why=e?tr(e.src==="puls"?"Die App schätzt {0} kcal aus deinem Puls, Gewicht, deiner VO₂max und {1} Minuten.":"Die App schätzt {0} kcal aus der Art des Trainings, deinem Gewicht und {1} Minuten.").replace("{0}",e.k).replace("{1}",e.min)+' '+tr("Das ist nur, was du mehr verbraucht hast als sonst in dieser Zeit."):
     tr(!num(S.cfg.weight)?"Dafür fehlt dein Gewicht. Trag es unter Profil › Deine Angaben ein.":!tkMin(s)?"Dafür fehlt die Dauer des Trainings.":"Für diese Sportart braucht die App deinen Puls.");
-  el.innerHTML='<div class="fabsheet'+(ed?'':' tipsheet')+'" role="dialog" aria-modal="true"><div class="eyebrow">'+tr("Verbrannte Kalorien")+'</div><h2 style="margin:4px 0 8px">'+esc(tkName(s))+'</h2><p class="small keep" style="margin:0 0 12px">'+(own&&!ed?tr("{0} kcal hast du in der Einheit selber eingetragen.").replace("{0}",x.k):why+(ed||e?'':' '+tr("In der Einheit kannst du Puls oder Kalorien eintragen.")))+'</p>'+
+  el.innerHTML='<div class="fabsheet'+(ed?'':' tipsheet')+'" role="dialog" aria-modal="true"><div class="eyebrow">'+tr("Verbrannte Kalorien")+'</div><h2 style="margin:4px 0 8px">'+esc(tkName(s))+'</h2><p class="small keep" style="margin:0 0 12px">'+(own&&!ed?tr("{0} kcal hast du in der Einheit selber eingetragen.").replace("{0}",x.k):why+(ed||e||!sessOn(s)?'':' '+tr("In der Einheit kannst du Puls oder Kalorien eintragen.")))+'</p>'+
     (ed?'<div class="stack" style="gap:12px">'+(pu?'<label class="f">'+tr("Ø Puls von Gerät oder Uhr")+'<input id="tk-p" inputmode="numeric" value="'+esc((s.hr||{}).hr||"")+'" placeholder="'+tr("z. B. 130")+'"></label>':'')+
       '<label class="f">'+tr("Kalorien von Gerät oder Uhr")+'<input id="tk-k" inputmode="numeric" value="'+(own?x.k:'')+'" placeholder="'+(e?e.k:'')+'"></label></div><p class="small muted keep" style="margin:8px 0 0">'+tr("Zeigt das Gerät aktive und gesamte Kalorien, nimm die aktiven. Leer lassen = die App schätzt.")+'</p><button type="button" class="btn primary block" data-tk="ok" style="margin-top:14px">'+tr("Speichern")+'</button><button type="button" class="btn ghost block" data-tk="x" style="margin-top:8px">'+tr("Abbrechen")+'</button>':
-      '<button type="button" class="btn block" data-tk="go">'+tr("Zur Einheit")+' ›</button><button type="button" class="btn ghost block" data-tk="x" style="margin-top:8px">'+tr("Schliessen")+'</button>')+'</div>';
+      (sessOn(s)?'<button type="button" class="btn block" data-tk="go">'+tr("Zur Einheit")+' ›</button>':'')+'<button type="button" class="btn ghost block" data-tk="x" style="margin-top:8px">'+tr("Schliessen")+'</button>')+'</div>';
   el.addEventListener("click",ev=>{if(ev.target===el){fabClose();return;}const b=ev.target.closest("[data-tk]");if(!b)return;const a=b.dataset.tk;
     if(a==="ok"){const g=(i,lo,hi)=>{const y=$(i),z=y?y.value.trim():"";return !z?null:num(z)==null||num(z)<lo||num(z)>hi?NaN:Math.round(num(z));},k=g("tk-k",0,5000),p=g("tk-p",40,230);
       if(Number.isNaN(k)){toast(tr("Bitte eine Zahl zwischen 0 und 5000"));return;}if(Number.isNaN(p)){toast(tr("Puls bitte zwischen 40 und 230"));return;}
