@@ -1162,7 +1162,7 @@ html[data-sz]:is([data-szt="log"],[data-szt="szdone"]) #hdr{visibility:hidden}
 <script>
 (function(){
 "use strict";
-const APP_VERSION="5.157";
+const APP_VERSION="5.158";
 /* Netz: normal über fetch; schlägt das fehl, über den Browser-fetch der WebView (CORS-fähige Ziele) */
 function xfetch(u,o){return fetch(u,o).catch(e=>{if(window.CapacitorWebFetch&&window.CapacitorWebFetch!==fetch)return window.CapacitorWebFetch(u,o);throw e;});}
 /* ---------------- Grunddaten aus dem Buch ---------------- */
@@ -1535,6 +1535,9 @@ Object.assign(I18N_EN,{"Die Uhr startest du beim Training, nicht bei der Knie-Re
 /* 5.157 */
 Object.assign(I18N_EN,{"macht hier keinen Sinn": "makes no sense here", "Zahl antippen = selbst eintippen": "Tap a number to type it in", "Kurze Intervalle gehen ohne Gerät vor allem mit Sprüngen, und dafür ist dein Knie noch nicht so weit.": "Without equipment, short intervals mostly mean jumping, and your knee is not ready for that yet.", "Der Puls soll 45–75 Minuten am Stück gleichmässig bleiben. Ohne Gerät ist das drinnen kaum zu schaffen.": "Your heart rate should stay even for 45–75 minutes in one go. Indoors without equipment that is hardly possible.", "Der Puls soll 25–30 Minuten hoch und gleichmässig bleiben. Ohne Gerät ist das drinnen kaum zu schaffen.": "Your heart rate should stay high and even for 25–30 minutes. Indoors without equipment that is hardly possible.", "Für diesen Tag gibt es hier keine passende Übung.": "There is no suitable exercise for this day here.", "Dem Rücken fehlt hier etwas zum Ziehen: eine Stange, ein Band oder Hanteln. Rudern unter dem Tisch geht nur, wenn ein stabiler Tisch da ist.": "Your back has nothing to pull on here: a bar, a band or dumbbells. Rows under a table only work if there is a sturdy table.", "In der Kraftphase zählen schwere Gewichte mit wenigen Wiederholungen. Ohne Gewichte hältst du die Muskeln, wirst aber weniger stark.": "The strength phase is about heavy weights and few reps. Without weights you keep your muscle but gain less strength.", "{0} macht hier keinen Sinn": "{0} makes no sense here", "{0} bringt hier weniger": "{0} does less for you here", "Möchtest du tauschen?": "Would you like to swap?", "Besser so:": "Better:", "Heute Ruhetag": "Rest day today", "Heute {0}": "Today {0}", "{0} machst du dafür {1}": "You do {0} {1} instead", "morgen": "tomorrow", "am {0}": "on {0}", "Draussen machen": "Do it outside", "Trotzdem hier machen": "Do it here anyway", "Getauscht: {0} {1}": "Swapped: {0} {1}", "Rückgängig": "Undo", "Tausch zurückgenommen": "Swap undone", "Intervalle am Tag nach den Beinen sind ungünstig: Die Beine sind dann noch müde. Besser ein Tag Abstand.": "Intervals the day after legs are not ideal: your legs are still tired. Better leave a day in between.", "Zweimal dieselben Muskeln an zwei Tagen hintereinander: Lass mindestens einen Tag dazwischen.": "The same muscles two days in a row: leave at least one day in between.", "Rudern sitzend mit Band": "Seated band row", "Latziehen mit Band": "Band lat pulldown", "Rückenstrecken am Boden": "Back extension on the floor", "+ unterer Rücken": "+ lower back", "Beine gestreckt, Band um die Füsse, Ellbogen nah am Körper zur Hüfte ziehen, 1 s halten, langsam zurück.": "Legs straight, band around your feet, pull the elbows close to the body towards the hips, hold 1 s, return slowly.", "Band oben an einer geschlossenen Tür sicher befestigen und vorher kräftig prüfen. Im Knien zur Brust ziehen, Ellbogen nach unten, langsam zurück.": "Fix the band securely at the top of a closed door and test it firmly first. Kneel and pull to your chest, elbows down, return slowly.", "Bauchlage, Brust und Arme leicht anheben, 2 s halten, langsam ab. Blick zum Boden, nicht ins Hohlkreuz reissen.": "Lie face down, lift chest and arms slightly, hold 2 s, lower slowly. Look at the floor, don't jerk into an arched back.", "breiter Rückenmuskel, mittlerer Trapez": "lats, middle trapezius", "Bizeps, hintere Schulter": "biceps, rear delts"});
 I18N_EN["breiter Rückenmuskel"]="lats";
+
+/* 5.158 */
+Object.assign(I18N_EN,{"Keine offizielle App zum Buch.": "Not an official app for the book.", "Die Woche ist fertig eingeteilt, angelehnt an «Protocols» von Andrew D. Huberman. Du kannst sie danach anpassen. Keine offizielle App zum Buch.": "The week is all laid out, inspired by “Protocols” by Andrew D. Huberman. You can adjust it afterwards. Not an official app for the book.", "Angelehnt an das Buch «Protocols» von Andrew D. Huberman, mit Grundlagen- und Kraftphase und Pausenwoche. Keine offizielle App zum Buch.": "Inspired by the book “Protocols” by Andrew D. Huberman, with a base and a strength phase and a break week. Not an official app for the book.", "Angelehnt an Andrew Hubermans Buch «Protocols»: pro Woche 3× Kraft, 3× Ausdauer, 1 Ruhetag. Keine offizielle App zum Buch.": "Inspired by Andrew Huberman’s book “Protocols”: 3× strength, 3× cardio and 1 rest day per week. Not an official app for the book."});
 /* ---------------- Übersetzen: tr() für Texte, trDom() nach jedem Rendern ---------------- */
 function isEN(){return S&&S.cfg&&S.cfg.lang==="en";}
 function applyLang(){const L=isEN()?L_EN:L_DE;WD.splice(0,7,...L.WD);WDM.splice(0,7,...L.WDM);MON.splice(0,12,...L.MON);document.documentElement.lang=isEN()?"en":"de";}
@@ -4253,7 +4256,7 @@ Object.assign(MUSCLES,{deadlift:["Beinbeuger, grosser Gesässmuskel, Rückenstre
 SECONDS.deadhang=1;
 const PLAN_TPL={
   oliver:{get name(){return isMain()?"Olivers Plan":"Gym-Plan (Vorlage)";},get desc(){return isMain()?"Fertiger Plan mit GYM80-Geräten, Hotel- und Körpergewicht-Varianten, Knie-Prävention.":"Fertiger Gym-Plan mit Hotel- und Körpergewicht-Varianten, Knie-Prävention.";},plan:()=>DEFAULT_PLAN},
-  protocols:{name:"Standardplan",desc:"Angelehnt an Andrew Hubermans Buch «Protocols»: pro Woche 3× Kraft, 3× Ausdauer, 1 Ruhetag.",plan:()=>PROTO_PLAN}};
+  protocols:{name:"Standardplan",desc:"Angelehnt an Andrew Hubermans Buch «Protocols»: pro Woche 3× Kraft, 3× Ausdauer, 1 Ruhetag. Keine offizielle App zum Buch.",plan:()=>PROTO_PLAN}};
 const SLOTS=["s1","s2","s3"];
 ICONS.plaene=ICONS.plan;
 function planDaysEq(a,b){const st=P=>JSON.stringify((P.days||[]).map(d=>({n:d.n,t:d.title,ex:(d.ex||[]).map(e=>[e.id,e.name,e.group,e.kind,e.nr||"",!!e.opt])})));return st(a)===st(b);}
@@ -7997,7 +8000,7 @@ function vObRing(st){
   if(st==="start"){
     return '<div class="obp obcenter">'+obTop()+
       '<div class="obrw"><div class="obring">'+obRingSvg(OB_AREAS.map((a,i)=>[obArc(i*45-21,i*45+21),a[4]]),"spin")+'<div class="obmid" data-act="devtap">'+obIc(OB_AREAS[0][5],1.8)+'</div></div></div>'+
-      '<h1>Body Transform</h1>'+obBoth("oblead",["Training, Puls und Gesundheit an einem Ort.","Angelehnt an das Buch «Protocols» von Andrew D. Huberman. Keine offizielle App zum Buch."])+
+      '<h1>Body Transform</h1>'+obBoth("oblead",["Training, Puls und Gesundheit an einem Ort."])+
       obLogin()+'</div>';}
   if(st==="wahl"){const P=obPicks();
     return '<div class="obp">'+OB_BACK+'<h1>'+tr("Was gehört zu dir?")+'</h1><p class="oblead">'+tr("Tippe alles an, was du nutzen willst.")+'<br>'+tr("Gedrückt halten zeigt mehr dazu.")+'</p>'+
@@ -8094,7 +8097,7 @@ function obWkLab(b){const a=OB_AREAS.find(x=>x[0]===b.k);if(b.l)return b.l.repla
 /* 5.105 (Olivers Wunsch): zuerst wählen – angelehnt ans Buch oder selber zusammenstellen (S.ob.wkM); ohne Kraft/Ausdauer gibt es keinen Buch-Plan */
 function vObWahlPlan(){const c=(v,col,ic,t,sub)=>'<button type="button" class="bw-m" style="--c:'+col+'" data-ob="bmode" data-v="'+v+'">'+ic+'<span><b>'+tr(t)+'</b><small>'+tr(sub)+'</small></span></button>';
   return '<div class="owp">'+owHead(tr("Wie willst du planen?"))+'<div class="bw-ms">'+
-    c("buch",owC(obPicks().includes("kraft")?"kraft":"ausdauer"),obIc("M4 5.500A2.500 2.500 0 0 1 6.500 3H20v15H6.500A2.500 2.500 0 0 0 4 20.500zM4 20.500A2.500 2.500 0 0 0 6.500 21H20v-3M8 8h8",2),"Angelehnt an das Buch","Die Woche ist fertig eingeteilt, angelehnt an «Protocols» von Andrew D. Huberman. Du kannst sie danach anpassen.")+
+    c("buch",owC(obPicks().includes("kraft")?"kraft":"ausdauer"),obIc("M4 5.500A2.500 2.500 0 0 1 6.500 3H20v15H6.500A2.500 2.500 0 0 0 4 20.500zM4 20.500A2.500 2.500 0 0 0 6.500 21H20v-3M8 8h8",2),"Angelehnt an das Buch","Die Woche ist fertig eingeteilt, angelehnt an «Protocols» von Andrew D. Huberman. Du kannst sie danach anpassen. Keine offizielle App zum Buch.")+
     c("selbst",OB_AREAS[5][4],obIc("M4 4h7v7H4zM13 13h7v7h-7zM16.500 4v7M13 7.500h7M4 13h7v7H4z",2),"Selber zusammenstellen","Du legst fest, was an welchem Tag dran ist. Die Woche ist am Anfang leer.")+'</div></div>';}
 function vObBau(){if(obTrain()&&!S.ob.wkM)return vObWahlPlan();const W=obWk(),L=obSched(),act=L.includes(S.ob.br)?S.ob.br:(S.ob.br=L[0]),T=obTrain(),any=W.some(d=>d.length),sel=S.ob.sel,H=T&&!S.ob.wkH?pwHints(pwS().week||[]):[];
   const ic=k=>obIc(OB_AREAS.find(x=>x[0]===k)[5],2.1);
@@ -8106,7 +8109,7 @@ function vObBau(){if(obTrain()&&!S.ob.wkM)return vObWahlPlan();const W=obWk(),L=
         (has?(d.length?'':''):'<button type="button" class="bw-add" data-ob="bday" data-i="'+w+'" aria-label="'+tr(OB_AREAS.find(x=>x[0]===act)[1])+' '+tr(WDM[w])+'">＋</button>')+'</div>'+
         (sel&&sel.w===w&&d.some(b=>b.k===sel.k)?'<div class="ow-opt">'+(sel.k==="kraft"?PW_FOCUS:sel.k==="ausdauer"?PW_CARDIO:[]).map(o=>{const b=d.find(x=>x.k===sel.k),on=!S.ob.wkH&&b.v===o[0];return '<button type="button" data-ob="bset" data-v="'+o[0]+'" aria-pressed="'+on+'"'+(on?' class="on"':'')+' style="--c:'+owC(sel.k)+'">'+tr(o[1])+'</button>';}).join("")+'<button type="button" data-ob="bdel" class="del">✕ '+tr("Entfernen")+'</button></div>':'');}).join("")+'</div>'+
     (any?'<button type="button" class="ow-alt" data-ob="bclr">'+tr("Woche leeren")+'</button>':'')+
-    (T&&any?'<p class="ow-lead">'+(H.length?esc(H[0]):tr(S.ob.wkH?"Angelehnt an das Buch «Protocols» von Andrew D. Huberman, mit Grundlagen- und Kraftphase und Pausenwoche.":"Dein eigener Plan. Passende Übungen schlägt die App vor."))+(S.ob.wkH&&(L.includes("faszien")||L.includes("yoga"))?' '+tr("Die Tage für Faszien und Yoga sind eine Ergänzung der App."):'')+'</p>':'')+
+    (T&&any?'<p class="ow-lead">'+(H.length?esc(H[0]):tr(S.ob.wkH?"Angelehnt an das Buch «Protocols» von Andrew D. Huberman, mit Grundlagen- und Kraftphase und Pausenwoche. Keine offizielle App zum Buch.":"Dein eigener Plan. Passende Übungen schlägt die App vor."))+(S.ob.wkH&&(L.includes("faszien")||L.includes("yoga"))?' '+tr("Die Tage für Faszien und Yoga sind eine Ergänzung der App."):'')+'</p>':'')+
     (T?'<label class="ow-card bw-start">'+tr("Startdatum")+'<input type="date" data-pw="start" min="'+todayStr()+'" value="'+esc(pwS().start||nextMonday())+'"></label>':'')+owGo('data-ob="bok"',"Weiter")+'</div>';}
 function obBauR(){obSave();const y=(document.querySelector(".owp")||{}).scrollTop||0;render();const o=document.querySelector(".owp");if(o)o.scrollTop=y;if(S.ob)S.ob.lastP="";}
 document.addEventListener("click",ev=>{const b=ev.target.closest&&ev.target.closest("[data-ob]");if(!b||!S.ob||!/^b(pal|day|set|del|mode|clr|ok)$|^bbr$/.test(b.dataset.ob))return;const a=b.dataset.ob,w=+b.dataset.i,k=b.dataset.k;
@@ -8319,7 +8322,7 @@ function vPwStep(st){const p=pwS();let h='';
     h+='</div>';}
   else if(st==="plan"){
     h+='<div class="dhead"><div class="eyebrow">'+tr("Dein Training")+'</div><h2 class="xl">'+tr("Wie willst du trainieren?")+'</h2></div><div class="stack" style="gap:10px">'+
-      [["huber",tr("Trainingsplan angelehnt an Huberman"),tr("Angelehnt an die Woche im Buch «Protocols» – fertig eingeteilt, du musst nichts planen. Mit Grundlagen- und Kraftphase und einer Pausenwoche alle 10–16 Wochen."),tr("Empfohlen")],
+      [["huber",tr("Trainingsplan angelehnt an Huberman"),tr("Angelehnt an die Woche im Buch «Protocols» – fertig eingeteilt, du musst nichts planen. Mit Grundlagen- und Kraftphase und einer Pausenwoche alle 10–16 Wochen.")+" "+tr("Keine offizielle App zum Buch."),tr("Empfohlen")],
        ["eigen",tr("Eigener Trainingsplan"),tr("Du legst selbst fest, was an welchem Tag dran ist und wann du frei hast. Die Übungen schlägt die App vor – austauschen kannst du sie später."),""]]
       .map(x=>'<button type="button" class="card pwpick'+(p.mode===x[0]?' on':'')+'" data-act="pwmode" data-v="'+x[0]+'"><b>'+x[1]+(x[3]?' <span class="chip sm">'+x[3]+'</span>':'')+'</b><span class="small muted">'+x[2]+'</span></button>').join("")+'</div>';}
   else if(st==="woche"){
