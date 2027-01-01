@@ -1,0 +1,10 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "ch.loertscher.bodytransform",
+      "sha256_cert_fingerprints": ["80:B3:66:F6:79:94:57:A3:02:F8:EB:9F:B1:54:97:20:8C:F6:58:91:E9:EA:D7:B9:C2:3A:1E:52:A6:23:C8:70"]
+    }
+  }
+]
