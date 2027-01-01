@@ -1100,7 +1100,7 @@ html:not([data-look="bunt"]) .obseg.on{color:var(--accent-ink)}html:not([data-lo
 <script>
 (function(){
 "use strict";
-const APP_VERSION="5.178";
+const APP_VERSION="5.179";
 /* Netz: normal über fetch; schlägt das fehl, über den Browser-fetch der WebView (CORS-fähige Ziele) */
 function xfetch(u,o){return fetch(u,o).catch(e=>{if(window.CapacitorWebFetch&&window.CapacitorWebFetch!==fetch)return window.CapacitorWebFetch(u,o);throw e;});}
 /* ---------------- Grunddaten aus dem Buch ---------------- */
@@ -2145,14 +2145,16 @@ ICONS.essen='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-w
    Oben rechts der Profil-Kreis (#menubtn → «mehr» = Profil-Seite mit Einstellungen, Konto, Buch).
    Jede andere Seite hängt an einem Bereich (HUB) und zeigt oben «← Bereich». Keine Unterreiter, kein ☰-Menü. */
 const BAR_FIX=["start","training","verlauf","gesund"];
-const BAR_LBL={start:"Dashboard",training:"Training",verlauf:"Trainings-Fortschritt",gesund:"Körperwerte",werte:"Körperwerte",mehr:"Profil",zyklus:"Zyklus",essen:"Ernährung",fasz:"Faszien & Yoga",knie:"Knie-Reha"};
+const BAR_LBL={start:"Dashboard",training:"Training",verlauf:"Trainings-Fortschritt",gesund:"Körperwerte",werte:"Körperwerte",mehr:"Profil",zyklus:"Zyklus",essen:"Ernährung",fasz:"Faszien & Yoga",knie:"Knie-Reha",comm:"Community"};
 function lblOf(k){return k==="fasz"?fzName():BAR_LBL[k];}
 /* 5.73 (Olivers Wunsch): Leiste unten wählbar – höchstens 5 von 7, Reihenfolge fest. S.cfg.nav = Liste, fehlt = Standard. «Heute» bleibt immer (Startseite). */
-const /* 5.127 (Olivers Wunsch): Fortschritt, Gesundheit, Werte & Trends stehen fest im Profil, nie in der Leiste; sie fehlen nur, wenn kein gewählter Bereich sie braucht (PAGE_AREA) */PROF_FIX=[["verlauf","Kraft, Ausdauer, Bestwerte"],["gesund","Tag und Trends"],["werte","Tag und Trends"]],NAV_ALL=["start","training","fab","zyklus","essen","fasz","knie"],NAV_DEF=["start","training","fab","essen"],NAV_MAX=5;
+const /* 5.127 (Olivers Wunsch): Fortschritt, Gesundheit, Werte & Trends stehen fest im Profil, nie in der Leiste; sie fehlen nur, wenn kein gewählter Bereich sie braucht (PAGE_AREA) */PROF_FIX=[["verlauf","Kraft, Ausdauer, Bestwerte"],["gesund","Tag und Trends"],["werte","Tag und Trends"]],NAV_ALL=["start","training","fab","zyklus","essen","fasz","knie","comm"],NAV_DEF=["start","training","fab","essen"],NAV_MAX=5;
 /* 5.80 (Olivers Wunsch): auch Heute lässt sich aus der Leiste nehmen – mindestens ein Bereich bleibt */
 /* 5.176 (Olivers Ja): mit Training hängt Faszien & Yoga nur dort (Zeile unter «Freies Training»), in der Leiste nur ohne Training */
 function navCan(k){return k==="fab"?pageOn("training"):pageOn(k)&&!(k==="fasz"&&trainOn());}
-function navList(){const c=Array.isArray(S.cfg.nav)?S.cfg.nav:S.cfg.auto?navAuto():NAV_DEF;let L=NAV_ALL.filter(k=>(c.includes(k)||(k==="fasz"&&!trainOn()))&&navCan(k)).slice(0,NAV_MAX);if(!L.some(k=>k!=="fab"))L=[pageOn("start")?"start":"training"].concat(L).slice(0,NAV_MAX);return L;}
+/* 5.179 (Olivers Wunsch): Community füllt von selbst einen freien Platz (z. B. ohne Zyklus) und macht jedem anderen Bereich Platz. Wer den Schalter antippt, entscheidet selbst (cfg.navC). navBase = Leiste ohne diesen automatischen Platz */
+function navList(){const L=navBase();if(!S.cfg.navC&&navCan("comm")&&L.length<NAV_MAX)L.push("comm");return L;}
+function navBase(){const c=Array.isArray(S.cfg.nav)?S.cfg.nav:S.cfg.auto?navAuto():NAV_DEF;let L=NAV_ALL.filter(k=>(c.includes(k)||(k==="fasz"&&!trainOn()))&&(k!=="comm"||S.cfg.navC)&&navCan(k)).slice(0,NAV_MAX);if(!L.some(k=>k!=="fab"))L=[pageOn("start")?"start":"training"].concat(L).slice(0,NAV_MAX);return L;}
 const HUB={comm:"mehr",exlog:"training",fasz:"training",essen:"mehr",planed:"plaene",orte:"plaene",werte:"mehr",form:"start",nacht:"start",quellen:"khc",heute:"training",plan:"training",frei:"training",plaene:"plan",uebungen:"training",kraft:"training",cooper:"training",knie:"training",
   programm:"plaene",planwiz:"programm",check:"mehr",sixpack:"essen",puls:"training",zyklus:"mehr",konfig:"mehr",kgoogle:"konfig",khc:"konfig",ksave:"konfig",ktest:"konfig",kpriv:"konfig",kreset:"konfig",darst:"konfig",signale:"konfig",funkt:"konfig",profil:"konfig",kdaten:"mehr",wissen:"mehr",buecher:"wissen",erg:"wissen",bibel:"buecher",buch:"buecher",qv:"buecher"};
 function barTabs(){return navList().filter(k=>k!=="fab");}
@@ -2194,10 +2196,10 @@ function vMehr(){/* 5.169 (Olivers Wunsch): Deine Angaben zuoberst */let h='<div
   /* 5.90: Wochen-Check nur, solange er diese Woche offen ist */
   if(ciOpenWeek())h+='<div class="card list ilist ciopen">'+navRow('data-tab="check"',ICONS.check||"","Wochen-Check",tr("diese Woche noch offen"))+'</div>';
   h+=bornRow();
-  const off=NAV_ALL.filter(k=>k!=="fab"&&pageOn(k)&&!barTabs().includes(k)&&upOf(k)==="mehr"),fix=PROF_FIX.filter(x=>pageOn(x[0])&&!(x[0]==="werte"&&pageOn("gesund")));
+  const off=NAV_ALL.filter(k=>k!=="fab"&&k!=="comm"&&pageOn(k)&&!barTabs().includes(k)&&upOf(k)==="mehr"),fix=PROF_FIX.filter(x=>pageOn(x[0])&&!(x[0]==="werte"&&pageOn("gesund")));
   h+=slimList("Auswertung",fix.map(x=>slimRow(x[0],x[0],lblOf(x[0]),x[0]==="verlauf"?"":tr(pageOn("gesund")&&pageOn("werte")?x[1]:"Trends"))).concat(off.includes("zyklus")?slimRow("zyklus","zyklus","Zyklus"):""));
   h+=slimList("Weitere Bereiche",off.filter(k=>k!=="zyklus").map(k=>slimRow(k,k==="training"?"heute":k,lblOf(k))));
-  if(commOn())h+=slimList("Gemeinsam",[slimRow("comm","comm","Community",tr("in Vorbereitung"))]);
+  if(commOn()&&!barTabs().includes("comm"))h+=slimList("Gemeinsam",[slimRow("comm","comm","Community",tr("in Vorbereitung"))]);
   h+=slimList("App",[slimRow("konfig","konfig","Einstellungen",tr("auch Konto & Daten")),slimRow("wissen","bibel","Wissen")]);
   return h+'<p class="small muted" style="text-align:center;margin:0">Version '+APP_VERSION+(betaOn()?' · <b style="color:var(--pause)">BETA</b>':'')+' · '+(ggOn()?tr("gesichert in Google Drive"):ghTok()&&devOn()?"GitHub":tr("nur auf diesem Handy"))+'</p>';}
 const SUBTABS={};
@@ -2241,7 +2243,7 @@ function bodyOn(){return trainOn()||area("essen");}/* Bereiche, die Alter und Ge
 function fzOn(){return area("faszien")||area("yoga");}
 function fzName(){return area("faszien")?area("yoga")?"Faszien & Yoga":"Faszien":"Yoga";}
 /* 5.142 (Olivers Fund): Dashboard ausgeschaltet = es ist ganz weg, auch aus der Leiste; vorher stand an seinem Platz die alte Trainingsseite «heute» */
-const PAGE_AREA={start:()=>modOn("dash")||!trainOn(),training:trainOn,heute:trainOn,plan:trainOn,plaene:trainOn,planed:trainOn,orte:trainOn,programm:trainOn,planwiz:trainOn,frei:trainOn,verlauf:trainOn,exlog:trainOn,puls:trainOn,
+const PAGE_AREA={comm:()=>commOn(),start:()=>modOn("dash")||!trainOn(),training:trainOn,heute:trainOn,plan:trainOn,plaene:trainOn,planed:trainOn,orte:trainOn,programm:trainOn,planwiz:trainOn,frei:trainOn,verlauf:trainOn,exlog:trainOn,puls:trainOn,
   kraft:()=>area("kraft")&&ktOn(),uebungen:()=>area("kraft"),cooper:()=>area("ausdauer"),gesund:()=>area("schlaf"),form:()=>area("schlaf"),nacht:()=>area("schlaf"),
   essen:()=>area("essen"),sixpack:bodyOn,check:bodyOn,fasz:fzOn,knie:()=>area("knie"),zyklus:whOn,signale:()=>bodyOn()||area("knie"),werte:()=>hcOn()||bodyOn()||area("schlaf")};
 /* 5.172 (Olivers Fund): auch gespeicherte Einheiten gehören zu einem Bereich. Ist er aus, kommt man nirgends mehr hinein und sie stehen in keiner Liste; die Daten bleiben.
@@ -2266,7 +2268,7 @@ function fzMini(t){const f=fzDay(t),w=fzWeek(fzWeekStart(t)),C=[];
   if(area("yoga"))C.push(uiChip(tr("Yoga")+" "+w.y+"× "+tr("diese Woche"),w.y?"ok":""));
   return '<div class="card stack" style="gap:12px"><div><div class="eyebrow">'+tr("Heute")+(fzToday(t).length?' · '+tr("geplant"):'')+'</div><h3 style="margin-top:2px">'+(fzToday(t).length?fzToday(t).map(k=>tr(k==="yoga"?"Yoga":"Faszien")).join(" & "):tr(fzName()))+'</h3>'+(fzPlanTxt()&&!fzToday(t).length?'<span class="small muted">'+fzPlanTxt()+'</span>':'')+'</div><div class="uchips">'+C.join("")+'</div><button type="button" class="btn primary block" data-tab="fasz">'+tr("Öffnen")+'</button></div>';}
 function areaSet(k,v){const c=S.cfg,on=OB_AREAS.filter(a=>area(a[0])).length;if(!v&&on<=1){toast(tr("Mindestens ein Bereich muss an bleiben"));render();return;}
-  const T0=trainOn(),NB=navList();
+  const T0=trainOn(),NB=navBase();
   if(k==="kraft"||k==="ausdauer"){let g=goals().filter(x=>x!=="keins"&&x!==k);if(v)g.push(k);if(!g.includes("kraft")&&!g.includes("ausdauer"))g.push("keins");c.goals=g;
     if(v&&!T0){c.startDate=nextMonday();save("config","plan",0);}}
   else if(k==="knie"||k==="zyklus"){modSet(k==="knie"?"knee":"wh",v);}
@@ -2277,13 +2279,13 @@ function areaSet(k,v){const c=S.cfg,on=OB_AREAS.filter(a=>area(a[0])).length;if(
   if(!v&&nn&&c.navP&&c.navP[0]===nn&&!pageOn(nn)){if(Array.isArray(c.nav))c.nav=NAV_ALL.filter(q=>q!==nn&&(q===c.navP[1]||c.nav.includes(q)));delete c.navP;}
   /* selbst gewählte Leiste: neuer Bereich kommt dazu, solange Platz ist */
   const nk={kraft:"training",ausdauer:"training",faszien:fb,yoga:fb,essen:"essen",zyklus:"zyklus"}[k];
-  if(v&&nk&&Array.isArray(c.nav)&&!navList().includes(nk)&&navList().length<NAV_MAX)c.nav=NAV_ALL.filter(x=>x===nk||navList().includes(x));
+  if(v&&nk&&Array.isArray(c.nav)&&!navBase().includes(nk)&&navBase().length<NAV_MAX)c.nav=NAV_ALL.filter(x=>x===nk||navBase().includes(x));
   save("config","main",0);notifQueue();
   if(v&&bodyOn()&&!num(c.weight)){go("kdaten");toast(tr("Bitte noch Alter und Gewicht eintragen"));return;}render();if(full)return navAsk(nn);}
-function navAsk(k){return new Promise(done=>{fabClose();const L=navList().filter(x=>!["start","training","fab"].includes(x)),n=tr(barLabel(k)),el=document.createElement("div");el.id="fabsheet";el.className="fabback";
+function navAsk(k){return new Promise(done=>{fabClose();const L=navBase().filter(x=>!["start","training","fab"].includes(x)),n=tr(barLabel(k)),el=document.createElement("div");el.id="fabsheet";el.className="fabback";
   el.innerHTML='<div class="fabsheet" role="dialog" aria-modal="true"><h2 style="margin:0 0 6px">'+tr("{0} ist eingeschaltet").replace("{0}",n)+'</h2><p class="keep" style="margin:0 0 16px">'+tr("Die Leiste unten ist voll. Du findest {0} im Profil. Oder soll es in der Leiste etwas ersetzen?").replace("{0}",n)+'</p><div class="stack" style="gap:10px"><button type="button" class="btn primary block" data-nask="">'+tr("Leiste so lassen")+'</button>'+
     L.map(x=>'<button type="button" class="btn block" data-nask="'+x+'">'+tr("{0} ersetzen").replace("{0}",tr(barLabel(x)))+'</button>').join("")+'</div></div>';
-  el.addEventListener("click",ev=>{const b=ev.target.closest("[data-nask]");if(ev.target!==el&&!b)return;const x=b?b.dataset.nask:"";fabClose();if(x){const N=navList();S.cfg.nav=NAV_ALL.filter(q=>q===k||(N.includes(q)&&q!==x));S.cfg.navP=[k,x];save("config","main",0);render();}done();});
+  el.addEventListener("click",ev=>{const b=ev.target.closest("[data-nask]");if(ev.target!==el&&!b)return;const x=b?b.dataset.nask:"";fabClose();if(x){const N=navBase();S.cfg.nav=NAV_ALL.filter(q=>q===k||(N.includes(q)&&q!==x));S.cfg.navP=[k,x];save("config","main",0);render();}done();});
   document.body.appendChild(el);});}
 function areaCard(){return '<div class="card stack" style="gap:2px"><div class="eyebrow">'+tr("Deine Bereiche")+'</div>'+OB_AREAS.map(a=>'<label class="swrow"><span><b>'+tr(a[2])+'</b><br><span class="small muted">'+tr(a[3])+'</span></span><input type="checkbox" data-area="'+a[0]+'"'+(area(a[0])?' checked':'')+'><i class="sw"></i></label>').join("")+'</div>';}
 document.addEventListener("change",ev=>{const t=ev.target;if(t&&t.dataset&&t.dataset.area){const b=hcOn()?hcTypes():[];const on=t.checked;Promise.resolve(areaSet(t.dataset.area,on)).then(()=>{if(on)hcMore(b);});/* Health Connect fragt erst danach */}});
@@ -9016,7 +9018,7 @@ async function doImport(file,first){if(!file||BK_BUSY)return;BK_BUSY=1;let n=0,w
     (cut?'<p class="small" style="margin:0 0 14px">'+tr("Die Datei bricht mitten drin ab. Alles Lesbare ist zurück.")+'</p>':n<want?'<p class="small" style="margin:0 0 14px">'+tr("In der Datei fehlen {0} Fotos.").replace("{0}",want-n)+'</p>':'')+'<button type="button" class="btn primary block" data-bkx="1">OK</button></div>';
   el.addEventListener("click",ev=>{if(ev.target===el||ev.target.closest("[data-bkx]"))fabClose();});document.body.appendChild(el);}
 /* ---------------- Community (5.177, Olivers Gedankenstütze vom 1.1.2027) ----------------
-   Nur eine Vorschau: keine Funktion, kein Konto, es wird nichts übertragen. Zeile im Profil nur auf Olivers Handy oder mit Beta-Updates (commOn).
+   Nur eine Vorschau: keine Funktion, kein Konto, es wird nichts übertragen. Seit 5.179 in der Leiste unten wählbar, sonst Zeile im Profil; nur auf Olivers Handy oder mit Beta-Updates (commOn).
    Idee: Gruppen mit gegenseitiger Unterstützung und einzelne Inhalte gezielt mit einer Person teilen (z. B. Zyklus mit dem Partner).
    Vor dem Bauen klären: gemeinsamer Server, Datenschutzerklärung, Einwilligung pro Inhalt und Person, Widerruf. Entwürfe: Projekt-Notiz › Offen (Ideen). */
 function commOn(){return isMain()||betaOn();}
@@ -9064,7 +9066,7 @@ function vDarst(){const en=isEN();
   /* 5.73: Leiste unten */
   const nl=navList();h+='<div class="card stack" style="gap:4px"><h3>'+tr("Leiste unten")+'</h3><p class="small muted keep" style="margin:0">'+tr("Höchstens 5 auswählen. Alles andere findest du im Profil. Trainings-Fortschritt und Körperwerte stehen immer dort.")+'</p>'+
     /* 5.89 (Olivers Wunsch): eingeschaltete oben, ausgeschaltete darunter; Zyklus schaltet hier Women’s Health gleich mit ein */
-    [NAV_ALL.filter(k=>nl.includes(k)),NAV_ALL.filter(k=>!nl.includes(k)&&(k==="zyklus"||navCan(k)))].map((G,gi)=>(gi&&G.length?'<div class="eyebrow" style="margin-top:12px">'+tr("Nicht in der Leiste")+'</div>':'')+G.map(k=>{const sub=k==="zyklus"&&!whOn()?"schaltet Women’s Health mit ein":k==="fab"?"erscheint immer, wenn ein Training läuft":"";
+    [NAV_ALL.filter(k=>nl.includes(k)),NAV_ALL.filter(k=>!nl.includes(k)&&(k==="zyklus"||navCan(k)))].map((G,gi)=>(gi&&G.length?'<div class="eyebrow" style="margin-top:12px">'+tr("Nicht in der Leiste")+'</div>':'')+G.map(k=>{const sub=k==="zyklus"&&!whOn()?"schaltet Women’s Health mit ein":k==="fab"?"erscheint immer, wenn ein Training läuft":k==="comm"?"in Vorbereitung":"";
       return '<label class="swrow navrow"><span><b>'+tr(k==="fab"?"Start-Knopf ▶":lblOf(k))+'</b>'+(sub?'<br><span class="small muted">'+tr(sub)+'</span>':'')+'</span><input type="checkbox" data-nav="'+k+'"'+(gi?'':' checked')+'><i class="sw"></i></label>';}).join("")).join("")+'</div>';
   return h;}
 /* Funktionen: «Wozu?» als kleines ⓘ im Titel (aufklappen), damit die Seite kurz bleibt; Erinnerungen stehen nur noch unter «Erinnerungen & Signale» */
@@ -9077,10 +9079,10 @@ function vFunkt(){let h='<p class="small muted keep" style="margin:0 2px">Wie ei
       (op?'<div class="small modwhy">'+why+'</div>':'')+'</div>';}).join("")+'</div>';});
   return h;}
 document.addEventListener("click",ev=>{const b=ev.target.closest&&ev.target.closest('[data-act="modwhy"]');if(!b)return;ev.preventDefault();ev.stopPropagation();const k=b.dataset.k;S.modWhy=S.modWhy===k?null:k;render();},true);
-document.addEventListener("change",ev=>{const nv=ev.target.closest&&ev.target.closest("input[data-nav]");if(nv){const k=nv.dataset.nav;let L=navList();
+document.addEventListener("change",ev=>{const nv=ev.target.closest&&ev.target.closest("input[data-nav]");if(nv){const k=nv.dataset.nav;let L=k==="comm"?navList():navBase();
     if(nv.checked){if(L.length>=NAV_MAX){nv.checked=false;toast("Höchstens 5 – schalte zuerst etwas aus.");return;}L.push(k);}
     else{L=L.filter(x=>x!==k);if(!L.some(x=>x!=="fab")){nv.checked=true;toast(tr("Mindestens ein Bereich muss in der Leiste bleiben."));return;}}
-    S.cfg.nav=NAV_ALL.filter(x=>L.includes(x));if(k==="zyklus"&&nv.checked&&!whOn()){modSet("wh",true);return;}save("config","main",0);render();return;}
+    S.cfg.nav=NAV_ALL.filter(x=>L.includes(x));if(k==="comm")S.cfg.navC=1;if(k==="zyklus"&&nv.checked&&!whOn()){modSet("wh",true);return;}save("config","main",0);render();return;}
   const el=ev.target.closest&&ev.target.closest("[data-mod]");if(el){const k=el.dataset.mod;
     modSet(k,el.checked);return;}
   if(ev.target.id==="cy-hc"){const C=cyc();C.hc=ev.target.value;cycSave(C);render();}});
@@ -9285,4 +9287,4 @@ document.addEventListener("visibilitychange",()=>{if(!document.hidden)appUpdateC
 </script>
 
 </body></html>
-<!--bt-sig:NzB49SqF8ims78cWyTNfQL0YKeQdlW8NU5ukITNEl1lHSrBx/lxX8066whZS+CbBqvkdNV/kaO9Z3+NpYYJwWCKvHnY31mHG/vseAe8NcQu0qu6eC3W0G3xyBDB/2aS1v6RnkhNN/HJmRLSJynq5J/wwCZHhhPrLHv9v4TFebpywfOVCj7FjVVq5Sa7iyGBYuiOjGQ8CA90R4FK91b6s4vneSQwrTmJmK0oM/uPYwFTjp7SYLZh3H88pMBDPJBoAcmE6RlDWWY0KkhwIkqsLOxCinEzrDLCVQti8S/qpIeqWT+S0I3DXO9D11TcZqU6NsuinpLTlgx796pZ/zSJcUw==-->
+<!--bt-sig:pr/fVqkcjjN7uQUrWb+MeFhZesB8N7/CAMBhkf3xhJ5B7tHF4a82s0eTXCG0QIvtUa32ATgXSW2ChhyPYbjLSMfpJ1qBsuCjRHslRhX9ONeGYRpHvBzhM1BymrRgNjzvvs8X+Hsitg3dep7wIocX7ldjJf09uXVmfx0IfA8fq+s+qVvdnRL5zvL0cKHaNy/HFNE9hvCg/wYk56NaAYCl7XQ1HuaaeBb6+fEAA0GFzOgizSwD8WMxZq9EHB5NM9CsIcEoG4mXPVZhDwUgd6ddIHP1mHw+MJNSNZcIVZrF5YH+dFYG3xQfXXdneUOAXQ7fjzIMpyYv+BPH8sY/ehULfw==-->
