@@ -1162,7 +1162,7 @@ html[data-sz]:is([data-szt="log"],[data-szt="szdone"]) #hdr{visibility:hidden}
 <script>
 (function(){
 "use strict";
-const APP_VERSION="5.158";
+const APP_VERSION="5.159";
 /* Netz: normal über fetch; schlägt das fehl, über den Browser-fetch der WebView (CORS-fähige Ziele) */
 function xfetch(u,o){return fetch(u,o).catch(e=>{if(window.CapacitorWebFetch&&window.CapacitorWebFetch!==fetch)return window.CapacitorWebFetch(u,o);throw e;});}
 /* ---------------- Grunddaten aus dem Buch ---------------- */
@@ -1538,6 +1538,10 @@ I18N_EN["breiter Rückenmuskel"]="lats";
 
 /* 5.158 */
 Object.assign(I18N_EN,{"Keine offizielle App zum Buch.": "Not an official app for the book.", "Die Woche ist fertig eingeteilt, angelehnt an «Protocols» von Andrew D. Huberman. Du kannst sie danach anpassen. Keine offizielle App zum Buch.": "The week is all laid out, inspired by “Protocols” by Andrew D. Huberman. You can adjust it afterwards. Not an official app for the book.", "Angelehnt an das Buch «Protocols» von Andrew D. Huberman, mit Grundlagen- und Kraftphase und Pausenwoche. Keine offizielle App zum Buch.": "Inspired by the book “Protocols” by Andrew D. Huberman, with a base and a strength phase and a break week. Not an official app for the book.", "Angelehnt an Andrew Hubermans Buch «Protocols»: pro Woche 3× Kraft, 3× Ausdauer, 1 Ruhetag. Keine offizielle App zum Buch.": "Inspired by Andrew Huberman’s book “Protocols”: 3× strength, 3× cardio and 1 rest day per week. Not an official app for the book."});
+
+/* 5.159 */
+Object.assign(I18N_EN,{"nicht berechnet": "not calculated", "Dafür fehlt dein Gewicht. Trag es unter Profil › Körper & Ernährung ein.": "Your weight is missing. Enter it under Profile › Body & nutrition.", "Dafür fehlt die Dauer des Trainings.": "The duration of this session is missing.", "Für diese Sportart braucht die App deinen Puls. Verbinde beim nächsten Mal die Uhr, dann rechnet sie die Kalorien aus.": "For this sport the app needs your heart rate. Connect your watch next time and it will calculate the calories."});
+I18N_EN["Gezählt wird nur, was du mehr verbrauchst als sonst in dieser Zeit. Es bleibt eine Schätzung. Die App rechnet das selbst, von Hand eintragen kann man es nicht."]="Only what you burn on top of your usual use in that time is counted. It remains an estimate. The app works it out itself, you cannot enter it by hand.";
 /* ---------------- Übersetzen: tr() für Texte, trDom() nach jedem Rendern ---------------- */
 function isEN(){return S&&S.cfg&&S.cfg.lang==="en";}
 function applyLang(){const L=isEN()?L_EN:L_DE;WD.splice(0,7,...L.WD);WDM.splice(0,7,...L.WDM);MON.splice(0,12,...L.MON);document.documentElement.lang=isEN()?"en":"de";}
@@ -7495,7 +7499,7 @@ function slPage(all,W){const L=slNightList(W),o=slStats(L,W),have=L.filter(x=>x.
    Alte Stufen über 1,375 enthalten laut Buch (engl. S. 202) schon Training → actIncl(): dort wird nichts dazugezählt, bis man neu wählt.
    Buch: Huberman isst an Trainingstagen mehr als an Ruhetagen (engl. S. 203). Nicht im Buch (steht in «Ergänzungen»): Ausdauer mit Puls = Keytel 2005,
    sonst MET × kg × Stunden (Compendium 2024). Gezählt wird nur das Mehr gegenüber dem Alltag (Verbrauch in dieser Zeit abgezogen).
-   Eigener Wert: s.kc. */
+   5.159 (Olivers Regel): Trainings-Kalorien rechnet nur die App, nirgends von Hand eintragbar; alte eigene Werte (s.kc) zählen nicht mehr. */
 const ACT_L=[[1.2,"Vor allem sitzend"],[1.375,"7000 bis 10 000 Schritte am Tag"],[1.55,"Körperlich strenge Arbeit"]];
 const ACT_OLD={"1.55":"moderat aktiv","1.725":"sehr aktiv","1.9":"extrem aktiv"};
 function actIncl(){const a=+S.cfg.act||1.55;return S.cfg.actV!==2&&a>1.375;}
@@ -7513,7 +7517,7 @@ function tkEst(s){const c=S.cfg,w=num(c.weight),min=tkMin(s);if(!w||!min||!["kra
   const kf=num(c.kfa),ffm=w*(1-(kf!=null?kf:kfaEst(w))/100),rest=(370+21.6*ffm)*Math.min(1.55,+c.act||1.375)/1440*min;
   return {k:Math.max(0,Math.round((g-rest)/10)*10),min:Math.round(min),src};}
 function tkDone(s){return !!s&&(s.end||!s.start&&tkMin(s)!=null);}
-function tkOf(s){if(!tkDone(s))return null;if(num(s.kc)!=null)return {k:num(s.kc),own:1};return tkEst(s);}
+function tkOf(s){return tkDone(s)?tkEst(s):null;}
 function tkList(d){return Object.entries(S.sessions||{}).filter(([,s])=>s&&s.date===d&&s.kind!=="mob"&&tkDone(s)).sort((a,b)=>sessT(a[1])-sessT(b[1]));}
 function tkDay(d){return tkList(d).reduce((a,[,s])=>a+((tkOf(s)||{}).k||0),0);}
 /* Kalorienziel eines Tages: Grundziel + Training */
@@ -7522,20 +7526,18 @@ function tkName(s){return s.kind==="knee"?tr("Knie-Reha"):tr(String((s.free&&s.f
 /* Karte auf der Ernährungsseite */
 function tkCard(d){const L=tkList(d);if(!L.length)return "";const sum=tkDay(d),inc=actIncl();
   return '<div class="card esmeal tkcard"><div><h3 style="margin:0">'+tr("Training")+'</h3><span class="small muted">'+(inc?tr("Schon in deiner Aktivität enthalten"):'<b class="num">+'+sum+'</b> kcal '+tr("zu deinem Tagesziel"))+'</span></div><div class="list">'+
-    L.map(([id,s])=>{const x=tkOf(s),m=tkMin(s);return '<button type="button" class="it row between esit" data-act="tk-edit" data-id="'+esc(id)+'"><span class="esn">'+esc(tkName(s))+'<small>'+[m?Math.round(m)+" Min":"",x?(x.own?tr("selber eingetragen"):tr("geschätzt")):""].filter(Boolean).join(" · ")+'</small></span><b class="num">'+(x?(inc?'':'+')+x.k:tr("eintragen"))+'</b></button>';}).join("")+'</div>'+
+    L.map(([id,s])=>{const x=tkOf(s),m=tkMin(s);return '<button type="button" class="it row between esit" data-act="tk-info" data-id="'+esc(id)+'"><span class="esn">'+esc(tkName(s))+'<small>'+[m?Math.round(m)+" Min":"",x?tr("geschätzt"):tr("nicht berechnet")].filter(Boolean).join(" · ")+'</small></span><b class="num">'+(x?(inc?'':'+')+x.k:'–')+'</b></button>';}).join("")+'</div>'+
     (inc?'<button type="button" class="btn sm ghost" data-tab="kdaten" style="align-self:flex-start">'+tr("Aktivität neu wählen")+' ›</button>':'')+'</div>';}
 /* Zeile in der beendeten Einheit */
-function tkLine(s){if(!tkDone(s)||S.sessions[S.active]!==s||!num(S.cfg.weight))return "";const x=tkOf(s);return '<button type="button" class="tkline" data-act="tk-edit" data-id="'+esc(S.active)+'"><span>'+tr("Verbrannt")+'</span><b class="num">'+(x?(x.own?'':tr("ca.")+' ')+x.k+' kcal':tr("eintragen"))+'</b><span class="muted">›</span></button>';}
-function tkSheet(id){fabClose();const s=S.sessions[id];if(!s)return;const e=tkEst(s),x=tkOf(s),el=document.createElement("div");el.id="fabsheet";el.className="fabback";
-  el.innerHTML='<div class="fabsheet" role="dialog" aria-modal="true"><div class="eyebrow">'+tr("Verbrannte Kalorien")+'</div><h2 style="margin:4px 0 8px">'+esc(tkName(s))+'</h2><p class="small keep" style="margin:0 0 12px">'+
-    (e?tr(e.src==="puls"?"Die App schätzt {0} kcal aus deinem Puls, Gewicht, deiner VO₂max und {1} Minuten.":"Die App schätzt {0} kcal aus der Art des Trainings, deinem Gewicht und {1} Minuten.").replace("{0}",e.k).replace("{1}",e.min)+' '+tr("Das ist nur, was du mehr verbraucht hast als sonst in dieser Zeit."):tr("Dafür fehlt der App die Dauer oder die Art des Trainings. Trag den Wert deiner Uhr ein."))+'</p>'+
-    '<label class="f">'+tr("Eigener Wert: aktive Kalorien von deiner Uhr")+'<input id="tk-k" inputmode="numeric" value="'+(x&&x.own?x.k:'')+'" placeholder="'+(e?e.k:'')+'"></label><button type="button" class="btn primary block" data-tk="ok" style="margin-top:14px">'+tr("Speichern")+'</button>'+
-    (x&&x.own&&e?'<button type="button" class="btn block" data-tk="est" style="margin-top:8px">'+tr("Wieder die Schätzung nehmen")+'</button>':'')+'<button type="button" class="btn ghost block" data-tk="x" style="margin-top:8px">'+tr("Abbrechen")+'</button></div>';
-  el.addEventListener("click",ev=>{if(ev.target===el){fabClose();return;}const b=ev.target.closest("[data-tk]");if(!b)return;const a=b.dataset.tk;
-    if(a==="ok"){const t=$("tk-k").value.trim(),v=num(t);if(t&&(v==null||v<0||v>5000)){toast(tr("Bitte eine Zahl zwischen 0 und 5000"));return;}if(t)s.kc=Math.round(v);else delete s.kc;save("sessions",id,0);}else if(a==="est"){delete s.kc;save("sessions",id,0);}
-    fabClose();if(a!=="x")render();});
+function tkLine(s){if(!tkDone(s)||S.sessions[S.active]!==s||!num(S.cfg.weight))return "";const x=tkOf(s);return '<button type="button" class="tkline" data-act="tk-info" data-id="'+esc(S.active)+'"><span>'+tr("Verbrannt")+'</span><b class="num">'+(x?tr("ca.")+' '+x.k+' kcal':'–')+'</b><span class="muted">›</span></button>';}
+/* nur Erklärung, keine Eingabe */
+function tkSheet(id){fabClose();const s=S.sessions[id];if(!s)return;const e=tkEst(s),el=document.createElement("div");el.id="fabsheet";el.className="fabback";
+  el.innerHTML='<div class="fabsheet tipsheet" role="dialog" aria-modal="true"><div class="eyebrow">'+tr("Verbrannte Kalorien")+'</div><h2 style="margin:4px 0 8px">'+esc(tkName(s))+'</h2><p class="small keep" style="margin:0">'+
+    (e?tr(e.src==="puls"?"Die App schätzt {0} kcal aus deinem Puls, Gewicht, deiner VO₂max und {1} Minuten.":"Die App schätzt {0} kcal aus der Art des Trainings, deinem Gewicht und {1} Minuten.").replace("{0}",e.k).replace("{1}",e.min)+' '+tr("Das ist nur, was du mehr verbraucht hast als sonst in dieser Zeit."):
+      tr(!num(S.cfg.weight)?"Dafür fehlt dein Gewicht. Trag es unter Profil › Körper & Ernährung ein.":!tkMin(s)?"Dafür fehlt die Dauer des Trainings.":"Für diese Sportart braucht die App deinen Puls. Verbinde beim nächsten Mal die Uhr, dann rechnet sie die Kalorien aus."))+'</p><button type="button" class="btn block" data-tk="x" style="margin-top:14px">'+tr("Schliessen")+'</button></div>';
+  el.addEventListener("click",ev=>{if(ev.target===el||ev.target.closest("[data-tk]"))fabClose();});
   document.body.appendChild(el);}
-document.addEventListener("click",ev=>{const b=ev.target.closest&&ev.target.closest('[data-act="tk-edit"]');if(b)tkSheet(b.dataset.id);});
+document.addEventListener("click",ev=>{const b=ev.target.closest&&ev.target.closest('[data-act="tk-info"]');if(b)tkSheet(b.dataset.id);});
 /* ---------- 5.122 (Olivers Wunsch 31.12.2026): Reiter «Puls» in drei Teilen – Alltag · Schlaf · Training ----------
    Vorher ein Tagesschnitt über alles: ohne Nacht (Uhr abgelegt) oder mit viel Training sprang er, ohne dass sich etwas geändert hatte.
    Alltag   = 8–22 Uhr ohne Schlaf und ohne Training (bis 15 Min danach), nur Tage mit mind. 6 h Daten (an Olivers Daten geprüft: üblicher Fehler 2,4 bpm).
@@ -8548,7 +8550,7 @@ function vErg(){let h='<div class="card"><h2 style="margin:0">'+tr("Ergänzungen
     h+=B("Ausdauer steigern","",["Vorschlag der App: die lange Einheit jede Woche 5 Min länger, beim Intervalltraining alle 4 Wochen 1 Runde mehr."]);}
   if(hasGoal("kraft"))h+=B("Klimmzüge & Liegestütze","",["Eine Ziel-Zahl für Klimmzüge oder Liegestütze ist dein eigenes Ziel. Die App zeigt den Fortschritt aus deinen Max.-Tests."]);
   h+=B("Puls: Alltag, Schlaf und Training","",["Alltagspuls: eigene Rechnung der App (8 bis 22 Uhr, ohne Schlaf und Training, ab 6 Stunden Daten).","Schlafpuls: In einer Studie mit 3957 Personen, die zur Blutdruckmessung überwiesen wurden, war ein kleiner Abfall in der Nacht ungünstig (Ben-Dov 2007). Ein einzelner tiefer Wert sagt wenig, und die App stellt keine Diagnose.","Meter pro Herzschlag: Ein tieferer Puls bei gleicher Leistung hängt in den meisten Studien mit besserer Ausdauer zusammen (Übersichtsarbeit 2023). Für die Erholung nach 1 Minute sind die Ergebnisse uneinheitlich, darum ohne Farbe."]);
-  h+=B("Verbrannte Kalorien beim Training","",["Die Stufe unter «Aktivität im Alltag» meint nur deinen Alltag. Das Training zählt die App an dem Tag dazu, an dem du es machst. Im Buch steckt das Training dagegen in der Stufe (engl. S. 202).","Ausdauer mit Puls: Formel aus Puls, Gewicht, Alter, Geschlecht und VO₂max (Keytel 2005). Sonst: Durchschnittswert der Sportart × Gewicht × Dauer (Compendium of Physical Activities 2024).","Gezählt wird nur, was du mehr verbrauchst als sonst in dieser Zeit. Es bleibt eine Schätzung. Antippen und den Wert deiner Uhr eintragen geht immer.",'Quellen: <a href="https://pubmed.ncbi.nlm.nih.gov/15966347/" target="_blank" rel="noopener">Keytel 2005</a>, <a href="https://pacompendium.com/" target="_blank" rel="noopener">Compendium 2024</a>']);
+  h+=B("Verbrannte Kalorien beim Training","",["Die Stufe unter «Aktivität im Alltag» meint nur deinen Alltag. Das Training zählt die App an dem Tag dazu, an dem du es machst. Im Buch steckt das Training dagegen in der Stufe (engl. S. 202).","Ausdauer mit Puls: Formel aus Puls, Gewicht, Alter, Geschlecht und VO₂max (Keytel 2005). Sonst: Durchschnittswert der Sportart × Gewicht × Dauer (Compendium of Physical Activities 2024).","Gezählt wird nur, was du mehr verbrauchst als sonst in dieser Zeit. Es bleibt eine Schätzung. Die App rechnet das selbst, von Hand eintragen kann man es nicht.",'Quellen: <a href="https://pubmed.ncbi.nlm.nih.gov/15966347/" target="_blank" rel="noopener">Keytel 2005</a>, <a href="https://pacompendium.com/" target="_blank" rel="noopener">Compendium 2024</a>']);
   h+=B("Wochen-Check","",["Jeden Montag Gewicht und Bauchumfang eintragen – die App passt danach die Kalorien an."]);
   if(kneeOn())h+='<div class="card list ilist">'+navRow('data-tab="knie"',ICONS.knie||ICONS.heute,"Knie-Reha",tr("Programm je nach Schmerzort, mit Studien"))+'</div>';
   const wh=typeof WH_SRC!=="undefined"?WH_SRC:[];
