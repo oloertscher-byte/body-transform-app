@@ -1052,7 +1052,7 @@ html:not([data-look="bunt"]) .obseg.on{color:var(--accent-ink)}html:not([data-lo
 /* 5.153: Symbole pro Bereich im Wochenplan */
 .dayrow .dr-main>b svg{width:17px;height:17px;vertical-align:-3px;margin-right:6px}
 .plw{display:flex;flex-direction:column;gap:10px;margin-top:10px}.plw>div,.plh{display:flex;align-items:center;gap:10px}.plw svg,.plh svg{width:24px;height:24px;flex:none}.plw>div>span:first-of-type{flex:1;min-width:0}.plw>div>span:last-child{font-size:.88rem;color:var(--muted);text-align:right;flex:none}.plw small,.plh small{display:block;color:var(--muted);font-size:.84rem;font-weight:400}
-.plic{display:flex;justify-content:center;gap:1px;min-height:14px;font-style:normal}.plic u{text-decoration:none;display:flex}.plic svg,.wd .plic svg{width:14px;height:14px}.plic .done{opacity:.4}
+.plic{display:flex;justify-content:center;gap:1px;min-height:14px;font-style:normal}.plic u{text-decoration:none;display:flex}.plic svg,.wd .plic svg{width:14px;height:14px}.plic u{position:relative}.plic .plchk,.wd .plic .plchk{position:absolute;right:-4px;bottom:-3px;width:10px;height:10px;fill:var(--ok);stroke:none}.plic .plchk path{fill:none;stroke:var(--surface);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.plic u+u{margin-left:3px}
 /* 5.155: Teile einer Einheit */
 .ptabs{display:flex;align-items:center;gap:4px}.ptabl{flex:1;min-width:0;display:flex;gap:4px;background:var(--surface-2);border-radius:18px;padding:4px}.ptabl button{flex:1 1 0;min-width:0;min-height:56px;border:0;border-radius:14px;background:none;color:var(--muted);font:600 .86rem/1.15 var(--f-body);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;cursor:pointer;padding:4px 2px}.ptabl svg{width:22px;height:22px}.ptabl .on{background:var(--surface);color:var(--fg);box-shadow:0 1px 4px rgba(0,0,0,.25)}
 .ptrun{flex-wrap:nowrap;gap:10px}
@@ -1101,7 +1101,7 @@ html:not([data-look="bunt"]) .obseg.on{color:var(--accent-ink)}html:not([data-lo
 <script>
 (function(){
 "use strict";
-const APP_VERSION="5.185";
+const APP_VERSION="5.186";
 /* Netz: normal über fetch; schlägt das fehl, über den Browser-fetch der WebView (CORS-fähige Ziele) */
 function xfetch(u,o){return fetch(u,o).catch(e=>{if(window.CapacitorWebFetch&&window.CapacitorWebFetch!==fetch)return window.CapacitorWebFetch(u,o);throw e;});}
 /* ---------------- Grunddaten aus dem Buch ---------------- */
@@ -1521,6 +1521,7 @@ Object.assign(I18N_EN,{"Yoga starten": "Start yoga", "Starten oder abhaken": "St
 Object.assign(I18N_EN,{"Keine Werbung, kein Tracking. Deine Daten liegen auf dem Handy und, wenn eingeschaltet, in deinem eigenen Google Drive. Health-Connect-Daten werden nur gelesen. Nur was du in der Community selber freigibst, geht verschlüsselt an die Person, mit der du verbunden bist.": "No ads, no tracking. Your data is stored on the phone and, if turned on, in your own Google Drive. Health Connect data is only read. Only what you share yourself in Community goes, encrypted, to the person you are connected with.", "Keine Werbung. Geteilt wird nur, was du selber teilst.": "No ads. Only what you choose to share is shared.", "von {0} gewählt": "of {0} chosen", "Dranbleiben mit Menschen, die du kennst": "Keep going with people you know", "Wähle neben Community noch mindestens einen Bereich": "Choose at least one more area besides Community", "Nur auf deinem Handy. Wenn du dich mit Google anmeldest, zusätzlich in deinem eigenen Google Drive. Die App hat keine Werbung und verkauft nichts. Auch die Entwickler sehen deine Angaben nicht.": "Only on your phone. If you sign in with Google, also in your own Google Drive. The app has no ads and sells nothing. Not even the developers see your details.", "In der Community teilst du nur, was du dort selber einschaltest, und nur verschlüsselt.": "In Community you only share what you turn on there yourself, and only encrypted.", "Du verbindest dich mit einer Person, zum Beispiel deinem Partner oder einer Freundin. Ihr seht voneinander, was jede Person selber freigibt, zum Beispiel ob sie heute trainiert hat.": "You connect with one person, for example your partner or a friend. You see what each of you chooses to share, for example whether they trained today.", "Um einander zu motivieren und gemeinsam dranzubleiben.": "To motivate each other and keep going together.", "Vielen hilft es, wenn jemand mitmacht oder nachfragt. Setzt es dich unter Druck, lass den Bereich weg. Du kannst das Teilen jederzeit beenden.": "Many people find it helps when someone joins in or asks. If it puts you under pressure, leave this area out. You can stop sharing at any time.", "Deine Community": "Your community", "Lade eine Person ein und teile zum Beispiel, ob du heute trainiert hast. Ihr seht nur, was jede Person selber freigibt.": "Invite one person and share, for example, whether you trained today. You only see what each of you chooses to share.", "Hier kannst du dich bald mit einer Person verbinden und einzelne Werte teilen.": "Soon you can connect with one person here and share individual values.", "Kleine Gruppen mit Freunden bilden": "Form small groups with friends", "Einander anfeuern": "Cheer each other on", "Ob du heute trainiert hast und wie oft diese Woche": "Whether you trained today and how often this week", "Deine Schritte von heute": "Your steps today", "Nur die Phase und der Zyklustag, keine Beschwerden": "Only the phase and cycle day, no symptoms", "Deine Verbindung": "Your connection", "Einladung offen": "Invitation open", "Sobald die andere Person den Code eingegeben hat, seid ihr verbunden. Der Code gilt 24 Stunden.": "As soon as the other person has entered the code, you are connected. The code is valid for 24 hours.", "Einladung nochmals senden": "Send invitation again", "Einladung zurückziehen": "Withdraw invitation", "Diese Verbindung gibt es nicht mehr. Die geteilten Werte sind gelöscht.": "This connection no longer exists. The shared values have been deleted.", "Heute nichts geplant": "Nothing planned today", "Heute gemacht ✓": "Done today ✓", "Heute noch offen": "Still to do today", "Verbunden. Es ist noch nichts da.": "Connected. Nothing here yet.", "Teilt gerade nichts mit dir.": "Is not sharing anything with you right now.", "Heute noch nichts Neues.": "Nothing new today yet.", "Was du teilst": "What you share", "nichts": "nothing", "Kommt später": "Coming later", "Gruppen und Challenges": "Groups and challenges", "Bald kannst du dich hier mit einer Person verbinden und einzelne Werte teilen. Noch ist nichts aktiv, und die App teilt nichts mit anderen.": "Soon you can connect with one person here and share individual values. Nothing is active yet, and the app shares nothing with others.", "Zu zweit dranbleiben": "Keep going as a pair", "Verbinde dich mit einer Person, zum Beispiel deinem Partner oder einer Freundin. Ihr seht voneinander nur, was jede Person selber freigibt.": "Connect with one person, for example your partner or a friend. You only see what each of you chooses to share.", "Gerade keine Verbindung zum Server. Die Werte können veraltet sein.": "No connection to the server right now. The values may be out of date.", "Nochmals versuchen": "Try again", "Jemanden einladen": "Invite someone", "Code eingeben": "Enter code", "Was passiert mit den Werten?": "What happens to the values?", "Geteilt wird nur, was du einschaltest, und nur der Stand von heute.": "Only what you turn on is shared, and only today’s status.", "Die Werte sind verschlüsselt. Nur ihr zwei könnt sie lesen, auch die Entwickler nicht.": "The values are encrypted. Only the two of you can read them, not even the developers.", "Sie liegen auf einem Server von Google in Zürich. Dein Name steht dort nur verschlüsselt, deine E-Mail gar nicht.": "They are stored on a Google server in Zurich. Your name is only there in encrypted form, your email not at all.", "Beendest du die Verbindung, werden sie auf dem Server gelöscht.": "If you end the connection, they are deleted from the server.", "Ich möchte mich in Body Transform mit dir verbinden. Öffne in der App Community › «Code eingeben» und füge diese ganze Nachricht ein. Der Code gilt 24 Stunden und nur für dich.": "I’d like to connect with you in Body Transform. In the app, open Community › “Enter code” and paste this whole message. The code is valid for 24 hours and only for you.", "Einladung": "Invitation", "Einladung kopiert": "Invitation copied", "Dein Code": "Your code", "Das ist dein eigener Code, oder er wurde schon benutzt.": "This is your own code, or it has already been used.", "Diesen Code gibt es nicht, er wurde schon benutzt oder ist abgelaufen.": "This code does not exist, has already been used or has expired.", "Das hat nicht geklappt. Bist du mit dem Internet verbunden?": "That didn’t work. Are you connected to the internet?", "Wähle, was die andere Person von dir sehen darf. Du kannst es jederzeit ändern.": "Choose what the other person may see. You can change it at any time.", "Einladung erstellen": "Create invitation", "Füge die Nachricht ein, die du bekommen hast.": "Paste the message you received.", "Das sieht {0} von dir.": "This is what {0} sees.", "Code oder ganze Nachricht": "Code or whole message", "Das sieht die andere Person von dir": "What the other person sees", "Schick den Code nur der einen Person. Wer ihn zuerst eingibt, ist mit dir verbunden.": "Send the code only to that one person. Whoever enters it first is connected with you.", "Verbindung beenden": "End connection", "Darin steckt kein gültiger Code.": "There is no valid code in this.", "Wirklich beenden? Nochmals tippen": "Really end it? Tap again", "Einen Moment…": "One moment…"});/* 5.181 Community */
 Object.assign(I18N_EN,{"Verbinde dich mit Menschen, die du kennst, zum Beispiel mit deinem Partner oder einer Freundin. Du kannst mehrere einladen, jede Person mit einem eigenen Code. Ihr seht voneinander nur, was jede Person selber freigibt.": "Connect with people you know, for example your partner or a friend. You can invite several, each with their own code. You only see what each of you chooses to share.", "Du verbindest dich mit Menschen, die du kennst, mit jeder Person einzeln. Ihr seht voneinander, was jede Person selber freigibt, zum Beispiel ob sie heute trainiert hat.": "You connect with people you know, one by one. You see what each of you chooses to share, for example whether they trained today.", "Lade Menschen ein, die du kennst, und teile zum Beispiel, ob du heute trainiert hast. Ihr seht nur, was jede Person selber freigibt.": "Invite people you know and share, for example, whether you trained today. You only see what each of you chooses to share.", "Sie liegen auf einem Server von Google. Dein Name steht dort nur verschlüsselt, deine E-Mail gar nicht.": "They are stored on a Google server. Your name is only there in encrypted form, your email not at all.", "Mit jeder Person teilst du einzeln. Deine Verbindungen sehen einander nicht.": "You share with each person separately. Your connections do not see each other."});
 Object.assign(I18N_EN,{"Hey, machst du mit? 💪":"Hey, are you in? 💪","Ich möchte in Body Transform gemeinsam mit dir dranbleiben. Wir sehen, was wir heute geschafft haben, und du entscheidest selbst, was du mit mir teilst.":"I'd like us to keep at it together in Body Transform. We can see what we've each done today, and you decide what you share with me.","So geht es: App öffnen, Community › Code eingeben.":"Here's how: open the app, then Community › Enter code.","Dein Code:":"Your code:","Die Einladung gilt 24 Stunden. Ich freue mich auf dich!":"The invitation is valid for 24 hours. Looking forward to it!","Tippe auf den Link, um dich mit mir zu verbinden. Fehlt dir die App noch, kannst du sie dort herunterladen.":"Tap the link to connect with me. If you don't have the app yet, you can download it there.","Du bist eingeladen":"You're invited","Der Code ist schon eingetragen. Wähle, was die andere Person von dir sehen darf, und tippe auf Verbinden.":"The code is already filled in. Choose what the other person may see and tap Connect.","Einladung erkannt. Nach der Einrichtung könnt ihr euch verbinden.":"Invitation found. You can connect after setup.","Tippe den Code ein oder füge die ganze Nachricht ein. Die App findet den Code selbst.":"Type in the code or paste the whole message. The app finds the code by itself."});
+Object.assign(I18N_EN,{"Yoga öffnen":"Open yoga","Danach startest du selbst oder trägst nur ein.":"Then you start it yourself or just log it.","Startet automatisch, sobald du die Einheit startest. Ø und max kommen in diese Einheit.":"Starts automatically as soon as you start the session. Avg and max go into this session.","Ohne Uhr: hier abhaken und die Minuten unten eintragen. Mit «Yoga öffnen» macht die App beides beim Beenden.":"Without a timer: tick it off here and enter the minutes below. With “Open yoga” the app does both when you finish."});
 /* ---------------- Übersetzen: tr() für Texte, trDom() nach jedem Rendern ---------------- */
 function isEN(){return S&&S.cfg&&S.cfg.lang==="en";}
 function applyLang(){const L=isEN()?L_EN:L_DE;WD.splice(0,7,...L.WD);WDM.splice(0,7,...L.WDM);MON.splice(0,12,...L.MON);document.documentElement.lang=isEN()?"en":"de";}
@@ -2400,19 +2401,18 @@ function askPast(id,s){if(hasData(s)||!locOpts(s).length)return;const re=!s.free
   document.body.appendChild(el);if(isEN())trDom(el);
   el.addEventListener("click",ev=>{const b=ev.target.closest("[data-ap]");if(ev.target!==el&&!b)return;fabClose();const a=b?b.dataset.ap:"x";if(a==="back"){openBack(id);return;}
     if(a==="loc"){locSet(s,b.dataset.loc);s.lok=1;save("sessions",id,0);render();}else if(a==="today"){fabStart(todayStr(),s.dayN);}});}
-/* 5.155 (Olivers Regel): Ort wählen startet nie. Die Uhr läuft erst mit dem Start-Knopf in der Einheit oder in der Leiste.
-   now = der Nutzer hat schon ausdrücklich «Starten» getippt (freies Ausdauertraining), nur dann startet der Ort. */
-function askStart(now){const id=S.active,s=S.sessions[id];if(!s||s.start||s.end||s.kind==="mob")return;fabClose();if(sessPast(s)){if(!s.lok)askPast(id,s);return;}
-  if(!locOpts(s).length||(!now&&(s.lok||hasData(s)))){if(!now)partOpen();setTimeout(()=>whPopMaybe(id),60);return;}
+/* 5.155 (Olivers Regel): Ort wählen startet nie. Die Uhr läuft erst mit dem Start-Knopf in der Einheit oder in der Leiste (seit 5.186 ohne Ausnahme). */
+function askStart(){const id=S.active,s=S.sessions[id];if(!s||s.start||s.end||s.kind==="mob")return;fabClose();if(sessPast(s)){if(!s.lok)askPast(id,s);return;}
+  if(!locOpts(s).length||s.lok||hasData(s)){partOpen();setTimeout(()=>whPopMaybe(id),60);return;}
   const today=s.date===todayStr(),el=document.createElement("div");el.id="fabsheet";el.className="fabback";
   el.innerHTML='<div class="fabsheet" role="dialog" aria-modal="true"><div class="eyebrow">'+esc(today?tr("Heute"):fmtD(s.date,true))+'</div>'+
     '<h2 style="margin:4px 0 6px">'+tr("Wo trainierst du?")+'</h2><p class="fabnext" style="margin:0 0 6px"><b>'+esc(tr(sessTest(s)?"Lauftest":s.title||"Einheit"))+'</b></p>'+
-    '<p class="small muted" style="margin:0 0 14px">'+tr(now?"Ort antippen, dann läuft die Uhr.":today?"Die Uhr startet noch nicht. Das machst du danach selbst mit «Start».":"Erst später geplant. Startest du es schon heute, wird es heute eingetragen.")+'</p>'+
+    '<p class="small muted" style="margin:0 0 14px">'+tr(today?"Die Uhr startet noch nicht. Das machst du danach selbst mit «Start».":"Erst später geplant. Startest du es schon heute, wird es heute eingetragen.")+'</p>'+
     locBtns(s,'data-as="go" data-loc')+(!today||s.free||s.kind==="knee"?'':'<div class="locs" style="margin-top:8px"><button type="button" class="loc" data-as="free">'+locSvg("free")+'<span><b>'+tr("Freies Training")+'</b><small>'+tr("Etwas anderes als im Plan")+'</small></span></button></div>')/* 5.132 (Olivers Wunsch) */+'<div class="fabft"><button class="btn" data-as="back" data-back="1" type="button">← '+tr("Zurück")+'</button><button class="btn" data-as="x" type="button">'+tr("Nur ansehen")+'</button></div></div>';
   document.body.appendChild(el);if(isEN())trDom(el);
   el.addEventListener("click",ev=>{const b=ev.target.closest("[data-as]");if(ev.target!==el&&!b)return;const a=b?b.dataset.as:"x";fabClose();if(a==="back"){openBack(id);return;}
     if(a==="free"){S.fz=null;go("frei");return;}
-    if(a==="go"){const x=S.sessions[id];if(!x)return;locSet(x,b.dataset.loc);x.lok=1;save("sessions",id,0);if(now){sessStart();}else if(fitShow(x)||!partOpen())render();}else if(a==="x")partOpen();
+    if(a==="go"){const x=S.sessions[id];if(!x)return;locSet(x,b.dataset.loc);x.lok=1;save("sessions",id,0);if(fitShow(x)||!partOpen())render();}else if(a==="x")partOpen();
     setTimeout(()=>whPopMaybe(id),60);});}
 /* der einzige Weg, die Uhr zu starten (Knopf in der Einheit, Start-Knopf der Leiste) */
 function sessStart(){const m=partMain();if(m&&S.active!==m){S.active=m;S.part={m,k:"tr"};}const id=S.active,s=S.sessions[id];if(!s||s.start||s.end||sessPast(s)||sessLocked(id))return;
@@ -2593,7 +2593,7 @@ function detKeys(v){const n={};return [...v.querySelectorAll("details:not([data-
 function detOpen(v){return detKeys(v).filter(x=>x[0].open).map(x=>x[1]);}
 function detRestore(v,L){if(L.length)detKeys(v).forEach(x=>{if(L.includes(x[1]))x[0].open=true;});}
 function render(){
-  ageSync();bookSeqFix();applyTheme();applyLang();buntPage();
+  ageSync();bookSeqFix();frTidy();applyTheme();applyLang();buntPage();
   renderTabs();
   try{planEnsure();}catch(e){}
   const v=$("view");
@@ -2994,7 +2994,7 @@ function shortT(d,rest){if(rest)return "Ruhe";if(d.tst)return "Lauftest";if(d.ty
 function weekStrip(t){const ws=mondayOf(t),wi=info(ws),pause=!wi.before&&wi.pause;const F=weekFill(ws);let h='<div class="wstrip">';
   for(let k=0;k<7;k++){const dt=addDays(ws,k),d=dayT(dayF(dayNFor(dt)),dt),s=S.sessions[sessId(dt,d.n)],rest=d.type==="rest"||(pause&&d.type==="kraft"),own=F[k]==="own",sub=F[k]==="sub",done=!rest&&hasData(s)||own||F[k]==="done",sick=!done&&!!sickAt(dt),miss=F[k]==="miss",col=own&&rest?"var(--accent)":rest?"var(--muted)":d.type==="cardio"?"var(--cardio)":"var(--accent)";
     const ico=done?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>':sick?'<span>✚</span>':rest?'<span>·</span>':d.type==="cardio"?ICONS.ausdauer:ICONS.kraft;
-    h+='<button type="button" class="wd'+(done?" done":"")+(dt===t?" today":"")+(rest?" rest":"")+(miss?" miss":"")+(sick?" sick":"")+'" style="--c:'+col+'" '+(rest?'disabled':'data-act="open" data-date="'+dt+'" data-n="'+d.n+'"')+' aria-label="'+WD[parseD(dt).getDay()]+' '+esc([d.title||""].concat(plOn(k).map(x=>tr(PL_NAME[x]))).join(", "))+'"><b>'+WD[parseD(dt).getDay()]+'</b><i>'+ico+'</i><span>'+esc(sick?tr("Krank"):own?tr("Eigenes"):sub?tr("Ersetzt"):shortT(d,rest))+'</span>'+plIcons(k,dt)+'</button>';}
+    h+='<button type="button" class="wd'+(done?" done":"")+(dt===t?" today":"")+(rest?" rest":"")+(miss?" miss":"")+(sick?" sick":"")+'" style="--c:'+col+'" '+(rest?'disabled':'data-act="open" data-date="'+dt+'" data-n="'+d.n+'"')+' aria-label="'+WD[parseD(dt).getDay()]+' '+esc([d.title||""].concat(plOn(k).map(x=>tr(PL_NAME[x])+(plDone(x,dt)?" ✓":""))).join(", "))+'"><b>'+WD[parseD(dt).getDay()]+'</b><i>'+ico+'</i><span>'+esc(sick?tr("Krank"):own?tr("Eigenes"):sub?tr("Ersetzt"):shortT(d,rest))+'</span>'+plIcons(k,dt)+'</button>';}
   return h+'</div>';}
 function mrow(tab,col,ico,label,sub,val){return '<button type="button" class="mrow" data-tab="'+tab+'"><span class="mi" style="--c:'+col+'">'+ico+'</span><span class="mt"><b>'+label+'</b><span>'+sub+'</span></span><b class="mv num">'+val+'</b><span class="chev">›</span></button>';}
 function dashList(t){
@@ -3114,7 +3114,7 @@ function vLogStd(){
   if(s.kind==="cardio")h+=placeRow(s);/* 5.157: zuerst Ort und Hinweis, dann der Rest */
   if(!PK)h+='<div class="card"><p class="small" style="margin:0">'+esc(TS?tr("12 Min so weit wie möglich"):d.type==="cardio"&&cardioCustom(d)?cardioLine(d):(d.sub||""))+'</p>'+
      '<div class="grid2" style="margin-top:10px"><label class="f">Datum<input type="date" id="s-date" value="'+s.date+'"></label>'+
-     '<div><div class="small muted">Dauer · Ziel '+(TS?"12":s.kind==="cardio"?cardioDur(d):s.kind==="knee"?"ca. 10":s.kind==="frei"?(d.dur||"–"):(s.free&&d.dur)||"60 ± 20")+' Min</div>'+(s.start?'<div class="row" style="gap:8px;align-items:center"><div class="clock" id="sclock">0:00</div>'+stopBtn(s)+'</div>':sessPast(s)?'<b>'+tr(s.end?"Nachgetragen":"Nachtragen, ohne Uhr")+'</b>':'<button class="btn primary" data-act="startsess" type="button">▶ Training starten</button>')+'</div></div>'+
+     '<div><div class="small muted">Dauer · Ziel '+(TS?"12":s.kind==="cardio"?cardioDur(d):s.kind==="knee"?"ca. 10":s.kind==="frei"?(d.dur||"–"):(s.free&&d.dur)||"60 ± 20")+' Min</div>'+(s.start?'<div class="row" style="gap:8px;align-items:center"><div class="clock" id="sclock">0:00</div>'+stopBtn(s)+'</div>':sessPast(s)?'<b>'+tr(s.end?"Nachgetragen":"Nachtragen, ohne Uhr")+'</b>':'<button class="btn primary" data-act="startsess" type="button">▶ '+tr(yogaOf(s)?"Yoga starten":"Training starten")+'</button>')+'</div></div>'+
      earlyBox(s)+tkLine(s)+'</div>';
   h+=whLogCard(s);
   if(s.kind!=="cardio"&&!PK)h+=hrSessBox(s);
@@ -3491,7 +3491,7 @@ function hrSessState(s){const id=Object.keys(S.sessions).find(k=>S.sessions[k]==
   if(HR.rec)return '<div class="small muted">'+tr("Läuft gerade für eine andere Einheit.")+'</div>';
   if(s.end)return '';
   if(s.start&&HR.st==="on")return '<button class="btn sm primary" data-act="hrrec" type="button">● '+tr("Aufzeichnung wieder starten")+'</button>';
-  return '<div class="small muted">'+tr("Startet automatisch mit «Training starten». Ø und max kommen in diese Einheit.")+'</div>';}
+  return '<div class="small muted">'+tr("Startet automatisch, sobald du die Einheit startest. Ø und max kommen in diese Einheit.")+'</div>';}
 function hrHistory(){const rows=sessionsSorted().filter(s=>s.kind==="cardio"&&s.cardio&&s.cardio.hrz&&s.cardio.hrz.sec).map(s=>({s,date:s.date,key:day(s.dayN).cardio||"z2",c:s.cardio,z:s.cardio.hrz}))
     .concat(sessionsSorted().filter(s=>s.kind!=="cardio"&&s.hr&&s.hr.hrz&&s.hr.hrz.sec).map(s=>({s,date:s.date,key:null,c:s.hr,z:s.hr.hrz})));
   const fr=hrFree().map(f=>({date:f.d,key:null,c:{hr:f.hr,hrmax:f.hrmax},z:f}));
@@ -3828,11 +3828,13 @@ function frDay(c,n){const f={n,cat:c.cat,title:frTitle(c)};
   const hr=c.key&&c.cat==="cardio"&&c.key!=="own"?null:frHr(c);if(hr){f.hrLo=hr[0];f.hrHi=hr[1];}
   return f;}
 function frCfg(){const z=S.fz||{};return {cat:z.cat,groups:z.groups||[],place:z.place||"gym",rm:z.rm?1:undefined,keq:Array.isArray(z.keq)?z.keq:undefined,ex:z.ex||[],key:z.key||"z2",dev:z.dev||"",dur:num(z.dur)!=null?num(z.dur):undefined,hrLo:z.hrLo,hrHi:z.hrHi,opt:z.opt};}
-function frNew(c,startNow){if(sessLocked(null))return;const t=todayStr(),id="f_"+t+"_"+Date.now().toString(36),n="F:"+id,i=info(t),f=frDay(c,n);
-  const s=S.sessions[id]={date:t,dayN:n,kind:f.type,title:f.title,week:i.week||0,phase:i.phase||"basis",start:startNow?Date.now():null,ex:{},cardio:{},note:"",free:f};
+/* 5.186 (Olivers Wunsch): öffnet nur, gestartet wird immer in der Einheit – vorher bleibt Zeit, die Uhr zu verbinden. fo = über «Öffnen» angelegt, unberührt räumt frTidy sie weg */
+function frNew(c){if(sessLocked(null))return;const t=todayStr(),id="f_"+t+"_"+Date.now().toString(36),n="F:"+id,i=info(t),f=frDay(c,n);
+  const s=S.sessions[id]={date:t,dayN:n,kind:f.type,title:f.title,week:i.week||0,phase:i.phase||"basis",start:null,ex:{},cardio:{},note:"",free:f,fo:1};
   if(f.type==="kraft"){s.mode=c.place||"gym";if(c.rm)s.rm=1;if(c.keq){s.keq=c.keq.slice();s.kqt=Date.now();}}
-  if(startNow&&f.type==="cardio"){s.start=null;save("sessions",id,0);S.fz=null;S.active=id;go("log");askStart(1);return;}/* 5.99: Ort wählen, dann läuft die Uhr */
-  save("sessions",id,0);S.fz=null;S.active=id;go("log");if(startNow&&HR.st==="on"&&!HR.rec)hrStart();}
+  save("sessions",id,0);S.fz=null;S.active=id;go("log");if(f.type==="cardio")askStart();}
+function frTidy(){const m=S.tab==="log"?[S.active,partMain()]:[];Object.keys(S.sessions).forEach(id=>{const s=S.sessions[id];if(!s||!s.fo||!s.free||s.start||s.end||m.includes(id)||hasData(s)||s.note||s.title!==s.free.title||s.hr||s.kc||s.knee!=null)return;
+  delete S.sessions[id];save("sessions",id,0);if(S.active===id)S.active=null;});}
 function frOk(z){if(!z||!z.cat)return false;if(z.cat==="kraft")return (z.groups||[]).length>0;if(z.cat==="cardio")return true;return !!z.opt;}
 function frSum(c){const L=[];
   if(c.cat==="kraft"){L.push(tr("Ort")+": "+(c.rm?tr("Hotelzimmer"):placeName(c.place||"gym"))+" · "+tr("ca.")+" "+frMin(c.ex||[])+" Min");(c.ex||[]).forEach(id=>{const e=findEx(id);if(e)L.push("• "+tr(e.name)+" · "+tr(KINDS[e.kind]||"")+" · "+(e.nsets||SETS[e.kind]||2)+" "+tr("Sätze"));});}
@@ -3850,8 +3852,8 @@ function vFrei(){const z=S.fz=S.fz||{};let h='<div class="dhead"><div class="eye
   if(z.step===2){const c=frCfg();
     h+='<div class="card stack" style="gap:8px"><div class="eyebrow">'+tr(cat[2])+'</div><h2>'+esc(tr(frTitle(c)))+'</h2>'+frSum(c).map(l=>'<div class="small">'+esc(tr(l))+'</div>').join("")+'</div>';
     if(z.cat!=="cardio"&&z.opt!=="sigh")h+='<div class="card stack" style="gap:8px"><h3>'+tr("Ziel (freiwillig)")+'</h3>'+frGoalForm(z,1)+'</div>';
-    h+='<button class="btn primary block" data-act="fz-go" type="button">▶ '+tr("Jetzt starten")+'</button>';
-    h+='<button class="btn block" data-act="fz-log" type="button">'+tr("Nur eintragen (ohne Uhr)")+'</button>';
+    h+='<button class="btn primary block" data-act="fz-go" type="button">'+tr("Öffnen")+'</button>';
+    h+='<p class="small muted keep" style="margin:0">'+tr("Danach startest du selbst oder trägst nur ein.")+'</p>';
     if(z.saving)h+='<div class="card row" style="gap:6px"><input id="fz-name" value="'+esc(tr(frTitle(c)).replace(/^(Frei|Free) · /,""))+'" style="flex:1"><button class="btn sm primary" data-act="fz-saveok" type="button">'+tr("Speichern")+'</button></div>';
     else h+='<button class="btn ghost block" data-act="fz-save" type="button">☆ '+tr("Als Vorlage speichern")+'</button>';
     return h;}
@@ -3903,7 +3905,7 @@ document.addEventListener("click",ev=>{const b=ev.target.closest&&ev.target.clos
   else if(a==="fz-next"){if(!frOk(z))return;const dv=$("fz-dev"),du=$("fz-dur");if(dv)z.dev=dv.value;if(du)z.dur=num(du.value);if(z.cat==="cardio"&&!frGoalOk(z))return;
     if(z.cat==="mob"&&z.opt==="reha"){S.fz=null;if(openKnee(todayStr()))askStart();return;}
     if(z.opt&&FR_OPT[z.opt]&&z.opt!=="sigh"&&z.dur==null)z.dur=FR_OPT[z.opt][4][0];z.step=2;}
-  else if(a==="fz-go"||a==="fz-log"){if(!frGoalOk(z))return;frNew(frCfg(),a==="fz-go");return;}
+  else if(a==="fz-go"){if(!frGoalOk(z))return;frNew(frCfg());return;}
   else if(a==="fz-save"){if(!frGoalOk(z))return;z.saving=true;}
   else if(a==="fz-saveok"){const n=($("fz-name")||{}).value||tr(frTitle(frCfg()));const L=frSaved().slice();L.unshift({name:n.trim()||"Vorlage",c:frCfg()});S.cfg.freeSaved=L.slice(0,20);z.saving=false;save("config","main",0);toast(tr("Vorlage gespeichert"));}
   else if(a==="fz-load"){const v=frSaved()[+b.dataset.i];if(v){const c=clone(v.c),ex=c.ex||[];S.fz=Object.assign(c,{step:2,from:"saved",man:ex.slice(),off:c.cat==="kraft"?frSuggest(c.groups||[],frPl(c)).filter(id=>!ex.includes(id)):[]});}}
@@ -3915,7 +3917,7 @@ document.addEventListener("change",ev=>{const t=ev.target;if(!t)return;
   else if(t.id==="fz-dur"&&S.fz)S.fz.dur=num(t.value);
   else if(t.id==="fr-title"&&S.active&&S.sessions[S.active]){const s=S.sessions[S.active],v=t.value.trim()||frTitle({cat:"own",opt:"own"});s.title=v;if(s.free)s.free.title=v;save("sessions",S.active,0);render();}
   else if(t.dataset&&t.dataset.fr&&S.active&&S.sessions[S.active]){const s=S.sessions[S.active];s[t.dataset.fr]=num(t.value);fzYoga(s);save("sessions",S.active,0);}});
-/* Zielfelder nur merken, nicht neu zeichnen – sonst ginge der Tipp auf «Jetzt starten» verloren */
+/* Zielfelder nur merken, nicht neu zeichnen – sonst ginge der Tipp auf «Öffnen» verloren */
 document.addEventListener("input",ev=>{const t=ev.target;if(t&&t.dataset&&t.dataset.fzi&&S.fz)S.fz[t.dataset.fzi]=t.value;});
 /* ---------------- WOCHENPLAN ---------------- */
 function vPlan(){
@@ -4899,7 +4901,7 @@ const FZ_EX=[
   ["l10","l","Anleiten · Linien","Founder-Pose","Hüfte zurück, Fersen in den Boden, Arme mit Daumen aussen heben. 5 s + 5 s halten, 1–2× wiederholen.","Buch S. 303–305"],
   ["l11","l","Federn","Federn 30–60 s","Hopserlauf, auf den Zehen federn oder Seilspringen. Keine Sprünge mit voller Kraft.","Podcast Min. 71–76"],
   ["r1","r","","Gerollt","Problemstelle sanft gerollt – und darüber und darunter.","Podcast Min. 51–52"],
-  ["y1","y","","Yoga gemacht","Ohne Uhr: hier abhaken und die Minuten unten eintragen. Mit «Yoga starten» macht die App beides beim Beenden.",""]];
+  ["y1","y","","Yoga gemacht","Ohne Uhr: hier abhaken und die Minuten unten eintragen. Mit «Yoga öffnen» macht die App beides beim Beenden.",""]];
 /* 5.84 (Olivers Wunsch): ein Video pro Übung – zuerst Huberman selbst bzw. was er zur Faszien-Folge verlinkt
    (hubermanlab.com, Folge «Improve Fascia…»: Mobilitätsvideo zum Buch, Skipping mit Stuart McMillan, Jill Miller),
    sonst Yoga With Adriene (Foundations of Yoga). Geprüft am 29.12.2026. */
@@ -4960,9 +4962,9 @@ function fzYoga(s,del){if(!yogaOf(s))return;
   const m=Math.round(num(s.min)||0);if(del||!s.end||m<1)return;
   fzSet(s.date,"ymin",(num(fzDay(s.date).ymin)||0)+m);fzSet(s.date,"y1",1);s.fy=m;s.fyd=s.date;}
 function yogaTop(d){const run=fabRunning(),on=run&&yogaOf(S.sessions[run]),L=sessionsSorted().filter(s=>yogaOf(s)&&s.date===d&&s.end),op=(s,c,t)=>'<button type="button" class="btn block'+c+'" data-act="open" data-date="'+s.date+'" data-n="'+esc(s.dayN)+'">'+t+'</button>';
-  return (d!==todayStr()?'':on?op(S.sessions[run]," primary",tr("Zur laufenden Einheit")):'<button type="button" class="btn primary block" data-act="yogago">▶ '+tr("Yoga starten")+'</button>')+
+  return (d!==todayStr()?'':on?op(S.sessions[run]," primary",tr("Zur laufenden Einheit")):'<button type="button" class="btn primary block" data-act="yogago">'+tr("Yoga öffnen")+'</button>')+
     L.map(s=>op(s," ghost",[tr("Yoga"),(num(s.min)||0)+" Min",(s.hr||{}).hr?"♥ Ø "+esc(String(s.hr.hr)):""].filter(Boolean).join(" · ")+' ›')).join("")+'<div>'+fzVid("yoga")+'</div>';}
-document.addEventListener("click",ev=>{const b=ev.target.closest&&ev.target.closest('[data-act="yogago"]');if(!b)return;ev.preventDefault();frNew({cat:"yoga",opt:"yoga"},true);});
+document.addEventListener("click",ev=>{const b=ev.target.closest&&ev.target.closest('[data-act="yogago"]');if(!b)return;ev.preventDefault();frNew({cat:"yoga",opt:"yoga"});});
 /* Karte mit Kopf: in der Einheit (119) und oben auf der Seite genau gleich */
 function fzPartCard(p,d){
   const [,t,sub]=FZ_PARTS.find(x=>x[0]===p),f=fzDay(d),L=FZ_EX.filter(x=>x[1]===p);
@@ -8014,8 +8016,9 @@ function arSvg(k){const a=OB_AREAS.find(x=>x[0]===k);return '<svg viewBox="0 0 2
 function plDone(k,date){return k==="knie"?rehaToday(date).done:fzDone(fzDay(date),k==="yoga"?"y":"l");}
 function plOn(w){const W=[].concat(w);return plKinds().filter(k=>fzDays(k).some(x=>W.includes(x)));}
 function fzMarks(w,date){return plOn(w).map(k=>{const d=date&&plDone(k,date);return '<em class="fzw'+(d?' done':'')+'">'+arSvg(k)+tr(k==="knie"?"Knie":PL_NAME[k])+(d?' ✓':'')+'</em>';}).join("");}
-/* nur Symbole, für den Wochenstreifen auf der Trainingsseite */
-function plIcons(w,date){return plKinds().length?'<em class="plic">'+plOn(w).map(k=>'<u class="'+(plDone(k,date)?'done':'')+'">'+arSvg(k)+'</u>').join("")+'</em>':'';}
+/* nur Symbole, für den Wochenstreifen auf der Trainingsseite; erledigt = kleiner grüner Haken am Symbol (5.186, Olivers Wunsch) */
+const PL_CHK='<svg class="plchk" viewBox="0 0 10 10" aria-hidden="true"><circle cx="5" cy="5" r="5"/><path d="M2.5 5.2l1.8 1.8 3.2-3.7"/></svg>';
+function plIcons(w,date){return plKinds().length?'<em class="plic">'+plOn(w).map(k=>'<u>'+arSvg(k)+(plDone(k,date)?PL_CHK:'')+'</u>').join("")+'</em>':'';}
 function plGoal(k){if(k==="faszien")return tr("Ziel 2–4× pro Woche, je etwa 15 Min");if(k!=="knie")return "";const n=kneeTarget();return tr(n===7?"Dein Programm: jeden Tag":n===2?"Dein Programm: 2× pro Woche":"Dein Programm: 3× pro Woche, dazwischen 1 Tag Pause");}
 /* unter der Woche: pro Sache eine Zeile in Worten, statt «0/7 · 0/2–4» */
 function plWeek(ws){return '<div class="plw">'+plKinds().map(k=>{let n=0;for(let i=0;i<7;i++)if(plDone(k,addDays(ws,i)))n++;const d=fzDays(k).length;
@@ -8843,7 +8846,7 @@ document.addEventListener("click",ev=>{const mgb=ev.target.closest("#view .mseg 
   else if(a==="kstage"){setReha({stage:+b.dataset.s,start:todayStr()});toast("Stufe "+b.dataset.s+" ab heute");render();}
   else if(a==="ktype"){const s=S.sessions[S.active];if(s){s.ktype=b.dataset.t;save("sessions",S.active,0);}render();}
   else if(a==="open"){if(String(b.dataset.n).slice(0,2)==="F:"){const fid=b.dataset.n.slice(2);if(S.sessions[fid]&&!sessLocked(fid)){S.active=fid;go("log");askStart();}return;}const n=+b.dataset.n;if(dayF(n).type==="rest"&&!S.sessions[sessId(b.dataset.date,n)]){toast("Ruhetag – nichts zu loggen.");return;}if(openSession(b.dataset.date,n))askStart();}
-  else if(a==="back"){go("heute");}
+  else if(a==="back"){go(yogaOf(S.sessions[S.active])?"fasz":"heute");}
   else if(a==="wk"){const d=+b.dataset.d;S.weekShift=d===0?0:(S.weekShift||0)+d;render();}
   else if(a==="startsess")sessStart();
   else if(a==="finish"){const s=S.sessions[S.active];if(HR.rec&&HR.rec.sid===S.active)hrStop();if(s){sessEnd(s);save("sessions",S.active,0);toast("Einheit gespeichert");}if(s&&s.kind!=="knee")partAfter(S.active);else go("heute");}
@@ -9449,4 +9452,4 @@ document.addEventListener("visibilitychange",()=>{if(!document.hidden)appUpdateC
 </script>
 
 </body></html>
-<!--bt-sig:Zt6T/30T99dTlqDuQkzeEyRdVwdBC1rHNqeFDKUR5Iy6QJdszjDp6v+6GLtDLfJ5ID+lmlcJofj7n5nlGqhOxNqZJKwhTgUuYHdBvpxr7GAMWIWGK7G1Tb4Dl+Hhb9u5t4/l3ymTAnOE1O436BBatwQWM3qz+Jf1yrrMsi4VFPUMXmZL87hAOw12XWF7oTx7Z95CpgVwGC8gDhgW5F/SsAgivFq+Gb/xFasipnE7jPNdmakV0AWcKyVxFhREb00BTvKJGmfDsWptPS9ceD25/GqouQ9wD1NDG9i9v8BQ8yxQXX99HS+n7DXQ1R09tKtFYUTcrn7C8cjqWn5IpttKZw==-->
+<!--bt-sig:MWn1neidc4lmzl+gt+vQMI2DO/ZSStcG5ojbfjY8INaIRs7G/eW6IFj5H+CdfFaFY23pVaLydAlulZkit1hekIo2XObLH/HSxxCiGM7K+MyMmlNTrUEJYcDBsTuOOF6tlewu8TgXC8pyEO7zN2rhintKbxSkJgwZnQfff6iLxCjaofgSf2YdCd5aDrEXTRZapvRQSvntRufzSmNWtv7+QYSHh1toRlEM0ZloINpCAABb0JsJpXV3iuV7AfFG5CEsfZXsG+Kyc4QgZOwqZBlM5+MQoJOYosj0yA7mdzJf2vPDhk/NKfgRI6aJ+Md1pDBzsMsc8JH6qdC3DjvGiLVbUg==-->
