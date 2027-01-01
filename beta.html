@@ -1109,6 +1109,8 @@ html[data-sz]:is([data-szt="log"],[data-szt="szdone"]) #hdr{visibility:hidden}
 .szh3{font-size:1.5rem;color:var(--accent);margin:0 0 4px}.szinf>div{padding:14px 0;border-bottom:1px solid var(--line)}.szinf p,.sznow p,.szul{font-size:1rem;line-height:1.45}.sznow{background:var(--surface-2);border-radius:22px;padding:16px}.sznow p+p{margin-top:12px}.szul{margin:0;padding-left:20px;display:grid;gap:5px}.szgr{width:100%;color:var(--accent)}.szvid{display:flex;gap:8px;align-items:center}.szvid .vidbtn{flex:1;min-height:56px;display:flex;align-items:center;justify-content:center;border-radius:18px;background:var(--accent);color:var(--accent-ink);border:0;font-size:1rem;text-align:center}
 .szmt{position:relative;height:640px;color:#fff;overflow:hidden}.szmt>svg{position:absolute;left:0;top:0;width:100%;height:690px}.szstop{position:absolute;border:0;background:none;color:#fff;width:0;height:0;padding:0;cursor:pointer;font:600 .96rem/1.2 var(--f-body)}.szstop i{position:absolute;left:-23px;top:-23px;width:46px;height:46px;border-radius:50%;background:#35133d;border:4px solid #ffcf7a;display:grid;place-items:center;font-style:normal;font-size:1.02rem}.szstop i svg{width:22px;height:22px}.szstop span{position:absolute;top:-24px;height:48px;width:min(140px,34vw);display:flex;flex-direction:column;justify-content:center;text-align:left}.szstop.r span{left:36px;width:min(122px,30vw)}.szstop.l span{right:34px;text-align:right;width:min(112px,28vw)}.szstop small{font-size:.85rem;font-weight:500;color:#ffe3ad}.szstop.done i{background:#ffcf7a;color:#35133d}.szstop.now i{left:-28px;top:-28px;width:56px;height:56px;background:#fff;border-color:#fff;color:#35133d}.szstop.now.done i{border-color:#ffcf7a}.szstop.rest i{background:#5a2160}.szstop.miss i{border-style:dashed}
 .szs.flat{margin-top:0;border-radius:0;padding-top:12px}html[data-sz]:not([data-theme="light"]) .szs.flat{background:#35133d}.szwk{display:flex;align-items:center;justify-content:space-between}.szwk b{text-align:center;font-size:1.1rem}.szwk small{display:block;font-weight:500;color:var(--muted);font-size:.92rem}.szwk button{width:52px;height:52px;border:0;border-radius:16px;background:var(--surface-2);color:var(--fg);font-size:1.5rem;cursor:pointer}.szextra{margin:0 0 30px}
+/* 5.151 Eigener Weg */
+.szew{margin-top:16px;display:grid;gap:10px}html[data-sz] .ewc{background:var(--surface-2);border-color:transparent;box-shadow:none}
 </style>
 
 <header class="top"><div class="wrap">
@@ -1134,7 +1136,7 @@ html[data-sz]:is([data-szt="log"],[data-szt="szdone"]) #hdr{visibility:hidden}
 <script>
 (function(){
 "use strict";
-const APP_VERSION="5.150";
+const APP_VERSION="5.151";
 /* Netz: normal über fetch; schlägt das fehl, über den Browser-fetch der WebView (CORS-fähige Ziele) */
 function xfetch(u,o){return fetch(u,o).catch(e=>{if(window.CapacitorWebFetch&&window.CapacitorWebFetch!==fetch)return window.CapacitorWebFetch(u,o);throw e;});}
 /* ---------------- Grunddaten aus dem Buch ---------------- */
@@ -1489,6 +1491,8 @@ Object.assign(I18N_EN,{"Training als Szene":"Training as a scene","Was möchtest
 "Hier steht die nächste Einheit. Oben wechselst du den Bereich, unten findest du Verlauf, Plan und Infos.":"Here is your next session. Switch areas at the top; history, plan and info are at the bottom.","Testversion: ein Bild pro Bereich, eine Einheit, ein Knopf. Aus = die bisherige Ansicht":"Test version: one picture per area, one session, one button. Off = the previous view",
 "Zum Ausprobieren: Oben wählst du den Bereich, darunter steht nur die nächste Einheit. Der Plan ist ein Weg auf den Berg, und am Ende jedes Trainings stehst du auf dem Gipfel. Deine Daten sind in beiden Ansichten dieselben, du kannst jederzeit zurückwechseln.":"To try out: choose the area at the top, below it is only the next session. The plan is a path up the mountain, and after every session you stand on the summit. Your data is the same in both views and you can switch back at any time.",
 "Am {0}":"On {0}","Weiter geht es {0} mit {1}.":"Next up {0}: {1}.","rund {0} Minuten":"around {0} minutes","{0} von {1} gemacht. Antippen hakt ab.":"{0} of {1} done. Tap to tick.","Diese Woche {0} von {1}.":"{0} of {1} this week.","Noch {0} Min bis zum Ziel":"{0} min to your goal","Ziel erreicht":"Goal reached","1 Training":"1 session","{0} Trainings":"{0} sessions","Sonntag":"Sunday","Montag":"Monday","Dienstag":"Tuesday","Mittwoch":"Wednesday","Donnerstag":"Thursday","Freitag":"Friday","Samstag":"Saturday","Nichts im Plan":"Nothing planned","kurz":"short","gerollt":"rolled","Einträge":"entries","Bestwerte":"personal bests","Tage":"days","Geschafft!":"Done!","diese Woche":"this week","Stufen":"Stages","Infos":"Info","Jeden Tag":"Every day","Nachtragen":"Add later","zuletzt":"last time","Training nachtragen":"Add a past session","Auswählen":"Choose","Starten":"Start","Morgen":"Tomorrow","Alles":"All","Pausieren":"Pause"});
+/* 5.151 Eigener Weg */
+Object.assign(I18N_EN,{"Beine waren seit {0} Tagen nicht dran":"You have not trained legs for {0} days","Der Rücken war seit {0} Tagen nicht dran":"You have not trained your back for {0} days","Die Brust war seit {0} Tagen nicht dran":"You have not trained your chest for {0} days","Die Schultern waren seit {0} Tagen nicht dran":"You have not trained your shoulders for {0} days","Ausdauer war seit {0} Tagen nicht dran":"You have not done any cardio for {0} days","Heute nachholen":"Catch up today","Nicht jetzt":"Not now","Passt der Plan noch zu dir?":"Does the plan still suit you?","Du trainierst seit 3 Wochen fast nur frei. Das ist in Ordnung, solange alle Muskelgruppen und Ausdauer vorkommen.":"For 3 weeks you have mostly trained freely. That is fine as long as every muscle group and cardio are included.","So lassen":"Leave it","Nicht mehr fragen":"Do not ask again","Eigenes":"Own","Ersetzt":"Replaced","ersetzt":"replaced","✓ eigenes Training":"✓ own session"});
 /* ---------------- Übersetzen: tr() für Texte, trDom() nach jedem Rendern ---------------- */
 function isEN(){return S&&S.cfg&&S.cfg.lang==="en";}
 function applyLang(){const L=isEN()?L_EN:L_DE;WD.splice(0,7,...L.WD);WDM.splice(0,7,...L.WDM);MON.splice(0,12,...L.MON);document.documentElement.lang=isEN()?"en":"de";}
@@ -2462,7 +2466,7 @@ function szHome(){const t=todayStr(),k=szArea(),i=info(t),A=szAreas(),run=fabRun
     else{top=tr("Heute")+(o.done?' · ✓ '+tr("erledigt"):', 10 Min');title=tr(o.leg?"Macht heute der Beintag":o.rest&&!o.done?"Pause fürs Knie":RT[o.ty]);sub=tr("Schmerz höchstens 3 von 10.")+(o.soll<7?' '+tr("Diese Woche {0} von {1}.").replace("{0}",o.n).replace("{1}",o.soll):'');btn=o.leg?'':szGo(run2?'data-szopen="'+esc(run)+'"':'data-act="openknee" data-date="'+t+'"',run2?"Zur Einheit":hasData(o.s)?"Ansehen":"Starten");}
     const g=ok?loadGap(t):null;q=[["ueb",'data-tab="knie"',"Stufen"],qv,qp,["info",'data-szp="szinfo"',"Infos",hint||(g!=null&&g>=7)]];}
   return '<div class="szfull"><div class="szsc" data-szsw="1">'+szSvg(SZ_C[k][0],"0 0 390 470",true)+'<nav class="szk" aria-label="'+tr("Bereiche")+'">'+A.map(a=>'<button type="button" data-szk="'+a+'"'+(a===k?' aria-current="page"':'')+'>'+tr(a==="knie"?"Knie":OB_AREAS.find(x=>x[0]===a)[1])+'</button>').join("")+'</nav></div>'+
-    '<div class="szs"><div class="szh1"><span>'+top+'</span>'+(rs&&!(k==="knie"&&rs.kind==="knee")&&szSessArea(rs)!==k?'<button type="button" class="szlink" data-szopen="'+esc(run)+'">'+tr("Läuft gerade")+'</button>':other())+'</div><h2>'+title+'</h2><div class="szsub">'+sub+'</div>'+mid+btn+szQuick(q)+'</div></div>';}
+    '<div class="szs"><div class="szh1"><span>'+top+'</span>'+(rs&&!(k==="knie"&&rs.kind==="knee")&&szSessArea(rs)!==k?'<button type="button" class="szlink" data-szopen="'+esc(run)+'">'+tr("Läuft gerade")+'</button>':other())+'</div><h2>'+title+'</h2><div class="szsub">'+sub+'</div>'+mid+btn+(!sickAt(t)&&(ewGapNow()||ewAsk())?'<div class="szew">'+ewCards()+'</div>':'')+szQuick(q)+'</div></div>';}
 const SZ_FZ={k1:"Hüfte am Sofa",k2:"Federn",k3:"Lange Linie"};
 /* ---------- laufende oder geöffnete Einheit ---------- */
 function szLogPage(){const s=S.sessions[S.active];if(!s)return '<div class="szfull"><div class="szs">'+tr("Keine Einheit gewählt.")+'</div></div>';
@@ -2490,10 +2494,10 @@ function szDonePage(){const s=S.sessions[S.szD];if(!s)return szHome();const t=to
     '<p class="szsub">'+(e?tr("Vorzeitig beendet")+' · '+goalTxt(e):ko?tr("Heute noch offen: Knie-Reha, 10 Min."):fo?tr("Heute noch offen: Faszien, 3 Min."):tr("Für heute ist alles erledigt."))+'</p>'+
     '<div class="sz2">'+(ko&&!e?'<button type="button" class="szgo" data-szk="knie">'+tr("Zum Knie")+'</button>':fo&&!e?'<button type="button" class="szgo" data-szk="faszien">'+tr("Zu den Faszien")+'</button>':'')+'<button type="button" class="szgo'+((ko||fo)&&!e?' o':'')+'" data-szk="">'+tr("Fertig")+'</button></div><button type="button" class="szlink" data-szopen="'+esc(S.szD)+'">'+tr("Werte ansehen oder ergänzen")+'</button></div></div>';}
 /* ---------- Plan als Weg auf den Berg ---------- */
-function szPlan(){const t=todayStr(),sh=S.weekShift||0,ws=addDays(mondayOf(t),7*sh),wi=info(ws),pause=!wi.before&&wi.pause,P=[[240,596],[148,518],[250,440],[150,362],[246,284],[148,206],[236,128]];let h="";
-  P.forEach(([x,y],k)=>{const dt=addDays(ws,k),d=dayF(dayNFor(dt)),s=S.sessions[sessId(dt,d.n)],rest=d.type==="rest"||(pause&&d.type==="kraft"),done=!rest&&hasData(s),sick=!done&&sickAt(dt),miss=!rest&&!done&&!sick&&dt<t&&!info(dt).before,fz=["faszien","yoga"].filter(a=>fzDays(a).includes(k)).map(a=>tr(a==="yoga"?"Yoga":"Faszien"));
-    const txt=[sick?tr("Krank"):rest?(fz.length?"":tr(pause&&d.type==="kraft"?"Pause":"Ruhetag")):szTi(d.title)].concat(fz).filter(Boolean).join(", "),cls=(done?" done":"")+(dt===t?" now":"")+(rest?" rest":"")+(miss?" miss":""),st=tr(done?"erledigt":sick?"krank":dt===t?"heute":miss?"offen":"");
-    h+='<button type="button" class="szstop'+cls+(x>200?" r":" l")+'" style="left:'+(x/3.9).toFixed(1)+'%;top:'+y+'px" '+(rest?'data-tab="'+(fz.length?"fasz":"szmehr")+'"':'data-act="open" data-date="'+dt+'" data-n="'+d.n+'"')+'><i>'+(done&&dt!==t?SW_I.check:tr(WD[parseD(dt).getDay()]))+'</i><span>'+(done&&dt!==t?'<small>'+tr(WD[parseD(dt).getDay()])+'</small>':'')+txt+(st&&(miss||dt===t&&done)?'<small>'+st+'</small>':'')+'</span></button>';});
+function szPlan(){const t=todayStr(),sh=S.weekShift||0,ws=addDays(mondayOf(t),7*sh),wi=info(ws),pause=!wi.before&&wi.pause,P=[[240,596],[148,518],[250,440],[150,362],[246,284],[148,206],[236,128]],F=weekFill(ws);let h="";
+  P.forEach(([x,y],k)=>{const dt=addDays(ws,k),d=dayF(dayNFor(dt)),s=S.sessions[sessId(dt,d.n)],rest=d.type==="rest"||(pause&&d.type==="kraft"),own=F[k]==="own",sub=F[k]==="sub",done=!rest&&hasData(s)||own||F[k]==="done",sick=!done&&sickAt(dt),miss=F[k]==="miss",fz=["faszien","yoga"].filter(a=>fzDays(a).includes(k)).map(a=>tr(a==="yoga"?"Yoga":"Faszien"));
+    const txt=[sick?tr("Krank"):own?tr("Eigenes Training"):rest?(fz.length?"":tr(pause&&d.type==="kraft"?"Pause":"Ruhetag")):szTi(d.title)].concat(fz).filter(Boolean).join(", "),cls=(done?" done":"")+(dt===t?" now":"")+(rest?" rest":"")+(miss?" miss":""),st=tr(done?"erledigt":sick?"krank":dt===t?"heute":miss?"offen":sub?"ersetzt":"");
+    h+='<button type="button" class="szstop'+cls+(x>200?" r":" l")+'" style="left:'+(x/3.9).toFixed(1)+'%;top:'+y+'px" '+(rest?'data-tab="'+(fz.length?"fasz":"szmehr")+'"':'data-act="open" data-date="'+dt+'" data-n="'+d.n+'"')+'><i>'+(done&&dt!==t?SW_I.check:tr(WD[parseD(dt).getDay()]))+'</i><span>'+(done&&dt!==t?'<small>'+tr(WD[parseD(dt).getDay()])+'</small>':'')+txt+(st&&(miss||sub||dt===t&&done)?'<small>'+st+'</small>':'')+'</span></button>';});
   const lab=sh===0?tr("Diese Woche"):sh===-1?tr("Letzte Woche"):sh===1?tr("Nächste Woche"):fmtD(ws);
   return '<div class="szfull"><div class="szmt"><svg viewBox="0 0 390 690" preserveAspectRatio="none" aria-hidden="true"><rect width="390" height="690" fill="#8a2a55"/><path d="M204 62l120 190 66 60v378H0V330l70-60z" fill="#5a2160"/><path d="M204 62l30 48-20-8-14 14-12-14-16 10z" fill="#fff4dc"/><path d="M0 560c80-40 260-30 390 10v120H0z" fill="#35133d"/><path d="M240 690L'+P.map(p=>p.join(" ")).join(" ")+'L204 78" fill="none" stroke="#ffcf7a" stroke-width="6" stroke-dasharray="2 14" stroke-linecap="round" stroke-linejoin="round"/><path d="M204 64V34" stroke="#fff4dc" stroke-width="4" stroke-linecap="round"/><path d="M206 34h28l-8 9 8 9h-28z" fill="#ff5f6d"/></svg>'+h+'</div>'+
     '<div class="szs flat"><div class="szwk"><button type="button" data-act="wk" data-d="-1" aria-label="'+tr("Woche zurück")+'">‹</button><b>'+lab+'<small>'+fmtD(ws)+' – '+fmtD(addDays(ws,6))+(wi.before?'':' · '+tr("Woche")+' '+wi.week)+'</small></b><button type="button" data-act="wk" data-d="1" aria-label="'+tr("Woche vor")+'">›</button></div><div class="sz2"><button type="button" class="szgo" data-tab="plan">'+tr("Alle Details")+'</button><button type="button" class="szgo o" data-tab="plaene">'+tr("Plan ändern")+'</button></div></div></div>';}
@@ -2979,12 +2983,12 @@ function bannerHtml(b){return '<details class="banner '+b[0]+'"><summary><b>'+b[
 function greet(){const h=new Date().getHours();return (isEN()?(h<11?"Good morning":h<18?"Hi":"Good evening"):(h<11?"Guten Morgen":h<18?"Hallo":"Guten Abend"))+(S.cfg.name?", "+esc(String(S.cfg.name).trim().split(/\s+/)[0]):"");}
 function ringBig(frac,col,val,sub,label){const r=40,c=2*Math.PI*r,f=Math.max(0,Math.min(1,frac||0));
   return '<div class="rb"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="'+r+'" fill="none" stroke="var(--surface-2)" stroke-width="9"/><circle cx="50" cy="50" r="'+r+'" fill="none" stroke="'+col+'" stroke-width="9" stroke-linecap="round" stroke-dasharray="'+(c*f).toFixed(1)+' '+c.toFixed(1)+'" transform="rotate(-90 50 50)" style="filter:drop-shadow(0 0 6px '+col+'55)"/></svg><div class="rbc"><b class="num">'+val+'</b>'+(sub?'<span>'+sub+'</span>':'')+'</div><div class="rbl">'+String(label).replace(" · ",' <br class="rbbr">')+'</div></div>';}
-function weekStats(t){const ws=mondayOf(t),wi=info(ws);let plan=0,done=0;for(let k=0;k<7;k++){const dt=addDays(ws,k),d=dayF(dayNFor(dt));if(d.type==="rest"||(!wi.before&&wi.pause&&d.type==="kraft"))continue;const ok=hasData(S.sessions[sessId(dt,d.n)]);if(!ok&&sickAt(dt))continue;plan++;if(ok)done++;}return {plan,done,ws};}
+/* weekStats und weekFill: 183-eigener-weg.js (5.151) */
 function shortT(d,rest){if(rest)return "Ruhe";if(d.type==="cardio")return {z2:"Locker",z34:"Zügig",z5:"Intervall"}[d.cardio]||"Cardio";return String(d.title||"Kraft").split(/[\/ ,·]/)[0].slice(0,8);}
-function weekStrip(t){const ws=mondayOf(t),wi=info(ws),pause=!wi.before&&wi.pause;let h='<div class="wstrip">';
-  for(let k=0;k<7;k++){const dt=addDays(ws,k),d=dayF(dayNFor(dt)),s=S.sessions[sessId(dt,d.n)],rest=d.type==="rest"||(pause&&d.type==="kraft"),done=!rest&&hasData(s),sick=!done&&!!sickAt(dt),miss=!rest&&!done&&!sick&&dt<t,col=rest?"var(--muted)":d.type==="cardio"?"var(--cardio)":"var(--accent)";
+function weekStrip(t){const ws=mondayOf(t),wi=info(ws),pause=!wi.before&&wi.pause;const F=weekFill(ws);let h='<div class="wstrip">';
+  for(let k=0;k<7;k++){const dt=addDays(ws,k),d=dayF(dayNFor(dt)),s=S.sessions[sessId(dt,d.n)],rest=d.type==="rest"||(pause&&d.type==="kraft"),own=F[k]==="own",sub=F[k]==="sub",done=!rest&&hasData(s)||own||F[k]==="done",sick=!done&&!!sickAt(dt),miss=F[k]==="miss",col=own&&rest?"var(--accent)":rest?"var(--muted)":d.type==="cardio"?"var(--cardio)":"var(--accent)";
     const ico=done?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>':sick?'<span>✚</span>':rest?'<span>·</span>':d.type==="cardio"?ICONS.ausdauer:ICONS.kraft;
-    h+='<button type="button" class="wd'+(done?" done":"")+(dt===t?" today":"")+(rest?" rest":"")+(miss?" miss":"")+(sick?" sick":"")+'" style="--c:'+col+'" '+(rest?'disabled':'data-act="open" data-date="'+dt+'" data-n="'+d.n+'"')+' aria-label="'+WD[parseD(dt).getDay()]+' '+esc(d.title||"")+'"><b>'+WD[parseD(dt).getDay()]+'</b><i>'+ico+'</i><span>'+esc(sick?tr("Krank"):shortT(d,rest))+'</span></button>';}
+    h+='<button type="button" class="wd'+(done?" done":"")+(dt===t?" today":"")+(rest?" rest":"")+(miss?" miss":"")+(sick?" sick":"")+'" style="--c:'+col+'" '+(rest?'disabled':'data-act="open" data-date="'+dt+'" data-n="'+d.n+'"')+' aria-label="'+WD[parseD(dt).getDay()]+' '+esc(d.title||"")+'"><b>'+WD[parseD(dt).getDay()]+'</b><i>'+ico+'</i><span>'+esc(sick?tr("Krank"):own?tr("Eigenes"):sub?tr("Ersetzt"):shortT(d,rest))+'</span></button>';}
   return h+'</div>';}
 function mrow(tab,col,ico,label,sub,val){return '<button type="button" class="mrow" data-tab="'+tab+'"><span class="mi" style="--c:'+col+'">'+ico+'</span><span class="mt"><b>'+label+'</b><span>'+sub+'</span></span><b class="mv num">'+val+'</b><span class="chev">›</span></button>';}
 function dashList(t){
@@ -3026,7 +3030,7 @@ function vHeute(){
       (d.type==="rest"||pz?'<p class="muted">'+(pz?'Pausenwoche – kein Krafttraining.':d.frei?'Frei – heute kannst du ein Freies Training machen (unten).':(fzOn()?tr('Erholung. Schritte und {0} sind gut.').replace('{0}',tr(fzName())):'Erholung. Schritte sind gut.'))+'</p>':'<div class="chips">'+chips.map(x=>'<span class="chip">'+esc(x)+'</span>').join("")+'</div>'+
       hints+'<button class="btn primary block cta" data-act="open" data-date="'+t+'" data-n="'+d.n+'" type="button">'+(hasData(s)||(s&&s.start)?(s.end?"Ansehen":"▶ Weiter"):"▶ Training starten")+'</button>')+(d.type==="rest"||pz?hints:'')+'</div>';
   }
-  if(!i.before)h+=frEntry(t,true);
+  if(!i.before)h+=frEntry(t,true)+(sk?"":ewCards());
   /* 5.63: Tagesform und Zyklus stehen auf Heute und unter Gesundheit – hier nur, wenn die Übersicht (Modul dash) aus ist */
   if(kneeOn())h+=gapBanner(t);
   if(devOn()&&(ghRelogin()||S.ghNoAccess))h+='<div class="card row" style="gap:10px;align-items:center;border:2px solid var(--pause)"><span style="font-size:1.3rem">🔑</span><span class="small" style="flex:1"><b>GitHub neu anmelden</b><br><span class="muted">Das Repo wird privat – einmal neu anmelden, damit die Sicherung weiterläuft.</span></span><button class="btn sm primary" data-act="ghrelogin" type="button">Anmelden</button></div>';
@@ -3038,18 +3042,20 @@ function vHeute(){
 function weekCard(i,ws0,t){
   const shift=S.weekShift||0, ws=addDays(ws0,7*shift), off=+S.cfg.cycleOffset||0;
   const wi=info(ws), pause=!wi.before&&wi.pause;
-  let rows="";
+  let rows="";const F=weekFill(ws);
   for(let k=0;k<7;k++){
     const date=addDays(ws,k), d=dayF(dayNFor(date)), s=S.sessions[sessId(date,d.n)];
     const rest=d.type==="rest", pz=pause&&d.type==="kraft", done=hasData(s), today=date===t, past=date<t;
     let st,stc;
-    if(!done&&sickAt(date)){st="krank";stc="st-rest";}
+    if(F[k]==="own"){st="✓ eigenes Training";stc="st-done";}
+    else if(F[k]==="sub"){st="ersetzt";stc="st-rest";}
+    else if(!done&&sickAt(date)){st="krank";stc="st-rest";}
     else if(rest){st="Ruhetag";stc="st-rest";}
     else if(pz){st="Pause";stc="st-rest";}
     else if(done&&s.end){st="✓ erledigt";stc="st-done";}
     else if(done){st="läuft";stc="st-run";}
     else if(today){st="heute";stc="st-today";}
-    else if(past){st="offen";stc="st-miss";}
+    else if(past&&F[k]==="miss"){st="offen";stc="st-miss";}
     else {st="";stc="";}
     const kp='';
     rows+='<button type="button" class="dayrow t-'+(pz?"rest":d.type)+(today?" is-today":"")+(done?" is-done":"")+'" data-act="open" data-date="'+date+'" data-n="'+d.n+'"'+(rest||pz?' aria-disabled="true"':'')+'>'+
@@ -4396,7 +4402,7 @@ function drawCharts(){
 
 /* Überblick oben auf «Fortschritt» */
 function pgHero(all,bw){const t=todayStr(),i=info(t);
-  const mo=mondayOf(t);let pl=0,dn=0;for(let k=0;k<7;k++){const dt=addDays(mo,k),n=dayNFor(dt),d=dayF(n);if(d.type==="rest")continue;pl++;if(hasData(S.sessions[sessId(dt,n)]))dn++;}
+  const ws0=weekStats(t),pl=ws0.plan,dn=ws0.done;
   const nPr=prList().length,dw=bw.length>1?Math.round((bw[bw.length-1].y-bw[0].y)*10)/10:null;
   const stat=(v,l)=>'<div class="pgstat"><b>'+v+'</b><span>'+esc(l)+'</span></div>';
   let bars="";
@@ -4466,6 +4472,46 @@ document.addEventListener("click",ev=>{const b=ev.target.closest&&ev.target.clos
   if(a==="sick")sickSheet();
   else if(a==="sicknow"){sickAdd(todayStr(),"");window.scrollTo(0,0);}
   else if(a==="sickend"){const t=todayStr(),y=addDays(t,-1);sickSave(sickList().map(x=>t>=x[0]&&(!x[1]||x[1]>=t)?(x[0]>y?null:[x[0],y]):x).filter(Boolean));toast(tr("Schön, dass du wieder fit bist!"));}});
+/* ---------------- Eigener Weg (5.151, Olivers Wunsch 1.1.2027) ----------------
+   Wer statt des Plans frei trainiert, wird nicht getadelt: Die Woche zählt jedes Training (gleiche Regel wie das Trainings-Log, tlData),
+   höchstens 1× pro Woche kommt ein Hinweis, wenn etwas lange fehlt, und nach 3 Wochen fast nur freiem Training eine Frage, ob der Plan noch passt.
+   Gespeichert nur die Merker: S.cfg.ewG = Tag des letzten Hinweises, ewGx = weggetippt, ewQ = Tag der letzten Antwort oder "nie". */
+/* Stand je Wochentag: done = geplantes Training gemacht · own = anderes Training an dem Tag · sub = geplant, aber an einem anderen Tag ersetzt · miss = ausgefallen · sick · "" */
+function weekFill(ws){const t=todayStr(),st=S.cfg.startDate||t,T={},out=[],miss=[];let extra=0;Object.values(S.sessions||{}).forEach(s=>{if(s&&s.date>=ws&&s.date<=addDays(ws,6)&&tlDone(s))T[s.date]=1;});
+  for(let k=0;k<7;k++){const dt=addDays(ws,k),d=dayF(dayNFor(dt)),i=info(dt),s=S.sessions[sessId(dt,d.n)],pl=(d.type==="kraft"||d.type==="cardio")&&!(i.pause&&d.type==="kraft");
+    if(pl&&(hasData(s)||tlDone(s)))out.push("done");else if(T[dt]){out.push("own");if(!pl)extra++;}else if(sickAt(dt))out.push("sick");else if(pl&&dt<t&&dt>=st){out.push("miss");miss.push(k);}else out.push("");}
+  miss.slice(0,extra).forEach(k=>{out[k]="sub";});return out;}
+function weekStats(t){const ws=mondayOf(t),F=weekFill(ws);let plan=0,done=0;for(let k=0;k<7;k++){const dt=addDays(ws,k),d=dayF(dayNFor(dt));if(F[k]==="done"||F[k]==="own")done++;if(d.type==="rest"||F[k]==="sick"||(info(dt).pause&&d.type==="kraft"))continue;plan++;}return {plan,done:Math.min(done,plan),ws};}
+/* ---------- Was fehlt? ---------- */
+const EW_G=[["Beine",["Quadrizeps","Beinbeuger"],"Beine waren seit {0} Tagen nicht dran"],["Rücken",["Rücken"],"Der Rücken war seit {0} Tagen nicht dran"],["Brust",["Brust"],"Die Brust war seit {0} Tagen nicht dran"],["Schultern",["Schultern"],"Die Schultern waren seit {0} Tagen nicht dran"],["Ausdauer",null,"Ausdauer war seit {0} Tagen nicht dran"]];
+const EW_DAYS=10;/* Plan: jede Muskelgruppe 1× pro Woche (Buch engl. S. 186), ±1 Tag ist ok → erst ab 10 Tagen etwas sagen */
+function ewDiff(a,b){return Math.round((parseD(b)-parseD(a))/DAY);}
+/* Muskelgruppen einer Krafteinheit: eingetragene Sätze; ohne Sätze zählt, was für den Tag geplant war */
+function ewGroups(s){const ids=Object.keys(s.ex||{}).filter(id=>(s.ex[id].sets||[]).some(x=>num(x.r)!=null)),E=ids.length?ids.map(findEx):((day(s.dayN)||{}).ex||[]);return E.filter(Boolean).map(e=>e.group);}
+function ewGap(){const t=todayStr(),i=info(t),st=S.cfg.startDate;if(!st||i.before||ewDiff(st,t)<EW_DAYS)return null;
+  for(let k=0;k<=EW_DAYS;k++){const dt=addDays(t,-k);if(sickAt(dt)||info(dt).pause)return null;}
+  const L=Object.values(S.sessions||{}).filter(s=>tlDone(s)&&s.date<=t);if(new Set(L.filter(s=>ewDiff(s.date,t)<EW_DAYS).map(s=>s.date)).size<2)return null;/* wer gerade gar nicht trainiert, bekommt hier nichts */
+  const last={},put=(k,d)=>{if(!last[k]||d>last[k])last[k]=d;};
+  L.forEach(s=>{if(s.kind==="kraft")ewGroups(s).forEach(g=>put(g,s.date));else put("Ausdauer",s.date);});/* eigenes Training (Tennis, Wandern …) zählt als Ausdauer */
+  const has=(d,g)=>g[1]?d.type==="kraft"&&(d.ex||[]).some(e=>g[1].includes(e.group)):d.type==="cardio";let best=null;const td=dayF(i.cday);
+  EW_G.forEach(g=>{let n=0;for(let k=1;k<8&&!n;k++){const m=dayNFor(addDays(t,k));if(has(dayF(m),g))n=m;}if(!n||has(td,g))return;/* nicht im Plan oder heute ohnehin dran */
+    const ds=(g[1]||["Ausdauer"]).map(x=>last[x]).filter(Boolean).sort(),l=ds[ds.length-1]||st,x=ewDiff(l,t);if(x>=EW_DAYS&&(!best||x>best.x))best={x,n,k:g[0],txt:tr(g[2]).replace("{0}",x)};});
+  return best;}
+function ewCfg(o){Object.assign(S.cfg,o);save("config","main",0);}
+/* höchstens an einem Tag pro Woche */
+function ewGapNow(){if(fabRunning())return null;const t=todayStr(),l=S.cfg.ewG;if(l&&(l===t?S.cfg.ewGx:ewDiff(l,t)<7))return null;const g=ewGap();if(g&&l!==t){S.cfg.ewG=t;S.cfg.ewGx=0;setTimeout(()=>ewCfg({}),0);}return g;}
+/* ---------- Passt der Plan noch? ---------- */
+function ewAsk(){const t=todayStr(),q=S.cfg.ewQ,st=S.cfg.startDate;if(q==="nie"||fabRunning()||!st||info(t).before||ewDiff(st,t)<21||(q&&ewDiff(q,t)<84)||sickAt(t))return false;
+  const from=addDays(t,-20),L=Object.values(S.sessions||{}).filter(s=>s&&s.date>=from&&s.date<=t&&tlDone(s)),f=L.filter(s=>s.free).length;return f>=6&&f/L.length>=.8;}
+function ewCards(){const g=ewGapNow();let h="";
+  if(g)h+='<div class="card stack ewc" style="gap:12px"><p style="margin:0"><b>'+g.txt+'</b></p><div class="row" style="gap:8px;flex-wrap:nowrap"><button type="button" class="btn sm primary" style="flex:1" data-ew="go" data-n="'+g.n+'">'+tr("Heute nachholen")+'</button><button type="button" class="btn sm ghost" style="flex:1" data-ew="later">'+tr("Nicht jetzt")+'</button></div></div>';
+  if(!g&&ewAsk())h+='<div class="card stack ewc" style="gap:12px"><div><h3>'+tr("Passt der Plan noch zu dir?")+'</h3><p class="keep" style="margin:4px 0 0">'+tr("Du trainierst seit 3 Wochen fast nur frei. Das ist in Ordnung, solange alle Muskelgruppen und Ausdauer vorkommen.")+'</p></div><button type="button" class="btn primary block" data-ew="plan">'+tr("Plan ändern")+'</button><div class="row" style="gap:8px;flex-wrap:nowrap"><button type="button" class="btn sm ghost" style="flex:1" data-ew="keep">'+tr("So lassen")+'</button><button type="button" class="btn sm ghost" style="flex:1" data-ew="never">'+tr("Nicht mehr fragen")+'</button></div></div>';
+  return h;}
+document.addEventListener("click",ev=>{const b=ev.target.closest&&ev.target.closest("[data-ew]");if(!b)return;const k=b.dataset.ew,t=todayStr();
+  if(k==="go")fabStart(t,+b.dataset.n);
+  else if(k==="later"){ewCfg({ewG:t,ewGx:1});render();}
+  else if(k==="plan"){ewCfg({ewQ:t});go("plaene");}
+  else if(k==="keep"||k==="never"){ewCfg({ewQ:k==="never"?"nie":t});render();}});
 /* ---------------- Lauf / Cooper-Test: Test, Bewertung, Intervalle, Verlauf ---------------- */
 /* Cooper-Test (nicht im Buch) */
 function coopList(){return Object.values(S.tests).filter(x=>x&&num(x.cooper)!=null).sort((a,b)=>a.date<b.date?1:-1);}
@@ -6325,7 +6371,7 @@ function dashTileExtra(id,o){const t=o.t;
     const r=vo2Rate(v.v);return dashTile("w:vo",r.col,"VO₂max","≈ "+Math.round(v.v),"",vo2RngT(v.v));}
   if(id==="load"){if(!modOn("load"))return "";const A=loadAcwr(t);if(!A)return dashTile("t:verlauf","var(--muted)","Belastung","–","","ab 3 Wochen Log");
     return dashTile("t:verlauf","var(--mob)","Belastung",fmtKg(Math.round(A.r*100)/100),"×",loadLab(A.r)[0]);}
-  if(id==="week"){const mo=mondayOf(t);let pl=0,dn=0;for(let i=0;i<7;i++){const dt=addDays(mo,i),n=dayNFor(dt),d=dayF(n);if(d.type==="rest")continue;const ok=hasData(S.sessions[sessId(dt,n)]);if(!ok&&sickAt(dt))continue;pl++;if(ok)dn++;}
+  if(id==="week"){const w=weekStats(t),pl=w.plan,dn=w.done;
     return '<button type="button" class="dtile" data-tab="verlauf" style="--c:'+(dn>=pl?"var(--ok)":"var(--accent)")+'"><span class="dtl">'+tr("Diese Woche")+'</span><b class="num">'+dn+'<small>/'+pl+'</small></b><span class="dtn">'+tr("Einheiten erledigt")+'</span></button>';}
   if(id==="cycle"){const I=cycInfo(t);if(!I)return '<button type="button" class="dtile" data-tab="zyklus" style="--c:var(--muted)"><span class="dtl">'+tr("Zyklus")+'</span><b class="num">–</b><span class="dtn">'+tr("Periode eintragen")+'</span></button>';
     const P=WH_PH[I.ph];return '<button type="button" class="dtile" data-tab="zyklus" style="--c:'+P[1]+'"><span class="dtl">'+tr("Zyklustag")+'</span><b class="num">'+I.day+'<small>/'+I.len+'</small></b><span class="dtn">'+esc(tr(P[0]))+'</span></button>';}
