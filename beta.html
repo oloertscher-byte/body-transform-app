@@ -1081,7 +1081,7 @@ html:not([data-look="bunt"]) .obseg.on{color:var(--accent-ink)}html:not([data-lo
 /* 5.138 Farbring: Felder breiter, Schrift wächst mit dem Ring */
 .obring .pick path{stroke-width:73}.obring .pick path.on{stroke-width:86}.obseg{font-size:clamp(.62rem,calc(var(--rs)*.0385),.82rem)}.obseg svg{width:calc(var(--rs)*.078);height:calc(var(--rs)*.078)}.obseg{gap:0}
 /* 5.143 Faszien/Yoga im Wochenplan */
-.dr-main .fzws{display:flex;flex-wrap:wrap;gap:5px;margin-top:5px;overflow:visible}.fzw{font:600 .78rem/1 var(--f-body);font-style:normal;color:var(--c);border:1.5px solid var(--c);border-radius:99px;padding:4px 8px}
+.dr-main .fzws{display:flex;flex-wrap:wrap;gap:5px;margin-top:5px;overflow:visible}.fzw{display:inline-flex;align-items:center;gap:5px;font:600 .8rem/1 var(--f-body);font-style:normal;color:var(--fg);background:var(--surface-2);border-radius:99px;padding:4px 9px 4px 6px}.fzw.done{color:var(--muted)}.fzw svg,.dayrow .fzw svg{width:18px;height:18px}
 /* 5.150 Training als Szene (118): Farben setzt szPaint(), hier nur Form */
 html[data-sz] .top{backdrop-filter:none;-webkit-backdrop-filter:none;position:fixed;left:0;right:0;background:transparent;border:0;transition:background .15s;pointer-events:none}html[data-sz] .top .wrap>*{pointer-events:auto}html[data-sz] #hdr{pointer-events:none;color:#fff}html[data-sz] #hdr button{pointer-events:auto}
 html[data-sz].scrolled .top{background:var(--szg)}html[data-sz] .menubtn.avatar{background:rgba(0,0,0,.35);color:#fff}html[data-sz]:not(.scrolled) #hdr .crumbs{visibility:hidden}html[data-sz] #hdr .crumbback{background:var(--szg);color:#fff;width:44px;height:44px;margin-left:0}html[data-sz] #hdr :is(.crumbup,.crumbsep,.crumbhere){color:#fff}
@@ -1112,6 +1112,11 @@ html[data-sz]:is([data-szt="log"],[data-szt="szdone"]) #hdr{visibility:hidden}
 .szew{margin-top:16px;display:grid;gap:10px}html[data-sz] .ewc{background:var(--surface-2);border-color:transparent;box-shadow:none}
 /* 5.152: Ort in der Szene oben im Bild neben dem Zurück-Knopf */
 .szloc{position:absolute;left:68px;top:12px;z-index:3;min-height:44px;background:rgba(20,10,60,.72);color:#fff}.szloc svg,.szloc small{color:#fff}.szw .szinner>.locchip{display:none}
+/* 5.153: Symbole pro Bereich im Wochenplan */
+.dayrow .dr-main>b svg{width:17px;height:17px;vertical-align:-3px;margin-right:6px}
+.plw{display:flex;flex-direction:column;gap:10px;margin-top:10px}.plw>div,.plh{display:flex;align-items:center;gap:10px}.plw svg,.plh svg{width:24px;height:24px;flex:none}.plw>div>span:first-of-type{flex:1;min-width:0}.plw>div>span:last-child{font-size:.88rem;color:var(--muted);text-align:right;flex:none}.plw small,.plh small{display:block;color:var(--muted);font-size:.84rem;font-weight:400}
+.plic{display:flex;justify-content:center;gap:1px;min-height:14px;font-style:normal}.plic u{text-decoration:none;display:flex}.plic svg,.wd .plic svg{width:14px;height:14px}.plic .done{opacity:.4}
+.szfz{display:flex;align-items:center;gap:4px;margin-top:2px}.szfz svg{width:17px;height:17px;flex:none}.szstop.l .szfz{justify-content:flex-end}
 </style>
 
 <header class="top"><div class="wrap">
@@ -1137,7 +1142,7 @@ html[data-sz]:is([data-szt="log"],[data-szt="szdone"]) #hdr{visibility:hidden}
 <script>
 (function(){
 "use strict";
-const APP_VERSION="5.152";
+const APP_VERSION="5.153";
 /* Netz: normal über fetch; schlägt das fehl, über den Browser-fetch der WebView (CORS-fähige Ziele) */
 function xfetch(u,o){return fetch(u,o).catch(e=>{if(window.CapacitorWebFetch&&window.CapacitorWebFetch!==fetch)return window.CapacitorWebFetch(u,o);throw e;});}
 /* ---------------- Grunddaten aus dem Buch ---------------- */
@@ -1496,6 +1501,8 @@ Object.assign(I18N_EN,{"Training als Szene":"Training as a scene","Was möchtest
 Object.assign(I18N_EN,{"Beine waren seit {0} Tagen nicht dran":"You have not trained legs for {0} days","Der Rücken war seit {0} Tagen nicht dran":"You have not trained your back for {0} days","Die Brust war seit {0} Tagen nicht dran":"You have not trained your chest for {0} days","Die Schultern waren seit {0} Tagen nicht dran":"You have not trained your shoulders for {0} days","Ausdauer war seit {0} Tagen nicht dran":"You have not done any cardio for {0} days","Heute nachholen":"Catch up today","Nicht jetzt":"Not now","Passt der Plan noch zu dir?":"Does the plan still suit you?","Du trainierst seit 3 Wochen fast nur frei. Das ist in Ordnung, solange alle Muskelgruppen und Ausdauer vorkommen.":"For 3 weeks you have mostly trained freely. That is fine as long as every muscle group and cardio are included.","So lassen":"Leave it","Nicht mehr fragen":"Do not ask again","Eigenes":"Own","Ersetzt":"Replaced","ersetzt":"replaced","✓ eigenes Training":"✓ own session"});
 /* 5.152 */
 Object.assign(I18N_EN,{"Dieses Training ist nicht von heute. Ort antippen startet die Uhr, zum Nachtragen «Nur ansehen» wählen.":"This session is not from today. Tap a place to start the clock, or choose “View only” to add it later."});
+/* 5.153 */
+Object.assign(I18N_EN,{"Zusätzlich geplant":"Also planned","Ziel 2–4× pro Woche, je etwa 15 Min":"Goal 2–4× per week, about 15 min each","Dein Programm: jeden Tag":"Your programme: every day","Dein Programm: 2× pro Woche":"Your programme: twice a week","Dein Programm: 3× pro Woche, dazwischen 1 Tag Pause":"Your programme: 3× per week with 1 rest day in between","{0} von {1} gemacht":"{0} of {1} done","{0}× gemacht":"Done {0}×","Keine Tage gewählt":"No days chosen","Heute ist kein Knie-Tag in deinem Plan.":"Today is not a knee day in your plan.","Knie":"Knee","in der Einheit den Ort auf Hotel ändern":"change the place to Hotel in the session"});
 /* ---------------- Übersetzen: tr() für Texte, trDom() nach jedem Rendern ---------------- */
 function isEN(){return S&&S.cfg&&S.cfg.lang==="en";}
 function applyLang(){const L=isEN()?L_EN:L_DE;WD.splice(0,7,...L.WD);WDM.splice(0,7,...L.WDM);MON.splice(0,12,...L.MON);document.documentElement.lang=isEN()?"en":"de";}
@@ -2505,9 +2512,9 @@ function szDonePage(){const s=S.sessions[S.szD];if(!s)return szHome();const t=to
     '<div class="sz2">'+(ko&&!e?'<button type="button" class="szgo" data-szk="knie">'+tr("Zum Knie")+'</button>':fo&&!e?'<button type="button" class="szgo" data-szk="faszien">'+tr("Zu den Faszien")+'</button>':'')+'<button type="button" class="szgo'+((ko||fo)&&!e?' o':'')+'" data-szk="">'+tr("Fertig")+'</button></div><button type="button" class="szlink" data-szopen="'+esc(S.szD)+'">'+tr("Werte ansehen oder ergänzen")+'</button></div></div>';}
 /* ---------- Plan als Weg auf den Berg ---------- */
 function szPlan(){const t=todayStr(),sh=S.weekShift||0,ws=addDays(mondayOf(t),7*sh),wi=info(ws),pause=!wi.before&&wi.pause,P=[[240,596],[148,518],[250,440],[150,362],[246,284],[148,206],[236,128]],F=weekFill(ws);let h="";
-  P.forEach(([x,y],k)=>{const dt=addDays(ws,k),d=dayF(dayNFor(dt)),s=S.sessions[sessId(dt,d.n)],rest=d.type==="rest"||(pause&&d.type==="kraft"),own=F[k]==="own",sub=F[k]==="sub",done=!rest&&hasData(s)||own||F[k]==="done",sick=!done&&sickAt(dt),miss=F[k]==="miss",fz=["faszien","yoga"].filter(a=>fzDays(a).includes(k)).map(a=>tr(a==="yoga"?"Yoga":"Faszien"));
-    const txt=[sick?tr("Krank"):own?tr("Eigenes Training"):rest?(fz.length?"":tr(pause&&d.type==="kraft"?"Pause":"Ruhetag")):szTi(d.title)].concat(fz).filter(Boolean).join(", "),cls=(done?" done":"")+(dt===t?" now":"")+(rest?" rest":"")+(miss?" miss":""),st=tr(done?"erledigt":sick?"krank":dt===t?"heute":miss?"offen":sub?"ersetzt":"");
-    h+='<button type="button" class="szstop'+cls+(x>200?" r":" l")+'" style="left:'+(x/3.9).toFixed(1)+'%;top:'+y+'px" '+(rest?'data-tab="'+(fz.length?"fasz":"szmehr")+'"':'data-act="open" data-date="'+dt+'" data-n="'+d.n+'"')+'><i>'+(done&&dt!==t?SW_I.check:tr(WD[parseD(dt).getDay()]))+'</i><span>'+(done&&dt!==t?'<small>'+tr(WD[parseD(dt).getDay()])+'</small>':'')+txt+(st&&(miss||sub||dt===t&&done)?'<small>'+st+'</small>':'')+'</span></button>';});
+  P.forEach(([x,y],k)=>{const dt=addDays(ws,k),d=dayF(dayNFor(dt)),s=S.sessions[sessId(dt,d.n)],rest=d.type==="rest"||(pause&&d.type==="kraft"),own=F[k]==="own",sub=F[k]==="sub",done=!rest&&hasData(s)||own||F[k]==="done",sick=!done&&sickAt(dt),miss=F[k]==="miss",fz=plOn(k);
+    const txt=[sick?tr("Krank"):own?tr("Eigenes Training"):rest?(fz.length?"":tr(pause&&d.type==="kraft"?"Pause":"Ruhetag")):szTi(d.title)].filter(Boolean).join(", "),cls=(done?" done":"")+(dt===t?" now":"")+(rest?" rest":"")+(miss?" miss":""),st=tr(done?"erledigt":sick?"krank":dt===t?"heute":miss?"offen":sub?"ersetzt":"");
+    h+='<button type="button" class="szstop'+cls+(x>200?" r":" l")+'" style="left:'+(x/3.9).toFixed(1)+'%;top:'+y+'px" '+(rest?'data-tab="'+(fz.some(a=>a!=="knie")?"fasz":fz.length?"knie":"szmehr")+'"':'data-act="open" data-date="'+dt+'" data-n="'+d.n+'"')+'><i>'+(done&&dt!==t?SW_I.check:tr(WD[parseD(dt).getDay()]))+'</i><span>'+(done&&dt!==t?'<small>'+tr(WD[parseD(dt).getDay()])+'</small>':'')+txt+(fz.length?'<small class="szfz">'+fz.map(a=>arSvg(a)+(fz.length<2?tr(PL_NAME[a]):'')).join("")+'</small>':'')+(st&&(miss||sub||dt===t&&done)?'<small>'+st+'</small>':'')+'</span></button>';});
   const lab=sh===0?tr("Diese Woche"):sh===-1?tr("Letzte Woche"):sh===1?tr("Nächste Woche"):fmtD(ws);
   return '<div class="szfull"><div class="szmt"><svg viewBox="0 0 390 690" preserveAspectRatio="none" aria-hidden="true"><rect width="390" height="690" fill="#8a2a55"/><path d="M204 62l120 190 66 60v378H0V330l70-60z" fill="#5a2160"/><path d="M204 62l30 48-20-8-14 14-12-14-16 10z" fill="#fff4dc"/><path d="M0 560c80-40 260-30 390 10v120H0z" fill="#35133d"/><path d="M240 690L'+P.map(p=>p.join(" ")).join(" ")+'L204 78" fill="none" stroke="#ffcf7a" stroke-width="6" stroke-dasharray="2 14" stroke-linecap="round" stroke-linejoin="round"/><path d="M204 64V34" stroke="#fff4dc" stroke-width="4" stroke-linecap="round"/><path d="M206 34h28l-8 9 8 9h-28z" fill="#ff5f6d"/></svg>'+h+'</div>'+
     '<div class="szs flat"><div class="szwk"><button type="button" data-act="wk" data-d="-1" aria-label="'+tr("Woche zurück")+'">‹</button><b>'+lab+'<small>'+fmtD(ws)+' – '+fmtD(addDays(ws,6))+(wi.before?'':' · '+tr("Woche")+' '+wi.week)+'</small></b><button type="button" data-act="wk" data-d="1" aria-label="'+tr("Woche vor")+'">›</button></div><div class="sz2"><button type="button" class="szgo" data-tab="plan">'+tr("Alle Details")+'</button><button type="button" class="szgo o" data-tab="plaene">'+tr("Plan ändern")+'</button></div></div></div>';}
@@ -2901,11 +2908,12 @@ function stageNext(t){const r=rehaCfg(),nx=stageAfter(r.stage);if(!nx)return "";
     (okD&&okT?'<button class="btn sm primary" data-act="kstage" data-s="'+nx+'" type="button" style="align-self:flex-start">'+stageName(nx)+' '+tr("starten")+' · '+nm+'</button>':'');}
 /* Heute: was dran ist, ob es erledigt ist oder der Beintag es übernimmt */
 function rehaToday(t){const r=rehaCfg(),ty=rehaType(t),s=S.sessions["knee_"+t],leg=r.where==="sehne"&&isLegDay(t)&&(ty==="ton"||ty==="maint"),i=info(t),ws=i.before?mondayOf(t):i.weekStart,n=rehaWeekDone(ws),soll=kneeTarget();
+  const W=fzDays("knie"),off=Array.isArray((S.cfg.areaDays||{}).knie)&&W.length>0&&!W.includes((parseD(t).getDay()+6)%7);/* 5.153: selbst gewählte Knie-Tage */
   const y=r.where==="pfs"&&hasData(S.sessions["knee_"+addDays(t,-1)]);
-  return {r,ty,s,leg,n,soll,done:hasData(s)||(leg&&legDone(t)),rest:!hasData(s)&&soll<7&&(y||n>=soll)};}
+  return {r,ty,s,leg,n,soll,done:hasData(s)||(leg&&legDone(t)),off,rest:!hasData(s)&&(off||soll<7&&(y||n>=soll))};}
 function rehaHeute(t){const o=rehaToday(t);
   return '<div class="card stack" style="gap:10px"><div class="row between"><div><div class="eyebrow">'+tr("Heute")+'</div><h3 style="margin-top:2px">'+tr(o.rest&&!o.done?"Pause fürs Knie":RT[o.ty])+'</h3></div>'+(o.done?'<span class="okbadge">✓</span>':'')+'</div>'+
-    '<p class="small" style="margin:0">'+tr(o.leg?"Dein Beintag übernimmt das heute, du musst nichts extra machen.":o.rest&&!o.done?(o.n>=o.soll?"Diese Woche ist alles erledigt.":"Gestern trainiert – heute darf sich das Knie erholen."):RT_TXT[o.ty])+'</p>'+
+    '<p class="small" style="margin:0">'+tr(o.leg?"Dein Beintag übernimmt das heute, du musst nichts extra machen.":o.rest&&!o.done?(o.n>=o.soll?"Diese Woche ist alles erledigt.":o.off?"Heute ist kein Knie-Tag in deinem Plan.":"Gestern trainiert – heute darf sich das Knie erholen."):RT_TXT[o.ty])+'</p>'+
     (o.soll<7?'<span class="small muted">'+tr("Diese Woche")+' <b class="num">'+o.n+'</b>/'+o.soll+'</span>':'')+
     (o.leg?'':'<button class="btn block'+(o.done||o.rest?'':' primary')+'" data-act="openknee" data-date="'+t+'" type="button">'+tr(hasData(o.s)?"Ansehen / bearbeiten":"Knie-Einheit starten")+'</button>')+'</div>';}
 function rehaLog(s){const ty=s.ktype||"iso",pf=ty==="pfs",old=Object.keys(s.ex||{}).map(id=>KNEE.find(k=>k.id===id&&k.old)).filter(e=>e&&(s.ex[e.id].sets||[]).some(x=>num(x.r)!=null));
@@ -2998,7 +3006,7 @@ function shortT(d,rest){if(rest)return "Ruhe";if(d.type==="cardio")return {z2:"L
 function weekStrip(t){const ws=mondayOf(t),wi=info(ws),pause=!wi.before&&wi.pause;const F=weekFill(ws);let h='<div class="wstrip">';
   for(let k=0;k<7;k++){const dt=addDays(ws,k),d=dayF(dayNFor(dt)),s=S.sessions[sessId(dt,d.n)],rest=d.type==="rest"||(pause&&d.type==="kraft"),own=F[k]==="own",sub=F[k]==="sub",done=!rest&&hasData(s)||own||F[k]==="done",sick=!done&&!!sickAt(dt),miss=F[k]==="miss",col=own&&rest?"var(--accent)":rest?"var(--muted)":d.type==="cardio"?"var(--cardio)":"var(--accent)";
     const ico=done?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>':sick?'<span>✚</span>':rest?'<span>·</span>':d.type==="cardio"?ICONS.ausdauer:ICONS.kraft;
-    h+='<button type="button" class="wd'+(done?" done":"")+(dt===t?" today":"")+(rest?" rest":"")+(miss?" miss":"")+(sick?" sick":"")+'" style="--c:'+col+'" '+(rest?'disabled':'data-act="open" data-date="'+dt+'" data-n="'+d.n+'"')+' aria-label="'+WD[parseD(dt).getDay()]+' '+esc(d.title||"")+'"><b>'+WD[parseD(dt).getDay()]+'</b><i>'+ico+'</i><span>'+esc(sick?tr("Krank"):own?tr("Eigenes"):sub?tr("Ersetzt"):shortT(d,rest))+'</span></button>';}
+    h+='<button type="button" class="wd'+(done?" done":"")+(dt===t?" today":"")+(rest?" rest":"")+(miss?" miss":"")+(sick?" sick":"")+'" style="--c:'+col+'" '+(rest?'disabled':'data-act="open" data-date="'+dt+'" data-n="'+d.n+'"')+' aria-label="'+WD[parseD(dt).getDay()]+' '+esc([d.title||""].concat(plOn(k).map(x=>tr(PL_NAME[x]))).join(", "))+'"><b>'+WD[parseD(dt).getDay()]+'</b><i>'+ico+'</i><span>'+esc(sick?tr("Krank"):own?tr("Eigenes"):sub?tr("Ersetzt"):shortT(d,rest))+'</span>'+plIcons(k,dt)+'</button>';}
   return h+'</div>';}
 function mrow(tab,col,ico,label,sub,val){return '<button type="button" class="mrow" data-tab="'+tab+'"><span class="mi" style="--c:'+col+'">'+ico+'</span><span class="mt"><b>'+label+'</b><span>'+sub+'</span></span><b class="mv num">'+val+'</b><span class="chev">›</span></button>';}
 function dashList(t){
@@ -3070,7 +3078,7 @@ function weekCard(i,ws0,t){
     const kp='';
     rows+='<button type="button" class="dayrow t-'+(pz?"rest":d.type)+(today?" is-today":"")+(done?" is-done":"")+'" data-act="open" data-date="'+date+'" data-n="'+d.n+'"'+(rest||pz?' aria-disabled="true"':'')+'>'+
       '<span class="dr-date"><b>'+WD[parseD(date).getDay()]+'</b><span>'+parseD(date).getDate()+'.</span></span>'+
-      '<span class="dr-main"><b>'+esc(pz?"Pause – kein Krafttraining":d.title)+'</b><span>'+esc(rest?"Erholung":subFor(d,date))+kp+'</span>'+(fzMarks(k,date)?'<span class="fzws">'+fzMarks(k,date)+'</span>':'')+'</span>'+
+      '<span class="dr-main"><b>'+(rest||pz?'':arSvg(d.type==="cardio"?"ausdauer":"kraft"))+esc(pz?"Pause – kein Krafttraining":d.title)+'</b><span>'+esc(rest?"Erholung":subFor(d,date))+kp+'</span>'+(fzMarks(k,date)?'<span class="fzws">'+fzMarks(k,date)+'</span>':'')+'</span>'+
       (st?'<span class="dr-st '+stc+'">'+st+'</span>':'<span class="dr-st"></span>')+'</button>';
   }
   const label=shift===0?"Diese Woche":shift===-1?"Letzte Woche":shift===1?"Nächste Woche":(shift<0?"Vor "+(-shift)+" Wochen":"In "+shift+" Wochen");
@@ -3078,8 +3086,8 @@ function weekCard(i,ws0,t){
     '<div style="text-align:center;min-width:0"><h3>'+label+'</h3><div class="small muted">'+fmtD(ws)+' – '+fmtD(addDays(ws,6))+(wi.before?'':' · Woche '+wi.week)+'</div></div>'+
     '<button class="btn sm ghost" data-act="wk" data-d="1" type="button" aria-label="Woche vor">›</button></div>'+
     '<div class="daylist">'+rows+'</div>'+
-    (fzOn()?'<div class="row between" style="flex-wrap:nowrap;margin-top:10px"><b>'+tr(fzName())+'</b><button type="button" class="btn sm" data-act="fzdays">'+tr("Tage wählen")+'</button></div>':'')+
-    '<div class="row between small muted" style="margin-top:8px"><span>'+(kneeReady()?'Knie-Reha <b class="num">'+countKnee(ws)+'</b>/'+kneeTarget()+' · ':'')+(area("faszien")?tr("Faszien & Mobilität")+' <b class="num">'+fzWeek(ws).l+'</b>/2–4':'')+'</span>'+(shift?'<button class="btn sm" data-act="wk" data-d="0" type="button">Heute</button>':'')+'</div>'+
+    (plKinds().length?'<div class="row between" style="flex-wrap:nowrap;margin-top:14px"><b>'+tr("Zusätzlich geplant")+'</b><button type="button" class="btn sm" data-act="fzdays">'+tr("Tage wählen")+'</button></div>'+plWeek(ws):'')+
+    (shift?'<button class="btn sm" data-act="wk" data-d="0" type="button" style="margin-top:8px">Heute</button>':'')+
     '<p class="small muted" style="margin-top:6px">Tag antippen zum Öffnen – die Zeit startet erst mit „Training starten“. Ausgefallen? ±1 Tag verschieben ist ok (S. 271, 274).</p></div>';
 }
 /* Fortschritt: Kraft automatisch aus den Trainingssätzen (geschätztes 1RM, ≤10 Wdh.), Ausdauer über den Cooper-Test.
@@ -3950,7 +3958,7 @@ function vPlan(){
         h+='<div class="list" style="margin-top:8px">'+d.ex.map(e=>'<div class="it"><div><b>'+esc(e.name)+'</b>'+(e.opt?' <span class="small muted">(optional)</span>':'')+'<div class="src">'+(MUSCLES[e.id]?esc(MUSCLES[e.id][0]):esc(e.group))+' · '+esc(e.src)+'</div>'+((S.cfg.setup||{})[e.id]?'<div class="src">Einstellung: '+esc(S.cfg.setup[e.id])+'</div>':'')+'</div><div style="display:flex;flex-direction:column;gap:4px;align-items:flex-end">'+(e.nr?'<span class="gnr">'+esc(e.nr)+'</span>':'')+'<span class="kind">'+KINDS[e.kind]+'</span></div></div>').join("")+'</div>';
         const groups={}; d.ex.filter(e=>!e.opt).forEach(e=>groups[e.group]=(groups[e.group]||0)+(SETS[e.kind]||2));
         h+='<div class="pchks">'+planCheck(d.ex)+'</div><p class="small muted">Buch: 2–3 Übungen und 4–9 Arbeitssätze pro Muskelgruppe, mind. 1 Grundübung (engl. S. 183, 188).</p>';
-        if(varEx(d,"hotel").length) h+='<details style="margin-top:8px"><summary class="small"><b>Hotel-Variante</b> · Band/Kurzhanteln · in der Einheit auf „Hotel“ tippen</summary><div class="list">'+varEx(d,"hotel").map(e=>'<div class="it"><div><b>'+esc(e.name)+'</b><div class="src">'+esc(e.group)+' · '+esc(e.alt||"")+'</div></div><span class="kind">'+KINDS[e.kind]+'</span></div>').join("")+'</div></details>';
+        if(varEx(d,"hotel").length) h+='<details style="margin-top:8px"><summary class="small"><b>Hotel-Variante</b> · Band/Kurzhanteln · in der Einheit den Ort auf Hotel ändern</summary><div class="list">'+varEx(d,"hotel").map(e=>'<div class="it"><div><b>'+esc(e.name)+'</b><div class="src">'+esc(e.group)+' · '+esc(e.alt||"")+'</div></div><span class="kind">'+KINDS[e.kind]+'</span></div>').join("")+'</div></details>';
         if(varEx(d,"bw").length) h+='<details style="margin-top:6px"><summary class="small"><b>Körpergewicht-Variante</b> · ohne Geräte</summary><div class="list">'+varEx(d,"bw").map(e=>'<div class="it"><div><b>'+esc(e.name)+'</b><div class="src">'+esc(e.group)+' · '+esc(e.alt||"")+'</div></div><span class="kind">'+KINDS[e.kind]+'</span></div>').join("")+'</div></details>';
       }
     }
@@ -7852,13 +7860,26 @@ document.addEventListener("pointermove",ev=>{if(!BWD.k)return;if(!BWD.g){if(Math
 function fzRestFix(){const c=S.cfg;if(!c||c.fzRest||!c.areaDays||!isMain()||!trainOn())return;c.fzRest=1;const ws=mondayOf(todayStr());
   ["faszien","yoga"].forEach(k=>{const a=c.areaDays[k];if(Array.isArray(a))c.areaDays[k]=a.filter(w=>dayF(dayNFor(addDays(ws,w))).type!=="rest");});setTimeout(()=>save("config","main",0),0);}
 /* 5.143: geplante Faszien-/Yoga-Tage als Marken im Wochenplan; w = 0 (Mo) … 6 (So), date = Tag für das Häkchen */
-function fzMarks(w,date){const W=[].concat(w);return ["faszien","yoga"].filter(k=>fzDays(k).some(x=>W.includes(x))).map(k=>'<em class="fzw" style="--c:'+(bunt()?arI(k):"var(--mob)")+'">'+(date&&fzDone(fzDay(date),k==="yoga"?"y":"l")?'✓ ':'+ ')+tr(k==="yoga"?"Yoga":"Faszien")+'</em>').join("");}
-function fzDays(k){fzRestFix();const a=(S.cfg.areaDays||{})[k];return Array.isArray(a)&&area(k)?a:[];}
+/* 5.153 (Olivers Fund): auch Knie-Reha planbar, jede Marke mit eigenem Symbol in der Bereichsfarbe (in allen Designs) */
+const PL_NAME={faszien:"Faszien",yoga:"Yoga",knie:"Knie-Reha"};
+function plKinds(){return ["faszien","yoga","knie"].filter(k=>area(k)&&(k!=="knie"||kneeReady()));}
+function arSvg(k){const a=OB_AREAS.find(x=>x[0]===k);return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color:'+arI(k)+'"><path d="'+a[5]+'"/></svg>';}
+function plDone(k,date){return k==="knie"?rehaToday(date).done:fzDone(fzDay(date),k==="yoga"?"y":"l");}
+function plOn(w){const W=[].concat(w);return plKinds().filter(k=>fzDays(k).some(x=>W.includes(x)));}
+function fzMarks(w,date){return plOn(w).map(k=>{const d=date&&plDone(k,date);return '<em class="fzw'+(d?' done':'')+'">'+arSvg(k)+tr(k==="knie"?"Knie":PL_NAME[k])+(d?' ✓':'')+'</em>';}).join("");}
+/* nur Symbole, für den Wochenstreifen auf der Trainingsseite */
+function plIcons(w,date){return plKinds().length?'<em class="plic">'+plOn(w).map(k=>'<u class="'+(plDone(k,date)?'done':'')+'">'+arSvg(k)+'</u>').join("")+'</em>':'';}
+function plGoal(k){if(k==="faszien")return tr("Ziel 2–4× pro Woche, je etwa 15 Min");if(k!=="knie")return "";const n=kneeTarget();return tr(n===7?"Dein Programm: jeden Tag":n===2?"Dein Programm: 2× pro Woche":"Dein Programm: 3× pro Woche, dazwischen 1 Tag Pause");}
+/* unter der Woche: pro Sache eine Zeile in Worten, statt «0/7 · 0/2–4» */
+function plWeek(ws){return '<div class="plw">'+plKinds().map(k=>{let n=0;for(let i=0;i<7;i++)if(plDone(k,addDays(ws,i)))n++;const d=fzDays(k).length;
+  return '<div>'+arSvg(k)+'<span><b>'+tr(PL_NAME[k])+'</b>'+(plGoal(k)?'<small>'+plGoal(k)+'</small>':'')+'</span><span>'+(d&&n<=d?tr("{0} von {1} gemacht").replace("{0}",n).replace("{1}",d):n?tr("{0}× gemacht").replace("{0}",n):tr("Keine Tage gewählt"))+'</span></div>';}).join("")+'</div>';}
+/* Knie ohne eigene Wahl: tägliches Programm = jeder Tag */
+function fzDays(k){fzRestFix();const a=(S.cfg.areaDays||{})[k];if(!area(k))return [];if(k==="knie"){if(!kneeReady())return [];if(!Array.isArray(a))return kneeTarget()===7?[0,1,2,3,4,5,6]:[];}return Array.isArray(a)?a:[];}
 function fzPlanTxt(){return ["faszien","yoga"].filter(k=>fzDays(k).length).map(k=>tr(k==="yoga"?"Yoga":"Faszien")+" "+fzDays(k).slice().sort().map(w=>tr(WDM[w])).join(", ")).join(" · ");}
 function fzToday(t){const w=(parseD(t).getDay()+6)%7;return ["faszien","yoga"].filter(k=>fzDays(k).includes(w));}
-function fzDaysSheet(){fabClose();const el=document.createElement("div");el.id="fabsheet";el.className="fabback";const D={};["faszien","yoga"].forEach(k=>{D[k]=fzDays(k).slice();});
-  const draw=()=>{el.innerHTML='<div class="fabsheet" role="dialog" aria-modal="true"><h2 style="margin:0 0 12px">'+tr("An welchen Tagen?")+'</h2>'+["faszien","yoga"].filter(area).map(k=>'<b>'+tr(k==="yoga"?"Yoga":"Faszien")+'</b><div class="fzwd">'+WDM.map((d,w)=>'<button type="button" data-fd="'+k+'" data-w="'+w+'" aria-pressed="'+D[k].includes(w)+'"'+(D[k].includes(w)?' class="on"':'')+'>'+tr(d)+'</button>').join("")+'</div>').join("")+'<button type="button" class="btn primary block" data-fd="ok">'+tr("Speichern")+'</button></div>';};
-  draw();document.body.appendChild(el);el.addEventListener("click",ev=>{const b=ev.target.closest("[data-fd]");if(ev.target===el){fabClose();return;}if(!b)return;const k=b.dataset.fd;if(k==="ok"){S.cfg.areaDays=D;save("config","main",0);fabClose();render();return;}const w=+b.dataset.w,i=D[k].indexOf(w);if(i<0)D[k].push(w);else D[k].splice(i,1);draw();});}
+function fzDaysSheet(){fabClose();const el=document.createElement("div");el.id="fabsheet";el.className="fabback";const K=plKinds(),D={};K.forEach(k=>{D[k]=fzDays(k).slice();});
+  const draw=()=>{el.innerHTML='<div class="fabsheet" role="dialog" aria-modal="true"><h2 style="margin:0 0 12px">'+tr("An welchen Tagen?")+'</h2>'+K.map(k=>'<div class="plh">'+arSvg(k)+'<span><b>'+tr(PL_NAME[k])+'</b>'+(plGoal(k)?'<small>'+plGoal(k)+'</small>':'')+'</span></div><div class="fzwd">'+WDM.map((d,w)=>'<button type="button" data-fd="'+k+'" data-w="'+w+'" aria-pressed="'+D[k].includes(w)+'"'+(D[k].includes(w)?' class="on"':'')+'>'+tr(d)+'</button>').join("")+'</div>').join("")+'<button type="button" class="btn primary block" data-fd="ok">'+tr("Speichern")+'</button></div>';};
+  draw();document.body.appendChild(el);el.addEventListener("click",ev=>{const b=ev.target.closest("[data-fd]");if(ev.target===el){fabClose();return;}if(!b)return;const k=b.dataset.fd;if(k==="ok"){S.cfg.areaDays=Object.assign({},S.cfg.areaDays||{},D);save("config","main",0);fabClose();render();return;}const w=+b.dataset.w,i=D[k].indexOf(w);if(i<0)D[k].push(w);else D[k].splice(i,1);draw();});}
 document.addEventListener("click",ev=>{if(ev.target.closest&&ev.target.closest('[data-act="fzdays"]'))fzDaysSheet();});
 /* ---------------- Rundgang durch die App (5.106, Olivers Wunsch) ----------------
    Nach der Ersteinrichtung angeboten (tourAsk), jederzeit unter Profil › Wissen. Zeigt Schritt für Schritt nur, was die gewählten Bereiche haben (area).
