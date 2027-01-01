@@ -65,7 +65,7 @@ a{color:var(--accent)}
 <li><b>In deinem Google Drive</b> – nur wenn du dich mit Google anmeldest. Die App nutzt dafür einen versteckten App-Ordner (Berechtigung <i>drive.appdata</i>): Nur diese App sieht ihn, nicht aber deine übrigen Drive-Dateien. Der Entwickler hat keinen Zugriff auf dein Google Drive. Für Google Drive gelten zusätzlich die Datenschutzbestimmungen von Google.</li>
 <li><b>GitHub</b> – nur für Personen, die der Entwickler persönlich dazu einlädt (Familie, Test). Die Daten liegen dann in einem privaten Repository des Entwicklers, und der Entwickler kann sie lesen. Wer nicht eingeladen ist, nutzt diese Funktion nicht.</li>
 </ul>
-<p><b>Sicherungsdatei:</b> Wenn du unter Profil → Einstellungen → Sicherung &amp; Export eine Sicherung speicherst, legt die App eine unverschlüsselte Datei mit allen deinen Daten und Fotos in den Ordner «Download» deines Handys oder dorthin, wohin du sie teilst. Sie bleibt auch nach dem Deinstallieren oder Zurücksetzen der App, bis du sie selbst löschst.</p>
+<p><b>Sicherungsdatei:</b> Wenn du unter Profil → Konto &amp; Daten → Sicherung &amp; Export eine Sicherung speicherst, legt die App eine unverschlüsselte Datei mit allen deinen Daten und Fotos in den Ordner «Download» deines Handys oder dorthin, wohin du sie teilst. Sie bleibt auch nach dem Deinstallieren oder Zurücksetzen der App, bis du sie selbst löschst.</p>
 <p>Alle Verbindungen sind verschlüsselt (HTTPS/TLS).</p>
 
 <h3>6. Weitere Dienste</h3>
@@ -75,6 +75,7 @@ a{color:var(--accent)}
 <li><b>Kamera-Scanner:</b> Zum Scannen von Strichcodes, QR-Codes und DataMatrix öffnet die App den Scanner der Google-Play-Dienste (Google ML Kit). Die App selbst hat keinen Zugriff auf die Kamera und bekommt kein Bild, sondern nur den Inhalt des Codes. Google erhebt dabei Diagnose- und Nutzungsdaten (z. B. Gerätemodell, App-Version, Kennung der Installation oder des Geräts, Fehlercodes), siehe <a href="https://developers.google.com/ml-kit/android-data-disclosure">Angaben von Google</a>.</li>
 <li><b>Videos und Links</b> (YouTube, Buchhandel, Studien) öffnen sich ausserhalb der App und sind mit ↗ gekennzeichnet. Es wird nichts in die App eingebettet; erst wenn du einen Link antippst, erfährt die andere Seite von deinem Besuch. Die Videos stammen nicht von dieser App, sondern von den Kanälen, die sie veröffentlicht haben. Dort gelten die Bestimmungen der jeweiligen Seite.</li>
 <li><b>Einladungs-Link</b>: Der Link in einer Einladung führt auf eine kleine Seite bei Google Firebase Hosting, ohne Cookies und ohne Tracking. Beim Öffnen sieht Google wie bei jeder Webseite die IP-Adresse. Der Code im Link geht nicht an die Seite. Tippst du dort auf «App herunterladen», kommt der Code in die Zwischenablage deines Handys. Die App schaut bei der Ersteinrichtung einmal nach, ob dort ein solcher Code liegt, und übernimmt nur diesen. Vor dem Verschicken prüft die App kurz, ob die Seite erreichbar ist.</li>
+<li><b>PC-Seite</b> (freiwillig): Meldest du dich auf der PC-Seite mit deinem Google-Konto an, liest dein Browser die App-Daten direkt aus deinem Google Drive und speichert sie in diesem Browser, bis du dich dort abmeldest. Die Seite ändert nichts auf Google Drive, und wir erhalten keine Daten.</li>
 <li><b>Community</b> (freiwillig): Erst wenn du jemanden einlädst oder einen Code eingibst, legt die App bei Google Firebase ein anonymes Konto an, ohne Name und E-Mail. Was du freigibst (Name aus dem Profil und je nach Wahl Training heute und diese Woche, Schritte von heute, Zyklus-Phase und Zyklustag), wird auf deinem Handy verschlüsselt. Nur die verbundene Person kann es lesen, weder Google noch der Entwickler. Gespeichert wird nur der aktuelle Stand, in der Datenbank Cloud Firestore von Google. Die Anmeldung (Firebase Authentication) läuft über Rechenzentren in den USA; dabei verarbeitet Google IP-Adresse und Gerätekennung des Browsers, siehe <a href="https://firebase.google.com/support/privacy">Angaben von Google</a>. Sichtbar für den Betreiber ist, dass zwei anonyme Kennungen verbunden sind und wann. Zyklus-Daten und Schritte sind ausgeschaltet, bis du sie einschaltest. Beendest du die Verbindung, löscht die App die Werte, die Verbindung und, wenn es die letzte war, das anonyme Konto. Was die andere Person schon gesehen hat, lässt sich nicht zurückholen.</li>
 <li><b>Erinnerungen</b> werden direkt auf dem Handy geplant, ohne Server.</li>
 </ul>
@@ -84,8 +85,8 @@ a{color:var(--accent)}
 
 <h3>8. Daten löschen</h3>
 <ul>
-<li><b>Alles auf einmal:</b> In der App unter Profil → Einstellungen → «Alles zurücksetzen». Das löscht die Daten auf dem Handy, in deinem Google Drive und – falls verbunden – auf GitHub; danach startet die App wie beim ersten Mal.</li>
-<li><b>Nur Google Drive:</b> In der App unter Profil → Einstellungen → Google-Konto → «Daten auf Google Drive löschen». Oder in Google Drive: Einstellungen → Apps verwalten → Body Transform → «Versteckte App-Daten löschen».</li>
+<li><b>Alles auf einmal:</b> In der App unter Profil → Konto &amp; Daten → «Alles zurücksetzen». Das löscht die Daten auf dem Handy, in deinem Google Drive und – falls verbunden – auf GitHub; danach startet die App wie beim ersten Mal.</li>
+<li><b>Nur Google Drive:</b> In der App unter Profil → Konto &amp; Daten → Google-Konto → «Daten auf Google Drive löschen». Oder in Google Drive: Einstellungen → Apps verwalten → Body Transform → «Versteckte App-Daten löschen».</li>
 <li><b>Handy:</b> App deinstallieren oder in den Android-Einstellungen die App-Daten löschen.</li>
 <li><b>GitHub</b> (nur eingeladene Personen): kurze E-Mail an den Entwickler – die Daten werden gelöscht.</li>
 </ul>
@@ -139,7 +140,7 @@ a{color:var(--accent)}
 <li><b>In your Google Drive</b> – only if you sign in with Google. The app uses a hidden app folder (<i>drive.appdata</i> permission): only this app can see it, and it cannot see your other Drive files. The developer has no access to your Google Drive. Google's privacy terms also apply to Google Drive.</li>
 <li><b>GitHub</b> – only for people personally invited by the developer (family, testing). Their data is then stored in a private repository of the developer, and the developer can read it. Anyone not invited does not use this feature.</li>
 </ul>
-<p><b>Backup file:</b> if you save a backup under Profile → Settings → Backup &amp; export, the app places an unencrypted file with all your data and photos in your phone's Download folder, or wherever you share it. It stays after uninstalling or resetting the app until you delete it yourself.</p>
+<p><b>Backup file:</b> if you save a backup under Profile → Account &amp; data → Backup &amp; export, the app places an unencrypted file with all your data and photos in your phone's Download folder, or wherever you share it. It stays after uninstalling or resetting the app until you delete it yourself.</p>
 <p>All connections are encrypted (HTTPS/TLS).</p>
 
 <h3>6. Other services</h3>
@@ -149,6 +150,7 @@ a{color:var(--accent)}
 <li><b>Camera scanner:</b> to scan barcodes, QR codes and DataMatrix codes the app opens the Google Play services scanner (Google ML Kit). The app itself has no access to the camera and receives no image, only the content of the code. Google collects diagnostic and usage data in the process (e.g. device model, app version, an installation or device identifier, error codes), see <a href="https://developers.google.com/ml-kit/android-data-disclosure">Google’s disclosure</a>.</li>
 <li><b>Videos and links</b> (YouTube, book shops, studies) open outside the app and are marked with ↗. Nothing is embedded in the app; the other site only learns of your visit when you tap a link. The videos are not from this app but from the channels that published them. The terms of those sites apply there.</li>
 <li><b>Invitation link</b>: the link in an invitation leads to a small page on Google Firebase Hosting, without cookies or tracking. When it is opened, Google sees the IP address, as with any website. The code in the link is not sent to the page. If you tap “Download the app” there, the code is copied to your phone’s clipboard. During first setup the app checks once whether such a code is there and takes only that. Before sending, the app briefly checks whether the page is reachable.</li>
+<li><b>PC page</b> (optional): if you sign in to the PC page with your Google account, your browser reads the app data directly from your Google Drive and keeps it in that browser until you sign out there. The page changes nothing on Google Drive, and we receive no data.</li>
 <li><b>Community</b> (optional): only when you invite someone or enter a code does the app create an anonymous account with Google Firebase, without name or email. What you share (your profile name and, depending on your choice, training today and this week, today’s steps, cycle phase and cycle day) is encrypted on your phone. Only the connected person can read it, neither Google nor the developer. Only the current status is stored, in Google’s Cloud Firestore database. Sign-in (Firebase Authentication) runs in data centres in the USA; Google processes the IP address and user agent there, see <a href="https://firebase.google.com/support/privacy">Google’s information</a>. The operator can see that two anonymous identifiers are connected, and when. Cycle data and steps are off until you turn them on. If you end the connection, the app deletes the values, the connection and, if it was the last one, the anonymous account. What the other person has already seen cannot be taken back.</li>
 <li><b>Reminders</b> are scheduled on the phone itself, without a server.</li>
 </ul>
@@ -158,8 +160,8 @@ a{color:var(--accent)}
 
 <h3>8. Deleting data</h3>
 <ul>
-<li><b>Everything at once:</b> in the app under Profile → Settings → «Reset everything». This deletes the data on the phone, in your Google Drive and – if connected – on GitHub; afterwards the app starts like the first time.</li>
-<li><b>Google Drive only:</b> in the app under Profile → Settings → Google account → «Delete data on Google Drive». Or in Google Drive: Settings → Manage apps → Body Transform → «Delete hidden app data».</li>
+<li><b>Everything at once:</b> in the app under Profile → Account &amp; data → «Reset everything». This deletes the data on the phone, in your Google Drive and – if connected – on GitHub; afterwards the app starts like the first time.</li>
+<li><b>Google Drive only:</b> in the app under Profile → Account &amp; data → Google account → «Delete data on Google Drive». Or in Google Drive: Settings → Manage apps → Body Transform → «Delete hidden app data».</li>
 <li><b>Phone:</b> uninstall the app or clear its data in the Android settings.</li>
 <li><b>GitHub</b> (invited people only): send a short email to the developer and the data will be deleted.</li>
 </ul>
