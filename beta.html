@@ -1111,7 +1111,7 @@ html[data-sz]:is([data-szt="log"],[data-szt="szdone"]) #hdr{visibility:hidden}
 /* 5.151 Eigener Weg */
 .szew{margin-top:16px;display:grid;gap:10px}html[data-sz] .ewc{background:var(--surface-2);border-color:transparent;box-shadow:none}
 /* 5.152: Ort in der Szene oben im Bild neben dem Zurück-Knopf */
-.szloc{position:absolute;left:68px;top:12px;z-index:3;min-height:44px;background:rgba(20,10,60,.72);color:#fff}.szloc svg,.szloc small{color:#fff}.szw .szinner>.locchip{display:none}
+.szloc{position:absolute;left:68px;top:12px;z-index:3;min-height:44px;background:rgba(20,10,60,.72);color:#fff}.szloc svg,.szloc small{color:#fff}
 /* 5.153: Symbole pro Bereich im Wochenplan */
 .dayrow .dr-main>b svg{width:17px;height:17px;vertical-align:-3px;margin-right:6px}
 .plw{display:flex;flex-direction:column;gap:10px;margin-top:10px}.plw>div,.plh{display:flex;align-items:center;gap:10px}.plw svg,.plh svg{width:24px;height:24px;flex:none}.plw>div>span:first-of-type{flex:1;min-width:0}.plw>div>span:last-child{font-size:.88rem;color:var(--muted);text-align:right;flex:none}.plw small,.plh small{display:block;color:var(--muted);font-size:.84rem;font-weight:400}
@@ -1119,12 +1119,24 @@ html[data-sz]:is([data-szt="log"],[data-szt="szdone"]) #hdr{visibility:hidden}
 .szfz{display:flex;align-items:center;gap:4px;margin-top:2px}.szfz svg{width:17px;height:17px;flex:none}.szstop.l .szfz{justify-content:flex-end}
 /* 5.155: Teile einer Einheit */
 .ptabs{display:flex;align-items:center;gap:4px}.ptabl{flex:1;min-width:0;display:flex;gap:4px;background:var(--surface-2);border-radius:18px;padding:4px}.ptabl button{flex:1 1 0;min-width:0;min-height:56px;border:0;border-radius:14px;background:none;color:var(--muted);font:600 .86rem/1.15 var(--f-body);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;cursor:pointer;padding:4px 2px}.ptabl svg{width:22px;height:22px}.ptabl .on{background:var(--surface);color:var(--fg);box-shadow:0 1px 4px rgba(0,0,0,.25)}
-.ptrun{flex-wrap:nowrap;gap:10px}.szw .szinner>.plcrow{order:-4}.szw .szinner .row .locchip:not(.kneq){display:none}
+.ptrun{flex-wrap:nowrap;gap:10px}.szw .szinner>.plc{order:-4}.szw .szinner>.fitc{order:-5}
 .szw:has(.ptabs) .szsc.low{flex-basis:104px}
 /* 5.156 */
-.plcrow{gap:8px;justify-content:center}.fabsheet{max-height:96dvh;overflow-y:auto;overscroll-behavior:contain}
+.fabsheet{max-height:96dvh;overflow-y:auto;overscroll-behavior:contain}
 .nudge{animation:nudge .28s ease}@keyframes nudge{40%{transform:translateY(-10px)}}@media (prefers-reduced-motion:reduce){.nudge{animation:none}}
 .linkb{border:0;background:none;color:inherit;font:inherit;font-weight:600;text-decoration:underline;padding:6px 2px;cursor:pointer}.ptrun .btn{flex:none;white-space:nowrap}
+
+/* 5.157 Kopf der Einheit: alles auf einer Linie, eine Karte für Ort und Geräte */
+.plc{padding:0;overflow:hidden}.plcr{display:flex}.plcell{flex:1 1 0;min-width:0;min-height:60px;display:flex;align-items:center;gap:10px;padding:10px 12px 10px 14px;border:0;background:none;color:var(--fg);font:inherit;text-align:left;cursor:pointer}.plcell+.plcell{border-left:1px solid var(--line)}.plcell:active{background:var(--surface-2)}.plcell svg{width:20px;height:20px;flex:none;color:var(--accent)}.plcell span{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}.plcell small{color:var(--muted);font-size:.74rem}.plcell b{font-size:.94rem;font-weight:600;line-height:1.2;overflow-wrap:anywhere}.plcell em{font-style:normal;color:var(--muted);font-size:1.25rem;line-height:1}
+.plnote{display:flex;align-items:center;gap:10px;padding:10px 14px;border-top:1px solid var(--line);font-size:.86rem;line-height:1.4;color:var(--muted)}.plnote:first-child{border-top:0}.plnote>span:first-child{flex:1;min-width:0}.plib{flex:none;width:44px;height:36px;margin:-6px -10px -6px 0;display:grid;place-items:center;border:0;background:none;color:var(--muted);cursor:pointer}
+.swback{flex:none;width:44px;height:44px;display:grid;place-items:center;border:0;border-radius:14px;background:var(--surface-2);color:var(--fg);cursor:pointer}.swback svg{width:20px;height:20px}
+.swc>*:only-child{flex-basis:100%}
+.szin .swback,.szl .swback{display:none}
+.locno{display:block;font-style:normal;color:var(--warn,#ffab40)}
+.fitc{display:flex;flex-direction:column;gap:12px}.fitc p{margin:0}.fitc .fitb{display:flex;flex-direction:column;gap:8px}.fitc .loc{width:100%}
+.swpnote{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:.84rem;color:var(--muted);margin-top:10px}
+.szin .loghd,.szl .loghd{display:none}.loghd .swtitle{text-align:left}
+.fabft{position:sticky;bottom:-16px;display:flex;gap:8px;margin:10px -4px 0;padding:10px 4px 6px;background:var(--surface)}.fabft .btn{flex:1}
 </style>
 
 <header class="top"><div class="wrap">
@@ -1150,7 +1162,7 @@ html[data-sz]:is([data-szt="log"],[data-szt="szdone"]) #hdr{visibility:hidden}
 <script>
 (function(){
 "use strict";
-const APP_VERSION="5.156";
+const APP_VERSION="5.157";
 /* Netz: normal über fetch; schlägt das fehl, über den Browser-fetch der WebView (CORS-fähige Ziele) */
 function xfetch(u,o){return fetch(u,o).catch(e=>{if(window.CapacitorWebFetch&&window.CapacitorWebFetch!==fetch)return window.CapacitorWebFetch(u,o);throw e;});}
 /* ---------------- Grunddaten aus dem Buch ---------------- */
@@ -1519,6 +1531,10 @@ if(!I18N_EN["Ausfallschritt"])I18N_EN["Ausfallschritt"]="Lunge";
 /* 5.156 */
 Object.assign(I18N_EN,{"Gehen, Laufen, Wandern, Velo": "Walking, running, hiking, cycling", "Springseil": "Skipping rope", "Marschieren mit hohen Knien": "Marching with high knees", "Step-ups auf einer Stufe": "Step-ups on a step", "Schattenboxen": "Shadow boxing", "Kniehebelauf": "High knees", "Hampelmänner": "Jumping jacks", "Burpees": "Burpees", "So geht es im Zimmer": "How it works in your room", "So geht es ohne Geräte": "How it works without equipment", "Doch draussen": "Go outside instead", "Kurze Intervalle brauchen wenig Platz und kein Gerät.": "Short intervals need little space and no equipment.", "Kniehebelauf, Hampelmänner, Burpees oder Treppen. Leise und ohne Sprünge: schnelles Schattenboxen.": "High knees, jumping jacks, burpees or stairs. Quiet and without jumps: fast shadow boxing.", "Ohne Sprünge, dein Knie ist noch nicht so weit: schnelles Schattenboxen, Treppen nur schmerzarm.": "No jumps, your knee is not ready yet: fast shadow boxing, stairs only if nearly pain-free.", "Draussen zügig laufen oder bergauf gehen ist einfacher.": "Running briskly or walking uphill outdoors is easier.", "Im Zimmer alle 2–3 Minuten wechseln, zum Beispiel Step-ups und Schattenboxen. Treppen gehen auch.": "In the room switch every 2–3 minutes, for example step-ups and shadow boxing. Stairs work too.", "Der Zielpuls zählt, nicht die Übung.": "The target heart rate counts, not the exercise.", "Am besten gehst du raus: zügig gehen reicht, mit Rucksack oder bergauf wird es strenger.": "Best is to go outside: brisk walking is enough, a rucksack or a hill makes it harder.", "Im Zimmer alle 5 Minuten wechseln: Marschieren mit hohen Knien, Step-ups auf einer festen Stufe, Schattenboxen. Der Zielpuls zählt, nicht die Übung.": "In the room switch every 5 minutes: marching with high knees, step-ups on a solid step, shadow boxing. The target heart rate counts, not the exercise.", "Zu eintönig? Teil es auf, zum Beispiel 3 × 15–20 Minuten über den Tag. Für die Fitness bringt das etwa gleich viel.": "Too monotonous? Split it, for example 3 × 15–20 minutes over the day. For fitness that does about as much.", "Ausdauer aufgeteilt oder am Stück: Murphy et al. 2019, 19 Studien": "Endurance split or in one go: Murphy et al. 2019, 19 studies", "Marschieren an Ort: Steeves et al. 2012": "Marching on the spot: Steeves et al. 2012"});
 Object.assign(I18N_EN,{"Die Uhr startest du beim Training, nicht bei der Knie-Reha.": "You start the clock in the training part, not in knee rehab.", "Heute nach dem Training, damit die Beine für die schweren Übungen frisch sind.": "After training today, so your legs are fresh for the heavy exercises.", "Zuerst das Knie: Am Anfang bist du am frischesten.": "Knee first: you are freshest at the start.", "Zum Schluss: Langes Dehnen vor dem Training kostet Kraft.": "Last: long stretching before training costs strength.", "Warum?": "Why?"});
+
+/* 5.157 */
+Object.assign(I18N_EN,{"macht hier keinen Sinn": "makes no sense here", "Zahl antippen = selbst eintippen": "Tap a number to type it in", "Kurze Intervalle gehen ohne Gerät vor allem mit Sprüngen, und dafür ist dein Knie noch nicht so weit.": "Without equipment, short intervals mostly mean jumping, and your knee is not ready for that yet.", "Der Puls soll 45–75 Minuten am Stück gleichmässig bleiben. Ohne Gerät ist das drinnen kaum zu schaffen.": "Your heart rate should stay even for 45–75 minutes in one go. Indoors without equipment that is hardly possible.", "Der Puls soll 25–30 Minuten hoch und gleichmässig bleiben. Ohne Gerät ist das drinnen kaum zu schaffen.": "Your heart rate should stay high and even for 25–30 minutes. Indoors without equipment that is hardly possible.", "Für diesen Tag gibt es hier keine passende Übung.": "There is no suitable exercise for this day here.", "Dem Rücken fehlt hier etwas zum Ziehen: eine Stange, ein Band oder Hanteln. Rudern unter dem Tisch geht nur, wenn ein stabiler Tisch da ist.": "Your back has nothing to pull on here: a bar, a band or dumbbells. Rows under a table only work if there is a sturdy table.", "In der Kraftphase zählen schwere Gewichte mit wenigen Wiederholungen. Ohne Gewichte hältst du die Muskeln, wirst aber weniger stark.": "The strength phase is about heavy weights and few reps. Without weights you keep your muscle but gain less strength.", "{0} macht hier keinen Sinn": "{0} makes no sense here", "{0} bringt hier weniger": "{0} does less for you here", "Möchtest du tauschen?": "Would you like to swap?", "Besser so:": "Better:", "Heute Ruhetag": "Rest day today", "Heute {0}": "Today {0}", "{0} machst du dafür {1}": "You do {0} {1} instead", "morgen": "tomorrow", "am {0}": "on {0}", "Draussen machen": "Do it outside", "Trotzdem hier machen": "Do it here anyway", "Getauscht: {0} {1}": "Swapped: {0} {1}", "Rückgängig": "Undo", "Tausch zurückgenommen": "Swap undone", "Intervalle am Tag nach den Beinen sind ungünstig: Die Beine sind dann noch müde. Besser ein Tag Abstand.": "Intervals the day after legs are not ideal: your legs are still tired. Better leave a day in between.", "Zweimal dieselben Muskeln an zwei Tagen hintereinander: Lass mindestens einen Tag dazwischen.": "The same muscles two days in a row: leave at least one day in between.", "Rudern sitzend mit Band": "Seated band row", "Latziehen mit Band": "Band lat pulldown", "Rückenstrecken am Boden": "Back extension on the floor", "+ unterer Rücken": "+ lower back", "Beine gestreckt, Band um die Füsse, Ellbogen nah am Körper zur Hüfte ziehen, 1 s halten, langsam zurück.": "Legs straight, band around your feet, pull the elbows close to the body towards the hips, hold 1 s, return slowly.", "Band oben an einer geschlossenen Tür sicher befestigen und vorher kräftig prüfen. Im Knien zur Brust ziehen, Ellbogen nach unten, langsam zurück.": "Fix the band securely at the top of a closed door and test it firmly first. Kneel and pull to your chest, elbows down, return slowly.", "Bauchlage, Brust und Arme leicht anheben, 2 s halten, langsam ab. Blick zum Boden, nicht ins Hohlkreuz reissen.": "Lie face down, lift chest and arms slightly, hold 2 s, lower slowly. Look at the floor, don't jerk into an arched back.", "breiter Rückenmuskel, mittlerer Trapez": "lats, middle trapezius", "Bizeps, hintere Schulter": "biceps, rear delts"});
+I18N_EN["breiter Rückenmuskel"]="lats";
 /* ---------------- Übersetzen: tr() für Texte, trDom() nach jedem Rendern ---------------- */
 function isEN(){return S&&S.cfg&&S.cfg.lang==="en";}
 function applyLang(){const L=isEN()?L_EN:L_DE;WD.splice(0,7,...L.WD);WDM.splice(0,7,...L.WDM);MON.splice(0,12,...L.MON);document.documentElement.lang=isEN()?"en":"de";}
@@ -1572,9 +1588,11 @@ function posOfN(n){for(let p=0;p<7;p++)if(seqN(p)===n)return p;return n-1;}
 /* 5.68: eigene Wochenzuordnung (Plan bearbeiten › Woche): S.plan.wmap = [Tag-n für Mo…So], Ruhetage zeigen auf einen Ruhe-Tag */
 function wmapOn(){const M=S.plan&&S.plan.wmap;return Array.isArray(M)&&M.length===7&&M.every(n=>S.plan.days.some(d=>d.n===n));}
 function wdLab(n){if(wmapOn()){const L=[];S.plan.wmap.forEach((x,i)=>{if(x===n)L.push(tr(WDM[i]));});return L.length?L.join("/"):tr("nicht eingeplant");}return tr(WDM[wdOfN(n)]||"");}
-function dayNFor(date){if(wmapOn())return S.plan.wmap[(parseD(date).getDay()+6)%7];if(S.plan&&S.plan.wk)return ((parseD(date).getDay()+6)%7)+1;/* 5.53: eigener Wochenplan Mo=1…So=7 */return seqN((((parseD(date).getDay()+6)%7)+(+S.cfg.cycleOffset||0))%7);}
+/* 5.157: einzelne Tage getauscht (S.cfg.dsw[datum] = [neuer Tag, Tag laut Plan, Datum des Partners]); gilt nur, solange der Plan an dem Tag noch gleich ist */
+function dayNFor(date){const n=dayN0(date),o=(S.cfg.dsw||{})[date];return o&&o[1]===n&&S.plan.days.some(d=>d.n===o[0])?o[0]:n;}
+function dayN0(date){if(wmapOn())return S.plan.wmap[(parseD(date).getDay()+6)%7];if(S.plan&&S.plan.wk)return ((parseD(date).getDay()+6)%7)+1;/* 5.53: eigener Wochenplan Mo=1…So=7 */return seqN((((parseD(date).getDay()+6)%7)+(+S.cfg.cycleOffset||0))%7);}
 function wdOfN(n){if(wmapOn()){const i=S.plan.wmap.indexOf(n);return i<0?9:i;}if(S.plan&&S.plan.wk)return (((+n||1)-1)%7+7)%7;return ((posOfN(n)-(+S.cfg.cycleOffset||0))%7+7)%7;}
-function day(n){if(typeof n==="string"&&n.slice(0,2)==="F:"){const s=S.sessions[n.slice(2)];return (s&&s.free)||{n,type:"frei",title:"Freies Training",ex:[]};}const d=S.plan.days.find(d=>d.n===n)||DEFAULT_PLAN.days[n-1];if(d&&typeof d.sub==="string"&&/Mobilität|Faszien/.test(d.sub))d.sub=fzSub(d.sub);return d;}/* 5.83: alte Untertitel */
+function day(n){if(typeof n==="string"&&n.slice(0,2)==="F:"){const s=S.sessions[n.slice(2)];return (s&&s.free)||{n,type:"frei",title:"Freies Training",ex:[]};}const d=S.plan.days.find(d=>d.n===n)||DEFAULT_PLAN.days[n-1];if(d&&typeof d.sub==="string"&&/Mobilität|Faszien/.test(d.sub))d.sub=fzSub(d.sub);return subFix(d);}/* 5.83: alte Untertitel */
 /* Fokus aus der Einrichtung («Was willst du machen?»): abgewählte Kraft- oder Cardio-Tage werden im Plan zum Ruhetag
    oder zu einem freien Tag (S.cfg.offDays). Gilt nur für die Planung – gespeicherte Einheiten behalten ihren Tag (day()). */
 function focusOff(d){return !!d&&((d.type==="kraft"&&!hasGoal("kraft"))||(d.type==="cardio"&&!hasGoal("ausdauer")));}
@@ -2360,13 +2378,15 @@ function stopBtn(){return '';}
 document.addEventListener("click",ev=>{const b=ev.target.closest&&ev.target.closest('[data-act="sessstop"]');if(b){ev.preventDefault();stopSheet();}});
 /* Einheit über Plan/Woche/Liste geöffnet, noch nicht gestartet → fragen «Einheit starten?» */
 /* 5.154 (Olivers Fund): vergangener Tag, nie gestartet = nachtragen. Keine Uhr, kein Start, Frage «Wo hast du trainiert?» */
+/* 5.157 (Olivers Wunsch): «Zurück» im Startfenster = dahin, wo man herkam; die eben angelegte leere Einheit verschwindet wieder */
+function openBack(id){const s=S.sessions[id];appBack();if(s&&!s.start&&!s.end&&!hasData(s)&&!s.lok&&!s.note){delete S.sessions[id];save("sessions",id,0);if(S.active===id){S.active=null;render();}}}
 function sessPast(s){return !!s&&!s.start&&s.date<todayStr();}
 function askPast(id,s){if(hasData(s)||!locOpts(s).length)return;const re=!s.free&&!fabRunning(),el=document.createElement("div");el.id="fabsheet";el.className="fabback";
   el.innerHTML='<div class="fabsheet" role="dialog" aria-modal="true"><div class="eyebrow">'+esc(fmtD(s.date,true))+' · '+tr("Nachtragen")+'</div><h2 style="margin:4px 0 6px">'+tr("Wo hast du trainiert?")+'</h2><p class="fabnext" style="margin:0 0 6px"><b>'+esc(tr(s.title||"Einheit"))+'</b></p>'+
     '<p class="small muted" style="margin:0 0 14px">'+tr("Ort antippen, dann deine Werte eintragen. Es läuft keine Uhr.")+'</p>'+locBtns(s,'data-ap="loc" data-loc')+
-    (re?'<button class="btn block" data-ap="today" type="button" style="margin-top:16px">'+tr("Nicht gemacht? Heute nachholen")+'</button>':'')+'<button class="btn ghost block" data-ap="x" type="button" style="margin-top:8px">'+tr("Nur ansehen")+'</button></div>';
+    (re?'<button class="btn block" data-ap="today" type="button" style="margin-top:16px">'+tr("Nicht gemacht? Heute nachholen")+'</button>':'')+'<div class="fabft"><button class="btn" data-ap="back" data-back="1" type="button">← '+tr("Zurück")+'</button><button class="btn" data-ap="x" type="button">'+tr("Nur ansehen")+'</button></div></div>';
   document.body.appendChild(el);if(isEN())trDom(el);
-  el.addEventListener("click",ev=>{const b=ev.target.closest("[data-ap]");if(ev.target!==el&&!b)return;fabClose();const a=b?b.dataset.ap:"x";
+  el.addEventListener("click",ev=>{const b=ev.target.closest("[data-ap]");if(ev.target!==el&&!b)return;fabClose();const a=b?b.dataset.ap:"x";if(a==="back"){openBack(id);return;}
     if(a==="loc"){locSet(s,b.dataset.loc);s.lok=1;save("sessions",id,0);render();}else if(a==="today"){fabStart(todayStr(),s.dayN);}});}
 /* 5.155 (Olivers Regel): Ort wählen startet nie. Die Uhr läuft erst mit dem Start-Knopf in der Einheit oder in der Leiste.
    now = der Nutzer hat schon ausdrücklich «Starten» getippt (freies Ausdauertraining), nur dann startet der Ort. */
@@ -2376,11 +2396,11 @@ function askStart(now){const id=S.active,s=S.sessions[id];if(!s||s.start||s.end|
   el.innerHTML='<div class="fabsheet" role="dialog" aria-modal="true"><div class="eyebrow">'+esc(today?tr("Heute"):fmtD(s.date,true))+'</div>'+
     '<h2 style="margin:4px 0 6px">'+tr("Wo trainierst du?")+'</h2><p class="fabnext" style="margin:0 0 6px"><b>'+esc(tr(s.title||"Einheit"))+'</b></p>'+
     '<p class="small muted" style="margin:0 0 14px">'+tr(now?"Ort antippen, dann läuft die Uhr.":today?"Die Uhr startet noch nicht. Das machst du danach selbst mit «Start».":"Erst später geplant. Startest du es schon heute, wird es heute eingetragen.")+'</p>'+
-    locBtns(s,'data-as="go" data-loc')+(!today||s.free||s.kind==="knee"?'':'<div class="locs" style="margin-top:8px"><button type="button" class="loc" data-as="free">'+locSvg("free")+'<span><b>'+tr("Freies Training")+'</b><small>'+tr("Etwas anderes als im Plan")+'</small></span></button></div>')/* 5.132 (Olivers Wunsch) */+'<button class="btn ghost block" data-as="x" type="button" style="margin-top:8px">'+tr("Nur ansehen")+'</button></div>';
+    locBtns(s,'data-as="go" data-loc')+(!today||s.free||s.kind==="knee"?'':'<div class="locs" style="margin-top:8px"><button type="button" class="loc" data-as="free">'+locSvg("free")+'<span><b>'+tr("Freies Training")+'</b><small>'+tr("Etwas anderes als im Plan")+'</small></span></button></div>')/* 5.132 (Olivers Wunsch) */+'<div class="fabft"><button class="btn" data-as="back" data-back="1" type="button">← '+tr("Zurück")+'</button><button class="btn" data-as="x" type="button">'+tr("Nur ansehen")+'</button></div></div>';
   document.body.appendChild(el);if(isEN())trDom(el);
-  el.addEventListener("click",ev=>{const b=ev.target.closest("[data-as]");if(ev.target!==el&&!b)return;const a=b?b.dataset.as:"x";fabClose();
+  el.addEventListener("click",ev=>{const b=ev.target.closest("[data-as]");if(ev.target!==el&&!b)return;const a=b?b.dataset.as:"x";fabClose();if(a==="back"){openBack(id);return;}
     if(a==="free"){S.fz=null;go("frei");return;}
-    if(a==="go"){const x=S.sessions[id];if(!x)return;locSet(x,b.dataset.loc);x.lok=1;save("sessions",id,0);if(now){sessStart();}else if(!partOpen())render();}else if(a==="x")partOpen();
+    if(a==="go"){const x=S.sessions[id];if(!x)return;locSet(x,b.dataset.loc);x.lok=1;save("sessions",id,0);if(now){sessStart();}else if(fitShow(x)||!partOpen())render();}else if(a==="x")partOpen();
     setTimeout(()=>whPopMaybe(id),60);});}
 /* der einzige Weg, die Uhr zu starten (Knopf in der Einheit, Start-Knopf der Leiste) */
 function sessStart(){const m=partMain();if(m&&S.active!==m){S.active=m;S.part={m,k:"tr"};}const id=S.active,s=S.sessions[id];if(!s||s.start||s.end||sessPast(s)||sessLocked(id))return;
@@ -2421,16 +2441,20 @@ function hotelName(){const n=placeName("hotel");return n===tr("Hotel")?tr("Hotel
 function locSvg(k){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+LOC_IC[k]+'</svg>';}
 /* Auswahl für eine Einheit: [Kennung, Name, Kurzinfo] – leer = kein Ort nötig (Knie, Achtsamkeit, freie Kraft: Ort steht schon fest) */
 function locOpts(s){if(!s)return [];if(s.kind==="knee")return s.ktype?knLocs(s):[];if(s.kind!=="cardio"&&(s.kind!=="kraft"||s.free))return [];
-  return (s.kind==="cardio"?CARDIO_LOC:[["gym"],["bw"],["hotel"],["room"]]).map(x=>{const k=x[0];return [k,k==="room"?tr("Hotelzimmer"):k==="hotel"?hotelName():k==="out"?tr("Draussen"):placeName(k==="home"?"bw":k),k==="out"?tr("Gehen, Laufen, Wandern, Velo"):eqTxt(s,eqFor(s,k))];});}
+  return (s.kind==="cardio"?CARDIO_LOC:[["gym"],["bw"],["hotel"],["room"]]).map(x=>{const k=x[0];return [k,k==="room"?tr("Hotelzimmer"):k==="hotel"?hotelName():k==="out"?tr("Draussen"):placeName(k==="home"?"bw":k),k==="out"?tr("Gehen, Laufen, Wandern, Velo"):eqTxt(s,eqFor(s,k)),!sessPast(s)&&(fitAt(s,k)||{}).lv===2];});}
 /* Geräte an einem Ort: wie letztes Mal dort, sonst Vorgabe */
 function eqDef(s,k){return s.kind==="knee"?knEqOf(k):s.kind==="cardio"?CARDIO_DEF[k]||[]:k==="room"?[]:placesCfg()[placeOf(k)].eq;}
 function eqFor(s,k){const l=sessionsSorted().find(x=>x!==s&&x.kind===s.kind&&Array.isArray(x.keq)&&locOf(x)===k);return l?l.keq:eqDef(s,k);}
 function eqCur(s){return Array.isArray(s.keq)?s.keq:eqDef(s,locOf(s)||"gym");}
 function eqOpts(s){return s.kind==="knee"?KN_EQ.map(k=>[k,eqN(k)]):s.kind==="cardio"?CARDIO_EQ.map(x=>[x[0],tr(x[1])]):eqAll().map(x=>[x[0],eqN(x[0])]);}
 function eqTxt(s,L){const n=L.length,A=eqOpts(s);if(!n)return tr("Ohne Geräte");if(n>=(s.kind==="cardio"?CARDIO_DEF.gym.length:s.kind==="knee"?KN_EQ.length:EQUIP.length))return tr("Alle Geräte");if(n<=2)return A.filter(x=>L.includes(x[0])).map(x=>x[1]).join(", ");return tr("{0} Geräte").replace("{0}",n);}
-function eqChip(s){return locOf(s)==="out"?"":'<button type="button" class="locchip kneq" data-eqs="1"><span>'+eqTxt(s,eqCur(s))+'</span><small>'+tr("ändern")+'</small></button>';}
+function eqChip(s){return locOf(s)==="out"?"":plCell('data-eqs="1"',EQ_IC,tr("Geräte"),eqTxt(s,eqCur(s)));}
+/* 5.157 (Olivers Fund «verrutscht, keine Struktur»): eine Karte mit zwei gleich breiten Feldern, darunter kurze Hinweise – für jede Einheit gleich */
+const EQ_IC='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.500"/><circle cx="8" cy="17" r="2.500"/></svg>';
+function plCell(at,ic,l,v){return '<button type="button" class="plcell" '+at+' aria-label="'+l+': '+v+', '+tr("ändern")+'">'+ic+'<span><small>'+l+'</small><b>'+v+'</b></span><em aria-hidden="true">›</em></button>';}
+function plCard(cells,notes){const N=(notes||[]).filter(Boolean);return cells||N.length?'<div class="card plc">'+(cells?'<div class="plcr">'+cells+'</div>':'')+N.map(x=>'<div class="plnote">'+x+'</div>').join("")+'</div>':"";}
 /* Ort und Geräte nebeneinander, für jede Einheit gleich */
-function placeRow(s){const c=locChip(s);return c?'<div class="row plcrow">'+c+eqChip(s)+'</div>':"";}
+function placeRow(s,notes){const c=locChip(s);return fitCard(s)+plCard(c?c+eqChip(s):"",notes);}
 function eqSheet(A,cur,cb){fabClose();const E=cur.slice(),el=document.createElement("div");el.id="fabsheet";el.className="fabback";
   const draw=()=>{el.innerHTML='<div class="fabsheet" role="dialog" aria-modal="true"><h2 style="margin:0 0 4px">'+tr("Was hast du hier?")+'</h2><p class="small muted" style="margin:0 0 12px">'+tr("Antippen, was da ist. Die Übungen passen sich an.")+'</p><div class="tagchips">'+A.map(x=>'<button type="button" class="tagc'+(E.includes(x[0])?' on':'')+'" aria-pressed="'+E.includes(x[0])+'" data-ke="'+x[0]+'">'+esc(x[1])+'</button>').join("")+'</div><div class="row" style="gap:8px;margin-top:14px"><button type="button" class="btn sm ghost" data-ke="*">'+tr("Alle")+'</button><button type="button" class="btn sm ghost" data-ke="-">'+tr("Keine")+'</button></div><button type="button" class="btn primary block" data-ke="ok" style="margin-top:12px">'+tr("Übernehmen")+'</button><button type="button" class="btn ghost block" data-ke="x" style="margin-top:8px">'+tr("Abbrechen")+'</button></div>';};
   draw();document.body.appendChild(el);el.addEventListener("click",ev=>{const b=ev.target.closest("[data-ke]");if(ev.target===el||(b&&b.dataset.ke==="x")){fabClose();return;}if(!b)return;const k=b.dataset.ke;if(k==="ok"){cb(E);fabClose();render();return;}
@@ -2442,9 +2466,9 @@ function locOf(s){if(s.kind==="knee")return knPlace(s);if(s.kind==="cardio"){if(
 function locSet(s,k){const old=Array.isArray(s.keq)&&locOf(s)===k?s.keq:null;if(s.kind==="knee")s.kp=k;else if(s.kind==="cardio")s.cardio=Object.assign({},s.cardio||{},{loc:k});else{s.mode=k==="gym"?"":k==="room"?"bw":k;if(k==="room")s.rm=1;else delete s.rm;}
   delete s.keq;const l=old?null:sessionsSorted().find(x=>x!==s&&x.kind===s.kind&&Array.isArray(x.keq)&&locOf(x)===k);if(old)s.keq=old;else if(l)s.keq=l.keq.slice();}
 function locBtns(s,attr){return locList(locOpts(s),locOf(s),attr);}
-function locList(L,cur,attr){return '<div class="locs">'+L.map(x=>'<button type="button" class="loc'+(x[0]===cur?' on':'')+'" '+attr+'="'+x[0]+'">'+locSvg(x[0])+'<span><b>'+esc(x[1])+'</b><small>'+esc(x[2])+'</small></span></button>').join("")+'</div>';}
+function locList(L,cur,attr){return '<div class="locs">'+L.map(x=>'<button type="button" class="loc'+(x[0]===cur?' on':'')+'" '+attr+'="'+x[0]+'">'+locSvg(x[0])+'<span><b>'+esc(x[1])+'</b><small>'+esc(x[2])+(x[3]?' <i class="locno">'+tr("macht hier keinen Sinn")+'</i>':'')+'</small></span></button>').join("")+'</div>';}
 /* in der Einheit: kleiner Knopf mit dem Ort, antippen = wechseln */
-function locChip(s){const o=locOpts(s);if(!o.length)return "";const x=o.find(y=>y[0]===locOf(s));return '<button type="button" class="locchip" data-act="locchg">'+locSvg(x?x[0]:"gym")+'<span>'+(x?esc(x[1]):tr("Ort wählen"))+'</span><small>'+tr("ändern")+'</small></button>';}
+function locChip(s){const o=locOpts(s);if(!o.length)return "";const x=o.find(y=>y[0]===locOf(s));return plCell('data-act="locchg"',locSvg(x?x[0]:"gym"),tr("Ort"),x?esc(x[1]):tr("Ort wählen"));}
 function locSheet(){const id=S.active,s=S.sessions[id];if(s)S.locPast=sessPast(s),locPick(locOpts(s),locOf(s),k=>{locSet(s,k);save("sessions",id,0);});}
 /* 5.152: dasselbe Fenster für alle Orte – Einheit, freies Krafttraining, Kraft & Rekorde */
 function locPick(L,cur,cb){fabClose();const el=document.createElement("div");el.id="fabsheet";el.className="fabback";
@@ -2461,7 +2485,7 @@ document.addEventListener("click",ev=>{const b=ev.target.closest&&ev.target.clos
   if(a==="locchg")locSheet();
   else if(a==="cact"){const s=S.sessions[S.active];if(!s)return;s.cardio=Object.assign({},s.cardio||{});s.cardio.act=s.cardio.act===b.dataset.v?"":b.dataset.v;save("sessions",S.active,0);render();}});
 /* Ausdauer ohne Geräte (Olivers Frage «Ausdauer lang im Hotelzimmer»): zuerst raus, sonst im Zimmer abwechseln, sonst aufteilen. Buch engl. S. 212–214, Murphy 2019 (aufgeteilt = gleich gut für die Fitness) */
-function cardioFree(s,d){const k=locOf(s);if(!["home","hotel","room"].includes(k)||eqCur(s).length)return "";const key=d.cardio||"z2",j=jumpOk();
+function cardioFree(s,d){const k=locOf(s);if(!["home","hotel","room"].includes(k)||eqCur(s).length||fitShow(s))return "";const key=d.cardio||"z2",j=jumpOk();
   const T=key==="z5"?["So geht es im Zimmer",["Kurze Intervalle brauchen wenig Platz und kein Gerät.",j?"Kniehebelauf, Hampelmänner, Burpees oder Treppen. Leise und ohne Sprünge: schnelles Schattenboxen.":"Ohne Sprünge, dein Knie ist noch nicht so weit: schnelles Schattenboxen, Treppen nur schmerzarm."]]:
     key==="z34"?["So geht es im Zimmer",["Draussen zügig laufen oder bergauf gehen ist einfacher.","Im Zimmer alle 2–3 Minuten wechseln, zum Beispiel Step-ups und Schattenboxen. Treppen gehen auch.","Der Zielpuls zählt, nicht die Übung."]]:
     ["So geht es im Zimmer",["Am besten gehst du raus: zügig gehen reicht, mit Rucksack oder bergauf wird es strenger.","Im Zimmer alle 5 Minuten wechseln: Marschieren mit hohen Knien, Step-ups auf einer festen Stufe, Schattenboxen. Der Zielpuls zählt, nicht die Übung.","Zu eintönig? Teil es auf, zum Beispiel 3 × 15–20 Minuten über den Tag. Für die Fitness bringt das etwa gleich viel."]];
@@ -2565,7 +2589,7 @@ function szLogPage(){const s=S.sessions[S.active];if(!s)return '<div class="szfu
       (g&&g.u!=="set"?'<div class="szbar" role="img" aria-label="'+goalTxt(g)+'"><i id="szbar" data-z="'+g.z+'" style="width:'+Math.min(100,Math.round(g.n/g.z*100))+'%"></i></div><p class="szsub" id="szbart">'+szLeft(g.z,g.n)+'</p>':'')+
       (z5?'<button type="button" class="szgo o" data-act="'+(tm?"hiitpz":"hiit")+'">'+tr(tm?T.paused?"Timer fortsetzen":"Timer pausieren":"Intervall-Timer starten")+'</button>':'')+szPzEnd(pz)+'</div>'+
       '<div class="szin">'+uiMore("szcd",tr("Werte und Hinweise"),tr("Aktivität, Distanz, Zielpuls"),inner)+'</div></div>';}
-  return '<div class="szfull szl'+(sw?' szw':'')+(live?' live':'')+'"><div class="szsc low">'+szSvg(SZ_C[k][0],{kraft:"0 118 390 250",knie:"0 190 390 250",yoga:"0 190 390 250"}[k]||"0 190 390 250",true,"YMid")+'<button type="button" class="szback" data-act="back" aria-label="'+tr("Zurück")+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>'+(sw?locChip(s).replace('class="locchip','class="locchip szloc'):'')+clock+'</div>'+
+  return '<div class="szfull szl'+(sw?' szw':'')+(live?' live':'')+'"><div class="szsc low">'+szSvg(SZ_C[k][0],{kraft:"0 118 390 250",knie:"0 190 390 250",yoga:"0 190 390 250"}[k]||"0 190 390 250",true,"YMid")+'<button type="button" class="szback" data-act="back" aria-label="'+tr("Zurück")+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>'+clock+'</div>'+
     '<div class="szs"><div class="szh1"><span>'+title+'</span>'+(live?'<button type="button" class="szlink" data-szend="1">'+tr("Beenden")+'</button>':'<span>'+fmtD(s.date)+'</span>')+'</div>'+partTabs()+(!s.start&&!s.end&&!PK&&!sessPast(s)?szGo('data-act="startsess"',"Starten"):'')+'<div class="stack szinner">'+inner+'</div></div></div>';}
 const SZ_BACK='<button type="button" class="szback" data-act="back" aria-label="Zurück"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>';
 function szPzEnd(pz){return '<div class="sz2"><button type="button" class="szgo" data-szpz="1">'+tr(pz?"Fortsetzen":"Pausieren")+'</button><button type="button" class="szgo o" data-szend="1">'+tr("Beenden")+'</button></div>';}
@@ -2587,7 +2611,7 @@ function szPlan(){const t=todayStr(),sh=S.weekShift||0,ws=addDays(mondayOf(t),7*
     h+='<button type="button" class="szstop'+cls+(x>200?" r":" l")+'" style="left:'+(x/3.9).toFixed(1)+'%;top:'+y+'px" '+(rest?'data-tab="'+(fz.some(a=>a!=="knie")?"fasz":fz.length?"knie":"szmehr")+'"':'data-act="open" data-date="'+dt+'" data-n="'+d.n+'"')+'><i>'+(done&&dt!==t?SW_I.check:tr(WD[parseD(dt).getDay()]))+'</i><span>'+(done&&dt!==t?'<small>'+tr(WD[parseD(dt).getDay()])+'</small>':'')+txt+(fz.length?'<small class="szfz">'+fz.map(a=>arSvg(a)+(fz.length<2?tr(PL_NAME[a]):'')).join("")+'</small>':'')+(st&&(miss||sub||dt===t&&done)?'<small>'+st+'</small>':'')+'</span></button>';});
   const lab=sh===0?tr("Diese Woche"):sh===-1?tr("Letzte Woche"):sh===1?tr("Nächste Woche"):fmtD(ws);
   return '<div class="szfull"><div class="szmt"><svg viewBox="0 0 390 690" preserveAspectRatio="none" aria-hidden="true"><rect width="390" height="690" fill="#8a2a55"/><path d="M204 62l120 190 66 60v378H0V330l70-60z" fill="#5a2160"/><path d="M204 62l30 48-20-8-14 14-12-14-16 10z" fill="#fff4dc"/><path d="M0 560c80-40 260-30 390 10v120H0z" fill="#35133d"/><path d="M240 690L'+P.map(p=>p.join(" ")).join(" ")+'L204 78" fill="none" stroke="#ffcf7a" stroke-width="6" stroke-dasharray="2 14" stroke-linecap="round" stroke-linejoin="round"/><path d="M204 64V34" stroke="#fff4dc" stroke-width="4" stroke-linecap="round"/><path d="M206 34h28l-8 9 8 9h-28z" fill="#ff5f6d"/></svg>'+h+'</div>'+
-    '<div class="szs flat"><div class="szwk"><button type="button" data-act="wk" data-d="-1" aria-label="'+tr("Woche zurück")+'">‹</button><b>'+lab+'<small>'+fmtD(ws)+' – '+fmtD(addDays(ws,6))+(wi.before?'':' · '+tr("Woche")+' '+wi.week)+'</small></b><button type="button" data-act="wk" data-d="1" aria-label="'+tr("Woche vor")+'">›</button></div><div class="sz2"><button type="button" class="szgo" data-tab="plan">'+tr("Alle Details")+'</button><button type="button" class="szgo o" data-tab="plaene">'+tr("Plan ändern")+'</button></div></div></div>';}
+    '<div class="szs flat"><div class="szwk"><button type="button" data-act="wk" data-d="-1" aria-label="'+tr("Woche zurück")+'">‹</button><b>'+lab+'<small>'+fmtD(ws)+' – '+fmtD(addDays(ws,6))+(wi.before?'':' · '+tr("Woche")+' '+wi.week)+'</small></b><button type="button" data-act="wk" data-d="1" aria-label="'+tr("Woche vor")+'">›</button></div>'+swapNote(ws)+'<div class="sz2"><button type="button" class="szgo" data-tab="plan">'+tr("Alle Details")+'</button><button type="button" class="szgo o" data-tab="plaene">'+tr("Plan ändern")+'</button></div></div></div>';}
 /* ---------- Übungen und eine Übung ---------- */
 function szChips(L){return '<div class="szc">'+L.map(x=>'<button type="button" '+x[0]+(x[2]?' class="on" aria-pressed="true"':' aria-pressed="false"')+'>'+x[1]+'</button>').join("")+'</div>';}
 function szExId(x){const e=planExFor(x.id);return e?e.id:x.id;}
@@ -2659,15 +2683,16 @@ function partList(m){const s=S.sessions[m];if(!s||!["kraft","cardio"].includes(s
   return L;}
 function partKneeLate(s){return kneeWhere()==="pfs"&&s.kind==="kraft"&&isLegN(s.dayN);}
 function partTabs(){const m=partMain(),L=m?partList(m):[];if(L.length<2)return "";const c=partCur();
-  return '<div class="ptabs"><div class="ptabl" role="group" aria-label="'+tr("Teile dieser Einheit")+'">'+L.map((x,i)=>'<button type="button" data-part="'+x.k+'" aria-pressed="'+(x.k===c)+'"'+(x.k===c?' class="on"':'')+'>'+arSvg(x.ic)+'<span>'+(i+1)+' '+x.l+(x.done?' ✓':'')+'</span></button>').join("")+'</div><button type="button" class="fzib" data-part="?" aria-label="'+tr("Warum diese Reihenfolge?")+'"><span class="ib">i</span></button></div>'+
-    (c!=="tr"&&fabRunning()===m?'<div class="row between ptrun"><span class="small">'+tr("Die Uhr vom Training läuft noch.")+'</span><button type="button" class="btn sm" data-part="stop">'+tr("Training beenden")+'</button></div>':partHint(m,L,c));}
+  return '<div class="ptabs"><div class="ptabl" role="group" aria-label="'+tr("Teile dieser Einheit")+'">'+L.map((x,i)=>'<button type="button" data-part="'+x.k+'" aria-pressed="'+(x.k===c)+'"'+(x.k===c?' class="on"':'')+'>'+arSvg(x.ic)+'<span>'+(i+1)+' '+x.l+(x.done?' ✓':'')+'</span></button>').join("")+'</div></div>'+
+    (c!=="tr"&&fabRunning()===m?'<div class="row between ptrun"><span class="small">'+tr("Die Uhr vom Training läuft noch.")+'</span><button type="button" class="btn sm" data-part="stop">'+tr("Training beenden")+'</button></div>':"");}
 /* 5.156: die Einheit öffnet beim ersten offenen Teil (nur heute, vor dem Start); mit einer Zeile, warum er an dieser Stelle kommt */
 function partOpen(){const m=S.active,s=S.sessions[m];if(!s||!["kraft","cardio"].includes(s.kind)||s.start||s.end||hasData(s)||s.date!==todayStr())return false;const x=partList(m).find(y=>!y.done);if(!x||x.k==="tr")return false;S.part={m,k:"tr"};partGo(x.k);return true;}
 /* steht der aktuelle Teil vor dem Training? */
 function partBefore(){const L=partList(partMain());return L.findIndex(x=>x.k===partCur())<L.findIndex(x=>x.k==="tr");}
 function partHint(m,L,c){const s=S.sessions[m],x=L.find(y=>y.k===c);if(!x||c==="tr"||c==="yoga")return "";
   const t=c==="knie"?(partKneeLate(s)?"Heute nach dem Training, damit die Beine für die schweren Übungen frisch sind.":"Zuerst das Knie: Am Anfang bist du am frischesten."):"Zum Schluss: Langes Dehnen vor dem Training kostet Kraft.";
-  return '<div class="row between ptrun"><span class="small">'+tr(t)+' <button type="button" class="linkb" data-part="?">'+tr("Warum?")+'</button></span>'+(c==="knie"&&!x.done?'<button type="button" class="btn sm ghost" data-part="next">'+tr("Überspringen")+'</button>':'')+'</div>';}
+  return '<span>'+tr(t)+'</span><button type="button" class="plib" data-part="?" aria-label="'+tr("Warum diese Reihenfolge?")+'"><span class="ib">i</span></button>';}
+function partNote(){const m=partMain();return m?partHint(m,partList(m),partCur()):"";}
 function partGo(k){const m=partMain();if(!m)return;if(!T.hiit)try{stopTimer();}catch(e){}const d=S.sessions[m].date;
   if(k==="knie"){const id=kneeMk(d);if(!id)return;const s=S.sessions[id],t=S.sessions[m];if(!s.kp&&!hasData(s)){const k=locOf(t);locSet(s,k==="out"||k==="home"||!k?"bw":k);if(t.kind==="kraft"&&Array.isArray(t.keq))s.keq=KN_EQ.filter(x=>t.keq.includes(x));}S.active=id;}else S.active=m;
   S.part={m,k};render();window.scrollTo(0,0);}
@@ -2678,11 +2703,11 @@ function partLeave(){const id=S.active,s=S.sessions[id];if(s&&s.kind==="knee"){s
 /* nach dem Training: am gleichen Tag weiter zum nächsten offenen Teil */
 function partAfter(id){if(szOn()){szFinish(id);return;}const s=S.sessions[id];if(s&&s.date===todayStr()&&["kraft","cardio"].includes(s.kind)){const L=partList(id),i=L.findIndex(x=>x.k==="tr"),n=L.slice(i+1).find(x=>!x.done);if(n){S.active=id;S.part={m:id,k:"tr"};partGo(n.k);return;}}go("heute");}
 function partFz(k){const m=partMain(),s=S.sessions[m],d=s.date,pl=fzToday(d).includes("faszien");
-  const body=k==="yoga"?fzPartCard("y",d,1):fzPartCard("k",d,1)+(pl?fzPartCard("l",d,1):'');
+  const body=plCard("",[partNote()])+(k==="yoga"?fzPartCard("y",d,1):fzPartCard("k",d,1)+(pl?fzPartCard("l",d,1):''));
   const end=partNextBtn()+'<button type="button" class="btn ghost block" data-tab="fasz">'+tr("Alles zu Faszien & Yoga")+' ›</button>';
   const t=esc(tr(s.title||"Einheit"));
   if(szOn())return '<div class="szfull szl"><div class="szsc low">'+szSvg(SZ_C[k][0],"0 190 390 250",true,"YMid")+SZ_BACK+'</div><div class="szs"><div class="szh1"><span>'+t+'</span><span>'+fmtD(d)+'</span></div>'+partTabs()+'<div class="stack szinner">'+body+end+'</div></div></div>';
-  return '<div class="row between"><button class="btn ghost sm" data-act="back" type="button">← '+tr("Zurück")+'</button><b class="small" style="min-width:0">'+t+'</b></div>'+partTabs()+body+end;}
+  return logHead(t,tr(k==="yoga"?"Yoga":"Faszien"))+partTabs()+body+end;}
 function partInfo(){fabClose();const s=S.sessions[partMain()],P=[];
   if(kneeReady()&&area("knie"))P.push([tr("Knie-Reha"),partKneeLate(s||{})?tr("Heute nach dem Training: Am Beintag sollen Hüfte und Oberschenkel bei den schweren Übungen noch frisch sein. Das ist eine Abwägung, eindeutige Studien gibt es dazu nicht."):kneeWhere()==="sehne"?tr("Zuerst: Was am Anfang kommt, machst du am frischesten. Halten senkte den Sehnenschmerz in einer kleinen Studie deutlich und rund 45 Minuten lang, in einer späteren nur wenig und kurz."):tr("Zuerst: Was am Anfang kommt, machst du am frischesten, und dort sind die Fortschritte bei der Kraft am grössten.")]);
   P.push([tr("Training"),tr("Ausgeruht und aufgewärmt. Nur hier läuft die Uhr.")]);
@@ -2737,7 +2762,7 @@ function vAusdauer(){
 
 /* ---------------- Render: Seite zeichnen, Seitentitel, Zurück-Taste, Design ---------------- */
 /* 5.87 (Olivers Wunsch): offenes Fenster zuerst schliessen, die Seite darunter bleibt. Klick auf den Hintergrund = gleicher Weg wie «Nur ansehen»/«Abbrechen». */
-function sheetBack(){if($("whp")){whPopClose();return true;}const e=$("fabsheet");if(!e)return false;e.click();if($("fabsheet")===e)fabClose();return true;}
+function sheetBack(){if($("whp")){whPopClose();return true;}const e=$("fabsheet");if(!e)return false;const k=e.querySelector("[data-back]");if(k){k.click();return true;}e.click();if($("fabsheet")===e)fabClose();return true;}
 function appBack(){if($("tour")){if(TOUR.i>0)tourGo(-1);else tourEnd();return;}if($("ci")){ciClose();return;}if(esBack())return;if(sheetBack())return;if(S.ob&&S.tab==="setup"){obBack();return;}if(S.confirm){S.confirm=null;render();return;}
   if(S.tab==="setup"&&!S.setupEdit)return;if(S.tab==="setup"&&S.setupEdit){S.setupEdit=false;}
   /* 5.66 (Olivers Wunsch): Zurück geht eine Ebene hinauf – Unterseite → übergeordnete Seite → Hauptseite des Bereichs (Heute, Training, Fortschritt, Gesundheit, Profil), nie quer in einen anderen Bereich */
@@ -3067,9 +3092,8 @@ function rehaHeute(t){const o=rehaToday(t);
     (o.leg?'':'<button class="btn block'+(o.done||o.rest?'':' primary')+'" data-act="openknee" data-date="'+t+'" type="button">'+tr(hasData(o.s)?"Ansehen / bearbeiten":"Knie-Einheit öffnen")+'</button>')+'</div>';}
 /* 5.155: kurzer Kopf, dann die Übungen, alles Weitere zugeklappt */
 function kneeHead(s){const ty=s.ktype||"iso",heavy=ty==="ton"||ty==="maint"||(ty==="pfs"&&(s.stage||1)>=3);
-  return (rehaItems(ty,s).length&&ty!=="plyo"?placeRow(s):'<div class="row plcrow">'+locChip(s)+'</div>')+
-    (ty!=="pfs"&&(ty==="ton"||ty==="maint")&&isLegDay(s.date)?'<div class="banner info"><b>'+tr("Heute ist Beintag")+'</b><span class="small">'+tr("Dein Beintag übernimmt das heute, du musst nichts extra machen.")+'</span></div>':'')+
-    '<p class="small muted keep" style="margin:0;text-align:center">'+tr("Schmerz höchstens 3 von 10.")+(heavy?' '+tr(knEq(s).includes("kh")?"Zu leicht? Nimm Kurzhanteln dazu.":"Zu leicht? Zieh einen vollen Rucksack an."):'')+'</p>';}
+  return plCard(locChip(s)+(rehaItems(ty,s).length&&ty!=="plyo"?eqChip(s):""),[partCur()==="knie"?partNote():"",'<span>'+tr("Schmerz höchstens 3 von 10.")+(heavy?' '+tr(knEq(s).includes("kh")?"Zu leicht? Nimm Kurzhanteln dazu.":"Zu leicht? Zieh einen vollen Rucksack an."):'')+'</span>'])+
+    (ty!=="pfs"&&(ty==="ton"||ty==="maint")&&isLegDay(s.date)?'<div class="banner info"><b>'+tr("Heute ist Beintag")+'</b><span class="small">'+tr("Dein Beintag übernimmt das heute, du musst nichts extra machen.")+'</span></div>':'');}
 function kneeRest(s){const ty=s.ktype||"iso",pf=ty==="pfs";
   return (ty==="sport"?coopBox(info(s.date),s.date)+'<button class="btn sm" data-tab="cooper" type="button" style="align-self:flex-start">🏃 Lauf eintragen → Lauftest</button>':'')+
     uiMore("ktest",tr("Test: einbeinige Kniebeuge"),tr("einmal pro Woche")+(num(s.slsq)!=null?' · '+num(s.slsq)+' '+tr("von 10"):''),'<p class="small muted keep" style="margin:0">'+tr("Einmal pro Woche reicht. Auf dem betroffenen Bein 3–5 langsame Wiederholungen, immer gleich tief. Zu schwach? Mit einer Hand abstützen und auf einen Stuhl absitzen.")+'</p><label class="f">'+tr("Schmerz beim Test (0–10)")+'<input inputmode="numeric" id="s-slsq" value="'+esc(s.slsq==null?"":s.slsq)+'" placeholder="z. B. 2"></label>')+
@@ -3201,7 +3225,7 @@ function vHeute(){
   /* 5.63: Tagesform und Zyklus stehen auf Heute und unter Gesundheit – hier nur, wenn die Übersicht (Modul dash) aus ist */
   if(kneeOn())h+=gapBanner(t);
   if(devOn()&&(ghRelogin()||S.ghNoAccess))h+='<div class="card row" style="gap:10px;align-items:center;border:2px solid var(--pause)"><span style="font-size:1.3rem">🔑</span><span class="small" style="flex:1"><b>GitHub neu anmelden</b><br><span class="muted">Das Repo wird privat – einmal neu anmelden, damit die Sicherung weiterläuft.</span></span><button class="btn sm primary" data-act="ghrelogin" type="button">Anmelden</button></div>';
-  h+='<div class="card" style="padding-bottom:10px"><div class="row between"><h3>Diese Woche</h3><button class="btn sm ghost" data-tab="plan" type="button">Plan ›</button></div><div style="margin-top:8px">'+weekStrip(t)+'</div>'+sickBtn()+'</div>';
+  h+='<div class="card" style="padding-bottom:10px"><div class="row between"><h3>Diese Woche</h3><button class="btn sm ghost" data-tab="plan" type="button">Plan ›</button></div><div style="margin-top:8px">'+weekStrip(t)+'</div>'+swapNote(mondayOf(t))+sickBtn()+'</div>';
   if(kneeOn())h+=kneeMini(t);
   h+=dashList(t);
   return h;
@@ -3282,10 +3306,11 @@ function vLogStd(){
   const s=S.sessions[S.active]; if(!s) return '<div class="card">Keine Einheit gewählt.</div>';
   const d=s.kind==="knee"?(s.ktype?{title:"Knie-Reha",sub:tr("Stufe {0}").replace("{0}",s.stage||1)+" · "+tr(RT[s.ktype])}:{title:"Knie-Programm",sub:""}):day(s.dayN), i=info(s.date), phase=i.before?"basis":(i.phase==="pause"?"basis":i.phase);
   if(swOn(s))return vLogSwipe(s,d);
-  let h='<div class="row between"><button class="btn ghost sm" data-act="back" type="button">← Zurück</button><span class="typebadge t-'+s.kind+'">'+(s.kind==="knee"?"Knie":s.free?"Frei":"Tag "+s.dayN)+'</span></div>';
+  let h=logHead((s.kind==="knee"?tr("Knie"):s.free?tr("Frei"):tr("Tag")+' '+s.dayN)+' · '+fmtD(s.date),esc(tr(d.title)));
   const PK=s.kind==="knee"&&partCur()==="knie";
   if(!szOn())h+=partTabs();
-  if(!PK)h+='<div class="card"><h2>'+esc(d.title)+'</h2><p class="muted small">'+esc(d.type==="cardio"&&cardioCustom(d)?cardioLine(d):(d.sub||""))+'</p>'+
+  if(s.kind==="cardio"||s.kind==="kraft"&&!s.free)h+=placeRow(s);/* 5.157: zuerst Ort und Hinweis, dann der Rest */
+  if(!PK)h+='<div class="card"><p class="small" style="margin:0">'+esc(d.type==="cardio"&&cardioCustom(d)?cardioLine(d):(d.sub||""))+'</p>'+
      '<div class="grid2" style="margin-top:10px"><label class="f">Datum<input type="date" id="s-date" value="'+s.date+'"></label>'+
      '<div><div class="small muted">Dauer · Ziel '+(s.kind==="cardio"?cardioDur(d):s.kind==="knee"?"ca. 10":s.kind==="frei"?(d.dur||"–"):(s.free&&d.dur)||"60 ± 20")+' Min</div>'+(s.start?'<div class="row" style="gap:8px;align-items:center"><div class="clock" id="sclock">0:00</div>'+stopBtn(s)+'</div>':sessPast(s)?'<b>'+tr(s.end?"Nachgetragen":"Nachtragen, ohne Uhr")+'</b>':'<button class="btn primary" data-act="startsess" type="button">▶ Training starten</button>')+'</div></div>'+
      (s.kind==="kraft"?'<p class="small muted" style="margin-top:8px">'+phaseName(phase)+' · Grundübungen '+rangeTxt("V",phase)+' · Einzelübungen '+rangeTxt("I",phase)+'. Erst 5 Min Ganzkörper-Warm-up (S. 233).</p>':'')+earlyBox(s)+tkLine(s)+'</div>';
@@ -3293,13 +3318,12 @@ function vLogStd(){
   if(s.kind!=="cardio"&&!PK)h+=hrSessBox(s);
   if(s.kind==="kraft"){
     const md=s.mode==="hotel"?"hotel":s.mode==="bw"?"bw":"gym";
-    if(!s.free)h+=placeRow(s);/* 5.152: überall der kleine Ort-Knopf, auch vor dem Start */
     kneeOld(s).forEach(e=>{h+=exCard(s,e,"basis",false);});
     const seen={};
     sessEx(s,d,md).slice().sort((a,b)=>{const dn=x=>!s.end&&s.ex&&s.ex[x.id]&&s.ex[x.id].done?1:0;return dn(a)-dn(b);}).forEach(e=>{const first=!seen[e.group];seen[e.group]=1;h+=exCard(s,e,phase,first);});
     if(d.video)h+='<a class="btn block ghost" href="'+d.video+'" target="_blank" rel="noopener">▶ Hubermans Video zu diesem Tag</a>';
     h+='<div class="card flat small muted">Max. 2–3 Sätze pro Training über das Muskelversagen hinaus (Dropsätze, erzwungene Wdh.) – an müden, hungrigen oder gestressten Tagen weglassen (S. 258).</div>';
-  } else if(s.kind==="cardio"){ h+=placeRow(s)+cardioFree(s,d); if(d.cardio==="z34"&&!["home","room"].includes(locOf(s))) h+=coopBox(info(s.date),s.date)+'<div class="card stack" style="gap:8px"><h3>Lauf eintragen</h3>'+coopForm(s.date,"hc")+'</div>'; h+=cardioCard(s,d); kneeOld(s).forEach(e=>{h+=exCard(s,e,"basis",false);}); }
+  } else if(s.kind==="cardio"){ h+=cardioFree(s,d); if(d.cardio==="z34"&&!["home","room"].includes(locOf(s))) h+=coopBox(info(s.date),s.date)+'<div class="card stack" style="gap:8px"><h3>Lauf eintragen</h3>'+coopForm(s.date,"hc")+'</div>'; h+=cardioCard(s,d); kneeOld(s).forEach(e=>{h+=exCard(s,e,"basis",false);}); }
   else if(s.kind==="frei"){ h+=frLog(s,d); }
   else if(s.kind==="knee"&&s.ktype){ h+=rehaLog(s); }
   else if(s.kind==="knee"){
@@ -3363,7 +3387,8 @@ const MUSCLES={
  r_plyo:["Quadrizeps, Gesäss, Waden","Patellasehne als Feder (speichert und gibt Energie ab)"],k_tib:["vorderer Schienbeinmuskel (Tibialis anterior)",""],
  r_iso:["Quadrizeps – belastet die Patellasehne","Gesäss, Rumpf"],r_split:["Quadrizeps, grosser Gesässmuskel","mittlerer Gesässmuskel, Waden"],k_bal:["Fuss- und Sprunggelenkstabilisatoren, mittlerer Gesässmuskel","Quadrizeps"]
 };
-const BODYWEIGHT={b_bss:1,b_slrdl:1,b_stepd:1,b_hambr:1,b_hipside:1,b_calf:1,b_tibw:1,b_declpush:1,b_tablerow:1,b_snow:1,b_pike:1,b_latwall:1,b_ytw:1,b_tablechin:1,b_towelcurl:1,b_chairdip:1,h_push:1,h_cpush:1,h_neck:1,h_core:1,h_crunch:1,r_iso_band:1,r_iso_span:1,k_abdb:1,k_bridge:1,k_sq:1,k_step_t0:1,k_step_h0:1,k_lunge:1,k_slsq:1,k_calf:1,r_ton_band:1,r_ton_step:1,r_plyo:1,k_tib:1,inclpush:1,bosu:1,k_senso:1,pushup:1,chinup:1,dips:1,hang1:1,forearm:1,k_bal:1,k_walk:1,k_wall:1};
+Object.assign(MUSCLES,{h_rowb:["breiter Rückenmuskel, mittlerer Trapez","Bizeps, hintere Schulter"],h_latbd:["breiter Rückenmuskel","Bizeps, hintere Schulter"],b_super:["Rückenstrecker","Gesäss"]});
+const BODYWEIGHT={b_super:1,b_bss:1,b_slrdl:1,b_stepd:1,b_hambr:1,b_hipside:1,b_calf:1,b_tibw:1,b_declpush:1,b_tablerow:1,b_snow:1,b_pike:1,b_latwall:1,b_ytw:1,b_tablechin:1,b_towelcurl:1,b_chairdip:1,h_push:1,h_cpush:1,h_neck:1,h_core:1,h_crunch:1,r_iso_band:1,r_iso_span:1,k_abdb:1,k_bridge:1,k_sq:1,k_step_t0:1,k_step_h0:1,k_lunge:1,k_slsq:1,k_calf:1,r_ton_band:1,r_ton_step:1,r_plyo:1,k_tib:1,inclpush:1,bosu:1,k_senso:1,pushup:1,chinup:1,dips:1,hang1:1,forearm:1,k_bal:1,k_walk:1,k_wall:1};
 const SECONDS={b_latwall:1,h_neck:1,forearm:1,k_bal:1,r_iso_gym:1,r_iso_band:1,r_iso_ext:1,r_iso_press:1,r_iso_span:1};
 const MINUTES={k_senso:1};
 /* Gerätenummern (GYM80) gehören zu Olivers Studio – nur im Hauptprofil zeigen */
@@ -3875,8 +3900,8 @@ function swStepR(e){return SECONDS[e.id]?5:1;}
 function swDone(s,e){return !!(((s.ex||{})[e.id]||{}).done);}
 function swCard(s,it,i,n){const e=it.e,H=exHints(s,e,it.ph),{ex,saved,n:ns}=swSets(s,e),k=swCur(s,e),done=!!ex.done,all=k>=ns,dr=all?null:swDraft(s,e,k),bw=BODYWEIGHT[e.id];
   const range=H.range,tgt=e.kind==="K"?esc(e.reps||""):(range?range[0]+"–"+range[1]:tr("frei"))+" "+tr(swUnit(e));
-  let h='<div class="swcard'+(done?' done':'')+'" data-ex="'+e.id+'"><div class="swhead"><div class="swh-l"><div class="eyebrow">'+tr("Übung")+' '+(i+1)+' / '+n+' · '+esc(tr(e.group||""))+'</div><h3 class="swn">'+esc(e.name)+'</h3>'+
-    '<div class="small muted">'+ns+' '+tr(ns===1?"Satz":"Sätze")+' · <b class="num">'+tgt+'</b></div></div><div class="swh-r">'+(done?'<span class="okbadge">✓</span>':e.nr?'<span class="gnr">'+esc(gnrTxt(e.nr))+'</span>':'')+phBtn(e.id)+'</div></div>'+(done?'':exSwapHtml(s,e));/* 5.54: Ersatz-Hinweis + «Andere Übung» */
+  let h='<div class="swcard'+(done?' done':'')+'" data-ex="'+e.id+'"><div class="swhead"><div class="swh-l"><div class="eyebrow">'+(n>1?tr("Übung")+' '+(i+1)+' / '+n+' · ':'')+esc(tr(e.group||""))+'</div><h3 class="swn">'+esc(e.name)+'</h3>'+
+    '<div class="small muted">'+ns+' '+tr(ns===1?"Satz":"Sätze")+' · <b'+(e.kind==="K"?'':' class="num"')+'>'+tgt+'</b></div></div><div class="swh-r">'+(done?'<span class="okbadge">✓</span>':e.nr?'<span class="gnr">'+esc(gnrTxt(e.nr))+'</span>':'')+phBtn(e.id)+'</div></div>'+(done?'':exSwapHtml(s,e));/* 5.54: Ersatz-Hinweis + «Andere Übung» */
   h+=H.hint;
   h+='<div class="swpills">';for(let q=0;q<ns;q++){const x=saved[q],f=swFilled(x);h+='<button type="button" class="swpill'+(f?' ok':'')+(q===k&&!done?' on':'')+'" data-act="swsel" data-ex="'+e.id+'" data-k="'+q+'" aria-label="'+tr("Satz")+' '+(q+1)+'">'+(f?(num(x.w)?fmtKg(num(x.w))+'×':'')+esc(x.r):(ns>3?'':tr("Satz")+' ')+(q+1))+'</button>';}
   h+='</div>';
@@ -3903,20 +3928,23 @@ function swCtaLabel(s){const L=swList(s);if(!L.length)return '';const i=Math.min
   if(k>=n)return SW_I.check+'<span>'+tr("Übung fertig")+'</span>';
   const f=swFilled(swSets(s,e).saved[k]);return SW_I.check+'<span>'+tr("Satz "+(k+1)+(f?" ändern":" fertig"))+'</span>';}
 function vLogSwipe(s,d){const L=swList(s),st=swSt(),i=Math.min(st.idx[S.active]||0,Math.max(0,L.length-1)),ph=swPhase(s),KN=s.kind==="knee",PK=KN&&partCur()==="knie";
-  let h='<div class="row between" style="flex-wrap:nowrap;gap:8px"><button class="btn ghost sm" data-act="back" type="button">← '+tr("Zurück")+'</button><div style="text-align:center;min-width:0;flex:1"><div class="eyebrow">'+(KN?stageName(s.stage||1)+' · '+tr(RT[s.ktype]):phaseName(ph)+' · '+(s.free?tr("Frei"):tr("Tag")+' '+s.dayN))+'</div><h2 class="swtitle">'+esc(d.title)+'</h2></div>'+
+  let h='<div class="row between" style="flex-wrap:nowrap;gap:8px"><button class="swback" data-act="back" type="button" aria-label="'+tr("Zurück")+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><div style="min-width:0;flex:1"><div class="eyebrow">'+(KN?stageName(s.stage||1)+' · '+tr(RT[s.ktype]):phaseName(ph)+' · '+(s.free?tr("Frei"):tr("Tag")+' '+s.dayN))+'</div><h2 class="swtitle">'+esc(d.title)+'</h2></div>'+
     (s.start?'<div class="swhead-r"><span class="clock swclock" id="sclock">0:00</span></div>':sessPast(s)?'<div class="swhead-r small muted">'+fmtD(s.date)+'</div>':PK?'':'<button class="btn sm primary" data-act="startsess" type="button">▶ '+tr("Start")+'</button>')+'</div>';
   if(!szOn())h+=partTabs();
   if(KN)h+=kneeHead(s);else if(!s.free)h+=placeRow(s);
   h+=earlyBox(s)+tkLine(s)+(PK?'':whLogCard(s)+hrSessBox(s));
   if(!L.length)return h+'<div class="card">'+tr("Keine Übungen für diesen Ort.")+'</div>';
-  h+='<div class="swc" data-id="log" data-i="'+i+'">'+L.map((it,k)=>swCard(s,it,k,L.length)).join("")+'</div>'+swDots(L.length,i,"log");
+  h+='<div class="swc" data-id="log" data-i="'+i+'">'+L.map((it,k)=>swCard(s,it,k,L.length)).join("")+'</div>'+(L.length>1?swDots(L.length,i,"log"):"");
   h+='<div class="swcta"><button type="button" class="btn primary swgo" id="swgo" data-act="swgo">'+swCtaLabel(s)+'</button></div>';
-  h+='<div class="small muted" style="text-align:center">'+tr("Wischen = nächste Übung · Zahl antippen = selbst eintippen")+'</div>';
+  h+='<div class="small muted" style="text-align:center">'+tr(L.length>1?"Wischen = nächste Übung · Zahl antippen = selbst eintippen":"Zahl antippen = selbst eintippen")+'</div>';
   if(KN)h+=kneeRest(s);if(PK)return h+partNextBtn();
   if(d.video)h+='<a class="btn block ghost" href="'+d.video+'" target="_blank" rel="noopener">▶ '+tr("Hubermans Video zu diesem Tag")+'</a>';
   /* 5.61: läuft die Einheit, beendet man sie über den Start-Knopf (Knie-Schmerz im Beenden-Fenster); nachgetragene Einheit hier speichern */
   h+=s.end?'<button class="btn block" data-act="back" type="button">✓ '+tr("Gespeichert – zurück")+'</button>':s.start?'':'<button class="btn primary block" data-act="finish" type="button">✓ '+tr("Einheit speichern")+'</button>';
   return h;}
+/* 5.157: gleicher Kopf für alle Einheiten: Zurück · Titel · rechts Uhr oder Start */
+const SW_BK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>';
+function logHead(eb,ti){return '<div class="row between loghd" style="flex-wrap:nowrap;gap:12px"><button class="swback" data-act="back" type="button" aria-label="'+tr("Zurück")+'">'+SW_BK+'</button><div style="min-width:0;flex:1"><div class="eyebrow">'+eb+'</div><h2 class="swtitle">'+ti+'</h2></div></div>';}
 function swInput(t){const s=S.sessions[S.active];if(!s)return;const e=findEx(t.dataset.swin);if(!e)return;const k=swCur(s,e),key=S.active+"|"+e.id+"|"+k,st=swSt();
   const dr=st.draft[key]=Object.assign({},swDraft(s,e,k));dr[t.dataset.f]=String(t.value).trim().replace(",",".");}
 document.addEventListener("input",ev=>{const t=ev.target;if(t&&t.dataset&&t.dataset.swin)swInput(t);});
@@ -4041,7 +4069,7 @@ function vFrei(){const z=S.fz=S.fz||{};let h='<div class="dhead"><div class="eye
     h+=frSaved().map((v,i)=>'<div class="row" style="gap:6px;flex-wrap:nowrap"><button class="btn block" data-act="fz-load" data-i="'+i+'" type="button" style="text-align:left;flex:1"><b>'+esc(v.name)+'</b><br><span class="small muted">'+esc(tr((FR_CATS.find(x=>x[0]===v.c.cat)||["","",""])[2]))+'</span></button><button class="btn sm ghost danger" data-act="fz-del" data-i="'+i+'" type="button" aria-label="'+tr("Löschen")+'">✕</button></div>').join("")||'<p class="small muted">'+tr("Noch keine Vorlage.")+'</p>';
     return h+'</div>';}
   if(z.cat==="kraft"){const pl=frPl(z),ff=frFake(z),gs=frGroups(pl),sel=z.groups||[];
-    h+='<div class="row plcrow">'+locChip(ff).replace('data-act="locchg"','data-pl="fz"')+eqChip(ff).replace('data-eqs="1"','data-pl="fzeq"')+'</div>';
+    h+='<div class="card plc"><div class="plcr">'+locChip(ff).replace('data-act="locchg"','data-pl="fz"')+eqChip(ff).replace('data-eqs="1"','data-pl="fzeq"')+'</div></div>';
     h+='<div class="small muted">'+tr("Muskelgruppen")+'</div><div class="row" style="gap:6px">'+gs.map(g=>'<button class="btn sm'+(sel.includes(g)?' primary':'')+'" data-act="fz-g" data-g="'+esc(g)+'" type="button">'+esc(tr(g))+'</button>').join("")+'</div>';
     if(sel.length){h+='<div class="small muted">'+tr("Vorschlag: Grundübung zuerst, zusammen höchstens 8 Übungen. Weitere kannst du selbst anhaken.")+'</div><div class="small frcnt" id="fz-cnt">'+frCount(z)+'</div>';
       sel.forEach(g=>{h+='<div class="eyebrow" style="margin-top:4px">'+esc(tr(g))+'</div>'+frExOf(g,pl).map(e=>{const on=(z.ex||[]).includes(e.id);return '<label class="check"><input type="checkbox" data-fzex="'+esc(e.id)+'"'+(on?' checked':'')+'><span><b>'+esc(tr(e.name))+'</b> <span class="small muted">'+tr(KINDS[e.kind]||"")+'</span></span></label>';}).join("");});}
@@ -4146,7 +4174,7 @@ function dayExEdit(d){let h='';
    Woche: jedem Wochentag einen Tag des Plans oder «Ruhetag» zuordnen (S.plan.wmap). Tage: Übungen bzw. Ausdauer bearbeiten.
    Einstellungen: Startdatum, Phasen. Geräte: Orte & Geräte. Vorlagen sind fest – nur eigene Pläne (Platz 1–3) lassen sich bearbeiten. */
 function planEditable(){planEnsure();return !!(S.plan&&S.plan.active&&!planIsTpl()&&(S.plan.slots||{})[S.plan.active]);}
-function planWmap(){if(wmapOn())return S.plan.wmap.slice();const ws=mondayOf(todayStr());return [0,1,2,3,4,5,6].map(i=>dayNFor(addDays(ws,i)));}
+function planWmap(){if(wmapOn())return S.plan.wmap.slice();const ws=mondayOf(todayStr());return [0,1,2,3,4,5,6].map(i=>dayN0(addDays(ws,i)));}
 function restN(create){let r=S.plan.days.find(d=>d.type==="rest");if(!r&&create){const n=Math.max(0,...S.plan.days.map(d=>+d.n||0))+1;r={n,type:"rest",title:"Ruhetag",sub:"Erholung",src:""};S.plan.days.push(r);}return r?r.n:null;}
 function pedTypeL(d){return d.type==="kraft"?tr("Kraft"):d.type==="cardio"?tr("Ausdauer"):tr("Ruhetag");}
 function vPlanEd(){if(!planEditable())return '<div class="card stack" style="gap:8px"><p style="margin:0">'+tr("Vorlagen sind fest. Unter Pläne bei einer Vorlage ⋯ › «Kopieren» tippen – die Kopie kannst du hier bearbeiten.")+'</p><button class="btn primary" data-tab="plaene" type="button">'+tr("Pläne")+' ›</button></div>';
@@ -4155,7 +4183,7 @@ function vPlanEd(){if(!planEditable())return '<div class="card stack" style="gap
   /* Woche */
   h+='<div class="eyebrow pgsec">'+tr("Woche")+'</div><div class="card stack" style="gap:6px">'+M.map((n,i)=>{const d=P.days.find(x=>x.n===n)||{},rest=d.type==="rest";
     return '<label class="pedwk"><span class="pedwd">'+tr(WDM[i])+'</span><select data-wm="'+i+'" aria-label="'+tr(WDM[i])+'">'+work.map(x=>'<option value="'+x.n+'"'+(x.n===n?' selected':'')+'>'+esc(tr(x.title))+' · '+pedTypeL(x)+'</option>').join("")+'<option value="rest"'+(rest?' selected':'')+'>'+tr("Ruhetag")+'</option></select></label>';}).join("")+
-    '<p class="small muted" style="margin:4px 0 0">'+tr("{0} Trainingstage · {1} Ruhetage").replace("{0}",nT).replace("{1}",7-nT)+'. '+tr("Buch: 3× Kraft und 3× Ausdauer pro Woche (S. 224, 276).")+'</p></div>';
+    '<p class="small muted" style="margin:4px 0 0">'+tr("{0} Trainingstage · {1} Ruhetage").replace("{0}",nT).replace("{1}",7-nT)+'. '+tr("Buch: 3× Kraft und 3× Ausdauer pro Woche (S. 224, 276).")+'</p>'+seqHints(M.map(n=>P.days.find(x=>x.n===n)||{})).map(x=>'<p class="small" style="margin:0">💡 '+x+'</p>').join("")+'</div>';
   /* Tage */
   h+='<div class="eyebrow pgsec">'+tr("Tage")+'</div>';
   work.slice().sort((a,b)=>wdOfN(a.n)-wdOfN(b.n)).forEach(d=>{const open=S.editDay===d.n,cnt=(d.ex||[]).length;
@@ -4249,11 +4277,14 @@ function planCopy(from,to,name,phases){planEnsure();const days=planSrcDays(from)
   S.planCopy=null;S.planMenu=null;S.editDay=null;save("config","plan",0);toast(tr("Kopiert – jetzt anpassen"));go("planed");}
 function planSyncSlot(){const P=S.plan;if(!P||!P.active||PLAN_TPL[P.active]||!P.slots||!P.slots[P.active])return;const s=P.slots[P.active];s.days=clone(P.days);s.phases=P.phases!==false;s.name=P.name||s.name;s.wmap=Array.isArray(P.wmap)?P.wmap.slice():null;}
 /* Varianten je Ort: Gym (ex), Hotel, Körpergewicht – eigene Pläne dürfen eigene Listen haben */
-function varEx(d,mode){if(!d)return [];if(mode==="hotel")return d.hotel||HOTEL[d.n]||[];if(mode==="bw")return d.bw||BW[d.n]||[];return d.ex||[];}
-function varArr(d,v){if(v==="hotel"){if(!d.hotel)d.hotel=clone(HOTEL[d.n]||[]);return d.hotel;}if(v==="bw"){if(!d.bw)d.bw=clone(BW[d.n]||[]);return d.bw;}if(!d.ex)d.ex=[];return d.ex;}
+function varEx(d,mode){if(!d)return [];if(mode==="hotel")return d.hotel||varFit(d,HOTEL[d.n]);if(mode==="bw")return d.bw||varFit(d,BW[d.n]);return d.ex||[];}
+function varArr(d,v){if(v==="hotel"){if(!d.hotel)d.hotel=clone(varEx(d,"hotel"));return d.hotel;}if(v==="bw"){if(!d.bw)d.bw=clone(varEx(d,"bw"));return d.bw;}if(!d.ex)d.ex=[];return d.ex;}
 /* Übungskatalog für «+ Übung»: alle Übungen aus Vorlagen, Varianten und eigenen Plänen */
 const EX_EXTRA=[PE("hack","Hackenschmidt","Quadrizeps","V","Bibliothek"),PE("bss","Bulgarian Split Squat","Quadrizeps","V","Bibliothek"),PE("calfpress","Wadendrücken an der Beinpresse","Waden","I","Bibliothek"),
-  PE("calfbelt","Wadenheben am Belt Squat","Waden","I","Bibliothek"),PE("highrow","High Row","Rücken","V","Bibliothek"),PE("crunchm","Bauchmaschine","Bauch","C","Bibliothek"),PE("pushup","Liegestütze","Brust","V","Bibliothek")];
+  PE("calfbelt","Wadenheben am Belt Squat","Waden","I","Bibliothek"),PE("highrow","High Row","Rücken","V","Bibliothek"),PE("crunchm","Bauchmaschine","Bauch","C","Bibliothek"),
+  PE("h_rowb","Rudern sitzend mit Band","Rücken","V","Hotel",0,"Beine gestreckt, Band um die Füsse, Ellbogen nah am Körper zur Hüfte ziehen, 1 s halten, langsam zurück."),
+  PE("h_latbd","Latziehen mit Band","Rücken","V","Hotel",0,"Band oben an einer geschlossenen Tür sicher befestigen und vorher kräftig prüfen. Im Knien zur Brust ziehen, Ellbogen nach unten, langsam zurück."),
+  PE("b_super","Rückenstrecken am Boden","Unterer Rücken","C","Körpergewicht",0,"Bauchlage, Brust und Arme leicht anheben, 2 s halten, langsam ab. Blick zum Boden, nicht ins Hohlkreuz reissen."),PE("pushup","Liegestütze","Brust","V","Bibliothek")];
 function exCatalog(){const m={},add=e=>{if(e&&e.id&&!m[e.id]&&e.kind!=="K")m[e.id]=e;};
   (isMain()?[DEFAULT_PLAN,PROTO_PLAN]:[PROTO_PLAN]).forEach(P=>P.days.forEach(d=>(d.ex||[]).forEach(add)));HOTEL_ALL.forEach(add);BW_ALL.forEach(add);
   Object.values((S.plan&&S.plan.slots)||{}).forEach(s=>(s.days||[]).forEach(d=>["ex","hotel","bw"].forEach(k=>(d[k]||[]).forEach(add))));
@@ -4357,7 +4388,7 @@ const EQ_NEED={legpress:["beinpresse"],lunge:["kh|lh"],legext:["beinmasch"],legc
   pullup:["stange|latzug"],row:["tbar"],pullover:["kabel"],hang1:["stange"],neckflex:["kh|lh"],neckext:["kh|lh"],ohp:["obmasch"],lateral:["obmasch"],revfly:["kabel"],chinup:["stange"],
   curl:["obmasch"],triover:["kabel"],bosu:["bosu"],squat:["lh"],hack:["beinpresse"],deadlift:["lh"],calfstand:["wade|kh"],calfseat:["wade"],bbbench:["lh","bank"],dips:["dip"],
   latpull:["latzug"],dbrow:["kh"],hyper:["ghd"],facepull:["band|kabel"],scott:["obmasch"],pushdown:["kabel"],wristcurl:["kabel"],deadhang:["stange"],
-  calfpress:["beinpresse"],calfbelt:["beinpresse"],highrow:["obmasch|tbar"],crunchm:["obmasch"],
+  calfpress:["beinpresse"],calfbelt:["beinpresse"],highrow:["obmasch|tbar"],crunchm:["obmasch"],pushup:["stange|lh"],inclpush:["stange|lh"],tib:["wade|beinmasch|kb"],calf1:["kh"],h_rowb:["band"],h_latbd:["band"],
   h_bss:["kh"],h_rdl:["kh"],h_legextb:["band"],h_legcurlb:["band"],h_abdb:["band"],h_tibb:["band"],h_floor:["kh"],h_flyb:["band"],h_row1:["kh"],h_latb:["kh|stange"],h_pullb:["kh"],
   h_ohp:["kh"],h_latr:["kh|band"],h_facepb:["band"],h_chinb:["kh|stange"],h_curl:["kh"],h_trib:["kh|band"]};
 /* Gleiche Kennung, anderes Gerät (Protocols pur nutzt freie Gewichte statt Maschinen) – nach Name */
@@ -4400,7 +4431,9 @@ document.addEventListener("change",ev=>{const t=ev.target;if(t&&t.id==="pl-name"
    (gleiche Art bevorzugt, sonst Band-/Körpergewicht-Variante). In der Einheit: «⇄ Andere Übung» (Gerät fehlt oder besetzt). */
 function catById(id){return exCatalog().find(x=>x.id===id)||null;}
 function exAltList(e,md,used){const C=exCatalog().filter(x=>x.id!==e.id&&x.group===e.group&&x.kind!=="K"&&eqOk(x,md)&&!(used&&used.has(x.id)));
-  return C.sort((a,b)=>(a.kind===e.kind?0:1)-(b.kind===e.kind?0:1));}
+  const A=ALT_1ST[e.id]||[],r=x=>{const i=A.indexOf(x.id);return i>=0?i-50:(x.kind===e.kind?0:10);};return C.sort((a,b)=>r(a)-r(b));}
+/* 5.157: erster Ersatz = gleiche Aufgabe, nicht einfach die nächste Übung der Muskelgruppe (z. B. hintere Schulter bleibt hintere Schulter) */
+const ALT_1ST={h_floor:["b_declpush"],bbbench:["h_floor","h_push"],h_row1:["h_rowb","b_tablerow"],h_latb:["h_latbd","b_tablerow"],h_pullb:["h_latbd","b_snow"],pullup:["h_latbd","h_latb"],h_facepb:["b_ytw"],facepull:["h_facepb","b_ytw"],revfly:["h_facepb","b_ytw"],h_latr:["b_latwall"],h_ohp:["b_pike"],h_tibb:["b_tibw"],tib:["b_tibw"],hyper:["b_super"],h_flyb:["b_declpush"]};
 /* Übungsliste einer Krafteinheit mit Ersatz: s.sw[orig] = von Hand gewählt, sonst automatisch bei fehlendem Gerät */
 /* 5.156: Geräte der Einheit: von Hand (s.keq), Hotelzimmer ohne Angabe = nichts, sonst die des Orts */
 function sessEqV(s){return Array.isArray(s.keq)?s.keq:s.rm?[]:placeOf(s.mode);}
@@ -4694,6 +4727,76 @@ document.addEventListener("click",ev=>{const b=ev.target.closest&&ev.target.clos
   else if(k==="later"){ewCfg({ewG:t,ewGx:1});render();}
   else if(k==="plan"){ewCfg({ewQ:t});go("plaene");}
   else if(k==="keep"||k==="never"){ewCfg({ewQ:k==="never"?"nie":t});render();}});
+/* ---------------- Passt das Training hierher? Sonst tauschen (5.157, Olivers Wunsch 1.1.2027) ----------------
+   fitAt(s,k) prüft eine Einheit an einem Ort mit den Geräten, die es dort gibt: null = passt, lv 2 = macht hier keinen Sinn, lv 1 = bringt hier weniger.
+   Karte fitCard: Grund, Tausch mit einem der nächsten Tage, draussen machen, «Trotzdem hier machen» (s.fitok = Ort). Getauscht wird in S.cfg.dsw (070, dayNFor), nicht im Plan selbst. */
+function fitProbe(s,k){const f=Object.assign({},s,{cardio:Object.assign({},s.cardio||{}),ex:{}});if(k!==locOf(s)){delete f.keq;f.keq=eqFor(f,k).slice();if(f.kind==="cardio")f.cardio.loc=k;else{f.mode=k==="gym"?"":k==="room"?"bw":k;if(k==="room")f.rm=1;else delete f.rm;}}return f;}
+function fitAt(s,k){if(!s||s.free||!["kraft","cardio"].includes(s.kind)||k==="out")return null;const f=fitProbe(s,k),d=day(s.dayN),E=eqCur(f);
+  if(s.kind==="cardio"){const key=d.cardio||"z2";if(E.some(x=>x!=="seil"))return null;if(key!=="z2"&&E.length&&jumpOk())return null;
+    if(key==="z5")return jumpOk()?null:{lv:1,w:"Kurze Intervalle gehen ohne Gerät vor allem mit Sprüngen, und dafür ist dein Knie noch nicht so weit."};
+    return {lv:2,w:key==="z2"?"Der Puls soll 45–75 Minuten am Stück gleichmässig bleiben. Ohne Gerät ist das drinnen kaum zu schaffen.":"Der Puls soll 25–30 Minuten hoch und gleichmässig bleiben. Ohne Gerät ist das drinnen kaum zu schaffen."};}
+  const md=f.mode==="hotel"?"hotel":f.mode==="bw"?"bw":"gym",L=sessEx(f,d,md),soll=(d.ex||[]).filter(e=>!e.opt),W=["kh","lh","kb","beinpresse","beinmasch","obmasch","kabel"];
+  if(soll.length&&!L.length)return {lv:2,w:"Für diesen Tag gibt es hier keine passende Übung."};
+  if(soll.some(e=>e.group==="Rücken")&&!["stange","latzug","tbar","kabel","obmasch","kh","lh","kb","band","schlinge"].some(x=>E.includes(x)))return {lv:1,w:"Dem Rücken fehlt hier etwas zum Ziehen: eine Stange, ein Band oder Hanteln. Rudern unter dem Tisch geht nur, wenn ein stabiler Tisch da ist."};
+  if(swPhase(f)==="kraft"&&!W.some(x=>E.includes(x)))return {lv:1,w:"In der Kraftphase zählen schwere Gewichte mit wenigen Wiederholungen. Ohne Gewichte hältst du die Muskeln, wirst aber weniger stark."};
+  return null;}
+function fitOpen(s){return !!s&&!s.start&&!s.end&&s.date===todayStr()&&!hasData(s);}
+function fitShow(s){const k=s&&locOf(s);return fitOpen(s)&&s.lok&&s.fitok!==k?fitAt(s,k):null;}
+/* ---------- Tauschpartner: die nächsten Tage ---------- */
+function swLeg(d){return d.type==="kraft"&&(d.ex||[]).some(e=>e.group==="Quadrizeps"||e.group==="Beinbeuger");}
+function swapList(s){const t=todayStr(),A=s.dayN,k=locOf(s),I=info(t),out=[];if(!fitOpen(s)||dayNFor(t)!==A||I.before)return out;const a=dayF(A);
+  for(let i=1;i<=4;i++){const dt=addDays(t,i),B=dayNFor(dt),b=dayF(B),J=info(dt);if(B===A||b.off||sickAt(dt)||J.pause!==I.pause||J.pause||hasData(S.sessions[sessId(dt,B)]))continue;
+    const n=x=>x===t?B:x===dt?A:dayNFor(x),rest=b.type==="rest";let ok=true;
+    /* Abstand zur gleichen Einheit: Kraft mindestens 4 Tage, Ausdauer 3 */
+    const gap=d=>d.type==="kraft"?4:3;for(let q=1;q<gap(b)&&!rest;q++)if(n(addDays(t,-q))===B)ok=false;for(let q=1;q<gap(a);q++)if(n(addDays(dt,q))===A)ok=false;
+    /* am Tag nach den Beinen keine Intervalle (Buch engl. S. 219), ausser der Plan macht das ohnehin so */
+    for(let q=-1;q<=i;q++){const x=addDays(t,q),y=addDays(x,1);if(swLeg(dayF(n(x)))&&dayF(n(y)).cardio==="z5"&&!(swLeg(dayF(dayNFor(x)))&&dayF(dayNFor(y)).cardio==="z5"))ok=false;}
+    if(!ok)continue;
+    if(!rest){const kk=b.type==="cardio"?({bw:"home"}[k]||k):({home:"bw"}[k]||k);if(kk==="out")continue;const f={date:t,dayN:B,kind:b.type,cardio:{},ex:{}};locSet(f,kk);const z=fitAt(f,kk);if(z)continue;out.push({dt,n:B,t:b.title,k:kk,i});}
+    else out.push({dt,n:B,rest:1,i});}
+  /* zuerst in der gleichen Woche bleiben, sonst fehlt das Training in der nächsten */const so=addDays(mondayOf(t),6),wk=out.filter(x=>!x.rest&&x.dt<=so),tr1=(wk.length?wk:out.filter(x=>!x.rest).slice(0,1)).slice(0,2),r=out.find(x=>x.rest&&x.i<=3);return r?tr1.concat(r):tr1;}
+function swapDay(dt){const i=Math.round((parseD(dt)-parseD(todayStr()))/DAY);return i===1?tr("morgen"):tr("am {0}").replace("{0}",isEN()?["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"][parseD(dt).getDay()]:["Sonntag","Montag","Dienstag","Mittwoch","Donnerstag","Freitag","Samstag"][parseD(dt).getDay()]);}
+function fitCard(s){const x=fitShow(s);if(!x)return "";const k=locOf(s),d=day(s.dayN),T=tr(d.title),L=swapList(s),o=(locOpts(s).find(y=>y[0]===k)||[])[1]||"",cd=s.kind==="cardio";
+  const B=(at,ic,t,u)=>'<button type="button" class="loc" '+at+'>'+ic+'<span><b>'+t+'</b><small>'+u+'</small></span></button>',swi='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h14M14 4l4 4-4 4M20 16H6M10 12l-4 4 4 4"/></svg>';
+  return '<div class="card fitc"><div><div class="eyebrow">'+esc(o)+'</div><h3 style="margin-top:2px">'+tr(x.lv===2?"{0} macht hier keinen Sinn":"{0} bringt hier weniger").replace("{0}",esc(T))+'</h3></div><p class="small keep">'+tr(x.w)+'</p>'+
+    (L.length||cd?'<b class="small">'+tr(L.length?"Möchtest du tauschen?":"Besser so:")+'</b>':'')+'<div class="fitb">'+
+    L.map(y=>B('data-fit="sw" data-dt="'+y.dt+'" data-k="'+(y.k||"")+'"',swi,y.rest?tr("Heute Ruhetag"):tr("Heute {0}").replace("{0}",esc(tr(y.t))),tr("{0} machst du dafür {1}").replace("{0}",esc(T)).replace("{1}",swapDay(y.dt)))).join("")+
+    (cd?B('data-fit="out"',locSvg("out"),tr("Draussen machen"),tr("Gehen, Laufen, Wandern, Velo")):'')+'</div><button type="button" class="btn ghost block" data-fit="ok">'+tr("Trotzdem hier machen")+'</button></div>';}
+/* ---------- Tauschen und zurücknehmen ---------- */
+function swapEmpty(dt,n){const id=sessId(dt,n),x=S.sessions[id];if(x&&!x.start&&!x.end&&!hasData(x)){delete S.sessions[id];save("sessions",id,0);}}
+function swapSet(a,b){const A=dayNFor(a),B=dayNFor(b),o=Object.assign({},S.cfg.dsw||{}),put=(dt,n,p)=>{const z=dayN0(dt);if(n===z)delete o[dt];else o[dt]=[n,z,p];};
+  const old=addDays(todayStr(),-120);Object.keys(o).forEach(k=>{if(k<old)delete o[k];});put(a,B,b);put(b,A,a);S.cfg.dsw=o;swapEmpty(a,A);swapEmpty(b,B);save("config","main",0);return {A,B};}
+function swapPairs(ws){const o=S.cfg.dsw||{};return Object.keys(o).filter(a=>o[a][2]>a&&o[o[a][2]]&&o[o[a][2]][2]===a&&dayNFor(a)===o[a][0]&&((a>=ws&&a<=addDays(ws,6))||(o[a][2]>=ws&&o[a][2]<=addDays(ws,6)))).sort().map(a=>[a,o[a][2]]);}
+function swapNote(ws){return swapPairs(ws).map(([a,b])=>{const free=![a,b].some(x=>{const s=S.sessions[sessId(x,dayNFor(x))];return s&&(s.start||hasData(s));})&&b>=todayStr();
+  return '<div class="swpnote"><span>⇄ '+tr("Getauscht")+': '+tr(WD[parseD(a).getDay()])+' ↔ '+tr(WD[parseD(b).getDay()])+'</span>'+(free?'<button type="button" class="linkb" data-fit="undo" data-a="'+a+'" data-b="'+b+'">'+tr("Rückgängig")+'</button>':'')+'</div>';}).join("");}
+document.addEventListener("click",ev=>{const b=ev.target.closest&&ev.target.closest("[data-fit]");if(!b)return;const a=b.dataset.fit;
+  if(a==="undo"){swapSet(b.dataset.a,b.dataset.b);toast(tr("Tausch zurückgenommen"));render();return;}
+  const id=S.active,s=S.sessions[id];if(!s)return;
+  if(a==="ok"){s.fitok=locOf(s);save("sessions",id,0);if(!partOpen())render();}
+  else if(a==="out"){locSet(s,"out");save("sessions",id,0);if(!partOpen())render();}
+  else if(a==="sw"){if(!swapList(s).some(x=>x.dt===b.dataset.dt))return;const t=todayStr(),w=swapDay(b.dataset.dt),ti=tr(day(s.dayN).title),r=swapSet(t,b.dataset.dt),d=dayF(r.B);S.part=null;
+    toast(tr("Getauscht: {0} {1}").replace("{0}",ti).replace("{1}",w));
+    if(d.type==="rest"||!openSession(t,r.B)){S.active=null;go("training");return;}
+    const x=S.sessions[S.active];if(x&&b.dataset.k){locSet(x,b.dataset.k);x.lok=1;save("sessions",S.active,0);}fabClose();if(!partOpen())render();window.scrollTo(0,0);}});
+/* ---------- Reihenfolge in der Woche (Plan bearbeiten, Plan-Assistent) ---------- */
+function seqHints(D){const out=[],n=D.length;for(let i=0;i<n;i++){const a=D[i],b=D[(i+1)%n];
+    if(swLeg(a)&&b.cardio==="z5")out.push(tr("Intervalle am Tag nach den Beinen sind ungünstig: Die Beine sind dann noch müde. Besser ein Tag Abstand."));
+    else if(a.type==="kraft"&&b.type==="kraft"&&(a.title===b.title||swLeg(a)&&swLeg(b)))out.push(tr("Zweimal dieselben Muskeln an zwei Tagen hintereinander: Lass mindestens einen Tag dazwischen."));}
+  return out.filter((x,i)=>out.indexOf(x)===i);}
+/* ---------- Varianten ohne Gym an den eigenen Tag anpassen ---------- */
+/* HOTEL und BW gehören zu den Vorlagen-Tagen 2, 4, 7. Hier: Muskelgruppen des Tages übernehmen (Nacken und Bauch nur, wenn sie im Tag stehen; unterer Rücken ergänzt; Waden gleich viele Sätze).
+   Passt die Liste gar nicht zum Tag (eigener Tag), gilt die Gym-Liste, sessEx ersetzt dann Übung für Übung. */
+function varFit(d,base){const X=(d.ex||[]).filter(e=>e.kind!=="K");if(!base)return X.length?d.ex:[];if(!X.length)return base;
+  const R=X.filter(e=>!e.opt),has=g=>R.some(e=>e.group===g),G=[...new Set(R.map(e=>e.group))];
+  if(G.length&&G.filter(g=>base.some(e=>e.group===g)).length<G.length/2)return d.ex;
+  const sets=g=>R.filter(e=>e.group===g).reduce((a,e)=>a+(e.nsets||SETS[e.kind]||2),0),L=[];
+  base.forEach(e=>{if(["Nacken","Bauch"].includes(e.group)&&!has(e.group)){if(X.some(x=>x.group===e.group))L.push(Object.assign({},e,{opt:true}));return;}
+    L.push(e.group==="Waden"&&sets("Waden")>=4&&base.filter(x=>x.group==="Waden").length===1?Object.assign({},e,{nsets:4}):e);});
+  if(has("Unterer Rücken")&&!L.some(e=>e.group==="Unterer Rücken")){const e=EX_EXTRA.find(x=>x.id==="b_super");if(e)L.push(e);}
+  return L;}
+/* Untertitel, die etwas nennen, was nicht (mehr) im Tag steht */
+function subFix(d){if(!d||d.type!=="kraft"||typeof d.sub!=="string"||!d.ex||!d.ex.length)return d;let t=d.sub.replace(/^Sensopro \+ Step-down · /,"");
+  if(t==="+ Nacken"&&!d.ex.some(e=>e.group==="Nacken"))t=d.ex.some(e=>e.group==="Unterer Rücken")?"+ unterer Rücken":"";if(t!==d.sub)d.sub=t;return d;}
 /* ---------------- Lauf / Cooper-Test: Test, Bewertung, Intervalle, Verlauf ---------------- */
 /* Cooper-Test (nicht im Buch) */
 function coopList(){return Object.values(S.tests).filter(x=>x&&num(x.cooper)!=null).sort((a,b)=>a.date<b.date?1:-1);}
@@ -8197,6 +8300,7 @@ function pwHints(W){const out=[],cnt={};W.forEach(e=>{if(e.t==="kraft")cnt[e.f]=
   const kd=W.filter(e=>e.t==="kraft").length,free=W.filter(e=>e.t==="frei").length;
   if(["beine","brust","schulter"].some(f=>(cnt[f]||0)>1))out.push(tr("Das Buch empfiehlt, jede grosse Muskelgruppe einmal pro Woche direkt zu trainieren. Ein zweites Mal kommt indirekt über andere Einheiten dazu."));
   if(kd>=5)out.push(tr("Fünf harte Krafttage pro Woche hält kaum jemand lange durch. Drei Krafttage mit 2–3 harten Sätzen pro Übung reichen für gute Fortschritte."));
+  seqHints(W.map(e=>e.t==="kraft"?{type:"kraft",title:e.f,ex:e.f==="beine"||e.f==="ganz"?[{group:"Quadrizeps"}]:[]}:e.t==="cardio"?{type:"cardio",cardio:e.c}:{type:"rest"})).forEach(x=>{if(!out.includes(x))out.push(x);});
   if(!free)out.push(tr("Plane mindestens einen freien Tag ein. Stärker wirst du an den Ruhetagen, vor allem im Schlaf."));
   return out;}
 /* Vorschau Huberman-Plan: gleiche Rechnung wie dayNFor (Reihenfolge Schule, Ruhetag-Verschiebung) */
