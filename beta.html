@@ -1081,10 +1081,11 @@ html:not([data-look="bunt"]) .obseg.on{color:var(--accent-ink)}html:not([data-lo
 .fzk{margin:0;font-weight:400}.fzk-o{display:grid;grid-template-columns:1fr 1fr;gap:8px}.fzk-o button{text-align:left;border:2px solid transparent;border-radius:14px;padding:10px 12px;background:var(--surface-2);color:var(--fg);font:inherit;cursor:pointer;display:flex;flex-direction:column;gap:4px}.fzk-o .on{border-color:var(--c)}.fzk b,.fzk-h b{font-size:.95rem}.fzk small,.fzk-h small{display:block;font-size:.85rem;line-height:1.35;color:var(--muted)}.fzk p{margin:10px 0 8px;font-size:.88rem;line-height:1.4;color:var(--muted)}.fzk-s{width:100%;min-height:44px;border:0;border-radius:12px;background:var(--surface-2);color:var(--fg);font:600 .92rem var(--f-body);cursor:pointer}.fzk-h{margin-top:10px}
 .fabsheet .fzk{margin-bottom:18px}
 
-/* 5.191: Gold = später kostenpflichtig (nur mit data-pro sichtbar) */
-html{--gold:#f2c14e}html[data-theme="light"]{--gold:#876000}.prow{display:contents}
-[data-pro] .pro,[data-pro] .prow h3,[data-pro] .slmore h4,[data-pro] .seg button.pro,[data-pro] .wvtabs button.pro{color:var(--gold)}
-[data-pro] .seg button.pro.on,[data-pro] .wvtabs button.pro.on{background:var(--gold);border-color:var(--gold);color:#1a1300}html[data-pro][data-theme="light"] :is(.seg,.wvtabs) button.pro.on{color:#fff}
+/* 5.191/5.192: Gold = später kostenpflichtig (nur mit data-pro sichtbar). .pro = ein Text oder Knopf, .prow = ganzer Abschnitt */
+html{--gold:#ffd700}html[data-theme="light"]{--gold:#856800}.prow{display:contents}
+[data-pro] .prow{--fg:var(--gold);color:var(--gold)}[data-pro] .prow :is(h3,h4,b,select,summary){color:var(--gold)}
+[data-pro] .pro,[data-pro] :is(.seg,.wvtabs) button.pro,[data-pro] .prow :is(.seg,.wvtabs) button{color:var(--gold)}
+[data-pro] :is(.seg,.wvtabs) button.pro.on,[data-pro] .prow .seg button.on{background:color-mix(in srgb,var(--gold) 16%,var(--surface));color:var(--gold);box-shadow:inset 0 0 0 2px var(--gold);border-color:transparent}
 </style>
 
 <header class="top"><div class="wrap">
@@ -1110,7 +1111,7 @@ html{--gold:#f2c14e}html[data-theme="light"]{--gold:#876000}.prow{display:conten
 <script>
 (function(){
 "use strict";
-const APP_VERSION="5.191";
+const APP_VERSION="5.192";
 /* Netz: normal über fetch; schlägt das fehl, über den Browser-fetch der WebView (CORS-fähige Ziele) */
 function xfetch(u,o){return fetch(u,o).catch(e=>{if(window.CapacitorWebFetch&&window.CapacitorWebFetch!==fetch)return window.CapacitorWebFetch(u,o);throw e;});}
 /* ---------------- Grunddaten aus dem Buch ---------------- */
@@ -4383,15 +4384,15 @@ function vVerlauf(){
     }).join("")+'</div>'+moreBtn("vs",Math.min(80,all.length),3);
   h+='</div>';
   if(area("kraft")||withData.length){h+='<div class="eyebrow pgsec">'+tr("Kraft")+'</div>';
-  h+='<div class="card"><h3 class="pro">'+tr("Wie entwickelt sich eine Übung?")+'</h3>';
+  h+='<div class="prow"><div class="card"><h3>'+tr("Wie entwickelt sich eine Übung?")+'</h3>';
   if(withData.length){
     h+='<label class="f" style="margin-top:8px">Übung<select id="histex">'+withData.map(id=>'<option value="'+id+'"'+(id===S.histEx?" selected":"")+'>'+esc(exNames[id])+'</option>').join("")+'</select></label>'+
        histModeSeg()+'<div style="height:8px"></div>'+hperSeg("kr")+'<div id="chart1" style="margin-top:10px"></div>'+histSummary(S.histEx,1);
   } else h+='<p class="muted small" style="margin-top:6px">Noch keine Krafteinheit geloggt. Nach der ersten Einheit siehst du hier pro Übung Gewicht und Wiederholungen von Satz 1 über die Zeit.</p>';
-  h+='</div>';
+  h+='</div></div>';
   h+=prListHtml();}
   const AU=area("ausdauer")||all.some(s=>s.kind==="cardio");let mh='';
-  if(AU)h+='<div class="eyebrow pgsec">'+tr("Ausdauer")+'</div>'+caCard();
+  if(AU)h+='<div class="eyebrow pgsec">'+tr("Ausdauer")+'</div><div class="prow">'+caCard()+'</div>';
   mh+='<div class="eyebrow" style="margin:0">'+tr("Körper")+'</div>';
   mh+='<div class="card"><div class="row between"><h3>Gewicht</h3>'+(bw.length?'<span class="small muted">'+fmtKg(bw[bw.length-1].y)+' kg'+(bw.length>1?' · '+(bw[bw.length-1].y-bw[0].y>0?'+':'')+fmtKg(Math.round((bw[bw.length-1].y-bw[0].y)*10)/10)+' kg seit '+fmtD(bw[0].date):'')+'</span>':'')+'</div>'+(bw.length>1?'<div id="chart2" style="margin-top:10px"></div><p class="small muted" style="margin-top:6px">'+(hasHcW?'Waage (Health Connect) + Wochen-Checks':'Wochen-Checks')+'</p>':'<p class="small muted" style="margin-top:6px">Ab zwei Werten erscheint hier die Kurve – aus Wochen-Checks und der Waage (Health Connect).</p>')+'</div>';
   /* 5.67: Belastung gehört zum Training (vorher unter Gesundheit) */
@@ -4638,7 +4639,7 @@ function caSeries(g){const val={rn:s=>num(s.cardio.rounds),mb:s=>{const c=s.card
 function caPick(G){return G.find(g=>g.k===S.histCa)||G.slice().sort((a,b)=>b.L.length-a.L.length)[0];}
 function caCard(){const G=caGroups();if(!G.length)return '<div class="card"><p class="muted small" style="margin:0">'+tr("Noch keine Ausdauer-Einheit mit Dauer eingetragen.")+'</p></div>';
   const g=caPick(G),X=caSeries(g),P=hperCut("ca",X.P),u=CA_U[X.m],f=P[0],l=P[P.length-1],ch=P.length>1?Math.round((l.y-f.y)/f.y*100):null,good=X.m==="mi"?0:ch>=2?1:ch<=-2?-1:0;
-  let h='<div class="card stack" style="gap:10px"><h3 class="pro">'+tr("Wie entwickelt sich deine Ausdauer?")+'</h3><label class="f">'+tr("Art und Gerät")+'<select id="histca">'+G.map(x=>'<option value="'+esc(x.k)+'"'+(x===g?' selected':'')+'>'+esc(caName(x))+' ('+x.L.length+')</option>').join("")+'</select></label>'+hperSeg("ca");
+  let h='<div class="card stack" style="gap:10px"><h3>'+tr("Wie entwickelt sich deine Ausdauer?")+'</h3><label class="f">'+tr("Art und Gerät")+'<select id="histca">'+G.map(x=>'<option value="'+esc(x.k)+'"'+(x===g?' selected':'')+'>'+esc(caName(x))+' ('+x.L.length+')</option>').join("")+'</select></label>'+hperSeg("ca");
   h+='<div class="row between" style="align-items:baseline"><b>'+tr(u[0])+'</b>'+(l?'<span><b class="num" style="font-size:1.3rem">'+fmtKg(l.y)+'</b>'+u[1]+'</span>':'')+'</div>'+
     (P.length>1?'<div id="chartca"></div><p class="small keep" style="margin:0">'+(ch?'<b class="num" style="color:'+(good>0?'var(--ok)':good<0?'var(--pause)':'var(--muted)')+'">'+(ch>0?'+':'')+ch+' %</b> ':tr("gleich")+' ')+tr("seit")+' '+fmtDY(f.date)+'</p>':'<p class="small muted keep" style="margin:0">'+tr(P.length?"Ab der zweiten Einheit dieser Art erscheint hier die Kurve.":"Keine Werte in diesem Zeitraum.")+'</p>');
   if(X.m!=="mb"&&g.z!=="z5")h+='<p class="small muted keep" style="margin:0">'+tr("Trag Distanz und Puls ein. Dann siehst du, ob du mit gleich vielen Herzschlägen weiter kommst.")+'</p>';
@@ -4730,7 +4731,7 @@ function vCooper(){
   h+='<p class="keep" style="margin:4px 0 0">'+(kneeMode()?tr("Solange die Knie-Reha läuft, gibt es keinen Test ans Limit."):nx?tr("Nächster Test")+': <b>'+fmtD(nx,true)+'</b>':tr("In deinem Plan ist kein Test vorgesehen. Du kannst ihn jederzeit selber machen."))+'</p>'+coopWhy()+'</div>';
   if(kneeMode())h+=coopBox(info(todayStr()),todayStr());
   if(A.length){const P=hperCut("lt",A);
-    h+='<div class="card stack" style="gap:10px">'+(both?'<div class="seg" style="margin:0">'+CPL.map(x=>'<button type="button" data-act="copl" data-v="'+x[0]+'"'+(x[0]===pl?' class="on"':'')+'>'+tr(x[0]==="out"?"Draussen":"Laufband")+'</button>').join("")+'</div>':'')+hperSeg("lt")+(P.length>1?'<div id="chart3"></div>':'<p class="small muted keep" style="margin:0">'+tr("Ab zwei Läufen in diesem Zeitraum erscheint hier die Kurve.")+'</p>')+'</div>';
+    h+='<div class="prow"><div class="card stack" style="gap:10px">'+(both?'<div class="seg" style="margin:0">'+CPL.map(x=>'<button type="button" data-act="copl" data-v="'+x[0]+'"'+(x[0]===pl?' class="on"':'')+'>'+tr(x[0]==="out"?"Draussen":"Laufband")+'</button>').join("")+'</div>':'')+hperSeg("lt")+(P.length>1?'<div id="chart3"></div>':'<p class="small muted keep" style="margin:0">'+tr("Ab zwei Läufen in diesem Zeitraum erscheint hier die Kurve.")+'</p>')+'</div></div>';
     const Y={};A.forEach(x=>{const y=x.date.slice(0,4);Y[y]=Math.max(Y[y]||0,x.y);});const ys=Object.keys(Y).sort().reverse();
     if(ys.length>1)h+='<div class="card ulist"><b>'+tr("Bester Lauf pro Jahr")+'</b>'+ys.map((y,i)=>{const p=Y[ys[i+1]],d=p?Y[y]-p:0;return uiRow(y,Y[y]+' m',p?(d>0?'+':'')+d+' m '+tr("zum Jahr davor"):'');}).join("")+'</div>';
     const H=A.filter(x=>x.hr>30).map(x=>[x.date,x.y/(12*x.hr)]);
@@ -4881,7 +4882,7 @@ function prListHtml(){const P=prList();if(!P.length)return '';
   return '<div class="card"><h3>🏆 '+tr("Bestwerte")+'</h3><p class="small muted" style="margin:4px 0 6px">'+tr("Geschätztes 1RM aus deinem besten Satz (Epley). Antippen = Kurve.")+'</p><div class="list">'+P.slice(0,moreN("pr",5)).map(p=>'<button class="it" style="width:100%;text-align:left" data-act="histpick" data-ex="'+esc(p.id)+'" type="button"><div style="min-width:0"><b>'+esc(tr((findEx(p.id)||{}).name||p.n||p.id))+'</b><div class="src">'+fmtKg(p.w)+' kg × '+p.r+' · '+fmtD(p.d)+'</div></div><b class="num">'+fmtKg(Math.round(p.v*2)/2)+' kg</b></button>').join("")+'</div>'+moreBtn("pr",P.length,5)+'</div>';}
 /* Fenster im Training: Kurve + Bestwert, ohne die Einheit zu verlassen */
 function exHistSheet(id){fabClose();S.exSheet=id;const e=findEx(id),H=lastFor(id,"9999"),el=document.createElement("div");el.id="fabsheet";el.className="fabback";
-  el.innerHTML='<div class="fabsheet" data-info="1" role="dialog" aria-modal="true"><div class="eyebrow">'+tr("Verlauf & Rekord")+'</div><h2 style="margin:4px 0 2px">'+esc(tr((e&&e.name)||id))+'</h2>'+histModeSeg()+'<div id="chartx" style="margin-top:10px"></div>'+histSummary(id)+
+  el.innerHTML='<div class="fabsheet" data-info="1" role="dialog" aria-modal="true"><div class="eyebrow pro">'+tr("Verlauf & Rekord")+'</div><h2 style="margin:4px 0 2px">'+esc(tr((e&&e.name)||id))+'</h2><div class="prow">'+histModeSeg()+'<div id="chartx" style="margin-top:10px"></div>'+histSummary(id)+'</div>'+
     (H.length?'<div class="list" style="margin-top:8px">'+H.slice(0,4).map(x=>'<div class="it"><span class="small">'+fmtD(x.date)+'</span><span class="num small">'+esc(x.sets.filter(s=>num(s.r)!=null).map(s=>(num(s.w)?fmtKg(num(s.w))+"×":"")+s.r).join(" · "))+'</span></div>').join("")+'</div>':'')+
     '<button class="btn ghost block" data-xs="x" type="button" style="margin-top:12px">'+tr("Schliessen")+'</button></div>';
   document.body.appendChild(el);if(isEN())trDom(el);lineChart($("chartx"),exSeries(id,S.histMode||"rm"),"kg",(S.histMode||"rm")==="w1");
@@ -7229,8 +7230,10 @@ function wvTrChip(m,P,u,end){const T=wvTrend(m,P);if(!T)return P.length?uiChip(t
 function wvSlope(P){if(P.length<4)return null;const x=P.map(p=>dDiff(P[0][0],p[0])/7),y=P.map(p=>p[1]);if(x[x.length-1]<10/7)return null;const mx=x.reduce((a,b)=>a+b,0)/x.length,my=y.reduce((a,b)=>a+b,0)/y.length;let n=0,d=0;x.forEach((v,i)=>{n+=(v-mx)*(y[i]-my);d+=(v-mx)*(v-mx);});return d?n/d:null;}
 function wvGK(g){return g>0?'ok':g<0?'warn':'';}
 function wvGC(g,t){return g?'<span class="wv'+wvGK(g)+'">'+t+'</span>':t;}
+/* 5.192 (Olivers Entscheid): gratis sind Woche und Monat, bei Gewicht und Körperfett auch 3 Monate; der Rest ist golden */
+function wvFree(p){return p==="W"||p==="M"||(p==="3M"&&(S.wm==="w"||S.wm==="kf"));}
 function wvPeriod(all,W){const older=all.length&&all[0][0]<W.s;
-  return '<div class="seg" style="margin:0">'+WV_P.map(p=>'<button type="button" data-act="wvp" data-p="'+p[0]+'" class="'+(["W","M"].includes(p[0])?'':'pro')+(p[0]===S.wp?' on':'')+'">'+tr(p[0]==="J"?"J":p[0]==="A"?"Alle":p[0])+'</button>').join("")+'</div>'+
+  return '<div class="seg" style="margin:0">'+WV_P.map(p=>'<button type="button" data-act="wvp" data-p="'+p[0]+'" class="'+(wvFree(p[0])?'':'pro')+(p[0]===S.wp?' on':'')+'">'+tr(p[0]==="J"?"J":p[0]==="A"?"Alle":p[0])+'</button>').join("")+'</div>'+
   '<div class="row between" style="align-items:center;flex-wrap:nowrap"><button type="button" class="btn ghost sm" data-act="wvo" data-n="1" aria-label="'+tr("Zeitraum davor")+'"'+(W.all||!older?' disabled':'')+'>‹</button><b>'+wvRange(W)+'</b><button type="button" class="btn ghost sm" data-act="wvo" data-n="-1" aria-label="'+tr("Zeitraum danach")+'"'+(W.all||!(S.wo>0)?' disabled':'')+'>›</button></div>';}
 function wvUnit(m){const u=wvDef(m)[2];return u&&m!=="sl"&&m!=="st"?' '+u:'';}
 /* 5.123 (Olivers Wunsch): auf allen Reitern dieselbe Zeile – Werte sind Tendenzen, keine Messung im Labor */
@@ -7239,7 +7242,7 @@ function wtList(){const L=["Dein Gewicht schwankt jeden Tag, und das ist normal.
 function wtTip(){return tip(tr("Warum schwankt mein Gewicht?"),'<ul class="tight">'+wtList()+'</ul>');}
 function wtNote(){return '<div class="wvnote small muted"><span>'+tr("Schau beim Gewicht auf Monate, nicht auf Tage.")+'</span>'+wtTip()+'</div>';}
 function wvNote(m){if(m==="w")return wtNote();return '<div class="wvnote small muted"><span>'+tr("Die Tendenz zählt, nicht der einzelne Wert.")+'</span>'+tip("So liest du die Werte",'<ul class="tight"><li>'+(m==="v"?["Die HRV misst, wie stark die Abstände zwischen deinen Herzschlägen schwanken. Sie ist sehr persönlich: Vergleiche sie nur mit deinen eigenen Werten, nicht mit anderen.","Warum? Wie hoch sie ist, hängt stark von den Genen und vom Alter ab, dazu von der Fitness. Mit den Jahren sinkt sie bei allen. Zwei gesunde, gleich alte Menschen können darum ganz verschiedene Werte haben. Auch Uhren messen nicht alle gleich.","Bei dir selbst ist der Vergleich sinnvoll: Gene und Alter bleiben gleich. Sinkt dein Schnitt über mehrere Tage, steckt oft etwas dahinter, zum Beispiel wenig Schlaf, Alkohol, Stress, hartes Training oder eine Krankheit."].map(x=>tr(x)+'</li><li>').join(""):'')/* 5.126 */+tr("Uhr, Waage und App messen nicht wie ein Labor. Vieles ist geschätzt, zum Beispiel Körperfett, Schlafphasen, Kalorien und VO₂max.")+'</li><li>'+tr("Vergleiche dich mit dir selbst, über mehrere Wochen. Ein einzelner Tag sagt wenig.")+'</li><li>'+tr("«Tendenz» vergleicht den Durchschnitt der letzten Werte mit dem der ersten im gewählten Zeitraum, je höchstens 7 Werte. Grün ist die gute Richtung, orange die schlechte, grau ist stabil oder neutral.")+'</li><li>'+(m==="sl"?tr("Schlafziel 7 Stunden: Das ist die allgemeine Empfehlung für Erwachsene, mindestens 7 Stunden. Wie viel du brauchst, ist verschieden. Bist du tagsüber wach und fit, passt deine Menge.")+'</li><li>':'')+tr("Miss immer gleich: gleiches Gerät, gleiche Tageszeit. Nach einem Gerätewechsel können die Werte springen.")+'</li><li>'+tr("Die Werte ersetzen keine ärztliche Untersuchung. Wenn dich etwas beunruhigt oder du Beschwerden hast, frag eine Ärztin oder einen Arzt.")+'</li></ul>')+'</div>';}
-function vWerte(){if(!WV_M.some(x=>x[0]===S.wm)||!wvOn(S.wm))S.wm=(WV_M.find(x=>wvOn(x[0]))||WV_M[0])[0];if(!S.wpU||!WV_P.some(x=>x[0]===S.wp))S.wp=S.wm==="w"||S.wm==="kf"?"3M":"W";/* 5.136: Gewicht und Körperfett öffnen mit 3 Monaten */const m=S.wm,def=wvDef(m),all=wvSeries(m),W=wvWin(all),P=all.filter(x=>x[0]>=W.s&&x[0]<=W.e),goal=wvGoal(m),last=all[all.length-1];
+function vWerte(){if(!WV_M.some(x=>x[0]===S.wm)||!wvOn(S.wm))S.wm=(WV_M.find(x=>wvOn(x[0]))||WV_M[0])[0];if(!S.wpU||!WV_P.some(x=>x[0]===S.wp))S.wp="W";/* 5.192 (Olivers Entscheid): alles öffnet mit der Woche, auch Gewicht und Körperfett (vorher 3 Monate) */const m=S.wm,def=wvDef(m),all=wvSeries(m),W=wvWin(all),P=all.filter(x=>x[0]>=W.s&&x[0]<=W.e),goal=wvGoal(m),last=all[all.length-1];
   let h=kwSeg()+'<div class="wvtabs" role="tablist">'+WV_M.filter(x=>wvOn(x[0])).filter(x=>x[0]!=="pu"||m==="pu"||puAny()).map(x=>'<button type="button" role="tab" data-act="wv" data-m="'+x[0]+'" aria-selected="'+(x[0]===m)+'" class="'+(x[0]==="pu"?'pro':'')+(x[0]===m?' on':'')+'">'+tr(x[1])+'</button>').join("")+'</div>';
   h+=wvNote(m);/* 5.123 */
   const tapHint='<p class="small muted" style="margin:0">'+tr("Punkt oder Balken antippen = Wert anzeigen.")+'</p>';
@@ -7367,7 +7370,7 @@ function slPage(all,W){const L=slNightList(W),o=slStats(L,W),have=L.filter(x=>x.
   const P=all.filter(x=>x[0]>=W.s&&x[0]<=W.e);let grid='';
   if(P.length){const vs=P.map(x=>x[1]),avg=vs.reduce((a,b)=>a+b,0)/vs.length;grid='<div class="tggrid">'+[["Ø",wvFmt("sl",avg)],[tr("Trend"),(T=>T?wvGC(T.g,wvFmt("sl",T.d,1)):"–")(wvTrend("sl",P))],[tr("Höchster"),wvFmt("sl",Math.max(...vs))],[tr("Tiefster"),wvFmt("sl",Math.min(...vs))]].map(k=>'<div class="tgm"><span>'+k[0]+'</span><b>'+k[1]+'</b></div>').join("")+'</div>';}
   const inner=grid+slTimes(L)+slMore(L,W,o);
-  if(inner)h+=uiMore("slmehr",'<span class="pro">'+tr("Mehr Auswertungen")+'</span>',tr("Schlafzeiten · Regelmässigkeit · Werktag/Wochenende · Phasen · Puls & HRV"),inner);
+  if(inner)h+='<div class="prow">'+uiMore("slmehr",tr("Mehr Auswertungen"),tr("Schlafzeiten · Regelmässigkeit · Werktag/Wochenende · Phasen · Puls & HRV"),inner)+'</div>';
   return h;}
 /* ---------- 5.119 (Olivers Wunsch): verbrannte Kalorien pro Einheit, zählen am selben Tag zum Kalorienziel ----------
    Die Stufe «Alltag» (cfg.act) meint darum nur noch den Alltag OHNE Training, sonst zählt Training doppelt. cfg.actV=2 = so gewählt.
@@ -9481,4 +9484,4 @@ document.addEventListener("visibilitychange",()=>{if(!document.hidden)appUpdateC
 </script>
 
 </body></html>
-<!--bt-sig:NZE6mgt9r+cYSs7sm9Vi7z8F6LXu4E7G8eMYH9VvgXZQV42szcIA3fwLtl+/NkA9WESAtYVxq0M/MGrTfIX1/MgnIRZoR7oEZpwIfR3aCvCE/VUiHK5ctHqskt5rrb9bQNO7Kbwf+f3Gldhdj8h+xIitaeJMw1OKUxjZABZMbqZb8xPyKo2/qgOHgxTJrPXamMp4IwYTek5lR9qGcQ1d68mF5OWgbPVpPtn23jwy5/TtR39BRWATeXTbnTW0YESl6hxF8MRuHTGKoVYaktclCjdYWwt3o837HvkZwqC8xxKNnCxoWE6VwgXiQWM/QEY5LSZMatjZ4sRoRFf3XWKndg==-->
+<!--bt-sig:Gqz3sTbp2jv77H4OWtESEZVMUso1e5+2tLW+1RNr0BZ+ToKqaFQ908Qtq6zTy+pAKiNq8FDLfIo9X1Ja3KA8lmd3cQ/y+6LaME6jkrE+b7G+3OGZ3dwEw5HamDlwKJ5VLL+j0C7Ga4gE9PZBlFquPf8Kx9qM2T3gUEZQzq2MBOAhk951UTv9hiELwOlsQyZ7L/ltSbmcNgIcuBkjwQtFXj1ff0BiaUdv62bjISZL8GFaEoszMEXPLW/q7uIrDNnNiJjYaPqhHT/GsYVJ38+oR0FN5DmazI3JMpMss4SYCp85FwCXpvj1XNGkJU7D3A5GZbcVp6x7tVcK+bAQO4ivWw==-->
