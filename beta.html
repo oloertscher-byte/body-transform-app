@@ -1101,7 +1101,7 @@ html:not([data-look="bunt"]) .obseg.on{color:var(--accent-ink)}html:not([data-lo
 <script>
 (function(){
 "use strict";
-const APP_VERSION="5.187";
+const APP_VERSION="5.188";
 /* Netz: normal über fetch; schlägt das fehl, über den Browser-fetch der WebView (CORS-fähige Ziele) */
 function xfetch(u,o){return fetch(u,o).catch(e=>{if(window.CapacitorWebFetch&&window.CapacitorWebFetch!==fetch)return window.CapacitorWebFetch(u,o);throw e;});}
 /* ---------------- Grunddaten aus dem Buch ---------------- */
@@ -1522,6 +1522,7 @@ Object.assign(I18N_EN,{"Keine Werbung, kein Tracking. Deine Daten liegen auf dem
 Object.assign(I18N_EN,{"Verbinde dich mit Menschen, die du kennst, zum Beispiel mit deinem Partner oder einer Freundin. Du kannst mehrere einladen, jede Person mit einem eigenen Code. Ihr seht voneinander nur, was jede Person selber freigibt.": "Connect with people you know, for example your partner or a friend. You can invite several, each with their own code. You only see what each of you chooses to share.", "Du verbindest dich mit Menschen, die du kennst, mit jeder Person einzeln. Ihr seht voneinander, was jede Person selber freigibt, zum Beispiel ob sie heute trainiert hat.": "You connect with people you know, one by one. You see what each of you chooses to share, for example whether they trained today.", "Lade Menschen ein, die du kennst, und teile zum Beispiel, ob du heute trainiert hast. Ihr seht nur, was jede Person selber freigibt.": "Invite people you know and share, for example, whether you trained today. You only see what each of you chooses to share.", "Sie liegen auf einem Server von Google. Dein Name steht dort nur verschlüsselt, deine E-Mail gar nicht.": "They are stored on a Google server. Your name is only there in encrypted form, your email not at all.", "Mit jeder Person teilst du einzeln. Deine Verbindungen sehen einander nicht.": "You share with each person separately. Your connections do not see each other."});
 Object.assign(I18N_EN,{"Hey, machst du mit? 💪":"Hey, are you in? 💪","Ich möchte in Body Transform gemeinsam mit dir dranbleiben. Wir sehen, was wir heute geschafft haben, und du entscheidest selbst, was du mit mir teilst.":"I'd like us to keep at it together in Body Transform. We can see what we've each done today, and you decide what you share with me.","So geht es: App öffnen, Community › Code eingeben.":"Here's how: open the app, then Community › Enter code.","Dein Code:":"Your code:","Die Einladung gilt 24 Stunden. Ich freue mich auf dich!":"The invitation is valid for 24 hours. Looking forward to it!","Tippe auf den Link, um dich mit mir zu verbinden. Fehlt dir die App noch, kannst du sie dort herunterladen.":"Tap the link to connect with me. If you don't have the app yet, you can download it there.","Du bist eingeladen":"You're invited","Der Code ist schon eingetragen. Wähle, was die andere Person von dir sehen darf, und tippe auf Verbinden.":"The code is already filled in. Choose what the other person may see and tap Connect.","Einladung erkannt. Nach der Einrichtung könnt ihr euch verbinden.":"Invitation found. You can connect after setup.","Tippe den Code ein oder füge die ganze Nachricht ein. Die App findet den Code selbst.":"Type in the code or paste the whole message. The app finds the code by itself."});
 Object.assign(I18N_EN,{"Yoga öffnen":"Open yoga","Danach startest du selbst oder trägst nur ein.":"Then you start it yourself or just log it.","Startet automatisch, sobald du die Einheit startest. Ø und max kommen in diese Einheit.":"Starts automatically as soon as you start the session. Avg and max go into this session.","Ohne Uhr: hier abhaken und die Minuten unten eintragen. Mit «Yoga öffnen» macht die App beides beim Beenden.":"Without a timer: tick it off here and enter the minutes below. With “Open yoga” the app does both when you finish."});
+Object.assign(I18N_EN,{"Mit «Faszien & Mobilität» erledigt.":"Done with «Fascia & mobility».","«Täglich kurz» ist gemacht und hier schon abgehakt.":"«Daily short» is done and already ticked here."});
 /* ---------------- Übersetzen: tr() für Texte, trDom() nach jedem Rendern ---------------- */
 function isEN(){return S&&S.cfg&&S.cfg.lang==="en";}
 function applyLang(){const L=isEN()?L_EN:L_DE;WD.splice(0,7,...L.WD);WDM.splice(0,7,...L.WDM);MON.splice(0,12,...L.MON);document.documentElement.lang=isEN()?"en":"de";}
@@ -2519,7 +2520,7 @@ function partMain(){const p=S.part;if(p&&S.sessions[p.m]&&(S.active===p.m||S.act
 function partCur(){const m=partMain();if(!m)return null;if(S.active!==m)return "knie";const k=S.part&&S.part.m===m?S.part.k:"tr";return k==="faszien"||k==="yoga"?k:"tr";}
 function partList(m){const s=S.sessions[m];if(!s||!["kraft","cardio"].includes(s.kind)||s.date>todayStr())return [];const d=s.date,L=[{k:"tr",l:s.kind==="cardio"?tr("Ausdauer"):tr("Kraft"),ic:s.kind==="cardio"?"ausdauer":"kraft",done:!!s.end}];
   if(area("knie")&&kneeReady()){const o=rehaToday(d);if(!o.leg&&(o.done||!o.rest)){const x={k:"knie",l:tr("Knie"),ic:"knie",done:o.done};if(partKneeLate(s))L.push(x);else L.unshift(x);}}
-  const f=fzDay(d);if(area("faszien"))L.push({k:"faszien",l:tr("Faszien"),ic:"faszien",done:fzDone(f,"k")&&(!fzToday(d).includes("faszien")||fzDone(f,"l"))});
+  const f=fzDay(d);if(area("faszien"))L.push({k:"faszien",l:tr("Faszien"),ic:"faszien",done:fzDone(f,fzToday(d).includes("faszien")?"l":"k")});
   if(area("yoga")&&fzToday(d).includes("yoga"))L.push({k:"yoga",l:tr("Yoga"),ic:"yoga",done:fzDone(f,"y")});
   return L;}
 function partKneeLate(s){return kneeWhere()==="pfs"&&s.kind==="kraft"&&isLegN(s.dayN);}
@@ -2544,7 +2545,7 @@ function partLeave(){const id=S.active,s=S.sessions[id];if(s&&s.kind==="knee"){s
 /* nach dem Training: am gleichen Tag weiter zum nächsten offenen Teil */
 function partAfter(id){const s=S.sessions[id];if(yogaOf(s)){go("fasz");return;}if(s&&s.date===todayStr()&&["kraft","cardio"].includes(s.kind)){const L=partList(id),i=L.findIndex(x=>x.k==="tr"),n=L.slice(i+1).find(x=>!x.done);if(n){S.active=id;S.part={m:id,k:"tr"};partGo(n.k);return;}}go("heute");}
 function partFz(k){const m=partMain(),s=S.sessions[m],d=s.date,pl=fzToday(d).includes("faszien");
-  const body=plCard("",[partNote()])+(k==="yoga"?fzPartCard("y",d):fzPartCard("k",d)+(pl?fzPartCard("l",d):''));
+  const body=plCard("",[partNote()])+(k==="yoga"?fzPartCard("y",d):fzPartCard(pl?"l":"k",d));
   const end=partNextBtn();
   const t=esc(tr(s.title||"Einheit"));
   return logHead(t,tr(k==="yoga"?"Yoga":"Faszien"))+partTabs()+body+end;}
@@ -4941,16 +4942,19 @@ ICONS.fasz='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-wi
 function fzSrc(t){return esc(isEN()?String(t).replace(/Podcast Min\./g,"podcast min.").replace(/Buch S\./g,"book p.").replace("nicht aus dem Buch","not from the book"):t);}
 function fzDay(d){const e=(S.diary||{})[d];return e&&e.fz&&typeof e.fz==="object"?e.fz:{};}
 function fzSet(d,id,v){S.diary=S.diary||{};const e=S.diary[d]=S.diary[d]||{};const f=e.fz=Object.assign({},e.fz||{});if(v===null||v===false||v===""||v===0)delete f[id];else f[id]=v;if(!Object.keys(f).length)delete e.fz;save("diary",d,0);}
-function fzCount(f,p){return FZ_EX.filter(x=>x[1]===p&&f[x[0]]).length;}
+/* 5.188 (Olivers Ja, 1.1.2027): die 3 kurzen Übungen stecken auch im grossen Teil → ein Häkchen gilt an beiden Orten; gross erledigt = kurz erledigt */
+const FZ_LN={k1:"l2",k2:"l11",k3:"l8",l2:"k1",l11:"k2",l8:"k3"};
+function fzTick(f,id){return !!(f[id]||(FZ_LN[id]&&f[FZ_LN[id]]));}
+function fzCount(f,p){return FZ_EX.filter(x=>x[1]===p&&fzTick(f,x[0])).length;}
 function fzTot(p){return FZ_EX.filter(x=>x[1]===p).length;}
 /* erledigt: kurz = alle 3, Faszien & Mobilität = mindestens die Hälfte, Rollen/Yoga = abgehakt bzw. Minuten */
-function fzDone(f,p){if(p==="k")return fzCount(f,"k")>=fzTot("k");if(p==="l")return fzCount(f,"l")>=Math.ceil(fzTot("l")/2);if(p==="y")return !!(f.y1||num(f.ymin)>0);return fzCount(f,p)>0;}
+function fzDone(f,p){if(p==="k")return fzCount(f,"k")>=fzTot("k")||fzDone(f,"l");if(p==="l")return fzCount(f,"l")>=Math.ceil(fzTot("l")/2);if(p==="y")return !!(f.y1||num(f.ymin)>0);return fzCount(f,p)>0;}
 function fzWeek(ws){const o={k:0,l:0,r:0,y:0};for(let i=0;i<7;i++){const f=fzDay(addDays(ws,i));["k","l","r","y"].forEach(p=>{if(fzDone(f,p))o[p]++;});}return o;}
 function fzWeekStart(d){const g=(parseD(d).getDay()+6)%7;return addDays(d,-g);}
 /* Übungen eines Teils zum Abhaken */
 function fzRows(p,d){const f=fzDay(d),L=FZ_EX.filter(x=>x[1]===p);let g="",body="";
     L.forEach(x=>{if(x[2]&&x[2]!==g){g=x[2];body+='<div class="eyebrow fzg">'+tr(g)+'</div>';}
-      body+='<div class="fzrow"><label class="check fzit"><input type="checkbox" data-fz="'+x[0]+'" data-date="'+d+'"'+(f[x[0]]?' checked':'')+'><b>'+tr(x[3])+'</b></label><button type="button" class="fzib" data-act="fzhow" data-id="'+x[0]+'" aria-label="'+tr("So geht’s")+': '+tr(x[3])+'"><span class="ib">i</span></button></div>';});
+      body+='<div class="fzrow"><label class="check fzit"><input type="checkbox" data-fz="'+x[0]+'" data-date="'+d+'"'+(fzTick(f,x[0])?' checked':'')+'><b>'+tr(x[3])+'</b></label><button type="button" class="fzib" data-act="fzhow" data-id="'+x[0]+'" aria-label="'+tr("So geht’s")+': '+tr(x[3])+'"><span class="ib">i</span></button></div>';});
     if(p==="y")body+='<label class="f" style="margin-top:6px">'+tr("Minuten Yoga")+'<input type="number" inputmode="numeric" min="0" max="300" data-fzmin="'+d+'" value="'+(num(f.ymin)!=null?esc(String(f.ymin)):'')+'"></label>';
     return body;}
 /* ---- 5.180 (Olivers Wunsch): «Yoga starten» = eigene Einheit (kind "frei", opt "yoga") mit Uhr, Pause und Puls wie beim Training.
@@ -4967,8 +4971,9 @@ function yogaTop(d){const run=fabRunning(),on=run&&yogaOf(S.sessions[run]),L=ses
 document.addEventListener("click",ev=>{const b=ev.target.closest&&ev.target.closest('[data-act="yogago"]');if(!b)return;ev.preventDefault();frNew({cat:"yoga",opt:"yoga"});});
 /* Karte mit Kopf: in der Einheit (119) und oben auf der Seite genau gleich */
 function fzPartCard(p,d){
-  const [,t,sub]=FZ_PARTS.find(x=>x[0]===p),f=fzDay(d),L=FZ_EX.filter(x=>x[1]===p);
-    return '<div class="card stack fzpart" data-p="'+p+'" style="gap:6px"><div class="row between" style="align-items:flex-start;flex-wrap:nowrap"><div><h3 style="margin:0">'+tr(t)+'</h3><div class="small muted">'+tr(sub)+'</div></div>'+(fzDone(f,p)?uiChip('✓','ok'):L.length>1?'<span class="small muted num">'+fzCount(f,p)+' / '+L.length+'</span>':'')+'</div>'+(p==="y"?yogaTop(d):'')+fzRows(p,d)+'</div>';}
+  const [,t,sub]=FZ_PARTS.find(x=>x[0]===p),f=fzDay(d),L=FZ_EX.filter(x=>x[1]===p),kn=fzCount(f,"k")>=fzTot("k"),
+    nt=p==="k"&&!kn&&fzDone(f,"l")?"Mit «Faszien & Mobilität» erledigt.":p==="l"&&kn&&!fzDone(f,"l")?"«Täglich kurz» ist gemacht und hier schon abgehakt.":"";
+    return '<div class="card stack fzpart" data-p="'+p+'" style="gap:6px"><div class="row between" style="align-items:flex-start;flex-wrap:nowrap"><div><h3 style="margin:0">'+tr(t)+'</h3><div class="small muted">'+tr(sub)+'</div></div>'+(fzDone(f,p)?uiChip('✓','ok'):L.length>1?'<span class="small muted num">'+fzCount(f,p)+' / '+L.length+'</span>':'')+'</div>'+(p==="y"?yogaTop(d):'')+(nt?'<p class="small muted keep" style="margin:0">'+tr(nt)+'</p>':'')+fzRows(p,d)+'</div>';}
 /* 5.176 (Olivers Ja): Heute · Diese Woche (Kreise, antippen = nachtragen) · übrige Teile zugeklappt · Mehr.
    5.178 (Olivers Wunsch): unter «Heute» offen «Täglich kurz», direkt darunter «Faszien & Mobilität» und «Yoga» als zwei gleiche Karten zum Aufklappen; «Diese Woche» erst danach. */
 function fzFold(p,d){const x=FZ_PARTS.find(y=>y[0]===p),f=fzDay(d),n=fzCount(f,p),ok=fzDone(f,p),plan=fzToday(d).includes(p==="y"?"yoga":p==="l"?"faszien":""),S2=[];
@@ -4986,7 +4991,7 @@ function vFasz(){const t=todayStr(),d=S.fzD&&S.fzD<=t&&S.fzD>=fzWeekStart(t)?S.f
   const sec=L=>L.map(x=>'<div><b>'+tr(x[0])+'</b><p class="small keep" style="margin:2px 0 0">'+tr(x[1])+' <span class="pg">'+fzSrc(x[2])+'</span></p></div>').join("");
   return h+uiMore("fzinfo",tr("Mehr"),tr("Worauf du achten solltest und was Faszien sind"),'<div class="eyebrow">'+tr("Das Wichtigste")+'</div>'+sec(FZ_INFO)+'<div class="eyebrow" style="margin-top:8px">'+tr("Faszien verstehen")+'</div><p class="small muted keep" style="margin:0">'+tr("Das sind Aussagen aus dem Podcast von Andrew Huberman. Nicht alle davon sind durch Studien gut belegt.")+'</p>'+sec(FZ_LEARN)+'<div class="row">'+fzVid("ep")+'</div>');}
 document.addEventListener("change",ev=>{const t=ev.target;if(!t||!t.dataset)return;
-  if(t.dataset.fz){fzSet(t.dataset.date,t.dataset.fz,t.checked?1:null);render();return;}
+  if(t.dataset.fz){const o=FZ_LN[t.dataset.fz];if(o&&!t.checked&&fzDay(t.dataset.date)[o])fzSet(t.dataset.date,o,null);fzSet(t.dataset.date,t.dataset.fz,t.checked?1:null);render();return;}
   if(t.dataset.fzmin){const v=num(t.value);fzSet(t.dataset.fzmin,"ymin",v!=null&&v>0?Math.round(v):null);render();}});
 document.addEventListener("click",ev=>{const b=ev.target.closest&&ev.target.closest('[data-act="fzday"]');if(!b)return;ev.preventDefault();S.fzD=b.dataset.d;render();window.scrollTo(0,0);});
 /* gespeicherte Pläne tragen noch «Mobilität» im Untertitel → beim Anzeigen ersetzen (nur Text, Daten bleiben) */
@@ -9452,4 +9457,4 @@ document.addEventListener("visibilitychange",()=>{if(!document.hidden)appUpdateC
 </script>
 
 </body></html>
-<!--bt-sig:HoGxK20PKQwdpjrlsm9IOdoJ3Oz3HNWyvPgDe96qlHLhrYH0qcNdkk5mrdlinKiuripeFurOLMdvfYGJQWHyVnEwSLK7zuNOIkRWQXqB0z2j1ifEX/BBnyMeYMaBmc9/xuRiTFjJWGpGM7mXozY6c5Pt4kNGytkPlD92MW4IR7Pn9AZ37xfJXeaF2VkbKWQdM5i3aCNLZTRCChR6cHUFSfm6NQkAmM3w+x2jEYZK7vygtfvytfqhDSwd3OoZKg60foijl5KbQQMXkhSlDTHwlK6M+79XUsn5IwrCQ+ZhNF9G9BTMwHc1QWKBnhllFDYNeZogVdYsFE3cKL6j6u2V2Q==-->
+<!--bt-sig:PIokkBuwK5kA0BNmgO9oC1g9kTH4nlnD9q6ni+haJS0QsJAR7wa0x2nlUucPg5rNv6WkXRQ84eaFZaEYpWXgyy41ITSss8ig3voZklkqUAijYCX8vFyuPd/sCABGh9VhCE+hrroWxJIO4uKoDmongC8ZtDYLpn1LP72sSdDIS7VtblonwpJnmZC2O6IrhqLqQArxePRuM57RVo1hvHVsPRJOKCjU2AvsP9zbSSJIevh6UCyBTCZP6vJuE/ixM6inMMMNywe+OTS7BZLdQvCE2+aiuSvihIaZ1zzeuMwvClMJdZxYIIYJZJ+HATUKH2AiquqEg4POv/Q1Ip4P5gJYwA==-->
