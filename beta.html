@@ -1101,7 +1101,7 @@ html:not([data-look="bunt"]) .obseg.on{color:var(--accent-ink)}html:not([data-lo
 <script>
 (function(){
 "use strict";
-const APP_VERSION="5.181";
+const APP_VERSION="5.182";
 /* Netz: normal über fetch; schlägt das fehl, über den Browser-fetch der WebView (CORS-fähige Ziele) */
 function xfetch(u,o){return fetch(u,o).catch(e=>{if(window.CapacitorWebFetch&&window.CapacitorWebFetch!==fetch)return window.CapacitorWebFetch(u,o);throw e;});}
 /* ---------------- Grunddaten aus dem Buch ---------------- */
@@ -9046,7 +9046,7 @@ async function doImport(file,first){if(!file||BK_BUSY)return;BK_BUSY=1;let n=0,w
    Alles Geteilte ist Ende-zu-Ende verschlüsselt: Aus dem Code (128 Bit Zufall, geht nie an den Server) entstehen per HKDF die Kennung der Verbindung und der AES-Schlüssel.
    Auf dem Server liegt nur der Stand von heute, kein Verlauf. Regeln: firebase/firestore.rules (in der Firebase-Konsole eintragen, Änderungen dort nachführen).
    Gespeichert in LS-comm (nur Handy und Sicherungsdatei, nie Google Drive oder GitHub): {uid, rt, L:[{s,pid,o,st,t,sh,nm,last,sent}]}. */
-const CM_FB={key:"",pid:""};/* öffentliche Kennung des Firebase-Projekts, kein Geheimnis. Leer = Seite zeigt nur die Vorschau */
+const CM_FB={key:"AIzaSyChqx2csxGgbixWFQpjVMAWDfyFV49VCrA",pid:"body-transform-community"};/* öffentliche Kennung des Firebase-Projekts (Olivers Konto), kein Geheimnis. Leer = Seite zeigt nur die Vorschau */
 const CM_AB="0123456789ABCDEFGHJKMNPQRSTVWXYZ",CM_DAY=864e5;
 ICONS.comm='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 19c0-3.300 2.700-5.500 6-5.500s6 2.200 6 5.500"/><path d="M15.500 5.300a3 3 0 0 1 0 5.400M17.500 14c2.100.700 3.500 2.500 3.500 5"/></svg>';
 const COMM=[
@@ -9428,4 +9428,4 @@ document.addEventListener("visibilitychange",()=>{if(!document.hidden)appUpdateC
 </script>
 
 </body></html>
-<!--bt-sig:mWJpKOcxS36L6C35g6KdfmWJLrPK6X/2Y97bcerTjfPoDSxHa3Et66XEdFLCxGdzdTjpEXV3wRbom4BWCJz5vuMg0ssBnxABEx2jjzKJsmecVnxmXGOgowAGUeNzZ/3gb5/AixPOVK9e3xmS7qXepslcppkQ3MmcA0B2v/fTBfcGqE0Iy5U6qDgML5IPCIXMGLd6X/VinZn0VHIqA4CUfln2CeCPPXM51POq5Fqg0AuAwjlXdgRJ4uwK2JDqCv4qM4mvz2exVtTXTnxIVzzZO4ebJ9B53SF2dTu92+0oxGr0FiDx+XxmS3in8VaPM3jvYL0gCpQ8V9aw+SKzAC/Jwg==-->
+<!--bt-sig:e3iOnETxBUC9nnwDQ5HEKYpDPTl2tZgjmMEnZEljLnch9hGtu2zMk2f4ouN8OwLbd0WfVvGD79rBNygQL2zMBVr2OuY1HNpqKJw9aKAHjDqyUfYEiiwPAl167zBwqur3T3YkoLA/f6nESsiXwK0OL7m9Y2xpRm0tXx+ee0alSf4jonFWwNuCJTCTHBIOpVaaSzA7JZE7ij18Fnx2B3Ll63aca1CBIXuASXYjUYPVaLvQ4O4WNqWfBTPocR13Eos9cO5qtyi97/xYFqXuEtT78NPiO/dTipQyL70lWZ7Mb0dMsGgsrQXyqjZ3d7hEb7PaAYVPwuN22LBWtHbdzdg4yQ==-->
