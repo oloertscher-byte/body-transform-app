@@ -1100,7 +1100,7 @@ html:not([data-look="bunt"]) .obseg.on{color:var(--accent-ink)}html:not([data-lo
 <script>
 (function(){
 "use strict";
-const APP_VERSION="5.172";
+const APP_VERSION="5.173";
 /* Netz: normal über fetch; schlägt das fehl, über den Browser-fetch der WebView (CORS-fähige Ziele) */
 function xfetch(u,o){return fetch(u,o).catch(e=>{if(window.CapacitorWebFetch&&window.CapacitorWebFetch!==fetch)return window.CapacitorWebFetch(u,o);throw e;});}
 /* ---------------- Grunddaten aus dem Buch ---------------- */
@@ -1505,6 +1505,8 @@ Object.assign(I18N_EN,{"gesichert in Google Drive":"backed up to Google Drive","
 Object.assign(I18N_EN,{"So rechnet die App":"How the app calculates"});
 /* 5.170 */
 Object.assign(I18N_EN,{"Verbrauch, Kalorien und Protein":"Energy use, calories and protein"});
+/* 5.173 */
+Object.assign(I18N_EN,{"12 Minuten, deine Ergebnisse": "12 minutes, your results", "Sätze pro Muskel, Scheiben, Rekorde": "Sets per muscle, plates, records", "Rechner und Rekorde": "Calculators and records", "vom Maximalpuls": "of max heart rate", "in der Arbeit": "during work", "So geht es": "How to do it", "zuletzt": "last", "5–10 Min einwärmen, dann 30 s voll / 60 s locker, 6–12 Runden. SkiErg, Rudergerät oder Velo.": "Warm up for 5–10 min, then 30 s all out / 60 s easy, 6–12 rounds. SkiErg, rowing machine or bike.", "45–75 Min konstant. Sprechen muss gehen, nur durch die Nase atmen. Trainiert das Schlagvolumen des Herzens.": "45–75 min at a steady pace. You must be able to talk; breathe through your nose only. Trains the stroke volume of the heart.", "Besser wirst du durch mehr Tempo bei gleichem Puls und durch längere Dauer.": "You improve by going faster at the same heart rate and by going longer.", "Dein Maximalpuls: {0} bpm, gemessen.": "Your max heart rate: {0} bpm, measured.", "Dein Maximalpuls: {0} bpm, geschätzt. Einen gemessenen Wert trägst du unter Profil › Deine Angaben ein.": "Your max heart rate: {0} bpm, estimated. Enter a measured value under Profile › Your details."});
 /* ---------------- Übersetzen: tr() für Texte, trDom() nach jedem Rendern ---------------- */
 function isEN(){return S&&S.cfg&&S.cfg.lang==="en";}
 function applyLang(){const L=isEN()?L_EN:L_DE;WD.splice(0,7,...L.WD);WDM.splice(0,7,...L.WDM);MON.splice(0,12,...L.MON);document.documentElement.lang=isEN()?"en":"de";}
@@ -2130,7 +2132,7 @@ function lblOf(k){return k==="fasz"?fzName():BAR_LBL[k];}
 const /* 5.127 (Olivers Wunsch): Fortschritt, Gesundheit, Werte & Trends stehen fest im Profil, nie in der Leiste; sie fehlen nur, wenn kein gewählter Bereich sie braucht (PAGE_AREA) */PROF_FIX=[["verlauf","Kraft, Ausdauer, Bestwerte"],["gesund","Tag und Trends"],["werte","Tag und Trends"]],NAV_ALL=["start","training","fab","zyklus","essen","fasz","knie"],NAV_DEF=["start","training","fab","essen","fasz"],NAV_MAX=5;
 /* 5.80 (Olivers Wunsch): auch Heute lässt sich aus der Leiste nehmen – mindestens ein Bereich bleibt */
 function navList(){const c=Array.isArray(S.cfg.nav)?S.cfg.nav:S.cfg.auto?navAuto():NAV_DEF;let L=NAV_ALL.filter(k=>c.includes(k)&&pageOn(k==="fab"?"training":k)).slice(0,NAV_MAX);if(!L.some(k=>k!=="fab"))L=[pageOn("start")?"start":"training"].concat(L).slice(0,NAV_MAX);return L;}
-const HUB={exlog:"training",fasz:"training",essen:"mehr",planed:"plaene",orte:"plaene",werte:"mehr",form:"start",nacht:"start",quellen:"khc",heute:"training",plan:"training",frei:"training",plaene:"plan",uebungen:"training",kraft:"training",ausdauer:"training",cooper:"ausdauer",knie:"training",
+const HUB={exlog:"training",fasz:"training",essen:"mehr",planed:"plaene",orte:"plaene",werte:"mehr",form:"start",nacht:"start",quellen:"khc",heute:"training",plan:"training",frei:"training",plaene:"plan",uebungen:"training",kraft:"training",cooper:"training",knie:"training",
   programm:"plaene",planwiz:"programm",check:"mehr",sixpack:"essen",puls:"training",zyklus:"mehr",konfig:"mehr",kgoogle:"konfig",khc:"konfig",ksave:"konfig",ktest:"konfig",kpriv:"konfig",kreset:"konfig",darst:"konfig",signale:"konfig",funkt:"konfig",profil:"konfig",kdaten:"mehr",wissen:"mehr",buecher:"wissen",erg:"wissen",bibel:"buecher",buch:"buecher",qv:"buecher"};
 function barTabs(){return navList().filter(k=>k!=="fab");}
 /* übergeordnete Seite: in der Leiste = keine; Bereich nicht in der Leiste → Profil › Weitere Bereiche */
@@ -2155,11 +2157,11 @@ function hubTiles(L){L=L.filter(Boolean);if(!L.length)return "";return '<div cla
 /* 5.101 (Olivers Wunsch «nicht überladen»): Heute · Diese Woche · Freies Training, alles andere hinter «Mehr» */
 /* 5.165 (Olivers Regel): jede Unterseite hat genau einen Weg. Wochenplan nur über «Plan ›» bei «Diese Woche», Knie-Reha nur über ihre Karte. Ausnahme: Ringe, Kacheln und Werte auf Dashboard und Tageswerten. Test: wege_test */
 function vTraining(){const inner=hubTiles([["puls","Puls","Uhr verbinden, live"],
-    hasGoal("ausdauer")?["ausdauer","Ausdauer & Lauftest","Zonen, Läufe"]:null,hasGoal("kraft")?["kraft","Kraft & Rekorde","Sätze, Rechner"]:null,hasGoal("kraft")?["uebungen","Übungen","Ausführung"]:null,barTabs().includes("fasz")||!fzOn()?null:["fasz",fzName(),area("faszien")?"Dehnen, Federn, Rollen":"Abhaken und Minuten"],["exlog","Trainings-Log","An welchen Tagen du trainiert hast"],!pageOn("start")&&modOn("form")?["form","Tagesform","Wie fit du heute bist"]:null,!pageOn("start")&&modOn("night")?["nacht","Nacht-Check","Ruhepuls, HRV und Atmung"]:null]);/* 5.142: ohne Dashboard sonst nicht erreichbar */
+    hasGoal("ausdauer")?["cooper","Lauftest","12 Minuten, deine Ergebnisse"]:null,hasGoal("kraft")&&ktOn()?["kraft","Kraft-Werkzeuge","Sätze pro Muskel, Scheiben, Rekorde"]:null,hasGoal("kraft")?["uebungen","Übungen","Ausführung"]:null,barTabs().includes("fasz")||!fzOn()?null:["fasz",fzName(),area("faszien")?"Dehnen, Federn, Rollen":"Abhaken und Minuten"],["exlog","Trainings-Log","An welchen Tagen du trainiert hast"],!pageOn("start")&&modOn("form")?["form","Tagesform","Wie fit du heute bist"]:null,!pageOn("start")&&modOn("night")?["nacht","Nacht-Check","Ruhepuls, HRV und Atmung"]:null]);/* 5.142: ohne Dashboard sonst nicht erreichbar */
   return vHeute()+hubTiles([["frei","Freies Training","Ausserhalb des Plans"]])+uiMore("tmehr",tr("Mehr"),"",inner).replace('class="card umore"','class="card umore tmehr"');}
 document.addEventListener("click",ev=>{const b=ev.target.closest&&ev.target.closest("[data-act]");if(!b)return;if(b.dataset.act==="fabgo"){ev.preventDefault();if(b.classList.contains("fab"))fabTap();else fabGo();}});
 /* ---- Menü ☰, Unterseiten, Seitenwechsel ---- */
-const MEHR=["kdaten","konfig","plaene","check","kraft","ausdauer","knie","cooper","buecher","buch","bibel","qv","uebungen","sixpack","profil"];
+const MEHR=["kdaten","konfig","plaene","check","kraft","knie","cooper","buecher","buch","bibel","qv","uebungen","sixpack","profil"];
 function initials(){const n=String(S.cfg.name||"").trim();if(!n)return "";const p=n.split(/\s+/);return (p[0][0]+(p[1]?p[1][0]:"")).toUpperCase();}
 /* 5.168 (Olivers Wahl «B»): Profil verschlankt – einzeilige Zeilen, Auswertung oben, Tageswerte und Trends = eine Zeile «Körperwerte» (oben auf der Seite umschalten: kwSeg), Konto & Daten in den Einstellungen */
 function slimRow(t,ic,l,info){return navRow('data-tab="'+t+'"',ICONS[ic]||ic||"",l,"",(info?'<span class="small muted irv">'+info+'</span>':'')+'<span class="muted">›</span>');}
@@ -2202,7 +2204,7 @@ function navTrack(to){const a=S.tab==="heute"?"start":S.tab;if(!a||a===to){if(!N
   const i=NAVS.lastIndexOf(to);if(NAVK!==""&&i>=0){NAVS=NAVS.slice(0,i);return;}
   if(NAVK!=="view"||a==="setup"||a==="log"||(to==="log"&&a==="frei")||to==="setup"){NAVS=[];return;}
   NAVS.push(a);if(NAVS.length>20)NAVS.shift();}
-function go(tab){if(tab==="profil")tab="konfig";/* 5.168 */if(tab==="frei"&&sessLocked(null))return;if(tab==="kwerte")tab="kdaten";if(tab==="heute")tab="training";if(tab==="training"&&NAVK===""&&S.tab==="training")/* 5.150: Training in der Leiste nochmals tippen = was heute dran ist */if(!pageOn(tab))tab=tab==="training"&&kneeOn()?"knie":barTabs()[0]||"start";/* 5.86: «heute» war die Training-Seite ohne die Liste darunter */navTrack(tab);if(S.tab==="log"&&tab!=="log"&&S.active&&S.sessions[S.active]&&S.sessions[S.active].kind==="cardio")S.hrSid=S.active;if(tab==="log")S.hrSid=null;S.tab=tab;S.confirm=null;if(tab!=="log")S.active=null;try{localStorage.setItem(LS+"-tab",tab==="log"?"training":tab);}catch(e){}render();window.scrollTo(0,0);}
+function go(tab){if(tab==="profil")tab="konfig";/* 5.168 */if(tab==="frei"&&sessLocked(null))return;if(tab==="kwerte")tab="kdaten";if(tab==="ausdauer")tab="cooper";/* 5.173 */if(tab==="heute")tab="training";if(tab==="training"&&NAVK===""&&S.tab==="training")/* 5.150: Training in der Leiste nochmals tippen = was heute dran ist */if(!pageOn(tab))tab=tab==="training"&&kneeOn()?"knie":barTabs()[0]||"start";/* 5.86: «heute» war die Training-Seite ohne die Liste darunter */navTrack(tab);if(S.tab==="log"&&tab!=="log"&&S.active&&S.sessions[S.active]&&S.sessions[S.active].kind==="cardio")S.hrSid=S.active;if(tab==="log")S.hrSid=null;S.tab=tab;S.confirm=null;if(tab!=="log")S.active=null;try{localStorage.setItem(LS+"-tab",tab==="log"?"training":tab);}catch(e){}render();window.scrollTo(0,0);}
 ICONS.buecher=ICONS.buch=ICONS.qv=ICONS.bibel;ICONS.erg='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>';
 /* ---------------- Bereiche (5.101, Olivers Regel: «Es soll nur das vorhanden sein, was der User will») ----------------
    8 Bereiche wie in der Einrichtung. Eine Quelle für alles: area(k). Kraft/Ausdauer = Ziele (cfg.goals), Knie = kneeOn(), Zyklus = whOn(),
@@ -2216,7 +2218,7 @@ function fzOn(){return area("faszien")||area("yoga");}
 function fzName(){return area("faszien")?area("yoga")?"Faszien & Yoga":"Faszien":"Yoga";}
 /* 5.142 (Olivers Fund): Dashboard ausgeschaltet = es ist ganz weg, auch aus der Leiste; vorher stand an seinem Platz die alte Trainingsseite «heute» */
 const PAGE_AREA={start:()=>modOn("dash")||!trainOn(),training:trainOn,heute:trainOn,plan:trainOn,plaene:trainOn,planed:trainOn,orte:trainOn,programm:trainOn,planwiz:trainOn,frei:trainOn,verlauf:trainOn,exlog:trainOn,puls:trainOn,
-  kraft:()=>area("kraft"),uebungen:()=>area("kraft"),ausdauer:()=>area("ausdauer"),cooper:()=>area("ausdauer"),gesund:()=>area("schlaf"),form:()=>area("schlaf"),nacht:()=>area("schlaf"),
+  kraft:()=>area("kraft")&&ktOn(),uebungen:()=>area("kraft"),cooper:()=>area("ausdauer"),gesund:()=>area("schlaf"),form:()=>area("schlaf"),nacht:()=>area("schlaf"),
   essen:()=>area("essen"),sixpack:bodyOn,check:bodyOn,fasz:fzOn,knie:()=>area("knie"),zyklus:whOn,signale:()=>bodyOn()||area("knie"),werte:()=>hcOn()||bodyOn()||area("schlaf")};
 /* 5.172 (Olivers Fund): auch gespeicherte Einheiten gehören zu einem Bereich. Ist er aus, kommt man nirgends mehr hinein und sie stehen in keiner Liste; die Daten bleiben.
    Eine laufende Einheit bleibt offen, sonst könnte man sie nicht beenden. */
@@ -2449,13 +2451,12 @@ function locList(L,cur,attr){return '<div class="locs">'+L.map(x=>'<button type=
 /* in der Einheit: kleiner Knopf mit dem Ort, antippen = wechseln */
 function locChip(s){const o=locOpts(s);if(!o.length)return "";const x=o.find(y=>y[0]===locOf(s));return plCell('data-act="locchg"',locSvg(x?x[0]:"gym"),tr("Ort"),x?esc(x[1]):tr("Ort wählen"));}
 function locSheet(){const id=S.active,s=S.sessions[id];if(s)S.locPast=sessPast(s),locPick(locOpts(s),locOf(s),k=>{locSet(s,k);save("sessions",id,0);});}
-/* 5.152: dasselbe Fenster für alle Orte – Einheit, freies Krafttraining, Kraft & Rekorde */
+/* 5.152: dasselbe Fenster für alle Orte – Einheit, freies Krafttraining */
 function locPick(L,cur,cb){fabClose();const el=document.createElement("div");el.id="fabsheet";el.className="fabback";
   el.innerHTML='<div class="fabsheet" role="dialog" aria-modal="true"><h2 style="margin:0 0 12px">'+tr(S.locPast?"Wo hast du trainiert?":"Wo trainierst du?")+'</h2>'+locList(L,cur,"data-loc")+'<button class="btn ghost block" data-lx="1" type="button" style="margin-top:10px">'+tr("Abbrechen")+'</button></div>';
   S.locPast=false;document.body.appendChild(el);el.addEventListener("click",ev=>{const b=ev.target.closest("[data-loc]");if(b){cb(b.dataset.loc);fabClose();render();return;}if(ev.target===el||ev.target.closest("[data-lx]"))fabClose();});}
 function placeChip(cur,attrs){const k=placeOf(cur);return '<button type="button" class="locchip" '+attrs+'>'+locSvg(k)+'<span>'+esc(placeName(k))+'</span><small>'+tr("ändern")+'</small></button>';}
 document.addEventListener("click",ev=>{const b=ev.target.closest&&ev.target.closest("[data-pl]");if(!b)return;const n=b.dataset.n;
-  if(b.dataset.pl==="kv"){locPick(placeOpts(),placeOf(b.dataset.m),k=>{S.kView=S.kView||{};S.kView[n]=k;});return;}
   /* freies Krafttraining: gleiche Orte und Geräte */const z=S.fz=S.fz||{},f=frFake(z),upd=()=>{z.place=f.mode||"gym";z.rm=f.rm;z.keq=f.keq;z.groups=(z.groups||[]).filter(g=>frGroups(frPl(z)).includes(g));z.man=[];z.off=[];z.ex=frPick(z);};
   if(b.dataset.pl==="fzeq")eqSheet(eqOpts(f),eqCur(f),E=>{f.keq=E;upd();});else locPick(locOpts(f),locOf(f),k=>{locSet(f,k);upd();});});
 /* Ausdauer: Aktivität zum Antippen, passend zum Ort */
@@ -2525,47 +2526,18 @@ function partInfo(){fabClose();const s=S.sessions[partMain()],P=[];
 document.addEventListener("click",ev=>{const b=ev.target.closest&&ev.target.closest("[data-part]");if(!b)return;const k=b.dataset.part;
   if(k==="?")partInfo();else if(k==="next")partLeave();else if(k==="stop"){const m=partMain();if(!m)return;const id=S.active;if(id!==m){swCommitDrafts(id);save("sessions",id,0);}S.active=m;S.part={m,k:"tr"};render();stopSheet();}
   else if(k!==partCur())partGo(k);});
-/* ---------------- KRAFT & AUSDAUER: Übersicht aller Workouts ---------------- */
-function nextDateFor(n){const t=todayStr();for(let k=0;k<7;k++){const d=addDays(t,k);if(dayNFor(d)===n)return d;}return t;}
+/* ---------------- KRAFT-WERKZEUGE und Pulsangaben im Plan ----------------
+   5.173 (Olivers Ja): die Trainingstage stehen nur noch in «Diese Woche» und im Plan, nicht mehr auf eigenen Übersichten für Kraft und Ausdauer. */
 function lastTxt(id){const h=lastFor(id,"9999");if(!h.length)return "";const l=h[0];return fmtD(l.date)+": "+l.sets.filter(x=>num(x.r)!=null).map(x=>(num(x.w)?fmtKg(num(x.w))+"×":"")+x.r).join(" · ");}
-function vKraft(){
-  const t=todayStr(),i=info(t),ph=(i.before||i.phase==="pause")?"basis":i.phase;
-  let h='<div class="card"><div class="eyebrow">'+(i.before?'Start '+fmtD(S.cfg.startDate):phaseName(i.phase)+' · Woche '+i.wib+' von '+i.cyc)+'</div><h2 style="margin-top:2px">Krafttraining</h2>'+
-    '<p class="small muted" style="margin-top:4px">3× pro Woche · Grundübungen <b class="num">'+rangeTxt("V",ph)+'</b> · Einzelübungen <b class="num">'+rangeTxt("I",ph)+'</b> · je 2 Arbeitssätze bis Muskelversagen <span class="pg">S. 226</span></p>'+
-    (!i.before&&i.pause?'<p class="small" style="margin-top:6px"><b>Pausenwoche – kein Krafttraining.</b> <span class="pg">S. 269</span></p>':'')+'</div>';
-  if(modOn("vol"))h+=volCard(t);
-  S.plan.days.filter(d=>d.type==="kraft").sort((a,b)=>wdOfN(a.n)-wdOfN(b.n)).forEach(d=>{
-    const nd=nextDateFor(d.n),s=S.sessions[sessId(nd,d.n)],mv=(S.kView||{})[d.n]||(s&&s.mode)||"gym";
-    const list=varEx(d,mv);
-    h+='<div class="card stack" style="gap:10px"><div class="row between" style="flex-wrap:nowrap;align-items:flex-start"><div style="min-width:0"><span class="typebadge t-kraft">'+wdLab(d.n)+' · Tag '+d.n+'</span><h3 style="margin-top:6px">'+esc(d.title)+'</h3><p class="small muted">'+esc(d.sub||"")+'</p></div>'+
-      '</div>'+
-      '<div>'+placeChip(mv,'data-pl="kv" data-n="'+d.n+'" data-m="'+mv+'"')+'</div>'+
-      '<div class="list">'+list.map(e=>{const lt=lastTxt(e.id),r=RANGES[ph][e.kind];
-        return '<div class="it"><div style="min-width:0"><b>'+esc(e.name)+'</b><div class="src">'+(MUSCLES[e.id]?esc(MUSCLES[e.id][0]):esc(e.group))+' · '+(e.nsets||SETS[e.kind]||2)+' × '+(r?r[0]+'–'+r[1]:'frei')+(SECONDS[e.id]?' s':' Wdh.')+'</div>'+
-          (lt?'<div class="src" style="color:var(--fg)">zuletzt '+esc(lt)+'</div>':'')+'</div>'+
-          '<div style="display:flex;flex-direction:column;gap:4px;align-items:flex-end;flex:0 1 auto;max-width:46%">'+(e.nr?'<span class="gnr">'+esc(gnrTxt(e.nr))+'</span>':'<span class="kind">'+KINDS[e.kind]+'</span>')+
-          (libFor(e.id)?'<button class="btn sm ghost" data-act="howto" data-ex="'+e.id+'" type="button">Ausführung</button>':'')+'</div></div>';}).join("")+'</div></div>';
-  });
-  if(modOn("ktools"))h+=ktoolsCard();
-  return h+'<p class="small muted">Übungen ändern: Training › Plan › Pläne. Den Verlauf je Übung findest du unter Profil › Trainings-Fortschritt.</p>';
-}
-function vAusdauer(){
-  const t=todayStr(),z=zones(),hf=Math.round(z.hf);
-  const meta={z2:["Lang & locker · Zone 2","60–70 % · Ziel "+Math.round(hf*.7)+" bpm","45–75 Min konstant. Sprechen muss gehen, nur durch die Nase atmen. Trainiert das Schlagvolumen des Herzens.","S. 277–280"],
-    z34:["Zügig · Zone 3/4","75–85 % · Ziel "+Math.round(hf*.85)+" bpm",tr("5 Min einwärmen, dann 25–30 Min. Deutlich atmen, aber nicht keuchen.")+(kneeMode()&&kneeRunOk()?" "+tr("Zuerst 12 Min Knie-Lauf konstant, Rest auf SkiErg oder Rudergerät."):""),"S. 280–281"],
-    z5:["Kurz · Intervalle","90–95 % · Ziel "+Math.round(hf*.95)+" bpm in der Arbeit","5–10 Min einwärmen, dann 30 s voll / 60 s locker, 6–12 Runden. SkiErg, Rudergerät oder Velo.","S. 281–283"]};
-  let h='<div class="card"><div class="eyebrow">3× pro Woche · ca. 2 Std.</div><h2 style="margin-top:2px">Ausdauer</h2><p class="small muted" style="margin-top:4px">HFmax <b class="num">'+hf+'</b> bpm'+(num(S.cfg.hfmax)?' (gemessen)':' (geschätzt – eigenen Wert unter Profil › Deine Angaben eintragen)')+'. Der Puls in % bleibt gleich – besser wirst du durch mehr Tempo bei gleichem Puls und längere Dauer. <span class="pg">engl. S. 212–219</span></p><button class="btn block" data-tab="cooper" type="button" style="margin-top:10px">🏃 '+tr("Lauftest (12 Min)")+' ›</button></div>';
-  S.plan.days.filter(d=>d.type==="cardio").sort((a,b)=>wdOfN(a.n)-wdOfN(b.n)).forEach(d=>{
-    const k=d.cardio||"z2",m=meta[k];
-    h+='<div class="card stack" style="gap:8px"><div class="row between" style="flex-wrap:nowrap;align-items:flex-start"><div style="min-width:0"><span class="typebadge t-cardio">'+wdLab(d.n)+' · '+m[0]+'</span><h3 style="margin-top:6px">'+esc(d.title)+'</h3></div>'+
-      '</div>'+
-      (cardioCustom(d)?'<p class="small"><b>Dein Plan:</b> '+esc(cardioLine(d))+'</p>':'')+
-      '<p class="small"><b>'+m[1]+'</b></p><p class="small">'+esc(m[2])+' <span class="pg">'+m[3]+'</span></p>'+cardioHint(k,{date:addDays(t,1)})+
-      '</div>';
-  });
-  return h+cardioHist();
-}
-
+function ktOn(){return modOn("vol")||modOn("ktools");}
+function vKraft(){return (modOn("vol")?volCard(todayStr()):"")+(modOn("ktools")?ktoolsCard():"");}
+/* Ausdauer-Tag im Plan: Pulsbereich sichtbar, Anleitung hinter ⓘ */
+function czPlan(d){const k=d.cardio||"z2",z=zoneFor(k,d),own=num(d.hrLo)!=null&&num(d.hrHi)!=null,hf=Math.round(zones().hf);
+  const pc={z2:"60–70 %",z34:"75–85 %",z5:"90–95 %"}[k],how={z2:tr("45–75 Min konstant. Sprechen muss gehen, nur durch die Nase atmen. Trainiert das Schlagvolumen des Herzens."),
+    z34:tr("5 Min einwärmen, dann 25–30 Min. Deutlich atmen, aber nicht keuchen.")+(kneeMode()&&kneeRunOk()?" "+tr("Zuerst 12 Min Knie-Lauf konstant, Rest auf SkiErg oder Rudergerät."):""),
+    z5:tr("5–10 Min einwärmen, dann 30 s voll / 60 s locker, 6–12 Runden. SkiErg, Rudergerät oder Velo.")}[k],pg={z2:"S. 277–280",z34:"S. 280–281",z5:"S. 281–283"}[k];
+  return '<p class="small keep" style="margin:6px 0 0"><b>'+tr("Puls")+' <span class="num">'+Math.round(z[0])+'–'+Math.round(z[1])+'</span> bpm</b>'+(own?'':' · '+pc+' '+tr("vom Maximalpuls")+(k==="z5"?' '+tr("in der Arbeit"):''))+'</p>'+
+    (d.ownc?'':tip(tr("So geht es"),'<p>'+how+' <span class="pg">'+pg+'</span></p><p>'+tr("Besser wirst du durch mehr Tempo bei gleichem Puls und durch längere Dauer.")+' <span class="pg">engl. S. 212–219</span></p><p>'+tr(num(S.cfg.hfmax)?"Dein Maximalpuls: {0} bpm, gemessen.":"Dein Maximalpuls: {0} bpm, geschätzt. Einen gemessenen Wert trägst du unter Profil › Deine Angaben ein.").replace("{0}",hf)+'</p>'));}
 /* ---------------- Render: Seite zeichnen, Seitentitel, Zurück-Taste, Design ---------------- */
 /* 5.87 (Olivers Wunsch): offenes Fenster zuerst schliessen, die Seite darunter bleibt. Klick auf den Hintergrund = gleicher Weg wie «Nur ansehen»/«Abbrechen». */
 function sheetBack(){if($("whp")){whPopClose();return true;}const e=$("fabsheet");if(!e)return false;const k=e.querySelector("[data-back]");if(k){k.click();return true;}e.click();if($("fabsheet")===e)fabClose();return true;}
@@ -2578,7 +2550,7 @@ function appBack(){if($("tour")){if(TOUR.i>0)tourGo(-1);else tourEnd();return;}i
   const t=S.tab==="setup"?"mehr":from?from:S.tab==="log"?"training":upOf(S.tab)||"start";
   NAVK="back";go(t);}
 try{const A=window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.App;if(A&&A.addListener)A.addListener("backButton",()=>appBack());}catch(e){}
-const PAGE_T={exlog:"Trainings-Log",fasz:"Faszien & Yoga",erg:"Ergänzungen der App",wissen:"Wissen",kgoogle:"Google-Konto",khc:"Health Connect",ksave:"Sicherung & Export",ktest:"Testen & Beta",kpriv:"Datenschutz",kreset:"Alles zurücksetzen",darst:"Darstellung",signale:"Erinnerungen & Signale",funkt:"Funktionen",essen:"Ernährung",planed:"Plan bearbeiten",orte:"Orte & Geräte",werte:"Körperwerte",form:"Tagesform",nacht:"Nacht-Check",quellen:"Datenquellen",start:"Dashboard",training:"Training",gesund:"Körperwerte",heute:"Plan",log:"Training",puls:"Puls",verlauf:"Trainings-Fortschritt",mehr:"Profil",kdaten:"Deine Angaben",plan:"Wochenplan",check:"Wochen-Check",kraft:"Kraft",ausdauer:"Ausdauer",knie:"Reha",cooper:"Ausdauer",buch:"Original",bibel:"Kurzfassung",qv:"Quellen",uebungen:"Übungen",sixpack:"Gewichtsziel",profil:"Konto & Daten",buecher:"Buch",planwiz:"Plan einrichten",programm:"Programm",zyklus:"Women’s Health",konfig:"Einstellungen",plaene:"Pläne",frei:"Freies Training"};
+const PAGE_T={exlog:"Trainings-Log",fasz:"Faszien & Yoga",erg:"Ergänzungen der App",wissen:"Wissen",kgoogle:"Google-Konto",khc:"Health Connect",ksave:"Sicherung & Export",ktest:"Testen & Beta",kpriv:"Datenschutz",kreset:"Alles zurücksetzen",darst:"Darstellung",signale:"Erinnerungen & Signale",funkt:"Funktionen",essen:"Ernährung",planed:"Plan bearbeiten",orte:"Orte & Geräte",werte:"Körperwerte",form:"Tagesform",nacht:"Nacht-Check",quellen:"Datenquellen",start:"Dashboard",training:"Training",gesund:"Körperwerte",heute:"Plan",log:"Training",puls:"Puls",verlauf:"Trainings-Fortschritt",mehr:"Profil",kdaten:"Deine Angaben",plan:"Wochenplan",check:"Wochen-Check",kraft:"Kraft-Werkzeuge",knie:"Reha",cooper:"Lauftest",buch:"Original",bibel:"Kurzfassung",qv:"Quellen",uebungen:"Übungen",sixpack:"Gewichtsziel",profil:"Konto & Daten",buecher:"Buch",planwiz:"Plan einrichten",programm:"Programm",zyklus:"Women’s Health",konfig:"Einstellungen",plaene:"Pläne",frei:"Freies Training"};
 function autoHead(tab){const i=info(todayStr()),hz=zones(),m=num(S.cfg.hfmax);
   const H={puls:["Max-Puls "+Math.round(hz.hf)+" · "+(m&&m>120?"gemessen":"geschätzt"),"Puls"],verlauf:["Seit "+fmtD(S.cfg.startDate),"Trainings-Fortschritt"],plan:[i.before?"Start "+fmtD(S.cfg.startDate):(i.pause?"Pausenwoche":phaseName(i.phase))+" · Woche "+i.week,"Plan"]}[tab];
   return H?'<div class="dhead"><div class="eyebrow">'+H[0]+'</div></div>':'';}
@@ -2593,13 +2565,13 @@ function render(){
   renderTabs();
   try{planEnsure();}catch(e){}
   const v=$("view");
-  if(S.tab==="heute")S.tab="training";if(S.tab==="profil")S.tab="konfig";
+  if(S.tab==="heute")S.tab="training";if(S.tab==="profil")S.tab="konfig";if(S.tab==="ausdauer")S.tab="cooper";
   if(S.tab==="start"&&!pageOn("start"))S.tab=barTabs()[0]||"training";
   if(!pageOn(S.tab))S.tab=barTabs()[0]||"start";/* 5.101: Bereich ausgeschaltet */
   if(S.tab==="log"&&S.active&&S.sessions[S.active]&&!sessOpen(S.sessions[S.active])){S.active=null;S.part=null;S.tab=trainOn()?"training":barTabs()[0]||"start";}/* 5.172: Einheit eines ausgeschalteten Bereichs */
   if(S.tab==="setup"&&!S.setupEdit&&profId()&&!S.ob)S.tab="start";
   document.documentElement.classList.toggle("insetup",S.tab==="planwiz"||(S.tab==="setup"&&!S.setupEdit));
-  const views={exlog:vExlog,fasz:vFasz,erg:vErg,wissen:vWissen,kgoogle:()=>kontoPage("google"),khc:()=>kontoPage("hc"),ksave:()=>kontoPage("save"),ktest:()=>kontoPage("test"),kpriv:()=>kontoPage("priv"),kreset:()=>kontoPage("reset"),darst:vDarst,signale:vSignale,funkt:vFunkt,essen:vEssen,planed:vPlanEd,orte:()=>placesCard(),werte:vWerte,form:()=>formCard(todayStr()),nacht:()=>nightCard(todayStr()),quellen:()=>{const o=dbBuild();return o.gate?o.gate:frCard(o.D)+srcPrefCard()+o.stand;},start:vStart,gesund:vGesund,zyklus:vZyklus,konfig:vKonfig,plaene:vPlaene,setup:()=>S.ob?vOnboard():"",check:vCheck,heute:vHeute,log:vLog,plan:vPlan,uebungen:vUebungen,knie:vKnie,kraft:vKraft,ausdauer:vAusdauer,puls:vPuls,cooper:vCooper,sixpack:vSixpack,verlauf:vVerlauf,bibel:vBibel,buecher:vBuecher,planwiz:vPlanWiz,programm:vProgramm,mehr:vMehr,buch:vBuch,frei:vFrei,qv:vQuellen,kdaten:vKoerperDaten,training:vTraining};
+  const views={exlog:vExlog,fasz:vFasz,erg:vErg,wissen:vWissen,kgoogle:()=>kontoPage("google"),khc:()=>kontoPage("hc"),ksave:()=>kontoPage("save"),ktest:()=>kontoPage("test"),kpriv:()=>kontoPage("priv"),kreset:()=>kontoPage("reset"),darst:vDarst,signale:vSignale,funkt:vFunkt,essen:vEssen,planed:vPlanEd,orte:()=>placesCard(),werte:vWerte,form:()=>formCard(todayStr()),nacht:()=>nightCard(todayStr()),quellen:()=>{const o=dbBuild();return o.gate?o.gate:frCard(o.D)+srcPrefCard()+o.stand;},start:vStart,gesund:vGesund,zyklus:vZyklus,konfig:vKonfig,plaene:vPlaene,setup:()=>S.ob?vOnboard():"",check:vCheck,heute:vHeute,log:vLog,plan:vPlan,uebungen:vUebungen,knie:vKnie,kraft:vKraft,puls:vPuls,cooper:vCooper,sixpack:vSixpack,verlauf:vVerlauf,bibel:vBibel,buecher:vBuecher,planwiz:vPlanWiz,programm:vProgramm,mehr:vMehr,buch:vBuch,frei:vFrei,qv:vQuellen,kdaten:vKoerperDaten,training:vTraining};
   const wvX=(v.querySelector(".wvtabs")||{}).scrollLeft||0;
   const dk=S.tab+"|"+(S.active||"")+"|"+(S.hsub||"")+"|"+((S.ob||{}).step||""),dOpen=dk===DET_K?detOpen(v):[];DET_K=dk;
   const extra=pvBanner()+(S.update&&S.tab!=="log"?'<div class="banner info"><b>Update '+esc(S.update)+(S.updateBeta?' (Beta)':'')+' bereit</b><span class="small">Neue App-Version geladen. Deine Daten bleiben.</span><button class="btn sm primary" data-act="appreload" type="button" style="align-self:flex-start">Jetzt neu starten</button></div>':''),page=autoHead(S.tab)+subTabs(S.tab)+(views[S.tab]||vHeute)();
@@ -2645,7 +2617,7 @@ function lookBtns(){const l=lightOn(),b=bunt();return segBtns([[themeVal(l,false
 const AR_INK={kraft:"#c2362c",ausdauer:"#a35400",faszien:"#806000",yoga:"#3a7a1c",essen:"#0a7a50",schlaf:"#0b6a9e",knie:"#6a4fc4",zyklus:"#b52f79"};
 function arI(k){return k&&lightOn()?AR_INK[k]||"":arC(k);}
 const TAB_AR={werte:"schlaf",training:"kraft",heute:"kraft",plan:"kraft",plaene:"kraft",planed:"kraft",orte:"kraft",programm:"kraft",planwiz:"kraft",frei:"kraft",verlauf:"kraft",exlog:"kraft",kraft:"kraft",uebungen:"kraft",
-  puls:"ausdauer",ausdauer:"ausdauer",cooper:"ausdauer",essen:"essen",sixpack:"essen",check:"essen",gesund:"schlaf",form:"schlaf",nacht:"schlaf",fasz:"faszien",knie:"knie",zyklus:"zyklus"};
+  puls:"ausdauer",cooper:"ausdauer",essen:"essen",sixpack:"essen",check:"essen",gesund:"schlaf",form:"schlaf",nacht:"schlaf",fasz:"faszien",knie:"knie",zyklus:"zyklus"};
 const WV_AR={w:"essen",kf:"essen",nk:"essen",np:"essen",sl:"schlaf",r:"ausdauer",v:"ausdauer",pu:"ausdauer",vo:"ausdauer",st:"ausdauer"};
 const TILE_AR={form:"schlaf",night:"schlaf",sleep:"schlaf",rhr:"ausdauer",hrv:"ausdauer",vo2:"ausdauer",cooper:"ausdauer",weight:"essen",waist:"essen",load:"kraft",week:"kraft",exlog:"kraft",cycle:"zyklus"};
 const RING_BUNT={steps:"#ffab3d",dist:"#ffd08a",floors:"#ffe0b3",akcal:"#ff9466",cmw:"#ffab3d",train:"#ff7a70",sleep:"#5cc6f7",food:"#45dca0",prot:"#9af0cf",fib:"#22a873",ferm:"#c6ecc0"};
@@ -3949,10 +3921,10 @@ function vPlan(){
     '<p class="small muted" style="margin-top:8px">Rumpf 10–30 Wdh., Unterarme 12–30 Wdh. in jeder Phase (S. 272). Reihenfolge Basis → Kraft ist meine Strukturierung der Buch-Optionen; Längen unter Pläne › Ziele & Start.</p></div>';
   S.plan.days.slice().sort((a,b)=>wdOfN(a.n)-wdOfN(b.n)).forEach(d=>{
     if(focusOff(d)){const f=dayF(d.n);h+='<div class="card row" style="gap:10px;opacity:.75"><span class="typebadge t-rest">'+wdLab(d.n)+' · Tag '+d.n+'</span><span class="small" style="flex:1"><b>'+tr(f.title)+'</b> · <span class="muted">'+tr(d.type==="kraft"?"Kraft abgewählt":"Ausdauer abgewählt")+'</span></span></div>';return;}
-    h+='<div class="card"><div class="row between"><div><span class="typebadge t-'+d.type+'">'+wdLab(d.n)+' · Tag '+d.n+'</span><h3 style="margin-top:6px">'+esc(d.title)+'</h3><p class="small muted">'+esc(d.type==="cardio"?subFor(d,todayStr()):fzSub(d.sub||""))+' · <span class="pg">'+esc(d.src||"")+'</span></p></div>'+'</div>';
+    h+='<div class="card"><div class="row between"><div><span class="typebadge t-'+d.type+'">'+wdLab(d.n)+' · Tag '+d.n+'</span><h3 style="margin-top:6px">'+esc(d.title)+'</h3><p class="small muted">'+esc(d.type==="cardio"?subFor(d,todayStr()):fzSub(d.sub||""))+' · <span class="pg">'+esc(d.src||"")+'</span></p></div>'+'</div>'+(d.type==="cardio"?czPlan(d):"");
     if(d.ex){
       {
-        h+='<div class="list" style="margin-top:8px">'+d.ex.map(e=>'<div class="it"><div><b>'+esc(e.name)+'</b>'+(e.opt?' <span class="small muted">(optional)</span>':'')+'<div class="src">'+(MUSCLES[e.id]?esc(MUSCLES[e.id][0]):esc(e.group))+' · '+esc(e.src)+'</div>'+((S.cfg.setup||{})[e.id]?'<div class="src">Einstellung: '+esc(S.cfg.setup[e.id])+'</div>':'')+'</div><div style="display:flex;flex-direction:column;gap:4px;align-items:flex-end">'+(e.nr?'<span class="gnr">'+esc(e.nr)+'</span>':'')+'<span class="kind">'+KINDS[e.kind]+'</span></div></div>').join("")+'</div>';
+        h+='<div class="list" style="margin-top:8px">'+d.ex.map(e=>'<div class="it"><div><b>'+esc(e.name)+'</b>'+(e.opt?' <span class="small muted">(optional)</span>':'')+'<div class="src">'+(MUSCLES[e.id]?esc(MUSCLES[e.id][0]):esc(e.group))+' · '+esc(e.src)+'</div>'+((S.cfg.setup||{})[e.id]?'<div class="src">Einstellung: '+esc(S.cfg.setup[e.id])+'</div>':'')+(x=>x?'<div class="src" style="color:var(--fg)">'+tr("zuletzt")+' '+esc(x)+'</div>':'')(lastTxt(e.id))+'</div><div style="display:flex;flex-direction:column;gap:4px;align-items:flex-end">'+(e.nr?'<span class="gnr">'+esc(e.nr)+'</span>':'')+'<span class="kind">'+KINDS[e.kind]+'</span></div></div>').join("")+'</div>';
         const groups={}; d.ex.filter(e=>!e.opt).forEach(e=>groups[e.group]=(groups[e.group]||0)+(SETS[e.kind]||2));
         h+='<div class="pchks">'+planCheck(d.ex)+'</div><p class="small muted">Buch: 2–3 Übungen und 4–9 Arbeitssätze pro Muskelgruppe, mind. 1 Grundübung (engl. S. 183, 188).</p>';
         if(varEx(d,"hotel").length) h+='<details style="margin-top:8px"><summary class="small"><b>Hotel-Variante</b> · Band/Kurzhanteln · in der Einheit den Ort auf Hotel ändern</summary><div class="list">'+varEx(d,"hotel").map(e=>'<div class="it"><div><b>'+esc(e.name)+'</b><div class="src">'+esc(e.group)+' · '+esc(e.alt||"")+'</div></div><span class="kind">'+KINDS[e.kind]+'</span></div>').join("")+'</div></details>';
@@ -9141,7 +9113,7 @@ function prList(before){const best={};Object.values(S.sessions).forEach(s=>{if(!
 /* Stangengewicht: eigenes Feld barKg (früher cfg.bar – kollidierte mit der Navigationsleiste) */
 function barKg(){const v=num(S.cfg.barKg);if(v!=null)return v;return typeof S.cfg.bar==="number"?S.cfg.bar:20;}
 function ktoolsCard(){const P=prList();
-  return '<div class="card stack" style="gap:10px"><h3>🧮 Kraft-Werkzeuge</h3>'+
+  return '<div class="card stack" style="gap:10px"><h3>'+tr("Rechner und Rekorde")+'</h3>'+
     '<div class="eyebrow">Scheibenrechner</div>'+tip("Wozu?","Für Übungen mit der Langhantel: Du gibst das Gesamtgewicht ein, das du heben willst, und wie schwer die Stange ist (meist 20 kg). Die App sagt dir, welche Scheiben du auf jede Seite steckst. Beispiel: 80 kg mit 20-kg-Stange = pro Seite 20 + 10 kg.")+'<div class="grid2"><label class="f">Zielgewicht kg<input id="kt-t" inputmode="decimal" placeholder="z. B. 80" data-kcalc="1"></label><label class="f">Stange kg<input id="kt-b" inputmode="decimal" value="'+esc(String(barKg()))+'" data-kcalc="1"></label></div><div id="kt-plates" class="small">Pro Seite: –</div>'+
     '<div class="eyebrow" style="margin-top:4px">1RM schätzen</div>'+tip("Was ist das 1RM?","1RM ist das Gewicht, das du genau einmal schaffst. Trag einen Satz ein, z. B. 60 kg × 8, und die App schätzt dein 1RM und die passenden Gewichte für mehr Wiederholungen.")+'<div class="grid2"><label class="f">Gewicht kg<input id="kt-w" inputmode="decimal" data-kcalc="1"></label><label class="f">Wiederholungen<input id="kt-r" inputmode="numeric" data-kcalc="1"></label></div><div id="kt-1rm" class="small">–</div>'+
     tip("Woher kommen die Zahlen?","1RM nach der Epley-Formel (Gewicht × (1 + Wdh./30)) – nicht aus dem Buch, das Buch arbeitet ohne 1RM. Aufwärmsätze rechnet das Buch in % deines ersten Arbeitssatzes, nicht des 1RM: ca. 40 % × 6–10, 65 % × 4–8, bei schweren Sätzen zusätzlich 75 % × 2–4, nie nahe ans Versagen (engl. S. 182–183) – stehen bei jeder Übung im Training. Gewicht erhöhen, sobald du die obere Wiederholungszahl sauber schaffst (engl. S. 176).")+
