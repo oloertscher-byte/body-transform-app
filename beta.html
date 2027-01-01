@@ -1100,7 +1100,7 @@ html:not([data-look="bunt"]) .obseg.on{color:var(--accent-ink)}html:not([data-lo
 <script>
 (function(){
 "use strict";
-const APP_VERSION="5.169";
+const APP_VERSION="5.170";
 /* Netz: normal über fetch; schlägt das fehl, über den Browser-fetch der WebView (CORS-fähige Ziele) */
 function xfetch(u,o){return fetch(u,o).catch(e=>{if(window.CapacitorWebFetch&&window.CapacitorWebFetch!==fetch)return window.CapacitorWebFetch(u,o);throw e;});}
 /* ---------------- Grunddaten aus dem Buch ---------------- */
@@ -1292,7 +1292,7 @@ Object.assign(I18N_EN,{"Vorlagen & eigene Pläne":"Templates & your own plans"})
 Object.assign(I18N_EN,{"Nach dem Buch «Protocols» von Andrew D. Huberman":"Based on the book “Protocols” by Andrew D. Huberman","Das Buch erklärt, wie du Schlaf, Training, Ernährung und Stress mit einfachen, wissenschaftlich begründeten Routinen verbesserst.":"The book explains how to improve sleep, training, nutrition and stress with simple, science-based routines.","Jedes Protokoll ist so gebaut, dass es mit wenig Zeit möglichst viel bringt.":"Each protocol is designed to give the most benefit for little time.","Die App nutzt das Buch als Vorlage, damit dein Training einem klaren Plan folgt und du – wie im Buch empfohlen – deine Ergebnisse festhältst und Schritt für Schritt anpasst.":"The app uses the book as its template so your training follows a clear plan and – as the book recommends – you record your results and adjust step by step."});
 Object.assign(I18N_EN,{"Gewicht, Körperfett, Ernährung, Max-Puls":"Weight, body fat, nutrition, max heart rate","Programm, Google, Health Connect, Sicherung":"Program, Google, Health Connect, backup"});
 Object.assign(I18N_EN,{"{0} g reichen ({1} g × fettfreie Masse = {2} g pro Pfund, hochwertiges Protein).":"{0} g is enough ({1} g × lean mass = {2} g per pound, high-quality protein).","Protein ca. {0} g pro kg fettfreier Masse ({1} g pro Pfund); viel Gemüse, etwas Obst, unverarbeitete Kohlenhydrate, gesunde Fette.":"Protein approx. {0} g per kg of lean mass ({1} g per pound); lots of vegetables, some fruit, unprocessed carbs, healthy fats."});
-Object.assign(I18N_EN,{"So liest du die Tabelle":"How to read the table","Du hast kein Körperfett eingetragen. Darum rechnet die App mit drei Annahmen – nimm die Zeile, die am ehesten zu dir passt.":"You haven’t entered your body fat. So the app calculates with three assumptions – pick the row that fits you best.","«Ziel kcal» ist schon der Wert zum Abnehmen: dein Tagesverbrauch minus {0}–{1} kcal, wie im Buch empfohlen. Zusammen mit Krafttraining bleiben die Muskeln, das Fett geht.":"“Target kcal” is already the value for losing weight: your daily burn minus {0}–{1} kcal, as the book recommends. Combined with strength training you keep the muscle and lose the fat.","Dein Tagesverbrauch (Erhaltung) je Annahme:":"Your daily burn (maintenance) per assumption:","Weniger Körperfett heisst bei gleichem Gewicht mehr Muskeln. Muskeln verbrauchen mehr Energie – darum ist der Wert höher, liegt aber immer unter deinem Verbrauch.":"Less body fat at the same weight means more muscle. Muscle burns more energy – so the value is higher, but always below your burn.","Falsche Zeile erwischt? Du nimmst dann langsamer ab, aber nicht zu. Im Zweifel die Zeile mit mehr Körperfett nehmen.":"Picked the wrong row? You’ll lose weight more slowly, but you won’t gain. When in doubt, take the row with more body fat.","Protein: {0} g pro kg fettfreie Masse ({1} g pro Pfund).":"Protein: {0} g per kg of lean mass ({1} g per pound).","Trägst du dein Körperfett oben ein, rechnet die App nur noch mit deinem Wert.":"If you enter your body fat above, the app uses only your value."});
+Object.assign(I18N_EN,{"So liest du die Tabelle":"How to read the table","Du hast kein Körperfett eingetragen. Darum rechnet die App mit drei Annahmen – nimm die Zeile, die am ehesten zu dir passt.":"You haven’t entered your body fat. So the app calculates with three assumptions – pick the row that fits you best.","«Ziel kcal» ist schon der Wert zum Abnehmen: dein Tagesverbrauch minus {0}–{1} kcal, wie im Buch empfohlen. Zusammen mit Krafttraining bleiben die Muskeln, das Fett geht.":"“Target kcal” is already the value for losing weight: your daily burn minus {0}–{1} kcal, as the book recommends. Combined with strength training you keep the muscle and lose the fat.","Dein Tagesverbrauch (Erhaltung) je Annahme:":"Your daily burn (maintenance) per assumption:","Weniger Körperfett heisst bei gleichem Gewicht mehr Muskeln. Muskeln verbrauchen mehr Energie – darum ist der Wert höher, liegt aber immer unter deinem Verbrauch.":"Less body fat at the same weight means more muscle. Muscle burns more energy – so the value is higher, but always below your burn.","Falsche Zeile erwischt? Du nimmst dann langsamer ab, aber nicht zu. Im Zweifel die Zeile mit mehr Körperfett nehmen.":"Picked the wrong row? You’ll lose weight more slowly, but you won’t gain. When in doubt, take the row with more body fat.","Protein: {0} g pro kg fettfreie Masse ({1} g pro Pfund).":"Protein: {0} g per kg of lean mass ({1} g per pound).","Trägst du dein Körperfett unter Profil › Deine Angaben ein, rechnet die App nur noch mit deinem Wert.":"If you enter your body fat under Profile › Your details, the app uses only your value."});
 Object.assign(I18N_EN,{"Mindestens Kraft oder Ausdauer":"At least strength or endurance"});
 Object.assign(I18N_EN,{"Beides kannst du später unter Einstellungen ändern.":"You can change both later under Settings."});
 Object.assign(I18N_EN,{"Ziel: ca. {0} % Körperfett":"Goal: approx. {0} % body fat","Körperfett-Ziel":"Body fat goal","Montag: Körperfett-Check":"Monday: body fat check","Morgens nüchtern wiegen und Bauchumfang auf Nabelhöhe messen – auf der Seite „Körperfett-Ziel“ eintragen. Die App prüft dann, ob deine Kalorien passen.":"Weigh yourself in the morning on an empty stomach and measure your waist at navel height – enter it on the “Body fat goal” page. The app then checks whether your calories fit.","Körperfett-Ziel – dein Fahrplan":"Body fat goal – your roadmap","Jeden Montag: Gewicht + Bauchumfang auf der Seite „Körperfett-Ziel“ – die App passt die Kalorien an.":"Every Monday: weight + waist on the “Body fat goal” page – the app adjusts the calories.","Körperfett-Ziel: Etappen und Körperfett-Richtwerte (Männer ca. {0}–{1} %, Frauen ca. {2}–{3} %): allgemeine Richtwerte":"Body fat goal: stages and body fat guidelines (men approx. {0}–{1} %, women approx. {2}–{3} %): general guidelines","Dein Körperfett-Ziel läuft mit Kaloriendefizit – das dann unbedingt ansprechen.":"Your body fat goal runs on a calorie deficit – be sure to mention that."});
@@ -1503,6 +1503,8 @@ Object.assign(I18N_EN,{"{0} von {1}":"{0} of {1}"});
 /* 5.169 */
 Object.assign(I18N_EN,{"gesichert in Google Drive":"backed up to Google Drive","So rechnet die App dein Ziel":"How the app calculates your target"});
 Object.assign(I18N_EN,{"So rechnet die App":"How the app calculates"});
+/* 5.170 */
+Object.assign(I18N_EN,{"Verbrauch, Kalorien und Protein":"Energy use, calories and protein"});
 /* ---------------- Übersetzen: tr() für Texte, trDom() nach jedem Rendern ---------------- */
 function isEN(){return S&&S.cfg&&S.cfg.lang==="en";}
 function applyLang(){const L=isEN()?L_EN:L_DE;WD.splice(0,7,...L.WD);WDM.splice(0,7,...L.WDM);MON.splice(0,12,...L.MON);document.documentElement.lang=isEN()?"en":"de";}
@@ -1626,9 +1628,10 @@ function spCalc(){
 }
 function spLine(a,b){return '<div class="row between" style="padding:5px 0;flex-wrap:nowrap;gap:10px"><span class="muted">'+a+'</span><b style="text-align:right">'+b+'</b></div>';}
 function vSixpack(){
-  const c=spCalc(),p=c?c.p:spCfg(),t=todayStr(),old=c&&gwOld(p),M=GW_M.find(m=>m[0]===p.mode);
+  const c=spCalc(),p=c?c.p:spCfg(),T0=c&&nutrTarget();if(T0){c.kcal=T0.kcal;c.tdee=T0.tdee;c.prot=T0.prot;c.protHi=T0.protHi;}/* 5.170: überall dasselbe Ziel wie in der Ernährung */
+  const t=todayStr(),old=c&&gwOld(p),M=GW_M.find(m=>m[0]===p.mode);
   if(!c||!p.mode||p.mode==="kein"){return '<div class="card stack" style="gap:12px"><div><div class="eyebrow">'+tr("Gewichtsziel")+'</div><h2 style="margin-top:2px">'+tr(p.mode==="kein"?"Kein Gewichtsziel":"Was soll dein Gewicht machen?")+'</h2></div><p style="margin:0">'+tr("Abnehmen, halten oder zunehmen: Die App rechnet daraus deine Kalorien, die Etappen und das Datum.")+'</p>'+
-    (c?'<p class="keep" style="margin:0">'+tr("Bis dahin rechnet sie mit Halten: {0} kcal pro Tag.").replace("{0}",c.kcal)+'</p>':'')+'<button type="button" class="btn primary block" data-act="gwedit">'+tr("Ziel festlegen")+'</button></div>';}
+    (c?'<p class="keep" style="margin:0">'+tr("Bis dahin rechnet sie mit Halten: {0} kcal pro Tag.").replace("{0}",c.kcal)+'</p>':'')+'<button type="button" class="btn primary block" data-act="gwedit">'+tr("Ziel festlegen")+'</button></div>'+nutCalc();}
   const eta=w=>gwDate(addDays(t,Math.ceil(w*7))),box=(l,v,u,x)=>'<div><div class="small muted">'+l+'</div><b class="num" style="font-size:1.35rem">'+v+'</b> <span class="small muted">'+u+'</span><div class="small muted">'+x+'</div></div>',kf=w=>c.guess?'':'≈ '+Math.round((1-c.ffm/w)*100)+' % KFA';
   let h='<div class="card"><div class="eyebrow">'+tr("Gewichtsziel")+'</div><h2 style="margin-top:2px">'+tr(M[1])+'</h2>'+wtNote();
   if(p.mode==="halten"){const b=gwBand(p.w0),inb=c.wNow>=b[0]&&c.wNow<=b[1],q=Math.max(0,Math.min(1,(c.wNow-(b[0]-(b[1]-b[0])/2))/(2*(b[1]-b[0]))));
@@ -1667,7 +1670,7 @@ function vSixpack(){
     '<li>Viel Gemüse, etwas Obst, unverarbeitete Kohlenhydrate, gesunde Fette. <span class="pg">S. 260–264</span></li>'+
     '<li>Tracken per App ist gut; nicht jeden Tag perfekt, aber regelmässig prüfen. <span class="pg">S. 263–264</span></li>'+
     '<li>Schlaf: Fortschritt passiert in der Erholung, v. a. im Schlaf. <span class="pg">S. 228</span></li>'+
-    '<li>Supplemente braucht es nicht. <span class="pg">S. 269</span></li></ul>')+'</div>';
+    '<li>Supplemente braucht es nicht. <span class="pg">S. 269</span></li></ul>')+'</div>'+nutCalc();
 
   // Protein-Spickzettel
   {const P=[["Skyr nature / Magerquark","250 g","27–30"],["Hüttenkäse","200 g","24"],["Pouletbrust","150 g","34"],["Lachs / Thunfisch","150 g","30–35"],["mageres Rindfleisch","150 g","32"],["Eier","3 Stück","19"],["Tofu","200 g","25–30"],["Linsen (gekocht)","200 g","18"],["Proteinpulver","30 g","24"]];
@@ -6663,7 +6666,7 @@ function vEssen(){const t=todayStr(),d=esDay(),T=nutrTarget(),L=foodDay(d),A=esS
   if(!T)h+='<p class="small" style="margin:0">'+tr("Für dein Kalorienziel braucht die App dein Körperfett. Kennst du es ungefähr?")+'</p>'+
     '<p class="small" style="margin:0">'+tr("Eintragen unter Profil › Deine Angaben.")+'</p>'+
     '<button class="btn sm ghost" data-act="foodguess" type="button">'+tr("Weiss ich nicht – Richtwert nehmen")+'</button>';
-  h+='</div>';
+  h+='</div>'+goalRow(T);
   /* Fermentiertes: nur antippen */
   {const n=fmDay(d);h+='<div class="card esfm"><div style="flex:1 1 130px;min-width:0"><h3 style="margin:0">'+tr("Fermentiertes")+'</h3><span class="small muted">'+tr("Kefir, Joghurt, Sauerkraut, Kimchi")+'</span></div><div class="row" style="gap:8px;align-items:center;flex-wrap:nowrap"><button type="button" class="btn esadd" data-act="es-fm" data-n="-1" aria-label="'+tr("Eine Portion weniger")+'"'+(n?'':' disabled')+'>−</button><b class="num" id="es-fm" style="white-space:nowrap'+(n>=FM_GOAL?';color:var(--ok)':'')+'" aria-label="'+tr("{0} von {1} Portionen").replace("{0}",n).replace("{1}",FM_GOAL)+'">'+n+' / '+FM_GOAL+'</b><button type="button" class="btn primary esadd" data-act="es-fm" data-n="1" aria-label="'+tr("Eine Portion mehr")+'">＋</button></div></div>';}
   ES_M.forEach(([m,lab])=>{const M=L.map((x,i)=>[x,i]).filter(y=>esMeal(y[0])===m),s=esSum(M.map(y=>y[0]));
@@ -6674,12 +6677,12 @@ function vEssen(){const t=todayStr(),d=esDay(),T=nutrTarget(),L=foodDay(d),A=esS
   h+='<div class="card list ilist"><button type="button" class="it irow" data-act="es-favs"><span class="mi">★</span><span style="flex:1;min-width:0"><b style="display:block">'+tr("Favoriten & Gerichte")+'</b><span class="src" style="display:block">'+tr("Lieblingsessen antippen, eigene Gerichte erstellen")+'</span></span><span class="muted">›</span></button></div>';
   const y=addDays(d,-1);if(!L.length&&foodDay(y).length)h+='<button type="button" class="btn block" data-act="es-copy">'+tr("Vom Vortag kopieren")+'</button>';
   nutCheck();if(hcP()&&S.cfg.hc&&!nutOk()&&!(H.k||H.p))h+='<div class="card stack" style="gap:10px"><h3>'+tr("Übernehmen von MyFitnessPal, Cronometer, Yazio usw.")+'</h3>'+tip(tr("Was passiert dabei?"),'<p>'+tr("Du erfasst dein Essen in einer anderen App? Dann musst du es hier nicht nochmals eintragen.")+'</p><p>'+tr("Schalte in der anderen App zuerst Health Connect ein. Tippe dann hier auf «Freigabe erteilen» und erlaube «Ernährung». Beim nächsten Laden holt diese App Kalorien, Protein und Ballaststoffe von dort.")+'</p><p>'+tr("Die App liest nur und ändert in der anderen App nichts.")+'</p>')+'<button class="btn block" data-act="foodperm" type="button">'+tr("Freigabe erteilen")+' · Health Connect</button></div>';
-  /* 5.89 (Olivers Wunsch): alles zur Ernährung an einem Ort */
-  h+='<div class="eyebrow" style="margin-top:6px">'+tr("Ziele & Einstellungen")+'</div>';
+  return h;}
+/* 5.170 (Olivers Wunsch): Gewichtsziel, Kalorien und Protein sind eine Zeile direkt unter den Tageswerten; die Rechnung steht auf der Seite Gewichtsziel (nutCalc) */
+function nutCalc(){const T=nutrTarget();
   const zt=!T?'':'<p class="small muted">'+(T.mode==="ab"&&T.lo!==T.hi?tr("Ziel: "+T.lo+"–"+T.hi+" kcal (Verbrauch ca. "+T.tdee+" minus 300–500)."):tr("Ziel: {0} kcal, dein Verbrauch ist ca. {1} kcal.").replace("{0}",T.kcal).replace("{1}",T.tdee)+(actIncl()?"":" "+tr("Training kommt an dem Tag dazu, an dem du es machst."))+(T.mode?"":" "+tr("Ohne Gewichtsziel rechnet die App mit Halten.")))+(T.guess?' '+tr("Mit Richtwert fürs Körperfett gerechnet – trag deinen Wert unter Profil › Deine Angaben ein, dann wird es genauer."):'')+'</p>';
-  if(modOn("sixpack"))h+='<div class="card list ilist">'+navRow('data-tab="sixpack"',ICONS.sixpack,"Gewichtsziel",tr("Abnehmen, halten oder zunehmen"))+'</div>';
-  h+=nutMore(T,zt)+'<p class="small muted keep" style="margin:0 2px">'+tr("Gewicht, Körperfett und Aktivität änderst du unter Profil › Deine Angaben.")+'</p>';
-  return h+'<p class="small muted" style="margin:0 2px">'+tr("Nährwerte: Schweizer Nährwertdatenbank (BLV)")+' V '+BLV_VER+' · Open Food Facts (ODbL)</p>';}
+  return nutMore(zt);}
+function goalRow(T){return modOn("sixpack")?'<div class="card list ilist">'+navRow('data-tab="sixpack"',ICONS.sixpack,"Gewichtsziel",T?[({ab:tr("Abnehmen"),zu:tr("Zunehmen"),halten:tr("Halten")})[T.mode],T.kcal+' kcal',protTxt(T)+' g '+tr("Protein")].filter(Boolean).join(' · '):tr("Abnehmen, halten oder zunehmen"))+'</div>':nutCalc();}
 /* ---------- Fenster «Hinzufügen»: liegt ausserhalb der Seite, damit ein Neuzeichnen im Hintergrund das Tippen nicht stört ---------- */
 let ES=null;
 function esClose(){ES=null;const e=$("essheet");if(e)e.remove();}
@@ -6691,7 +6694,7 @@ function esOpen(o){fabClose();esClose();ES=Object.assign({v:"list",q:"",d:esDay(
 function esDraw(){const b=document.querySelector("#essheet .essh");if(!b||!ES)return;const lab=(ES_M.find(x=>x[0]===ES.m)||ES_M[3])[1];
   let h='<div class="row between" style="flex-wrap:nowrap;align-items:center;margin-bottom:12px">'+((ES.v!=="list"||ES.dish)&&!ES.only?'<button type="button" class="btn sm ghost" data-es="back" aria-label="'+tr("Zurück")+'">‹</button>':'')+'<h2 style="margin:0;flex:1;min-width:0">'+tr(ES.v==="own"?"Eigenes Lebensmittel":ES.v==="kcal"?"Nur kcal eintragen":ES.v==="name"?"Als Mahlzeit speichern":ES.v==="dish"?(ES.dish.id?"Gericht bearbeiten":"Neues Gericht"):ES.dish?"Zutat hinzufügen":lab)+'</h2><button type="button" class="btn sm ghost" data-es="x" aria-label="'+tr("Schliessen")+'">✕</button></div>';
   h+=ES.v==="food"?esFoodHtml():ES.v==="dish"?esDishHtml():ES.v==="own"?esOwnHtml():ES.v==="kcal"?esKcalHtml():ES.v==="name"?'<label class="f">'+tr("Name")+'<input id="es-mn" maxlength="60" placeholder="'+tr("z. B. Müesli mit Beeren")+'"></label><button type="button" class="btn primary block" data-es="mealsave" style="margin-top:12px">'+tr("Speichern")+'</button>':
-    '<div class="esqr"><input id="es-q" type="search" enterkeyhint="search" autocomplete="off" value="'+esc(ES.q)+'" placeholder="'+tr("Suchen …")+'" aria-label="'+tr("Lebensmittel oder Strichcode-Nummer")+'"><button type="button" class="btn primary esscan" data-es="scan" aria-label="'+tr("Mit der Kamera scannen")+'">'+ES_SCAN+'<span>'+tr("Scannen")+'</span></button></div><div class="row esacts">'+(ES.dish?'':'<button type="button" class="btn sm" data-es="kcal">'+tr("Nur kcal")+'</button><button type="button" class="btn sm" data-es="dishnew">＋ '+tr("Gericht")+'</button>')+'<button type="button" class="btn sm" data-es="own" aria-label="'+tr("Eigenes Lebensmittel")+'">＋ '+tr("Eigenes")+'</button></div><div id="es-res"></div>';
+    '<div class="esqr"><input id="es-q" type="search" enterkeyhint="search" autocomplete="off" value="'+esc(ES.q)+'" placeholder="'+tr("Suchen …")+'" aria-label="'+tr("Lebensmittel oder Strichcode-Nummer")+'"><button type="button" class="btn primary esscan" data-es="scan" aria-label="'+tr("Mit der Kamera scannen")+'">'+ES_SCAN+'<span>'+tr("Scannen")+'</span></button></div><div class="row esacts">'+(ES.dish?'':'<button type="button" class="btn sm" data-es="kcal">'+tr("Nur kcal")+'</button><button type="button" class="btn sm" data-es="dishnew">＋ '+tr("Gericht")+'</button>')+'<button type="button" class="btn sm" data-es="own" aria-label="'+tr("Eigenes Lebensmittel")+'">＋ '+tr("Eigenes")+'</button></div><div id="es-res"></div><p class="small muted" style="margin:16px 2px 0">'+tr("Nährwerte: Schweizer Nährwertdatenbank (BLV)")+' V '+BLV_VER+' · Open Food Facts (ODbL)</p>';
   b.innerHTML=h;b.scrollTop=0;if(ES.v==="list")esRes();else if(isEN())trDom(b);}
 function esRow(f,i){const on=fFav(f.id);return '<div class="it row between eslr"><button type="button" class="esit esmb row between" data-es="pick" data-i="'+i+'"><span class="esn">'+esc(f.n)+(f.b||f.own?'<small>'+esc(f.dish?tr("Gericht"):f.own?tr("Eigenes"):f.b)+'</small>':'')+'</span><span class="small muted" style="white-space:nowrap">'+(f.dish?'<b class="num">'+fVals(f,f.pt).k+'</b> '+tr("kcal/Portion"):'<b class="num">'+Math.round(f.h[0]||0)+'</b> kcal/100 '+(f.q&&f.q!==1?"g":f.u))+'</span></button>'+esStar(on,'data-es="favi" data-i="'+i+'"')+'</div>';}
 function esStar(on,at){return '<button type="button" class="esstar'+(on?' on':'')+'" '+at+' aria-pressed="'+on+'" aria-label="'+tr("Favorit")+'">'+(on?'★':'☆')+'</button>';}
@@ -8322,7 +8325,9 @@ function kontoPage(k){let h='';
   return h;}
 /* Körper & Ernährung (5.28, Olivers Wunsch 18.12.2026): Health Connect, Körperdaten, Ernährung – vorher alles unter «Konto & Daten» */
 function kdPage(sec){
-  const c=S.cfg; const w=num(c.weight), k=num(c.kfa);
+  const c=S.cfg;let w=num(c.weight),k=num(c.kfa);
+  /* 5.170: gleiche Grundlage wie das Ziel (nutrTarget), sonst stehen auf der Seite Gewichtsziel zwei verschiedene Zahlen */
+  if(sec==="nut"&&(c.sp||{}).mode&&!gwOld(spCfg())){const x=spCalc();if(x){w=x.p.w0;if(k!=null&&x.p.kfa0!=null)k=x.p.kfa0;}}
   let nut='<p class="small">Körperfett unbekannt? Das Buch empfiehlt eine kostenlose Schätzung über Vergleichsfotos im Internet; genauere Messungen gibt es, sind aber teuer (S. 261–262). Bis dahin als Orientierung:</p>';
   if(w&&k==null){nut+='<div class="tbl"><table><thead><tr><th>Annahme KFA</th><th class="num">kcal zum Abnehmen</th><th class="num">Protein</th></tr></thead><tbody>'+[18,22,26].map(kk=>{const ffm=w*(1-kk/100),td=(370+21.6*ffm)*(+c.act||1.55);return '<tr><td>'+kk+' %</td><td class="num">'+Math.round(td-500)+'–'+Math.round(td-300)+'</td><td class="num">'+protTxt({prot:Math.round(2.2*ffm),protHi:protHi(w,ffm)})+' g</td></tr>';}).join('')+'</tbody></table></div><p class="small muted" style="margin-top:6px">Beispielwerte, nicht dein gemessener Wert. Mit einer Körperfettwaage oder einem DEXA-Scan wird es genauer.</p>'+kfaTabTip(w,c);}
   if(w&&k!=null){
@@ -8332,7 +8337,7 @@ function kdPage(sec){
       '<tr><td>'+tr("Grundumsatz")+'</td><td class="num">'+Math.round(bmr)+' kcal</td></tr>'+
       '<tr><td>'+tr("Verbrauch")+'<br><span class="small muted">'+tr("Alltag")+': '+actName()+'</span></td><td class="num">'+Math.round(tdee)+' kcal</td></tr>'+
       (T=>!T?'':'<tr><td><b>'+tr("Dein Ziel")+'</b> · '+tr(({ab:"Abnehmen",zu:"Zunehmen",halten:"Halten"})[T.mode]||"ohne Gewichtsziel")+'</td><td class="num"><b>'+T.kcal+' kcal</b></td></tr>')(nutrTarget())+
-      '<tr><td><b>Protein</b><br><span class="small muted">'+tr("2,2 g pro kg fettfreie Masse bis 2,2 g pro kg Gewicht")+'</span></td><td class="num"><b>'+protTxt({prot:Math.round(2.2*ffm),protHi:protHi(w,ffm)})+' g</b></td></tr></tbody></table></div>'+
+      '<tr><td><b>Protein</b><br><span class="small muted">'+tr("2,2 g pro kg fettfreie Masse bis 2,2 g pro kg Gewicht")+'</span></td><td class="num"><b>'+protTxt(nutrTarget()||{prot:Math.round(2.2*ffm),protHi:protHi(w,ffm)})+' g</b></td></tr></tbody></table></div>'+
       '<p class="small muted" style="margin-top:6px">Richtwert, nicht jeden Tag zählen. Ab und zu mit einer App prüfen (S. 263–264).</p>';
   }
   if(sec==="nut")return nut;
@@ -8348,10 +8353,10 @@ function kdPage(sec){
     '</div>';
   return h;}
 
-/* 5.169 (Olivers Wunsch): Seite «Deine Angaben» = nur noch die Eingaben, oberste Zeile im Profil; Kalorien & Protein stehen in der Ernährung (nutMore) */
+/* 5.169 (Olivers Wunsch): Seite «Deine Angaben» = nur noch die Eingaben, oberste Zeile im Profil; Kalorien & Protein stehen beim Gewichtsziel (nutMore, 5.170) */
 function myLine(){const c=S.cfg,w=num(c.weight),k=num(c.kfa);return [c.name?esc(c.name):'',c.age?esc(c.age)+' '+tr("J."):'',w?fmtKg(w)+' kg':'',c.height?esc(c.height)+' cm':'',k!=null?fmtKg(k)+' %':''].filter(Boolean).join(' · ')||tr("noch nichts eingetragen");}
 function vKoerperDaten(){return kdPage("form")+(modOn("sixpack")&&!area("essen")?'<div class="card list ilist">'+navRow('data-tab="sixpack"',ICONS.sixpack,"Gewichtsziel",tr("Abnehmen, halten oder zunehmen"))+'</div>':'');}
-function nutMore(T,info){return uiMore("kpr",tr("Kalorien & Protein"),T?T.kcal+' kcal · '+protTxt(T)+' g '+tr("Protein"):tr("So rechnet die App dein Ziel"),'<div class="eyebrow">'+tr("So rechnet die App")+'</div>'+(info||"")+kdPage("nut"));}
+function nutMore(info){return uiMore("kpr",tr("So rechnet die App"),tr("Verbrauch, Kalorien und Protein"),'<div class="eyebrow">'+tr("Kalorien & Protein")+'</div>'+(info||"")+kdPage("nut")+'<p class="small muted keep" style="margin:0">'+tr("Gewicht, Körperfett und Aktivität änderst du unter Profil › Deine Angaben.")+'</p>');}
 /* 5.46: Olivers Wunsch – Tabelle «Annahme KFA» in einer Infozeile zum Ausklappen erklären (Buch engl. S. 200–203) */
 function kfaTabTip(w,c){const act=+c.act||1.55,erh=kk=>Math.round((370+21.6*w*(1-kk/100))*act);
   return tip(tr("So liest du die Tabelle"),'<ul class="tight">'+
@@ -8361,7 +8366,7 @@ function kfaTabTip(w,c){const act=+c.act||1.55,erh=kk=>Math.round((370+21.6*w*(1
     '<li>'+tr("Weniger Körperfett heisst bei gleichem Gewicht mehr Muskeln. Muskeln verbrauchen mehr Energie – darum ist der Wert höher, liegt aber immer unter deinem Verbrauch.")+'</li>'+
     '<li>'+tr("Falsche Zeile erwischt? Du nimmst dann langsamer ab, aber nicht zu. Im Zweifel die Zeile mit mehr Körperfett nehmen.")+'</li>'+
     '<li>'+tr("Protein: mindestens 2,2 g pro kg fettfreie Masse, bis 2,2 g pro kg Körpergewicht.")+'</li>'+
-    '<li>'+tr("Trägst du dein Körperfett oben ein, rechnet die App nur noch mit deinem Wert.")+'</li></ul>');}/* keine Quellenangabe im UI – Quellen stehen im Quellenverzeichnis (Olivers Wunsch, 5.24) */
+    '<li>'+tr("Trägst du dein Körperfett unter Profil › Deine Angaben ein, rechnet die App nur noch mit deinem Wert.")+'</li></ul>');}/* keine Quellenangabe im UI – Quellen stehen im Quellenverzeichnis (Olivers Wunsch, 5.24) */
 
 /* 5.49: Programm = wie du trainierst (Ziele inkl. Women’s Health, Trainingsart, Startdatum, Ruhetag, Phasen) – im Tab Training, Olivers Entscheid */
 function vProgramm(){const c=S.cfg,env=(c.setup&&c.setup.env)||"gym",wk=!!(S.plan&&S.plan.wk);
