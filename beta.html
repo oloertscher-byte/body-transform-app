@@ -24,7 +24,6 @@
   --accent:#2ee59d; --accent-ink:#03140c; --accent-soft:rgba(46,229,157,.14);
   --cardio:#ff4d5e; --cardio-soft:rgba(255,77,94,.15); --mob:#4cc9f0; --mob-soft:rgba(76,201,240,.14); --pause:#ffb547; --pause-soft:rgba(255,181,71,.14);
   --warn:#ffa14a; --ok:#2ee59d; color-scheme:dark}
-
 *{box-sizing:border-box}
 html,body{background:var(--bg)}
 body{color:var(--fg);font:15px/1.5 var(--f-body);-webkit-text-size-adjust:100%}
@@ -40,7 +39,6 @@ p{margin:0}
 .small{font-size:.9rem}
 .eyebrow{font-family:var(--f-display);font-weight:600;font-size:.82rem;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
 a{color:var(--accent)}
-
 /* Header */
 .top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--surface);border-bottom:1px solid var(--line)}
 .top .wrap{display:flex;align-items:center;gap:10px;padding-block:10px}
@@ -50,7 +48,6 @@ a{color:var(--accent)}
 .pill.cloud .dot{background:var(--ok)}
 .pill.local .dot{background:var(--warn)}
 .pill[hidden]{display:none}.pill.err{color:var(--cardio);cursor:pointer}.pill.err .dot{background:var(--cardio)}
-
 main{padding-block:16px calc(96px + env(safe-area-inset-bottom,0px))}
 main.has-timer{padding-bottom:calc(160px + env(safe-area-inset-bottom,0px))}
 .stack{display:flex;flex-direction:column;gap:14px}
@@ -58,7 +55,6 @@ main.has-timer{padding-bottom:calc(160px + env(safe-area-inset-bottom,0px))}
 .between{justify-content:space-between}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px}
 .card.flat{background:transparent;border-style:dashed}
-
 /* Tabs */
 .tabs{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--surface);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
 .tabs .wrap{display:grid;grid-template-columns:repeat(var(--ntab,5),1fr)}
@@ -68,10 +64,8 @@ main.has-timer{padding-bottom:calc(160px + env(safe-area-inset-bottom,0px))}
 .vdot{position:absolute;top:50%;width:20px;height:20px;margin:-10px 0 0 -10px;border-radius:50%;background:var(--surface);border:4px solid var(--c);box-shadow:0 0 10px var(--c)}
 .vlab{position:relative;height:18px;font-size:.72rem;color:var(--muted);margin-top:6px}.vlab span{position:absolute;white-space:nowrap}.vlab span:first-child{left:0}.vlab span:last-child{right:0}.vlab span:nth-child(2){transform:translateX(-50%);font-weight:600;color:var(--fg)}
 .vbadge{display:inline-block;padding:3px 10px;border-radius:99px;font-weight:700;font-size:.82rem;background:color-mix(in srgb,var(--c) 20%,transparent);color:color-mix(in srgb,var(--c) 40%,var(--fg))}
-
 #hdr{transition:opacity .2s,transform .2s}
 .obdots{display:flex;gap:6px;justify-content:center;margin:6px 0 4px}.obdots i{width:22px;height:5px;border-radius:3px;background:var(--surface-2)}.obdots i.done{background:color-mix(in srgb,var(--accent) 55%,transparent)}.obdots i.now{background:var(--accent);width:34px}
-
 .swrow{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 0;cursor:pointer;position:relative}
 .swrow input{position:absolute;opacity:0;pointer-events:none;width:1px;height:1px;right:0}
 .swrow .sw{flex:none;width:46px;height:28px;border-radius:14px;background:var(--surface-2);border:1px solid var(--line);position:relative;transition:background .2s}
@@ -141,14 +135,12 @@ main.has-timer{padding-bottom:calc(160px + env(safe-area-inset-bottom,0px))}
 .prow{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line)}
 .prow:first-child{border-top:0}
 .prow .pd{width:10px;height:10px;border-radius:50%;background:#ff4d6d;flex:none}
-
 #view{overflow-x:clip}
 .gnr{overflow-wrap:break-word}
 .dayrow svg{width:24px;height:24px}
 .tabs button{appearance:none;border:0;background:none;color:var(--muted);font:600 .72rem/1.1 var(--f-body);min-width:0;padding:10px 1px 9px;letter-spacing:-.01em;display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer}
 .tabs button svg{width:22px;height:22px}
 .tabs button[aria-current="page"]{color:var(--accent)}
-
 /* Buttons & inputs */
 button{font:inherit}
 .btn{appearance:none;border:1px solid var(--line);background:var(--surface-2);color:var(--fg);border-radius:8px;padding:9px 14px;font-weight:600;cursor:pointer;min-height:42px}
@@ -165,7 +157,6 @@ label.f{display:flex;flex-direction:column;gap:4px;font-size:.84rem;color:var(--
 .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 .check{display:flex;gap:10px;align-items:flex-start;padding:8px 0;cursor:pointer}
 .check input{width:22px;height:22px;min-height:0;flex:none;margin-top:1px;accent-color:var(--mob)}
-
 /* Week strip */
 .blockbar{display:grid;gap:3px;margin-top:10px}
 .blockbar span{height:10px;border-radius:2px;background:var(--accent-soft)}
@@ -175,14 +166,12 @@ label.f{display:flex;flex-direction:column;gap:4px;font-size:.84rem;color:var(--
 .blockbar span.now{outline:2px solid var(--fg);outline-offset:1px}
 .legend{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px}
 .legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
-
 /* Banners */
 .banner{border-radius:var(--r);padding:12px 14px;border:1px solid;display:flex;flex-direction:column;gap:4px}
 .banner.pause{background:var(--pause-soft);border-color:var(--pause)}
 .banner.info{background:var(--accent-soft);border-color:var(--accent)}
 .banner.warn{background:var(--cardio-soft);border-color:var(--cardio)}
 .banner b{font-family:var(--f-display);font-size:1.05rem;letter-spacing:.02em}
-
 /* Day chips (plate colours) */
 .typebadge{display:inline-flex;align-items:center;gap:6px;font:600 .74rem/1 var(--f-body);letter-spacing:.06em;text-transform:uppercase;border-radius:4px;padding:4px 7px}
 .t-kraft{background:var(--accent-soft);color:var(--accent)}
@@ -214,7 +203,6 @@ label.f{display:flex;flex-direction:column;gap:4px;font-size:.84rem;color:var(--
 .st-today{background:var(--fg);color:var(--bg)}
 .st-miss{background:var(--cardio-soft);color:var(--cardio)}
 .st-rest{color:var(--muted)}
-
 /* Exercise logger */
 .ex{display:flex;flex-direction:column;gap:10px}
 .ex .head{display:flex;gap:10px;align-items:flex-start;justify-content:space-between}
@@ -239,14 +227,12 @@ input.setup{min-height:34px;padding:5px 9px;font-size:.84rem;border-style:dashed
 .src{font-size:.74rem;color:var(--muted)}
 .skipped{opacity:.55}
 .clock{font:700 1.6rem/1 var(--f-mono);font-variant-numeric:tabular-nums}
-
 /* Timer bar */
 .timerbar{position:fixed;left:0;right:0;bottom:calc(58px + env(safe-area-inset-bottom,0px));z-index:6;background:var(--fg);color:var(--bg)}
 .timerbar .wrap{display:flex;gap:10px;align-items:center;padding-block:10px}
 .timerbar .clock{flex:1}
 .timerbar .btn{background:transparent;color:var(--bg);border-color:color-mix(in srgb,var(--bg) 40%,transparent)}
 .timerbar.done{background:var(--mob);color:#fff}
-
 /* Tables / charts */
 .tbl{overflow-x:auto}
 table{border-collapse:collapse;width:100%;font-size:.88rem}
@@ -258,7 +244,6 @@ svg.chart text{fill:var(--muted);font:11px var(--f-mono)}
 .list .it{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line)}
 .list .it:last-child{border-bottom:0}
 .list .it > div{min-width:0}
-
 /* Bible */
 .bible h3{margin-bottom:6px}
 .bible ul{margin:6px 0 0;padding-left:20px;display:flex;flex-direction:column;gap:5px}
@@ -269,7 +254,6 @@ details.card > summary::-webkit-details-marker{display:none}
 details.card > summary::after{content:"+";font:700 1.3rem/1 var(--f-display);color:var(--muted)}
 details.card[open] > summary::after{content:"–"}
 details.card[open] > summary{margin-bottom:10px}
-
 .pap tr td:first-child{border-left:4px solid transparent}.pap tr.b-g td:first-child{border-left-color:#7cc46a}.pap tr.b-y td:first-child{border-left-color:#e3c84a}.pap tr.b-o td:first-child{border-left-color:#e8a25c}.pap tr.b-r td:first-child{border-left-color:#e06a6a}.pap tr.is-me td{background:var(--accent-soft,rgba(60,100,220,.12));font-weight:700}.pill.pme,.pill.pbest,.pill.pgoal{font-size:.7rem;padding:1px 6px;margin-left:2px}.pill.pme{background:var(--accent);color:var(--accent-ink)}.pill.pgoal{background:#7cc46a;color:#123}
 .ctbl td,.ctbl th{white-space:nowrap;padding-left:5px;padding-right:5px}.ctbl{font-size:.92em}
 .confirm{display:flex;gap:8px;flex-wrap:wrap;align-items:center;background:var(--cardio-soft);border-radius:8px;padding:8px 10px}
@@ -448,7 +432,6 @@ details.tip{border:0;background:var(--surface-2)}
 .hrm{background:radial-gradient(120% 70% at 50% 0%,color-mix(in srgb,var(--zc) 16%,#121820) 0%,#0b0e13 75%);box-shadow:none;border-radius:22px;transition:background .8s}
 .hrm-chip.tgt{background:rgba(255,255,255,.06);color:#c9d1da}
 .hrm-sub{color:#8f9aa6}
-
 /* Montags-Check */
 .ci-back{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.6);display:flex;align-items:flex-end;justify-content:center;animation:ciFade .2s ease}
 .ci-sheet{width:100%;max-width:640px;max-height:92vh;overflow-y:auto;background:var(--surface);border-radius:22px 22px 0 0;padding:10px 16px calc(18px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:12px;animation:ciUp .25s ease}
@@ -461,7 +444,6 @@ details.tip{border:0;background:var(--surface-2)}
 body.ci-open{overflow:hidden}
 @keyframes ciUp{from{transform:translateY(40px);opacity:.4}to{transform:none;opacity:1}}
 @keyframes ciFade{from{opacity:0}to{opacity:1}}
-
 .cigrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .citile{background:var(--surface);border-radius:18px;padding:12px;display:flex;flex-direction:column;gap:2px;min-width:0}
 .citile .tl{font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
@@ -492,10 +474,8 @@ div.cispk{height:34px;display:flex;align-items:center}
 .tgt-win{transition:left .5s ease,width .5s ease}
 html.insetup .tabs{display:none}
 html.insetup main{padding-bottom:calc(30px + env(safe-area-inset-bottom,0px))}
-
 .mgroup{display:flex;flex-direction:column;gap:8px}
 .mgroup>.eyebrow{padding-left:4px}
-
 .picker{display:flex;flex-direction:column;gap:6px;margin-top:10px;padding:12px;border-radius:14px;background:var(--surface-2);border:1px solid var(--line)}
 .picker input{width:100%}
 .pickl{display:flex;flex-direction:column;gap:4px}
@@ -525,7 +505,6 @@ html.insetup main{padding-bottom:calc(30px + env(safe-area-inset-bottom,0px))}
 .frt td:nth-child(2){text-align:right;white-space:nowrap}
 .frt td:nth-child(3){text-align:right;color:var(--muted)}
 .hseg button{padding-left:4px;padding-right:4px}
-
 /* Wischkarten (Training) – grosse Ziele, Hauptknopf unten in der Daumenzone */
 .swc{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 -16px;padding:2px 16px 4px;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
 .swc::-webkit-scrollbar{display:none}
@@ -809,7 +788,6 @@ html.hascrumb #hdr{display:flex;align-items:center;gap:2px;text-transform:none;l
 .foodsum>div{background:var(--surface-2);border-radius:12px;padding:10px;text-align:center}
 .foodsum b{display:block;font-family:var(--f-display);font-size:1.5rem}
 .foodsum span{font-size:.8rem;color:var(--muted)}
-
 /* Bild-in-Bild: nur der Puls, gross */
 #pipv{display:none}
 body.pip{overflow:hidden}
@@ -827,7 +805,6 @@ body.pip #pipz{font-size:min(15vh,9vw);font-weight:700;white-space:nowrap;max-wi
 .whbd{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}.whbd b{font:700 1.7rem var(--f-display);line-height:1}.whbd span{font-size:.72rem;color:var(--muted)}
 .whbt{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}.whbt>b{font-size:1.05rem}
 .hhint{margin:2px 0 10px}.hhint summary{font-size:.85rem;color:var(--muted);cursor:pointer;list-style:none}.hhint summary::before{content:"ⓘ ";color:var(--tc)}.hhint p{margin:6px 0 0}
-
 /* 5.66: Tagesansicht «Tage» und Schlaf-Grafik */
 .tghead{gap:10px;display:flex;flex-direction:column}.tgdate{font-size:1.05rem;display:block}
 .tgpick{position:relative;display:inline-block;cursor:pointer}.tgpick input{position:absolute;inset:0;opacity:0;width:100%;cursor:pointer}
@@ -857,7 +834,6 @@ button.tgm{font:inherit;color:inherit;text-align:left;cursor:pointer}
 .plcard.on{border:2px solid var(--accent)}.plmore{font-size:1.2rem;line-height:1;padding:4px 10px}
 .pedwk{display:flex;align-items:center;gap:10px}.pedwd{width:34px;font-weight:600;color:var(--muted)}.pedwk select{flex:1}
 .pedday{display:flex;align-items:center;gap:8px;width:100%;border:0;background:transparent;color:inherit;font:inherit;text-align:left;padding:0;cursor:pointer;flex-wrap:wrap}.pedday b{flex:1;min-width:0}.pedday .chev{margin-left:auto;color:var(--muted)}
-
 /* 5.73 Ernährung */
 .eshead{flex-wrap:nowrap;align-items:center;padding:10px 12px}
 .esbig{font:700 2.2rem/1 var(--f-display)}
@@ -910,7 +886,6 @@ details.umore>summary b{font-size:1rem}
 .umore .card{background:none;border:0;padding:0;margin:0;box-shadow:none}
 /* 5.84 Faszien-Videos */
 .fzrow{display:flex;align-items:center;gap:4px}.fzrow .fzit{flex:1;min-width:0;min-height:48px;align-items:center;margin:0}.fzib{flex:none;width:48px;height:48px;margin-right:-10px;border:0;background:none;color:inherit;display:grid;place-items:center;cursor:pointer}.fzib .ib{margin:0;pointer-events:none}
-
 /* Ersteinrichtung: Farbring */
 html.insetup header{display:none}html.insetup main{padding-top:calc(14px + env(safe-area-inset-top,0px))}
 .obp{display:flex;flex-direction:column;min-height:calc(100dvh - 64px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));font-size:1rem}.obp h1{font-size:2.6rem;line-height:1.05;margin:4px 0 0}.obcenter{align-items:center;text-align:center}.obcenter h1{font-size:3rem;margin-top:14px}
@@ -925,9 +900,7 @@ html.insetup header{display:none}html.insetup main{padding-top:calc(14px + env(s
 .obseg{position:absolute;width:25%;height:21.5%;transform:translate(-50%,-50%);padding:0;border:0;background:none;color:var(--fg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font:600 clamp(.7rem,3.3vw,.82rem) var(--f-body);cursor:pointer;-webkit-tap-highlight-color:transparent}.obseg svg{width:26px;height:26px}.obseg.on{color:#07090c}.obseg:active{transform:translate(-50%,-50%) scale(.94)}
 .oblast{display:flex;gap:14px;align-items:center;min-height:64px;margin-top:20px}.oblast i{width:12px;height:52px;border-radius:6px;background:var(--line);flex:none}.oblast b{display:block;font:700 1.45rem/1.1 var(--f-display)}.oblast span{color:var(--muted)}
 .obfoot{margin-top:auto;padding-top:18px;align-self:stretch;display:flex;flex-direction:column;gap:10px}.obgo,.obfoot .gbtn,.obalt{min-height:54px;border-radius:27px;font-size:1.05rem}.obalt{background:none;border:1px solid var(--line);color:var(--fg)}
-
 .obmore{margin-top:10px}.obmore summary{min-height:44px;display:flex;align-items:center;color:var(--muted);font-weight:600;cursor:pointer}
-
 .obring.done{--rs:min(74vw,290px,36dvh)}.obring .grow{animation:obgrow .5s ease-out}@keyframes obgrow{from{transform:rotate(-90deg) scale(.7)}}
 @media (prefers-reduced-motion:reduce){.obring>svg{animation:none!important}.obring path{transition:none!important}}
 .insetup #view{padding-bottom:0}html.insetup main{padding-bottom:calc(14px + env(safe-area-inset-bottom,0px))}.insetup .obp{min-height:calc(100dvh - 28px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))}.obdots+.obp{min-height:calc(100dvh - 55px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))}
@@ -961,16 +934,13 @@ textarea.setup{min-height:44px;padding:8px 10px;font-size:1rem;line-height:1.4;b
 html[data-theme="light"] .owp{--k:#fff}.insetup:has(.pvbar) .owp{bottom:calc(72px + env(safe-area-inset-bottom,0px))}.insetup .pvbar{z-index:6}
 .owp>*{flex-shrink:0}.owp h1{font:700 2.4rem/1 var(--f-display);margin:0;text-transform:none;color:var(--i)}.owp h2{font:600 1rem var(--f-body);margin:6px 0 0;color:var(--i)}.ow-lead{margin:0;color:var(--m);font-size:1.02rem;line-height:1.45}.ow-h{display:flex;align-items:center;gap:2px}.ow-h .obback,.owp>.obback{margin-left:-10px;color:var(--i)}.owp>h1[data-act]{font-size:3.4rem;margin-top:14px}
 .ow-go{min-height:58px;border:0;border-radius:18px;background:var(--i);color:var(--b);font:600 1.08rem var(--f-body);cursor:pointer;margin-top:auto}.ow-alt{min-height:48px;border:0;background:none;color:var(--i);font:600 1rem var(--f-body);cursor:pointer}.owp .obfoot{margin-top:auto}
-
 .ow-t{min-height:72px;border:0;border-radius:20px;padding:0 12px;display:flex;align-items:center;gap:10px;text-align:left;font:inherit;cursor:pointer;color:var(--i);background:color-mix(in srgb,var(--c) 24%,var(--k));transition:background .15s}.ow-t i{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;flex:none}.ow-t svg{width:28px;height:28px}.ow-t b{display:block;font-weight:600;line-height:1.2}.ow-t small{font-size:.82rem}.ow-t.on{background:var(--c);color:#10202f}.ow-t.on i{background:#fff}
-
 .owb{background:var(--c);height:36px;border-radius:10px;color:#10202f;display:flex;align-items:center;justify-content:center;gap:6px;min-width:0}.owb svg{width:21px;height:21px;flex:none}.owb em{font-style:normal;font-weight:600;font-size:.88rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.owb.new{animation:owin .32s cubic-bezier(.3,1.4,.5,1)}@keyframes owin{from{transform:translateY(-60px) scale(.7)}}
 .ow-card{background:var(--k);border-radius:20px;padding:12px 18px;display:block;font-weight:600;font-size:.9rem;color:var(--m)}.ow-card input,.ow-card select{border:0;background:none;color:var(--i);padding:0;min-height:44px;font-size:1.05rem;width:100%}.ow-card option{color:#10202f}.ow-name input{font:700 1.9rem var(--f-display)}
 .ow-seg{display:flex;gap:8px}.ow-seg button{flex:1;min-height:52px;border:0;border-radius:17px;background:var(--k);color:var(--i);font:600 1rem var(--f-body);cursor:pointer}.ow-seg .on{background:var(--i);color:var(--b)}
 .ow-mass{background:var(--c);border-radius:22px;padding:12px 16px 10px;color:#10202f}.ow-mh{display:flex;justify-content:space-between;align-items:baseline;font-weight:600}.ow-mh b{font:700 2.7rem/1 var(--f-display)}.ow-sl{display:flex;align-items:center;gap:10px}.ow-sl input{flex:1;min-width:0;accent-color:#10202f;background:none;border:0;padding:0}.ow-sl button{width:46px;height:46px;flex:none;border:0;border-radius:50%;background:#10202f;color:#fff;font:600 1.4rem/1 var(--f-body);cursor:pointer;touch-action:manipulation}
 .ow-x{display:flex;flex-direction:column;gap:8px}.ow-x h2{font:700 1.7rem/1.05 var(--f-display);color:#10202f}.ow-x>button{text-align:left;border:0;border-radius:14px;padding:11px 14px;background:rgba(255,255,255,.45);color:#10202f;font:400 .92rem/1.35 var(--f-body);cursor:pointer}.ow-x>button b,.ow-x>button span{display:block}.ow-x>button.on{background:#10202f;color:#fff}.ow-x label{font-weight:600;font-size:.9rem}.ow-x input{width:100%;margin-top:4px;background:rgba(255,255,255,.65);color:#10202f;border:0;color-scheme:light}.ow-x p{margin:0}
 .ow-hc{display:flex;flex-direction:column;gap:9px;margin:10px 0}.ow-hc>div{background:var(--c);border-radius:18px;min-height:64px;padding:0 20px;display:flex;align-items:center;justify-content:space-between;color:#10202f;font-weight:600;font-size:1.05rem;animation:owin .4s cubic-bezier(.3,1.3,.5,1) backwards}.ow-hc b{font:700 1.9rem var(--f-display)}
-
 .ow-opt{display:flex;flex-wrap:wrap;gap:7px;padding:4px 0 8px}.ow-opt button{min-height:44px;padding:0 14px;border:0;border-radius:14px;background:color-mix(in srgb,var(--c) 34%,var(--k));color:var(--i);font:600 .92rem var(--f-body);cursor:pointer}.ow-opt .on{background:var(--c);color:#10202f;box-shadow:0 0 0 2px var(--i)}
 .owp h1.ow-end{font-size:2.9rem}.ow-fin{display:flex;flex-direction:column;gap:7px}.ow-fin>div{min-height:54px;background:var(--k);border-radius:17px;padding:0 8px 0 15px;display:flex;align-items:center;gap:7px;animation:owin .35s ease-out backwards}.ow-fin>div>b{width:32px;font:700 1.35rem var(--f-display)}.ow-fin .owb{flex:1 1 0}.ow-fin small{color:var(--m);font-size:.95rem}.ow-by{display:flex;flex-wrap:wrap;gap:8px}.ow-by .owb{flex:1 1 40%;height:46px;border-radius:14px}.ow-by.big .owb{flex-basis:100%;height:86px;border-radius:22px}.ow-by.big em{font:700 1.9rem var(--f-display)}.ow-by.big svg{width:34px;height:34px}
 @media (prefers-reduced-motion:reduce){.owb.new,.ow-hc>div,.ow-fin>div{animation:none}}
@@ -1029,20 +999,15 @@ html[data-look="bunt"] :is(.wkhero,.hero-today) .chip{color:#10202f;background:r
 /* 5.111 Rundgang: Beispiel «Sätze eintragen», kompakter auf kleinen Bildschirmen */
 .tourd{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:12px;border-radius:16px;background:var(--surface-2)}.tourd>div{display:flex;align-items:center;justify-content:space-between;gap:4px}.tourd i{width:34px;height:34px;border-radius:11px;background:var(--line);display:grid;place-items:center;font-style:normal;font-weight:700}.tourd b{font:700 1.5rem/1 var(--f-display)}.tourd small{font:600 .75rem var(--f-body);margin-left:3px;color:var(--muted)}.tourd em{grid-column:1/-1;text-align:center;font-style:normal;font-weight:700;padding:9px;border-radius:12px;background:var(--accent);color:var(--accent-ink)}
 @media (max-height:720px){.tourc{padding:14px 16px;gap:7px}.tourt{font-size:1.25rem}.tourc p{font-size:.95rem;line-height:1.4}.tourb .btn{min-height:46px}.toure{min-height:32px}}
-
 /* 5.115: Tempo mit Kalorien darunter */
 .ow-seg.gwtp button small{display:block;font-size:12px;font-weight:500;line-height:1.3;opacity:.75;margin-top:1px}
-
 /* 5.116: Rundgang, Herkunft der Werte */
 .toursrc{display:flex;flex-direction:column}.toursrc>div{display:flex;flex-direction:column;gap:1px;padding:8px 0;border-top:1px solid var(--line)}.toursrc b{line-height:1.3}.toursrc span{color:var(--muted);font-size:.95rem;line-height:1.35}
 #tour.mid .tourc{max-height:calc(100dvh - 12px);overflow-y:auto}
-
 /* 5.117 (Olivers Wunsch): Seite am Rand nicht dehnen; auf Android macht das BtLive.load (OVER_SCROLL_NEVER, neue APK), CSS allein reicht in der WebView nicht */
 html,body{overscroll-behavior:none}
-
 /* 5.118: Zahl und Einheit bleiben zusammen */
 td.num{white-space:nowrap}
-
 /* 5.119: verbrannte Kalorien */
 .tkline{display:flex;align-items:center;gap:8px;width:100%;margin-top:10px;padding:10px 12px;border:0;border-radius:12px;background:var(--surface-2);color:var(--fg);font:inherit;text-align:left;cursor:pointer}.tkline span:first-child{flex:1}
 /* 5.130 Hell + Bunt: Flächen zart in der Bereichsfarbe, Schrift in dunkleren Tönen (AR_INK) */
@@ -1082,60 +1047,28 @@ html:not([data-look="bunt"]) .obseg.on{color:var(--accent-ink)}html:not([data-lo
 .obring .pick path{stroke-width:73}.obring .pick path.on{stroke-width:86}.obseg{font-size:clamp(.62rem,calc(var(--rs)*.0385),.82rem)}.obseg svg{width:calc(var(--rs)*.078);height:calc(var(--rs)*.078)}.obseg{gap:0}
 /* 5.143 Faszien/Yoga im Wochenplan */
 .dr-main .fzws{display:flex;flex-wrap:wrap;gap:5px;margin-top:5px;overflow:visible}.fzw{display:inline-flex;align-items:center;gap:5px;font:600 .8rem/1 var(--f-body);font-style:normal;color:var(--fg);background:var(--surface-2);border-radius:99px;padding:4px 9px 4px 6px}.fzw.done{color:var(--muted)}.fzw svg,.dayrow .fzw svg{width:18px;height:18px}
-/* 5.150 Training als Szene (118): Farben setzt szPaint(), hier nur Form */
-html[data-sz] .top{backdrop-filter:none;-webkit-backdrop-filter:none;position:fixed;left:0;right:0;background:transparent;border:0;transition:background .15s;pointer-events:none}html[data-sz] .top .wrap>*{pointer-events:auto}html[data-sz] #hdr{pointer-events:none;color:#fff}html[data-sz] #hdr button{pointer-events:auto}
-html[data-sz].scrolled .top{background:var(--szg)}html[data-sz] .menubtn.avatar{background:rgba(0,0,0,.35);color:#fff}html[data-sz]:not(.scrolled) #hdr .crumbs{visibility:hidden}html[data-sz] #hdr .crumbback{background:var(--szg);color:#fff;width:44px;height:44px;margin-left:0}html[data-sz] #hdr :is(.crumbup,.crumbsep,.crumbhere){color:#fff}
-html[data-sz] body::before{background:var(--bg)}html[data-sz] main{padding-top:0}html[data-sz][data-szv="full"] main{padding-bottom:calc(62px + env(safe-area-inset-bottom,0px))}html[data-sz][data-szv="full"] main.has-timer{padding-bottom:calc(126px + env(safe-area-inset-bottom,0px))}html[data-sz][data-theme="dark"] .tabs{background:#0d1116}html[data-sz][data-szv="full"] .stamp{display:none}html[data-sz] .stack.szroot{gap:0}html[data-sz][data-sz] .fab:not(.run){--accent:inherit}
-html[data-sz]:is([data-szt="log"],[data-szt="szdone"]) #hdr{visibility:hidden}
-.szfull{margin:0 -16px;min-height:calc(100dvh - 62px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));display:flex;flex-direction:column}
-.szsc{position:relative;flex:1 0 300px;overflow:hidden}.szsc>svg,.szband>svg{position:absolute;inset:0;width:100%;height:100%}.szsc:has(.szk)::before{content:"";position:absolute;inset:0 0 auto;height:150px;background:linear-gradient(color-mix(in srgb,var(--szg) 78%,transparent) 62%,transparent);z-index:1}.szsc .szk{z-index:2}.szsc.low{flex:0 0 250px}.szband{position:relative;height:150px;margin:0 -16px;overflow:hidden}
-.szk{position:relative;display:flex;justify-content:space-between;gap:12px;padding:52px 20px 0;overflow-x:auto;scrollbar-width:none}.szk::-webkit-scrollbar{display:none}.szk button{border:0;background:none;padding:12px 0;min-height:48px;font:700 min(1.56rem,6.1vw)/1 var(--f-display);color:#f6e6ee;border-bottom:4px solid transparent;white-space:nowrap;cursor:pointer}.szk button[aria-current]{color:#fff;border-bottom-color:#fff}
-.szs,.szsheet{position:relative;background:var(--bg);border-radius:32px 32px 0 0;margin-top:-32px;padding:20px 20px 20px;display:flex;flex-direction:column}.szsheet{margin-inline:-16px;padding:20px 16px 0;display:block}
-.szs h2{font-size:min(2.9rem,11.5vw);line-height:1;margin:6px 0 0;overflow-wrap:break-word}.szh1{display:flex;justify-content:space-between;align-items:center;gap:14px;font-weight:600;font-size:1rem;color:var(--muted);min-height:28px}
-.szsub{margin:8px 0 0;font-size:1rem;line-height:1.4;color:var(--muted)}.szlink{border:0;background:none;padding:10px 0;margin:-10px 0;font:600 1rem/1.2 var(--f-body);color:var(--fg);text-decoration:underline;text-underline-offset:4px;cursor:pointer;flex:none}.szls{display:flex;gap:22px}.szs>.szlink{margin:8px 0 0;align-self:center}
-.szgo{width:100%;min-height:60px;margin-top:16px;border:2px solid var(--accent);border-radius:18px;background:var(--accent);color:var(--accent-ink);font:600 1.2rem/1.15 var(--f-body);cursor:pointer;padding:6px 10px}.szgo:active{transform:scale(.98)}.szgo.o{background:transparent;color:var(--fg);border-color:color-mix(in srgb,var(--fg) 45%,transparent)}.sz2{display:flex;gap:8px}.sz2 .szgo{font-size:1.1rem}
-.szq{display:flex;margin:10px -8px 0}.szq button{flex:1 1 0;min-width:0;position:relative;border:0;background:none;color:var(--fg);min-height:58px;display:grid;justify-items:center;align-content:center;gap:4px;font:600 .9rem/1.1 var(--f-body);cursor:pointer;padding:0}.szq svg{width:26px;height:26px}.szdot{position:absolute;top:5px;left:calc(50% + 11px);width:9px;height:9px;border-radius:50%;background:var(--accent)}
-.szchk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:16px 0 4px}.szchk button:not(.szhow){width:100%;min-height:86px;border:0;border-radius:18px;background:var(--surface-2);color:var(--fg);font:600 .95rem/1.2 var(--f-body);display:grid;justify-items:center;align-content:center;gap:8px;padding:6px;cursor:pointer}.szchk i{width:32px;height:32px;border-radius:10px;border:2.5px solid color-mix(in srgb,var(--fg) 65%,transparent);display:grid;place-items:center}.szchk .on i{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}.szchk i svg{width:20px;height:20px}.szhow{width:100%;border:0;background:none;color:var(--muted);font:500 .88rem/1 var(--f-body);text-decoration:underline;text-underline-offset:3px;min-height:38px;cursor:pointer}
-.szmin{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:16px}.szmin button{height:50px;border:2px solid var(--accent);border-radius:16px;background:none;color:var(--fg);font:600 1.06rem var(--f-body);cursor:pointer}.szmin .on{background:var(--accent);color:var(--accent-ink)}
-.szrun{position:relative;padding:22px 20px 0;color:#fff;font-weight:600;padding-right:76px}.szck{display:block;font:700 min(5.7rem,23vw)/1 var(--f-display);color:#fff!important;font-variant-numeric:tabular-nums}.szck.sm,.szl .szck{position:absolute;right:68px;top:12px;font:600 1.1rem/1 var(--f-body);background:var(--szg);border-radius:14px;padding:11px 13px}
-.szback{position:absolute;left:16px;top:10px;width:44px;height:44px;border:0;border-radius:50%;background:var(--szg);color:#fff;display:grid;place-items:center;cursor:pointer;z-index:6}.szback svg{width:24px;height:24px}
-.szhr{display:flex;align-items:center;gap:14px}.szhr svg{width:44px;height:44px;color:var(--accent)}.szhr b{display:block;font:700 3.6rem/1 var(--f-display)}.szhr small{color:var(--muted);font-size:.95rem;display:block}.szhr .hr-st{margin-left:auto;color:var(--accent);font-weight:600}.szbar{height:14px;border-radius:7px;background:var(--surface-2);overflow:hidden;margin-top:16px}.szbar i{display:block;height:100%;border-radius:7px;background:var(--accent)}
-.szin{padding:10px 16px 24px}.szin .szinner,.szin .row.between:has([data-act=back]){}.szin [data-act=back],.szl [data-act=back]:not(.szback):not(.block),.szin [data-szc],.szl [data-szc],.szin .typebadge{display:none}.szinner{margin:14px -4px 0}.szw .szinner>.row.between:first-child{display:none}.szw .szinner>.swc{order:-3;margin:0 -16px}.szw .szinner>.swdots{order:-2}.szw .szinner>.swcta{order:-1}
-.szw .swc>*{flex-basis:calc(100% - 16px)}.szw .szsc.low{flex-basis:172px}.szw .szs{padding-top:14px}.szw .szinner{margin-top:6px}.szw .swcard{background:transparent;border:0;padding:0 4px;gap:8px}.szw .swn{font-size:min(2.5rem,10vw);line-height:1}.szw .swstep{grid-template-columns:68px minmax(0,1fr) 68px}.szw .swb{width:68px;height:68px;border-radius:22px}.szw .swv input{font:700 3.5rem/1 var(--f-display);letter-spacing:0}.szw .swv span{font-size:.95rem}.szw .swgo{box-shadow:none}
-.szbig{font:700 min(3.4rem,13vw)/1 var(--f-display);margin:0}.num2{font-size:min(3.1rem,12vw)}.szv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}.szsheet .szv{margin-top:2px}.szv b{display:block;font:700 2.1rem/1.1 var(--f-display);color:var(--accent)}.szv span{display:block;font-size:.95rem;line-height:1.25;color:var(--muted)}
-.szt{font-size:min(2.75rem,11vw);line-height:1}.szrow{width:100%;border:0;border-bottom:1px solid var(--line);background:none;color:var(--fg);font:inherit;text-align:left;min-height:62px;padding:8px 0;display:flex;align-items:center;justify-content:space-between;gap:14px;cursor:pointer}.szrow>span{min-width:0}.szrow b{display:block;font-weight:600;font-size:1.06rem;line-height:1.3}.szrow small{display:block;color:var(--muted);font-size:.95rem;line-height:1.35}.szrow em{font-style:normal;flex:none;color:var(--muted);max-width:42%;text-align:right}.szs>.szrow{border-bottom:0}
-.szc{display:flex;flex-wrap:wrap;gap:8px}.szc button{min-height:46px;border:0;border-radius:15px;padding:0 15px;background:var(--surface-2);color:var(--fg);font:600 1rem var(--f-body);cursor:pointer}.szc .on{background:var(--accent);color:var(--accent-ink)}
-.szh3{font-size:1.5rem;color:var(--accent);margin:0 0 4px}.szinf>div{padding:14px 0;border-bottom:1px solid var(--line)}.szinf p,.sznow p,.szul{font-size:1rem;line-height:1.45}.sznow{background:var(--surface-2);border-radius:22px;padding:16px}.sznow p+p{margin-top:12px}.szul{margin:0;padding-left:20px;display:grid;gap:5px}.szgr{width:100%;color:var(--accent)}.szvid{display:flex;gap:8px;align-items:center}.szvid .vidbtn{flex:1;min-height:56px;display:flex;align-items:center;justify-content:center;border-radius:18px;background:var(--accent);color:var(--accent-ink);border:0;font-size:1rem;text-align:center}
-.szmt{position:relative;height:640px;color:#fff;overflow:hidden}.szmt>svg{position:absolute;left:0;top:0;width:100%;height:690px}.szstop{position:absolute;border:0;background:none;color:#fff;width:0;height:0;padding:0;cursor:pointer;font:600 .96rem/1.2 var(--f-body)}.szstop i{position:absolute;left:-23px;top:-23px;width:46px;height:46px;border-radius:50%;background:#35133d;border:4px solid #ffcf7a;display:grid;place-items:center;font-style:normal;font-size:1.02rem}.szstop i svg{width:22px;height:22px}.szstop span{position:absolute;top:-24px;height:48px;width:min(140px,34vw);display:flex;flex-direction:column;justify-content:center;text-align:left}.szstop.r span{left:36px;width:min(122px,30vw)}.szstop.l span{right:34px;text-align:right;width:min(112px,28vw)}.szstop small{font-size:.85rem;font-weight:500;color:#ffe3ad}.szstop.done i{background:#ffcf7a;color:#35133d}.szstop.now i{left:-28px;top:-28px;width:56px;height:56px;background:#fff;border-color:#fff;color:#35133d}.szstop.now.done i{border-color:#ffcf7a}.szstop.rest i{background:#5a2160}.szstop.miss i{border-style:dashed}
-.szs.flat{margin-top:0;border-radius:0;padding-top:12px}html[data-sz]:not([data-theme="light"]) .szs.flat{background:#35133d}.szwk{display:flex;align-items:center;justify-content:space-between}.szwk b{text-align:center;font-size:1.1rem}.szwk small{display:block;font-weight:500;color:var(--muted);font-size:.92rem}.szwk button{width:52px;height:52px;border:0;border-radius:16px;background:var(--surface-2);color:var(--fg);font-size:1.5rem;cursor:pointer}.szextra{margin:0 0 30px}
 /* 5.151 Eigener Weg */
-.szew{margin-top:16px;display:grid;gap:10px}html[data-sz] .ewc{background:var(--surface-2);border-color:transparent;box-shadow:none}
 /* 5.152: Ort in der Szene oben im Bild neben dem Zurück-Knopf */
-.szloc{position:absolute;left:68px;top:12px;z-index:3;min-height:44px;background:rgba(20,10,60,.72);color:#fff}.szloc svg,.szloc small{color:#fff}
 /* 5.153: Symbole pro Bereich im Wochenplan */
 .dayrow .dr-main>b svg{width:17px;height:17px;vertical-align:-3px;margin-right:6px}
 .plw{display:flex;flex-direction:column;gap:10px;margin-top:10px}.plw>div,.plh{display:flex;align-items:center;gap:10px}.plw svg,.plh svg{width:24px;height:24px;flex:none}.plw>div>span:first-of-type{flex:1;min-width:0}.plw>div>span:last-child{font-size:.88rem;color:var(--muted);text-align:right;flex:none}.plw small,.plh small{display:block;color:var(--muted);font-size:.84rem;font-weight:400}
 .plic{display:flex;justify-content:center;gap:1px;min-height:14px;font-style:normal}.plic u{text-decoration:none;display:flex}.plic svg,.wd .plic svg{width:14px;height:14px}.plic .done{opacity:.4}
-.szfz{display:flex;align-items:center;gap:4px;margin-top:2px}.szfz svg{width:17px;height:17px;flex:none}.szstop.l .szfz{justify-content:flex-end}
 /* 5.155: Teile einer Einheit */
 .ptabs{display:flex;align-items:center;gap:4px}.ptabl{flex:1;min-width:0;display:flex;gap:4px;background:var(--surface-2);border-radius:18px;padding:4px}.ptabl button{flex:1 1 0;min-width:0;min-height:56px;border:0;border-radius:14px;background:none;color:var(--muted);font:600 .86rem/1.15 var(--f-body);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;cursor:pointer;padding:4px 2px}.ptabl svg{width:22px;height:22px}.ptabl .on{background:var(--surface);color:var(--fg);box-shadow:0 1px 4px rgba(0,0,0,.25)}
-.ptrun{flex-wrap:nowrap;gap:10px}.szw .szinner>.plc{order:-4}.szw .szinner>.fitc{order:-5}
-.szw:has(.ptabs) .szsc.low{flex-basis:104px}
+.ptrun{flex-wrap:nowrap;gap:10px}
 /* 5.156 */
 .fabsheet{max-height:96dvh;overflow-y:auto;overscroll-behavior:contain}
 .nudge{animation:nudge .28s ease}@keyframes nudge{40%{transform:translateY(-10px)}}@media (prefers-reduced-motion:reduce){.nudge{animation:none}}
 .linkb{border:0;background:none;color:inherit;font:inherit;font-weight:600;text-decoration:underline;padding:6px 2px;cursor:pointer}.ptrun .btn{flex:none;white-space:nowrap}
-
 /* 5.157 Kopf der Einheit: alles auf einer Linie, eine Karte für Ort und Geräte */
 .plc{padding:0;overflow:hidden}.plcr{display:flex}.plcell{flex:1 1 0;min-width:0;min-height:60px;display:flex;align-items:center;gap:10px;padding:10px 12px 10px 14px;border:0;background:none;color:var(--fg);font:inherit;text-align:left;cursor:pointer}.plcell+.plcell{border-left:1px solid var(--line)}.plcell:active{background:var(--surface-2)}.plcell svg{width:20px;height:20px;flex:none;color:var(--accent)}.plcell span{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}.plcell small{color:var(--muted);font-size:.74rem}.plcell b{font-size:.94rem;font-weight:600;line-height:1.2;overflow-wrap:anywhere}.plcell em{font-style:normal;color:var(--muted);font-size:1.25rem;line-height:1}
 .plnote{display:flex;align-items:center;gap:10px;padding:10px 14px;border-top:1px solid var(--line);font-size:.86rem;line-height:1.4;color:var(--muted)}.plnote:first-child{border-top:0}.plnote>span:first-child{flex:1;min-width:0}.plib{flex:none;width:44px;height:36px;margin:-6px -10px -6px 0;display:grid;place-items:center;border:0;background:none;color:var(--muted);cursor:pointer}
 .swback{flex:none;width:44px;height:44px;display:grid;place-items:center;border:0;border-radius:14px;background:var(--surface-2);color:var(--fg);cursor:pointer}.swback svg{width:20px;height:20px}
 .swc>*:only-child{flex-basis:100%}
-.szin .swback,.szl .swback{display:none}
 .locno{display:block;font-style:normal;color:var(--warn,#ffab40)}
 .fitc{display:flex;flex-direction:column;gap:12px}.fitc p{margin:0}.fitc .fitb{display:flex;flex-direction:column;gap:8px}.fitc .loc{width:100%}
 .swpnote{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:.84rem;color:var(--muted);margin-top:10px}
-.szin .loghd,.szl .loghd{display:none}.loghd .swtitle{text-align:left}
+.loghd .swtitle{text-align:left}
 .fabft{position:sticky;bottom:-16px;display:flex;gap:8px;margin:10px -4px 0;padding:10px 4px 6px;background:var(--surface)}.fabft .btn{flex:1}
 </style>
 
@@ -1162,7 +1095,7 @@ html[data-sz]:is([data-szt="log"],[data-szt="szdone"]) #hdr{visibility:hidden}
 <script>
 (function(){
 "use strict";
-const APP_VERSION="5.160";
+const APP_VERSION="5.161";
 /* Netz: normal über fetch; schlägt das fehl, über den Browser-fetch der WebView (CORS-fähige Ziele) */
 function xfetch(u,o){return fetch(u,o).catch(e=>{if(window.CapacitorWebFetch&&window.CapacitorWebFetch!==fetch)return window.CapacitorWebFetch(u,o);throw e;});}
 /* ---------------- Grunddaten aus dem Buch ---------------- */
@@ -1545,6 +1478,9 @@ I18N_EN["Gezählt wird nur, was du mehr verbrauchst als sonst in dieser Zeit. Es
 
 /* 5.160 */
 Object.assign(I18N_EN,{"{0} kcal hast du in der Einheit selber eingetragen.": "You entered {0} kcal yourself in the session.", "Für diese Sportart braucht die App deinen Puls.": "For this sport the app needs your heart rate.", "In der Einheit kannst du Puls oder Kalorien eintragen.": "You can enter heart rate or calories in the session.", "Ø Puls von Gerät oder Uhr": "Avg heart rate from machine or watch", "z. B. 130": "e.g. 130", "Kalorien von Gerät oder Uhr": "Calories from machine or watch", "Zeigt das Gerät aktive und gesamte Kalorien, nimm die aktiven. Leer lassen = die App schätzt.": "If the machine shows active and total calories, use the active ones. Leave empty = the app estimates.", "Puls bitte zwischen 40 und 230": "Heart rate must be between 40 and 230", "Gezählt wird nur, was du mehr verbrauchst als sonst in dieser Zeit. Es bleibt eine Schätzung. Misst du mit einem anderen Gerät, kannst du den Wert in der Einheit eintragen.": "Only what you burn on top of your usual use in that time is counted. It remains an estimate. If you measure with another device, you can enter the value in the session."});
+
+/* 5.161 */
+I18N_EN["Datum, Notiz & Löschen"]="Date, note & delete";
 /* ---------------- Übersetzen: tr() für Texte, trDom() nach jedem Rendern ---------------- */
 function isEN(){return S&&S.cfg&&S.cfg.lang==="en";}
 function applyLang(){const L=isEN()?L_EN:L_DE;WD.splice(0,7,...L.WD);WDM.splice(0,7,...L.WDM);MON.splice(0,12,...L.MON);document.documentElement.lang=isEN()?"en":"de";}
@@ -2169,7 +2105,7 @@ function lblOf(k){return k==="fasz"?fzName():BAR_LBL[k];}
 const /* 5.127 (Olivers Wunsch): Fortschritt, Gesundheit, Werte & Trends stehen fest im Profil, nie in der Leiste; sie fehlen nur, wenn kein gewählter Bereich sie braucht (PAGE_AREA) */PROF_FIX=[["verlauf","Kraft, Ausdauer, Bestwerte"],["gesund","Schlaf, Puls und Bewegung pro Tag"],["werte","Verläufe über Wochen und Monate"]],NAV_ALL=["start","training","fab","zyklus","essen","fasz","knie"],NAV_DEF=["start","training","fab","essen","fasz"],NAV_MAX=5;
 /* 5.80 (Olivers Wunsch): auch Heute lässt sich aus der Leiste nehmen – mindestens ein Bereich bleibt */
 function navList(){const c=Array.isArray(S.cfg.nav)?S.cfg.nav:S.cfg.auto?navAuto():NAV_DEF;let L=NAV_ALL.filter(k=>c.includes(k)&&pageOn(k==="fab"?"training":k)).slice(0,NAV_MAX);if(!L.some(k=>k!=="fab"))L=[pageOn("start")?"start":"training"].concat(L).slice(0,NAV_MAX);return L;}
-const HUB={szplan:"training",szueb:"training",szex:"szueb",szlog:"training",szinfo:"training",szmehr:"training",szdone:"training",exlog:"training",fasz:"training",essen:"mehr",planed:"plaene",orte:"plaene",werte:"mehr",form:"start",nacht:"start",quellen:"khc",heute:"training",plan:"training",frei:"training",plaene:"plan",uebungen:"training",kraft:"training",ausdauer:"training",cooper:"ausdauer",knie:"training",
+const HUB={exlog:"training",fasz:"training",essen:"mehr",planed:"plaene",orte:"plaene",werte:"mehr",form:"start",nacht:"start",quellen:"khc",heute:"training",plan:"training",frei:"training",plaene:"plan",uebungen:"training",kraft:"training",ausdauer:"training",cooper:"ausdauer",knie:"training",
   programm:"plaene",planwiz:"programm",check:"mehr",sixpack:"essen",puls:"training",zyklus:"mehr",konfig:"mehr",kgoogle:"profil",khc:"profil",ksave:"profil",ktest:"profil",kpriv:"profil",kreset:"profil",darst:"konfig",signale:"konfig",funkt:"konfig",profil:"mehr",kdaten:"mehr",wissen:"mehr",buecher:"wissen",erg:"wissen",bibel:"buecher",buch:"buecher",qv:"buecher"};
 function barTabs(){return navList().filter(k=>k!=="fab");}
 /* übergeordnete Seite: in der Leiste = keine; Bereich nicht in der Leiste → Profil › Weitere Bereiche */
@@ -2192,7 +2128,7 @@ function hubTiles(L){L=L.filter(Boolean);if(!L.length)return "";return '<div cla
 /* Training: Kacheln oben, darunter Plan (heute & Woche) */
 /* 5.63: 6 Kacheln (Olivers Entwurf) – Programm & Pläne stecken im Wochenplan, Lauftest unter Ausdauer, Puls hier statt unter Gesundheit */
 /* 5.101 (Olivers Wunsch «nicht überladen»): Heute · Diese Woche · Freies Training, alles andere hinter «Mehr» */
-function vTraining(){if(szOn())return szHome();/* 5.150: Schalter unter Funktionen */const inner=hubTiles([["plan","Wochenplan","Woche & Pläne"],["puls","Puls","Uhr verbinden, live"],
+function vTraining(){const inner=hubTiles([["plan","Wochenplan","Woche & Pläne"],["puls","Puls","Uhr verbinden, live"],
     hasGoal("ausdauer")?["ausdauer","Ausdauer & Lauftest","Zonen, Läufe"]:null,hasGoal("kraft")?["kraft","Kraft & Rekorde","Sätze, Rechner"]:null,hasGoal("kraft")?["uebungen","Übungen","Ausführung"]:null,kneeOn()?["knie","Reha","Knie"]:null,barTabs().includes("fasz")||!fzOn()?null:["fasz",fzName(),area("faszien")?"Dehnen, Federn, Rollen":"Abhaken und Minuten"],["exlog","Trainings-Log","An welchen Tagen du trainiert hast"],!pageOn("start")&&modOn("form")?["form","Tagesform","Wie fit du heute bist"]:null,!pageOn("start")&&modOn("night")?["nacht","Nacht-Check","Ruhepuls, HRV und Atmung"]:null]);/* 5.142: ohne Dashboard sonst nicht erreichbar */
   return vHeute()+hubTiles([["frei","Freies Training","Ausserhalb des Plans"]])+uiMore("tmehr",tr("Mehr"),"",inner).replace('class="card umore"','class="card umore tmehr"');}
 document.addEventListener("click",ev=>{const b=ev.target.closest&&ev.target.closest("[data-act]");if(!b)return;if(b.dataset.act==="fabgo"){ev.preventDefault();if(b.classList.contains("fab"))fabTap();else fabGo();}});
@@ -2236,9 +2172,9 @@ document.addEventListener("click",ev=>{const c=ev.target.closest?s=>ev.target.cl
 function navFrom(){return S.tab==="setup"?null:NAVS[NAVS.length-1]||null;}
 function navTrack(to){const a=S.tab==="heute"?"start":S.tab;if(!a||a===to){if(!NAVK)NAVS=[];return;}
   const i=NAVS.lastIndexOf(to);if(NAVK!==""&&i>=0){NAVS=NAVS.slice(0,i);return;}
-  if(NAVK!=="view"||a==="setup"||a==="szdone"||to==="szdone"||a==="log"||(to==="log"&&a==="frei")||to==="setup"){NAVS=[];return;}
+  if(NAVK!=="view"||a==="setup"||a==="log"||(to==="log"&&a==="frei")||to==="setup"){NAVS=[];return;}
   NAVS.push(a);if(NAVS.length>20)NAVS.shift();}
-function go(tab){if(tab==="frei"&&sessLocked(null))return;if(tab==="kwerte"||tab==="knut"){if(tab==="kwerte"){S.openK=S.openK||{};S.openK.kw=true;}tab="kdaten";}if(tab==="heute")tab="training";if(tab==="training"&&NAVK===""&&S.tab==="training")S.szK=null;/* 5.150: Training in der Leiste nochmals tippen = was heute dran ist */if(!pageOn(tab))tab=tab==="training"&&kneeOn()?"knie":barTabs()[0]||"start";/* 5.86: «heute» war die Training-Seite ohne die Liste darunter */navTrack(tab);if(S.tab==="log"&&tab!=="log"&&S.active&&S.sessions[S.active]&&S.sessions[S.active].kind==="cardio")S.hrSid=S.active;if(tab==="log")S.hrSid=null;S.tab=tab;S.confirm=null;if(tab!=="log")S.active=null;try{localStorage.setItem(LS+"-tab",tab==="log"?"training":tab);}catch(e){}render();window.scrollTo(0,0);}
+function go(tab){if(tab==="frei"&&sessLocked(null))return;if(tab==="kwerte"||tab==="knut"){if(tab==="kwerte"){S.openK=S.openK||{};S.openK.kw=true;}tab="kdaten";}if(tab==="heute")tab="training";if(tab==="training"&&NAVK===""&&S.tab==="training")/* 5.150: Training in der Leiste nochmals tippen = was heute dran ist */if(!pageOn(tab))tab=tab==="training"&&kneeOn()?"knie":barTabs()[0]||"start";/* 5.86: «heute» war die Training-Seite ohne die Liste darunter */navTrack(tab);if(S.tab==="log"&&tab!=="log"&&S.active&&S.sessions[S.active]&&S.sessions[S.active].kind==="cardio")S.hrSid=S.active;if(tab==="log")S.hrSid=null;S.tab=tab;S.confirm=null;if(tab!=="log")S.active=null;try{localStorage.setItem(LS+"-tab",tab==="log"?"training":tab);}catch(e){}render();window.scrollTo(0,0);}
 ICONS.buecher=ICONS.buch=ICONS.qv=ICONS.bibel;ICONS.erg='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>';
 /* ---------------- Bereiche (5.101, Olivers Regel: «Es soll nur das vorhanden sein, was der User will») ----------------
    8 Bereiche wie in der Einrichtung. Eine Quelle für alles: area(k). Kraft/Ausdauer = Ziele (cfg.goals), Knie = kneeOn(), Zyklus = whOn(),
@@ -2251,7 +2187,7 @@ function bodyOn(){return trainOn()||area("essen");}/* Bereiche, die Alter und Ge
 function fzOn(){return area("faszien")||area("yoga");}
 function fzName(){return area("faszien")?area("yoga")?"Faszien & Yoga":"Faszien":"Yoga";}
 /* 5.142 (Olivers Fund): Dashboard ausgeschaltet = es ist ganz weg, auch aus der Leiste; vorher stand an seinem Platz die alte Trainingsseite «heute» */
-const PAGE_AREA={szplan:szOn,szueb:()=>szOn()&&area("kraft"),szex:()=>szOn()&&area("kraft"),szlog:szOn,szinfo:szOn,szmehr:szOn,szdone:szOn,start:()=>modOn("dash")||!trainOn(),training:trainOn,heute:trainOn,plan:trainOn,plaene:trainOn,planed:trainOn,orte:trainOn,programm:trainOn,planwiz:trainOn,frei:trainOn,verlauf:trainOn,exlog:trainOn,puls:trainOn,
+const PAGE_AREA={start:()=>modOn("dash")||!trainOn(),training:trainOn,heute:trainOn,plan:trainOn,plaene:trainOn,planed:trainOn,orte:trainOn,programm:trainOn,planwiz:trainOn,frei:trainOn,verlauf:trainOn,exlog:trainOn,puls:trainOn,
   kraft:()=>area("kraft"),uebungen:()=>area("kraft"),ausdauer:()=>area("ausdauer"),cooper:()=>area("ausdauer"),gesund:()=>area("schlaf"),form:()=>area("schlaf"),nacht:()=>area("schlaf"),
   essen:()=>area("essen"),sixpack:bodyOn,check:bodyOn,fasz:fzOn,knie:()=>area("knie"),zyklus:whOn,signale:()=>bodyOn()||area("knie"),werte:()=>hcOn()||bodyOn()||area("schlaf")};
 function pageOn(t){const f=PAGE_AREA[t];return !f||!!f();}
@@ -2509,177 +2445,6 @@ function scHandle(url){const m=/^bodytransform:\/\/([a-z]+)/.exec(String(url||""
     if(k==="train")fabGo();else if(k==="hr")go("puls");else if(k==="check")go("check");
     else if(k==="rest"){const run=fabRunning();if(run&&S.active!==run){S.active=run;go("log");}startTimer(120,"Pause");}},400);}
 try{const A=capP("App");if(A&&A.addListener){A.addListener("appUrlOpen",e=>scHandle(e&&e.url));if(A.getLaunchUrl)A.getLaunchUrl().then(r=>{if(r&&r.url)scHandle(r.url);}).catch(()=>{});}}catch(e){}
-/* ---------------- Szenenbilder (5.150, gehören zu 118-szene.js) ----------------
-   Gezeichnete Bilder als SVG, Fläche 390 × 600, wichtig ist y 0–470. [Hintergrund, Figur]. Eigene Zeichnungen, erzeugt aus dem Entwurf «Szene». */
-const SZ_ART={
-aus:['<rect width="390" height="600" fill="#ff8a4c"/><rect width="390" height="128" fill="#9c2c55"/><rect y="128" width="390" height="70" fill="#d24a55"/><circle cx="268" cy="250" r="78" fill="#ffe08a"/><path d="M0 300l70-74 52 46 76-96 70 88 52-40 70 72v300H0z" fill="#d9485f"/><path d="M0 356c70-50 130-44 196-10s130 30 194-16v270H0z" fill="#8f2f63"/><path d="M0 430c90-46 190-40 390 10v160H0z" fill="#4c1f57"/><path d="M214 600c-20-70 60-90 40-130-12-24-50-30-38-62 6 30 62 30 82 62 28 46-20 70 4 130z" fill="#ffcf7a"/>','<g transform="translate(150 330)"><circle cx="42" cy="6" r="10" fill="#fff4dc"/><path d="M36 26L24 58" fill="none" stroke="#fff4dc" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/><path d="M36 28l20 14 14-8M33 30L14 36l-6 16" fill="none" stroke="#fff4dc" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/><path d="M24 58l22 16-4 28M24 58L8 82l-26 2" fill="none" stroke="#fff4dc" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></g>'],
-kraft:['<rect width="390" height="600" fill="#3b2a8c"/><path d="M195 0l230 430H-35z" fill="#5140b8"/><path d="M195 0l130 430H65z" fill="#6c59dd"/><rect y="430" width="390" height="170" fill="#211650"/><ellipse cx="195" cy="446" rx="190" ry="26" fill="#2f2170"/>','<g transform="translate(195 0)"><path d="M-178 214h356" stroke="#f3eeff" stroke-width="8" stroke-linecap="round"/><rect x="-168" y="160" width="20" height="108" rx="8" fill="#ff6f7d"/><rect x="-144" y="176" width="14" height="76" rx="6" fill="#ffb0b7"/><rect x="148" y="160" width="20" height="108" rx="8" fill="#ff6f7d"/><rect x="130" y="176" width="14" height="76" rx="6" fill="#ffb0b7"/><g fill="none" stroke="#ffe3c9" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"><path d="M-30 300L-64 262l10-46M30 300l34-38-10-46"/></g><circle cx="0" cy="258" r="22" fill="#ffe3c9"/><path d="M-42 296c14-10 70-10 84 0l-14 74h-56z" fill="#ff6f7d"/><path d="M-28 366h56l20 30-14 50h-18l4-40-20-14-20 14 4 40h-18l-14-50z" fill="#171040"/></g>'],
-fas:['<rect width="390" height="600" fill="#0c5558"/><circle cx="195" cy="290" r="210" fill="#12686a"/><circle cx="195" cy="290" r="158" fill="#1c7f7c"/><circle cx="195" cy="290" r="106" fill="#ffd95e"/><path d="M0 420c60-34 120-34 196-8s130 20 194-10v200H0z" fill="#0a4548"/><path d="M0 470c110-30 250-34 390 4v130H0z" fill="#073c40"/>','<circle cx="244" cy="246" r="15" fill="#073c40"/><path d="M196 352C198 322 208 300 226 276" fill="none" stroke="#073c40" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/><path d="M224 284C250 268 262 226 306 216" fill="none" stroke="#073c40" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/><path d="M206 314L170 326L188 352" fill="none" stroke="#073c40" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/><path d="M196 352L168 396L164 440" fill="none" stroke="#073c40" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/><path d="M196 352L222 396L228 440" fill="none" stroke="#073c40" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/>'],
-yoga:['<rect width="390" height="600" fill="#1d5a4a"/><rect width="390" height="150" fill="#15463d"/><circle cx="195" cy="232" r="76" fill="#e6f7b5"/><path d="M0 330l84-92 66 62 46-38 64 54 60-70 70 84v60H0z" fill="#2f7f56"/><path d="M0 366c60-30 120-26 180-8s140 18 210-14v40H0z" fill="#1c5a3c"/><rect y="378" width="390" height="222" fill="#2c8f86"/><path d="M140 400h110M116 424h60M214 424h70M150 448h96" stroke="#e6f7b5" stroke-width="5" stroke-linecap="round" opacity=".75"/><ellipse cx="195" cy="412" rx="128" ry="17" fill="#12361f"/>','<circle cx="195" cy="262" r="19" fill="#12361f"/><path d="M166 372c-2-40 2-76 29-76s31 36 29 76z" fill="#12361f"/><path d="M176 308L146 346L130 384" fill="none" stroke="#12361f" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/><path d="M214 308L244 346L260 384" fill="none" stroke="#12361f" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/><path d="M108 400c20-26 56-30 87-18 31-12 67-8 87 18-30 16-144 16-174 0z" fill="#12361f"/>'],
-knie:['<rect width="390" height="600" fill="#1f4f8a"/><rect width="390" height="140" fill="#173e70"/><circle cx="300" cy="196" r="52" fill="#d9ccff"/><path d="M0 250c40-26 80-18 110 0s90 20 130-8 100-18 150 10v200H0z" fill="#2b66a8"/><path d="M0 440h78v-46h78v-46h78v-46h78v-46h78v344H0z" fill="#0f2a4f"/><path d="M0 440h78" stroke="#c9b8ff" stroke-width="10"/><path d="M78 394h78M156 348h78M234 302h78M312 256h78" stroke="#4d78b3" stroke-width="10"/>','<circle cx="112" cy="266" r="14" fill="#fff4dc"/><path d="M106 288L96 336" fill="none" stroke="#fff4dc" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/><path d="M106 292L132 312L142 296" fill="none" stroke="#fff4dc" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/><path d="M104 294L80 312L70 334" fill="none" stroke="#fff4dc" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/><path d="M96 336L122 352L116 388" fill="none" stroke="#fff4dc" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/><path d="M96 336L74 380L56 430" fill="none" stroke="#fff4dc" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/><circle cx="122" cy="352" r="20" fill="none" stroke="#c9b8ff" stroke-width="6"/><circle cx="122" cy="352" r="8" fill="#c9b8ff"/>'],
-ruhe:['<rect width="390" height="600" fill="#131a3d"/><g fill="#f4f1ff"><circle cx="40" cy="150" r="2"/><circle cx="92" cy="190" r="3"/><circle cx="150" cy="140" r="2"/><circle cx="214" cy="176" r="2"/><circle cx="262" cy="142" r="3"/><circle cx="338" cy="232" r="2"/><circle cx="60" cy="260" r="2"/><circle cx="180" cy="232" r="2"/></g><circle cx="306" cy="186" r="36" fill="#f6e7b0"/><circle cx="290" cy="178" r="32" fill="#131a3d"/><path d="M0 330l80-90 60 58 70-96 86 104 50-44 44 50v60H0z" fill="#27316b"/><path d="M0 390c100-34 260-30 390 0v210H0z" fill="#0d1230"/><path d="M92 424l82-120 82 120z" fill="#ff8f5a"/><path d="M174 304l24 120h-48z" fill="#6b2440"/><path d="M284 424c-22-22 2-38 4-62 20 18 34 40 14 62z" fill="#ffcf5a"/><path d="M268 428l44-10M268 418l44 10" stroke="#7a4a3a" stroke-width="8" stroke-linecap="round"/>',''],
-ziel:['<rect width="390" height="600" fill="#ffb25c"/><rect width="390" height="120" fill="#a8345a"/><rect y="120" width="390" height="66" fill="#e3605a"/><circle cx="195" cy="250" r="96" fill="#fff0b8"/><path d="M0 420l60-70 50 40 30-30v240H0zM390 400l-70-60-40 50-30-20v230h140z" fill="#c24763"/><path d="M60 600l126-246h34l130 246z" fill="#5a2160"/><path d="M186 354h34l22 42-26-10-18 14-14-16-22 12z" fill="#fff4dc"/>','<circle cx="203" cy="268" r="13" fill="#5a2160"/><path d="M203 288V322" fill="none" stroke="#5a2160" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/><path d="M203 292L180 268L172 244M203 292L226 268L234 244" fill="none" stroke="#5a2160" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/><path d="M203 322L190 356M203 322L216 356" fill="none" stroke="#5a2160" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/><path d="M234 248V178" stroke="#5a2160" stroke-width="6" stroke-linecap="round"/><path d="M237 180h50l-14 17 14 17h-50z" fill="#ff5f6d"/>']};
-/* ---------------- Training als «Szene» (5.150, Olivers Wahl vom 1.1.2027, Testversion) ----------------
-   Schalter: Einstellungen › Funktionen › «Training als Szene» (S.cfg.mods.szene, Standard aus; sichtbar nur mit Beta-Updates, auf Olivers Handy oder wenn schon an).
-   Aus = bisherige Ansicht, unverändert. Beide Ansichten nutzen dieselben Daten und Aktionen, hier wird nichts Eigenes gespeichert.
-   Startseite szHome (Bereiche oben, Bild, eine Einheit, 4 Knöpfe) · Seiten szplan, szueb, szex, szlog, szinfo, szmehr, szdone · laufende Einheit szLogPage.
-   Andere Trainingsseiten (Puls, Pläne, Freies Training …) bekommen nur das Bild oben (szBand) und die Farben (szPaint). Entwurf: Design-Artefakt «Training – 3 neue Konzepte», Seite «Szene». */
-const SZ_K=["ausdauer","kraft","faszien","yoga","knie"];
-/* Bereich → [Bild, Fläche, Akzent, Schrift auf Akzent, Akzent hell] */
-const SZ_C={ausdauer:["aus","#35133d","#ffcf7a","#35133d","#9c2c55"],kraft:["kraft","#1a1142","#ff8d98","#1a1142","#5140b8"],faszien:["fas","#073c40","#ffd95e","#073c40","#0c5558"],yoga:["yoga","#12361f","#b9ee7d","#12361f","#1d5a4a"],knie:["knie","#0f2a4f","#c9b8ff","#0f2a4f","#1f4f8a"],
-  ruhe:["ruhe","#0d1230","#ffcf5a","#0d1230","#27316b"],ziel:["ziel","#35133d","#ffcf7a","#35133d","#9c2c55"]};
-const SZ_FULL=["training","log","szdone","szplan"];
-const SZ_TAB={puls:"ausdauer",ausdauer:"ausdauer",cooper:"ausdauer",kraft:"kraft",uebungen:"kraft",szueb:"kraft",szex:"kraft",knie:"knie",plan:"ausdauer",plaene:"ausdauer",planed:"ausdauer",orte:"ausdauer",programm:"ausdauer",planwiz:"ausdauer",szplan:"ausdauer",frei:"ruhe",szmehr:"ruhe",exlog:"kraft",szdone:"ziel"};
-function szSet(){return !!(S.cfg.mods||{}).szene;}
-function szOn(){return szSet()&&trainOn();}
-function szAreas(){return SZ_K.filter(area);}
-function szSessArea(s){return !s?"kraft":s.kind==="cardio"?"ausdauer":s.kind==="knee"?"knie":s.kind==="kraft"?"kraft":s.free&&s.free.opt!=="own"?"yoga":"ausdauer";}
-/* Startbereich: gewählt → laufende Einheit → heute geplant → Ruhetag */
-function szArea(){if(S.szK&&S.szKd!==todayStr())S.szK=null;/* neuer Tag = wieder, was heute dran ist */if(S.szK&&area(S.szK))return S.szK;const run=fabRunning();if(run){const k=szSessArea(S.sessions[run]);if(area(k))return k;}
-  const t=todayStr(),i=info(t);if(i.before)return szAreas()[0]||"ruhe";const d=dayF(i.cday),pz=i.pause&&d.type==="kraft";return sickAt(t)||pz?"ruhe":d.type==="kraft"?"kraft":d.type==="cardio"?"ausdauer":"ruhe";}
-/* Farben und Bild der aktuellen Seite, "" = Seite gehört nicht dazu */
-function szKey(){if(!szOn())return "";const t=S.tab;if(t==="training")return szArea();if(t==="log")return szSessArea(S.sessions[S.active]);if(t==="fasz")return area("faszien")?"faszien":"yoga";
-  if(t==="szlog"||t==="szinfo")return S.szK&&area(S.szK)?S.szK:szAreas()[0]||"ruhe";return SZ_TAB[t]||"";}
-const SZ_VARS=["--bg","--surface","--surface-2","--line","--fg","--muted","--accent","--accent-ink","--accent-soft","--szg"];
-function szPaint(){const e=document.documentElement,k=szKey();if(!k){if(e.dataset.sz){SZ_VARS.forEach(v=>e.style.removeProperty(v));delete e.dataset.sz;delete e.dataset.szv;delete e.dataset.szt;}return false;}
-  const c=SZ_C[k],l=lightOn(),mx=(p,a)=>"color-mix(in srgb,"+c[1]+" "+p+"%,"+a+")",V=l?["#ffffff","#ffffff",mx(8,"#fff"),mx(18,"#fff"),c[1],mx(68,"#fff"),c[4],"#ffffff",mx(10,"#fff"),c[1]]:[c[1],mx(90,"#fff"),mx(80,"#fff"),"rgba(255,255,255,.18)","#f7f4fa",mx(20,"#fff"),c[2],c[3],"rgba(255,255,255,.13)",c[1]];
-  SZ_VARS.forEach((v,i)=>e.style.setProperty(v,V[i]));e.dataset.sz=k;e.dataset.szv=SZ_FULL.includes(S.tab)?"full":"band";e.dataset.szt=S.tab;return true;}
-function szSvg(art,vb,fig,al){return '<svg viewBox="'+vb+'" preserveAspectRatio="xMid'+(al||"YMax")+' slice" aria-hidden="true">'+SZ_ART[art][0]+(fig?SZ_ART[art][1]:"")+'</svg>';}
-/* Rahmen für jede Seite: volles Bild zeichnet die Seite selbst, sonst Streifen oben + Titel */
-function szFrame(inner,extra){const k=szKey();if(SZ_FULL.includes(S.tab))return inner+(extra?'<div class="stack szextra">'+extra+'</div>':'');
-  const T={szueb:"Übungen",szlog:"Verlauf",szinfo:"Gut zu wissen",szmehr:"Was möchtest du machen?",szex:""},t=S.tab in T?T[S.tab]:S.tab==="fasz"?fzName():PAGE_T[S.tab]||"";
-  return '<div class="szband">'+szSvg(SZ_C[k][0],"0 150 390 150",false)+'</div><div class="szsheet"><div class="stack">'+(t?'<h1 class="szt">'+tr(t)+'</h1>':'')+extra+inner+'</div></div>';}
-const SZ_IC={puls:'<path d="M3 12h4l2.500-6 4 12 2.500-6h5"/>',log:'<path d="M4 19h16M6 15l4-5 3 3 5-7"/>',plan:'<path d="M4 6h16v14H4zM4 10.500h16M8 3.500v4M16 3.500v4"/>',ueb:'<path d="M5 6h14M5 12h14M5 18h9"/>',info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5.500M12 7.500v.1"/>'};
-function szIc(k){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(SZ_IC[k]||'<path d="'+OB_AREAS.find(x=>x[0]===k)[5]+'"/>')+'</svg>';}
-function szQuick(L){return '<div class="szq">'+L.filter(Boolean).map(x=>'<button type="button" '+x[1]+'>'+szIc(x[0])+'<span>'+tr(x[2])+'</span>'+(x[3]?'<i class="szdot" aria-hidden="true"></i>':'')+'</button>').join("")+'</div>';}
-function szRow(attrs,l,sub,right){return '<button type="button" class="szrow" '+attrs+'><span><b>'+l+'</b>'+(sub?'<small>'+sub+'</small>':'')+'</span><em>'+(right==null?"›":right)+'</em></button>';}
-function szGo(attrs,l){return '<button type="button" class="szgo" '+attrs+'>'+tr(l)+'</button>';}
-/* nächste geplante Einheit: heute zuerst, sonst in den nächsten 14 Tagen; type leer = jede Art */
-function szNext(type){const t=todayStr();for(let i=0;i<14;i++){const dt=addDays(t,i),I=info(dt),n=dayNFor(dt),d=dayF(n),s=S.sessions[sessId(dt,n)];if(I.before||d.type==="rest"||(type&&d.type!==type)||(I.pause&&d.type==="kraft")||(s&&s.end&&hasData(s)))continue;return {dt,n,d,s,today:!i,i};}return null;}
-function szWhen(x){return x.today?tr("Heute"):x.i===1?tr("Morgen"):x.i<7?tr("Am {0}").replace("{0}",tr(["Sonntag","Montag","Dienstag","Mittwoch","Donnerstag","Freitag","Samstag"][parseD(x.dt).getDay()])):fmtD(x.dt,true);}
-function szHints(){const i=info(todayStr());return i.before?[]:banners(i);}
-function szTi(t){return esc(tr(t)).replace(/ · /g,", ");}
-/* ---------- Startseite ---------- */
-function szHome(){const t=todayStr(),k=szArea(),i=info(t),A=szAreas(),run=fabRunning(),rs=run&&S.sessions[run],other=x=>'<button type="button" class="szlink" data-tab="szmehr">'+tr(x||"Andere Einheit")+'</button>';
-  let top="",title="",sub="",mid="",btn="",q=[],hint=szHints().length>0;const qv=["log",'data-szp="szlog"',"Verlauf"],qp=["plan",'data-tab="szplan"',"Plan"],qi=["info",'data-szp="szinfo"',"Infos",hint];
-  if(k==="ruhe"){const sk=sickAt(t),pz=i.pause&&dayF(i.cday).type==="kraft",nx=szNext();
-    top=sk?tr("Krank seit")+' '+fmtD(sk[0]):tr("Heute");title=tr(sk?"Gute Besserung!":pz?"Pausenwoche":"Ruhetag");
-    sub=tr(sk?"Dein Plan ruht, nichts zählt als ausgefallen.":pz?"Kein Krafttraining, deine Gelenke erholen sich.":"Erhol dich gut.")+(!sk&&nx?' '+tr("Weiter geht es {0} mit {1}.").replace("{0}",szWhen(nx).replace(/^(Morgen|Am|Tomorrow|On)\b/,m=>m.toLowerCase())).replace("{1}",szTi(nx.d.title)):'');
-    btn=sk?szGo('data-act="sickend"',"Ich bin wieder gesund"):szGo('data-tab="szmehr"',"Trotzdem etwas machen");
-    q=[fzOn()?[area("faszien")?"faszien":"yoga",'data-szk="'+(area("faszien")?"faszien":"yoga")+'"',area("faszien")?"Faszien":"Yoga"]:null,qv,qp,qi];}
-  else if(k==="kraft"||k==="ausdauer"){const ty=k==="kraft"?"kraft":"cardio",x=szNext(ty),mine=rs&&szSessArea(rs)===k,td=S.sessions[sessId(t,dayNFor(t))],done=td&&td.end&&hasData(td)&&td.kind===ty;
-    if(mine){top=tr(sessPaused(rs)?"Training pausiert":"Training läuft");title=szTi(rs.title||"Einheit");sub=tr("{0} Min trainiert").replace("{0}",Math.floor(sessMs(rs)/60000));btn=szGo('data-szopen="'+esc(run)+'"',"Zur Einheit");}
-    else if(x){top=(done?'✓ '+tr("Heute erledigt")+' · ':'')+szWhen(x);title=szTi(x.d.title);
-      sub=k==="kraft"?(x.d.ex||[]).length+' '+tr("Übungen")+', '+tr("rund {0} Minuten").replace("{0}",frMin((x.d.ex||[]).map(e=>e.id))):esc(tr(subFor(x.d,x.dt)||""));btn=szGo('data-szgo="'+x.n+'"',"Öffnen");}
-    else{top=i.before?tr("Programmstart")+' '+fmtD(S.cfg.startDate,true):tr(i.pause?"Pausenwoche":"Nichts im Plan");title=tr(k==="kraft"?"Kraft":"Ausdauer");sub=tr("Du kannst jederzeit frei trainieren.");btn=szGo('data-szf="'+ty+'"',"Frei trainieren");}
-    q=[k==="kraft"?["ueb",'data-tab="szueb"',"Übungen"]:["puls",'data-tab="puls"',"Puls"],qv,qp,qi];}
-  else if(k==="faszien"){const f=fzDay(t),L=FZ_EX.filter(x=>x[1]==="k"),pl=fzToday(t).includes("faszien");top=tr("Jeden Tag")+', 2–3 Min';title=tr("Täglich kurz");sub=tr("{0} von {1} gemacht. Antippen hakt ab.").replace("{0}",fzCount(f,"k")).replace("{1}",L.length);
-    mid='<div class="szchk">'+L.map(x=>'<div><button type="button" class="'+(f[x[0]]?"on":"")+'" data-szfz="'+x[0]+'" aria-pressed="'+!!f[x[0]]+'"><i>'+(f[x[0]]?SW_I.check:'')+'</i><span>'+tr(SZ_FZ[x[0]]||x[3])+'</span></button><button type="button" class="szhow" data-act="fzhow" data-id="'+x[0]+'">'+tr("So geht’s")+'</button></div>').join("")+'</div>'+
-      (pl?szRow('data-tab="fasz"',tr("Faszien & Mobilität"),tr(fzDone(f,"l")?"Heute gemacht":"Heute geplant")+', 15 Min',fzDone(f,"l")?"✓":null):'');
-    q=[["ueb",'data-tab="fasz"',"Übungen"],qv,qp,qi];}
-  else if(k==="yoga"){const f=fzDay(t),m=S.szY||30,D=fzDays("yoga");top=fzDone(f,"y")?'✓ '+tr("Heute gemacht"):fzToday(t).includes("yoga")?tr("Heute geplant"):D.length?tr("Geplant")+': '+D.slice().sort().map(w=>tr(WDM[w])).join(", "):tr("Wann du willst");title=tr("Yoga")+', '+m+' Min';
-    sub='<span class="szls"><a class="szlink" href="'+FZ_V.yoga[0]+'" target="_blank" rel="noopener">'+tr("Video suchen")+'</a><button type="button" class="szlink" data-szyl="1">'+tr("Nur eintragen")+'</button></span>';
-    mid='<div class="szmin">'+[15,30,45,60].map(x=>'<button type="button" data-szy="'+x+'" aria-pressed="'+(x===m)+'"'+(x===m?' class="on"':'')+'>'+x+'</button>').join("")+'</div>';btn=szGo('data-szyo="1"',"Starten");
-    q=[["yoga",'data-szf="mind"',"Meditation"],qv,qp,qi];}
-  else{const ok=kneeReady(),o=ok?rehaToday(t):null,run2=rs&&rs.kind==="knee";
-    if(!ok){top=tr("Knie-Reha");title=tr(kneeWhere()?"Lass das Knie abklären":"Wo schmerzt dein Knie?");sub=tr(kneeWhere()?"Für deine Angaben gibt es kein Programm.":"Danach bekommst du ein passendes Programm.");btn=szGo('data-tab="knie"',kneeWhere()?"Ansehen":"Auswählen");}
-    else{top=tr("Heute")+(o.done?' · ✓ '+tr("erledigt"):', 10 Min');title=tr(o.leg?"Macht heute der Beintag":o.rest&&!o.done?"Pause fürs Knie":RT[o.ty]);sub=tr("Schmerz höchstens 3 von 10.")+(o.soll<7?' '+tr("Diese Woche {0} von {1}.").replace("{0}",o.n).replace("{1}",o.soll):'');btn=o.leg?'':szGo(run2?'data-szopen="'+esc(run)+'"':'data-act="openknee" data-date="'+t+'"',run2?"Zur Einheit":hasData(o.s)?"Ansehen":"Öffnen");}
-    const g=ok?loadGap(t):null;q=[["ueb",'data-tab="knie"',"Stufen"],qv,qp,["info",'data-szp="szinfo"',"Infos",hint||(g!=null&&g>=7)]];}
-  return '<div class="szfull"><div class="szsc" data-szsw="1">'+szSvg(SZ_C[k][0],"0 0 390 470",true)+'<nav class="szk" aria-label="'+tr("Bereiche")+'">'+A.map(a=>'<button type="button" data-szk="'+a+'"'+(a===k?' aria-current="page"':'')+'>'+tr(a==="knie"?"Knie":OB_AREAS.find(x=>x[0]===a)[1])+'</button>').join("")+'</nav></div>'+
-    '<div class="szs"><div class="szh1"><span>'+top+'</span>'+(rs&&!(k==="knie"&&rs.kind==="knee")&&szSessArea(rs)!==k?'<button type="button" class="szlink" data-szopen="'+esc(run)+'">'+tr("Läuft gerade")+'</button>':other())+'</div><h2>'+title+'</h2><div class="szsub">'+sub+'</div>'+mid+btn+(!sickAt(t)&&(ewGapNow()||ewAsk())?'<div class="szew">'+ewCards()+'</div>':'')+szQuick(q)+'</div></div>';}
-const SZ_FZ={k1:"Hüfte am Sofa",k2:"Federn",k3:"Lange Linie"};
-/* ---------- laufende oder geöffnete Einheit ---------- */
-function szLogPage(){const s=S.sessions[S.active];if(!s)return '<div class="szfull"><div class="szs">'+tr("Keine Einheit gewählt.")+'</div></div>';
-  const k=szSessArea(s),d=s.kind==="knee"?{}:day(s.dayN),live=!!(s.start&&!s.end),pz=sessPaused(s),sw=swOn(s),PK=s.kind==="knee"&&partCur()==="knie",inner=vLogStd().replace('id="sclock"','data-szc="1"'),title=szTi(s.kind==="knee"?"Knie-Reha":d.title||s.title||"Einheit");
-  const clock=s.start?'<span class="szck'+(sw?' sm':'')+'" id="sclock">0:00</span>':'';
-  /* Ausdauer läuft: grosses Bild mit Uhr, Puls und Ziel; Felder zugeklappt */
-  if(s.kind==="cardio"&&live){const g=sessGoal(s),on=HR.st==="on"||HR.st==="lost",z5=d.cardio==="z5",tm=T.hiit===S.active&&timerLive();
-    return '<div class="szfull"><div class="szsc">'+szSvg("aus","0 0 390 470",true)+'<div class="szrun"><span>'+title+'</span>'+clock+'</div></div><div class="szs">'+
-      partTabs()+(on?'<div class="szhr"><span aria-hidden="true">'+szIc("ausdauer")+'</span><div><b class="hr-bpm">'+(HR.bpm||"–")+'</b><small class="hr-pct"></small></div><small class="hr-st"></small></div>':'<div class="szh1"><span>'+tr("Puls live sehen")+'</span><button type="button" class="szlink" data-tab="puls">'+tr("Uhr verbinden")+'</button></div>')+
-      (g&&g.u!=="set"?'<div class="szbar" role="img" aria-label="'+goalTxt(g)+'"><i id="szbar" data-z="'+g.z+'" style="width:'+Math.min(100,Math.round(g.n/g.z*100))+'%"></i></div><p class="szsub" id="szbart">'+szLeft(g.z,g.n)+'</p>':'')+
-      (z5?'<button type="button" class="szgo o" data-act="'+(tm?"hiitpz":"hiit")+'">'+tr(tm?T.paused?"Timer fortsetzen":"Timer pausieren":"Intervall-Timer starten")+'</button>':'')+szPzEnd(pz)+'</div>'+
-      '<div class="szin">'+uiMore("szcd",tr("Werte und Hinweise"),tr("Aktivität, Distanz, Zielpuls"),inner)+'</div></div>';}
-  return '<div class="szfull szl'+(sw?' szw':'')+(live?' live':'')+'"><div class="szsc low">'+szSvg(SZ_C[k][0],{kraft:"0 118 390 250",knie:"0 190 390 250",yoga:"0 190 390 250"}[k]||"0 190 390 250",true,"YMid")+'<button type="button" class="szback" data-act="back" aria-label="'+tr("Zurück")+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>'+clock+'</div>'+
-    '<div class="szs"><div class="szh1"><span>'+title+'</span>'+(live?'<button type="button" class="szlink" data-szend="1">'+tr("Beenden")+'</button>':'<span>'+fmtD(s.date)+'</span>')+'</div>'+partTabs()+(!s.start&&!s.end&&!PK&&!sessPast(s)?szGo('data-act="startsess"',"Starten"):'')+'<div class="stack szinner">'+inner+'</div></div></div>';}
-const SZ_BACK='<button type="button" class="szback" data-act="back" aria-label="Zurück"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>';
-function szPzEnd(pz){return '<div class="sz2"><button type="button" class="szgo" data-szpz="1">'+tr(pz?"Fortsetzen":"Pausieren")+'</button><button type="button" class="szgo o" data-szend="1">'+tr("Beenden")+'</button></div>';}
-function szLeft(z,n){return n>=z?tr("Ziel erreicht"):tr("Noch {0} Min bis zum Ziel").replace("{0}",Math.max(1,Math.round(z-n)));}
-/* jede Sekunde aus der Uhr (160): Balken nachführen, ohne neu zu zeichnen */
-function szTick(s){const b=$("szbar");if(!b)return;const z=+b.dataset.z,m=Math.floor(sessMs(s)/60000);b.style.width=Math.min(100,m/z*100).toFixed(0)+"%";const t=$("szbart");if(t)t.textContent=szLeft(z,m);}
-/* ---------- Geschafft ---------- */
-function szFinish(id){const s=S.sessions[id];if(!szOn()||!s||!s.end||!hasData(s)){S.szK=null;go("heute");return;}S.szD=id;S.szK=null;go("szdone");}
-function szDonePage(){const s=S.sessions[S.szD];if(!s)return szHome();const t=todayStr(),w=weekStats(t),hr=(s.kind==="cardio"?s.cardio:s.hr)||{},m=Math.round(sessMs(s)/60000)||num(s.min)||num((s.cardio||{}).min)||0,st=sessSets(s),V=[];
-  if(m)V.push([m+" Min",tr("Dauer")]);if(num(hr.hr))V.push([num(hr.hr),tr("Puls im Schnitt")]);if(st&&s.kind!=="cardio")V.push([st,tr(st===1?"Satz":"Sätze")]);if(w.plan&&V.length<3)V.push([w.done+" "+tr("von")+" "+w.plan,tr("diese Woche")]);
-  const kn=kneeReady()&&s.kind!=="knee"?rehaToday(t):null,ko=kn&&!kn.done&&!kn.leg&&!kn.rest,fo=area("faszien")&&!fzDone(fzDay(t),"k"),e=sessEarly(s);
-  return '<div class="szfull"><div class="szsc">'+szSvg("ziel","0 0 390 470",true)+'</div><div class="szs"><h1 class="szbig">'+tr("Geschafft!")+'</h1><div class="szv">'+V.slice(0,3).map(x=>'<div><b>'+x[0]+'</b><span>'+x[1]+'</span></div>').join("")+'</div>'+
-    '<p class="szsub">'+(e?tr("Vorzeitig beendet")+' · '+goalTxt(e):ko?tr("Heute noch offen: Knie-Reha, 10 Min."):fo?tr("Heute noch offen: Faszien, 3 Min."):tr("Für heute ist alles erledigt."))+'</p>'+
-    '<div class="sz2">'+(ko&&!e?'<button type="button" class="szgo" data-szk="knie">'+tr("Zum Knie")+'</button>':fo&&!e?'<button type="button" class="szgo" data-szk="faszien">'+tr("Zu den Faszien")+'</button>':'')+'<button type="button" class="szgo'+((ko||fo)&&!e?' o':'')+'" data-szk="">'+tr("Fertig")+'</button></div><button type="button" class="szlink" data-szopen="'+esc(S.szD)+'">'+tr("Werte ansehen oder ergänzen")+'</button></div></div>';}
-/* ---------- Plan als Weg auf den Berg ---------- */
-function szPlan(){const t=todayStr(),sh=S.weekShift||0,ws=addDays(mondayOf(t),7*sh),wi=info(ws),pause=!wi.before&&wi.pause,P=[[240,596],[148,518],[250,440],[150,362],[246,284],[148,206],[236,128]],F=weekFill(ws);let h="";
-  P.forEach(([x,y],k)=>{const dt=addDays(ws,k),d=dayF(dayNFor(dt)),s=S.sessions[sessId(dt,d.n)],rest=d.type==="rest"||(pause&&d.type==="kraft"),own=F[k]==="own",sub=F[k]==="sub",done=!rest&&hasData(s)||own||F[k]==="done",sick=!done&&sickAt(dt),miss=F[k]==="miss",fz=plOn(k);
-    const txt=[sick?tr("Krank"):own?tr("Eigenes Training"):rest?(fz.length?"":tr(pause&&d.type==="kraft"?"Pause":"Ruhetag")):szTi(d.title)].filter(Boolean).join(", "),cls=(done?" done":"")+(dt===t?" now":"")+(rest?" rest":"")+(miss?" miss":""),st=tr(done?"erledigt":sick?"krank":dt===t?"heute":miss?"offen":sub?"ersetzt":"");
-    h+='<button type="button" class="szstop'+cls+(x>200?" r":" l")+'" style="left:'+(x/3.9).toFixed(1)+'%;top:'+y+'px" '+(rest?'data-tab="'+(fz.some(a=>a!=="knie")?"fasz":fz.length?"knie":"szmehr")+'"':'data-act="open" data-date="'+dt+'" data-n="'+d.n+'"')+'><i>'+(done&&dt!==t?SW_I.check:tr(WD[parseD(dt).getDay()]))+'</i><span>'+(done&&dt!==t?'<small>'+tr(WD[parseD(dt).getDay()])+'</small>':'')+txt+(fz.length?'<small class="szfz">'+fz.map(a=>arSvg(a)+(fz.length<2?tr(PL_NAME[a]):'')).join("")+'</small>':'')+(st&&(miss||sub||dt===t&&done)?'<small>'+st+'</small>':'')+'</span></button>';});
-  const lab=sh===0?tr("Diese Woche"):sh===-1?tr("Letzte Woche"):sh===1?tr("Nächste Woche"):fmtD(ws);
-  return '<div class="szfull"><div class="szmt"><svg viewBox="0 0 390 690" preserveAspectRatio="none" aria-hidden="true"><rect width="390" height="690" fill="#8a2a55"/><path d="M204 62l120 190 66 60v378H0V330l70-60z" fill="#5a2160"/><path d="M204 62l30 48-20-8-14 14-12-14-16 10z" fill="#fff4dc"/><path d="M0 560c80-40 260-30 390 10v120H0z" fill="#35133d"/><path d="M240 690L'+P.map(p=>p.join(" ")).join(" ")+'L204 78" fill="none" stroke="#ffcf7a" stroke-width="6" stroke-dasharray="2 14" stroke-linecap="round" stroke-linejoin="round"/><path d="M204 64V34" stroke="#fff4dc" stroke-width="4" stroke-linecap="round"/><path d="M206 34h28l-8 9 8 9h-28z" fill="#ff5f6d"/></svg>'+h+'</div>'+
-    '<div class="szs flat"><div class="szwk"><button type="button" data-act="wk" data-d="-1" aria-label="'+tr("Woche zurück")+'">‹</button><b>'+lab+'<small>'+fmtD(ws)+' – '+fmtD(addDays(ws,6))+(wi.before?'':' · '+tr("Woche")+' '+wi.week)+'</small></b><button type="button" data-act="wk" data-d="1" aria-label="'+tr("Woche vor")+'">›</button></div>'+swapNote(ws)+'<div class="sz2"><button type="button" class="szgo" data-tab="plan">'+tr("Alle Details")+'</button><button type="button" class="szgo o" data-tab="plaene">'+tr("Plan ändern")+'</button></div></div></div>';}
-/* ---------- Übungen und eine Übung ---------- */
-function szChips(L){return '<div class="szc">'+L.map(x=>'<button type="button" '+x[0]+(x[2]?' class="on" aria-pressed="true"':' aria-pressed="false"')+'>'+x[1]+'</button>').join("")+'</div>';}
-function szExId(x){const e=planExFor(x.id);return e?e.id:x.id;}
-function szUeb(){const sec=SECS.includes(S.libSec)?S.libSec:"Beine",own=["Beine","Brust & Rücken","Schultern & Arme","Bauch & Nacken"].includes(sec),L=LIB.filter(x=>x.sec===sec&&(!own||planExFor(x.id)));
-  return szChips(SECS.map(s=>['data-act="libsec" data-sec="'+esc(s)+'"',esc(tr(s)),s===sec]))+'<div class="szlist">'+L.map(x=>{const l=lastTxt(szExId(x));return szRow('data-szx="'+esc(x.id)+'"',esc(tr(x.name)),l?tr("zuletzt")+' '+esc(l):tr("noch nie gemacht"));}).join("")+'</div><div class="szlist">'+szRow('data-tab="plaene"',tr("Übungen im Plan ändern"),tr("Andere oder eigene Übungen"))+'</div>';}
-function szEx(){const x=LIB.find(y=>y.id===S.szX);if(!x)return szUeb();const id=szExId(x),b=exBest(id),H=lastFor(id,"9999").slice(0,10).reverse(),m=MUSCLES[x.id]||MUSCLES[id],P=H.map(h=>Math.max(...h.sets.filter(q=>num(q.r)!=null).map(score),0)).filter(v=>v>0);let g="";
-  if(P.length>1){const lo=Math.min(...P),hi=Math.max(...P),xy=P.map((v,i)=>[(12+i/(P.length-1)*326).toFixed(0),(96-(hi>lo?(v-lo)/(hi-lo):.5)*80).toFixed(0)]);g='<svg class="szgr" viewBox="0 0 350 112" role="img" aria-label="'+tr("Verlauf deiner Sätze")+'"><polyline points="'+xy.map(p=>p.join(",")).join(" ")+'" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>'+xy.map(p=>'<circle cx="'+p[0]+'" cy="'+p[1]+'" r="7" fill="currentColor"/>').join("")+'</svg>';}
-  const e=findEx(id)||{};return '<div><h1 class="szt">'+esc(tr(x.name))+'</h1><p class="szsub">'+(m?esc(tr(m[0])):esc(tr(x.sec)))+(e.nr&&gnrTxt(e.nr)?'. '+esc(gnrTxt(e.nr)):'')+'</p></div><div class="szvid">'+vidBtn(x)+phBtn(x.id)+'</div>'+
-    (b?'<div><b class="szbig num2">'+fmtKg(b.w)+' kg × '+b.r+'</b><p class="szsub">'+tr("dein bester Satz")+', '+fmtD(b.d)+'</p></div>':'<p class="szsub">'+tr(H.length?"Noch kein Bestwert":"Noch nie gemacht")+'</p>')+g+
-    '<div><h3 class="szh3">'+tr("So geht es")+'</h3><ul class="szul">'+x.cues.map(c=>'<li>'+esc(tr(c[0]))+'</li>').join("")+'</ul></div>'+(H.length?'<div class="szlist">'+szRow('data-act="exhist" data-ex="'+esc(id)+'"',tr("Alle Sätze"),H.length>=10?"":tr(H.length===1?"1 Training":"{0} Trainings").replace("{0}",H.length))+'</div>':'');}
-/* ---------- Verlauf ---------- */
-function szLogList(k){const out=[];sessionsSorted().filter(hasData).forEach(s=>{const a=s.kind==="mob"?"faszien":s.free&&s.free.opt==="own"?"":szSessArea(s);if(k&&a!==k)return;const n=sessSets(s),m=num((s.cardio||{}).min)||num(s.min)||(s.start&&s.end?Math.round(sessMs(s)/60000):0);
-    out.push([s.date,(s.kind==="knee"?'data-act="openknee"':'data-act="open" data-n="'+esc(s.dayN)+'"')+' data-date="'+s.date+'"',szTi(s.kind==="knee"?"Knie-Reha":s.title||"Einheit"),s.kind!=="cardio"&&n?n+' '+tr(n===1?"Satz":"Sätze"):m?m+' Min':'',!!s.start]);});
-  Object.keys(S.diary||{}).forEach(d=>{const f=fzDay(d);if(d>todayStr())return;if((!k||k==="faszien")&&(fzDone(f,"k")||fzDone(f,"l")||fzDone(f,"r")))out.push([d,'data-szfd="'+d+'"',tr("Faszien"),[fzDone(f,"l")?tr("Mobilität"):"",fzDone(f,"k")?tr("kurz"):"",fzDone(f,"r")?tr("gerollt"):""].filter(Boolean).join(", ")]);if((!k||k==="yoga")&&fzDone(f,"y"))out.push([d,'data-szfd="'+d+'"',tr("Yoga"),num(f.ymin)?num(f.ymin)+' Min':'✓']);});
-  return out.sort((a,b)=>a[0]<b[0]?1:a[0]>b[0]?-1:0);}
-function szLog(){const k=S.szK&&area(S.szK)&&!S.szAll?S.szK:"",L=szLogList(k),D=tlData(4),n=D.ok+D.no,wk=addDays(todayStr(),-6),V=[],mk="szl"+k;
-  if(n&&(!k||k==="kraft"||k==="ausdauer"))V.push([Math.round(D.ok/n*100)+" %",tr("erledigt, 4 Wochen")]);V.push([new Set(L.filter(x=>x[0]>=wk).map(x=>x[0])).size,tr("Tage in den letzten 7")]);if(k==="kraft")V.push([prList().length,tr("Bestwerte")]);else V.push([L.length,tr("Einträge")]);
-  return szChips([['data-szall="1"',tr("Alles"),!k]].concat(szAreas().map(a=>['data-szl="'+a+'"',tr(OB_AREAS.find(x=>x[0]===a)[1]),a===k])))+'<div class="szv">'+V.slice(0,3).map(x=>'<div><b>'+x[0]+'</b><span>'+x[1]+'</span></div>').join("")+'</div>'+
-    '<div class="szlist">'+(L.slice(0,moreN(mk,5)).map(x=>szRow(x[1],x[2],fmtD(x[0],true),x[3])).join("")||'<p class="szsub">'+tr("Noch keine Einheiten")+'</p>')+moreBtn(mk,L.length,5)+'</div>'+
-    '<div class="szlist">'+(k!=="ausdauer"&&area("kraft")?szRow('data-tab="kraft"',tr("Kraft & Rekorde"),tr("Bestwerte, Sätze pro Muskel, Rechner")):'')+(k!=="kraft"&&area("ausdauer")?szRow('data-tab="ausdauer"',tr("Ausdauer & Lauftest"),tr("Zonen, Läufe")):'')+szRow('data-tab="exlog"',tr("Trainings-Log"),tr("An welchen Tagen du trainiert hast"))+szRow('data-tab="szplan"',tr("Training nachtragen"),tr("Tag im Plan antippen"),"+")+'</div>';}
-/* ---------- Andere Einheit ---------- */
-function szMehr(){const t=todayStr(),L=sessionsSorted().filter(s=>s.free&&s.date===t),pre=[];for(let i=1;i<7&&pre.length<2;i++){const dt=addDays(t,i),I=info(dt),n=dayNFor(dt),d=dayF(n),s=S.sessions[sessId(dt,n)];if(I.before||d.type==="rest"||(I.pause&&d.type==="kraft")||hasData(s)||pre.some(x=>x.n===n)||n===dayNFor(t))continue;pre.push({n,d,i,dt});}
-  return '<div class="szlist">'+L.map(s=>szRow('data-act="open" data-date="'+s.date+'" data-n="'+esc(s.dayN)+'"',esc(tr(s.title)),tr("Heute"),s.end?"✓":null)).join("")+(frSaved().length?szRow('data-szf="saved"',tr("Gespeichert"),tr("Deine Vorlagen")):'')+(area("kraft")?szRow('data-szf="kraft"',tr("Kraft"),tr("Ort und Muskeln wählen")):'')+(area("ausdauer")?szRow('data-szf="cardio"',tr("Ausdauer"),tr("Locker, zügig, Intervalle oder eigenes")):'')+
-    (area("faszien")?szRow('data-szk="faszien"',tr("Faszien & Mobilität"),tr("Lockern, Anleiten, Federn")):'')+(area("yoga")?szRow('data-szk="yoga"',tr("Yoga"),tr("15 bis 60 Minuten")):'')+(area("knie")?szRow('data-szk="knie"',tr("Knie-Reha"),tr("Deine Stufe & Übungen")):'')+szRow('data-szf="mind"',tr("Achtsamkeit"),tr("NSDR, Meditation, Seufzer"))+szRow('data-szf="own"',tr("Klettern, Tennis, Wandern …"),tr("Eigenes Training"))+'</div>'+
-    (pre.length?'<div class="szlist"><h3 class="szh3">'+tr("Aus der Woche vorziehen")+'</h3>'+pre.map(x=>szRow('data-szgo="'+x.n+'"',szTi(x.d.title),szWhen(x))).join("")+'</div>':'')+
-    (!pageOn("start")&&(modOn("form")||modOn("night"))?'<div class="szlist">'+(modOn("form")?szRow('data-tab="form"',tr("Tagesform"),tr("Wie fit du heute bist")):'')+(modOn("night")?szRow('data-tab="nacht"',tr("Nacht-Check"),tr("Ruhepuls, HRV und Atmung")):'')+'</div>':'')+
-    '<div class="sz2"><button type="button" class="szgo o" data-tab="szplan">'+tr("Nachtragen")+'</button>'+(sickAt(t)?'':'<button type="button" class="szgo o" data-szsick="1">'+tr("Ich bin krank")+'</button>')+'</div>';}
-/* ---------- Gut zu wissen: [Frage, Text, fertiges HTML] ---------- */
-function szInfoList(k){const i=info(todayStr()),ph=i.before||i.phase==="pause"?"basis":i.phase,o=x=>[FR_OPT[x][0],FR_OPT[x][2]];
-  if(k==="kraft")return [["Wie schwer soll es sein?",tr("2 Arbeitssätze pro Übung, bis keine saubere Wiederholung mehr geht.")+" "+tr("Grundübungen")+" "+tr(rangeTxt("V",ph))+", "+tr("Einzelübungen")+" "+tr(rangeTxt("I",ph))],["Wann nehme ich mehr Gewicht?","Sobald du die obere Wiederholungszahl sauber schaffst."],["Wie wärme ich auf?","Mit rund 40 % und 65 % deines ersten Arbeitssatzes, bei schweren Sätzen zusätzlich mit 75 %. Nie nahe ans Versagen."],["Was ist das 1RM?","1RM ist das Gewicht, das du genau einmal schaffst. Die App schätzt es aus deinen Sätzen."],["Training ausgefallen?","Einen Tag früher oder später ist in Ordnung."]];
-  if(k==="ausdauer")return [["Lang und locker","45–75 Min konstant. Sprechen muss gehen, atme nur durch die Nase."],["Zügig","5 Min einwärmen, dann 25–30 Min. Du atmest deutlich, keuchst aber nicht."],["Intervalle","5–10 Min einwärmen, dann 30 s voll und 60 s locker im Wechsel, 6–12 Runden."],["Woran sehe ich Fortschritt?","Du bist bei gleichem Puls schneller oder hältst länger durch."]];
-  if(k==="faszien")return FZ_INFO.concat(FZ_LEARN).map(x=>[x[0],x[1]]);
-  if(k==="yoga")return [["Reicht Yoga für die Faszien?","Nein. Federn und lange Linien gehören dazu, du findest sie bei Faszien."],o("nsdr"),o("med"),o("sigh")];
-  return [["Schmerz-Regel",SCHMERZ]].concat(kneeReady()?[["Wann kommt die nächste Stufe?","Frühestens nach einer Woche und nur, wenn die einbeinige Kniebeuge höchstens 3 von 10 schmerzt."]]:[],[["Wann abklären?",null,kneeWarnList()]],kneeReady()?[["Was sagen die Studien?",null,'<div data-keepsrc class="stack" style="gap:10px">'+kneeStudies(kneeWhere()).map(x=>'<div>'+tr(x[1])+'<br>'+kneeLink(x[0])+'</div>').join("")+'</div>']]:[]);}
-function szInfo(){const k=szKey(),B=k==="kraft"||k==="ausdauer"?szHints():[];
-  return (B.length?'<div class="sznow"><h3 class="szh3">'+tr("Diese Woche")+'</h3>'+B.map(b=>'<p><b>'+tr(b[1])+'</b><br>'+tr(b[2])+'</p>').join("")+'</div>':'')+(k==="knie"?gapBanner(todayStr()):'')+'<div class="szlist szinf">'+szInfoList(k).map(x=>'<div><h3 class="szh3">'+tr(x[0])+'</h3>'+(x[2]||'<p>'+tr(x[1])+'</p>')+'</div>').join("")+'</div>';}
-/* ---------- Tippen und Wischen ---------- */
-function szPick(k){S.szK=k||null;S.szKd=todayStr();if(S.tab==="training"){render();window.scrollTo(0,0);}else go("training");}
-function szFree(c){if(sessLocked(null))return;S.fz=Object.assign({cat:c,step:1,place:"gym"},c==="cardio"?{key:"z2"}:c==="own"?{opt:"own",step:2}:{});go("frei");}
-document.addEventListener("click",ev=>{const b=ev.target.closest&&ev.target.closest("[data-szk],[data-szp],[data-szgo],[data-szf],[data-szfz],[data-szy],[data-szyo],[data-szyl],[data-szopen],[data-szpz],[data-szend],[data-szx],[data-szl],[data-szall],[data-szfd],[data-szsick]");if(!b)return;const D=b.dataset,t=todayStr();
-  if(D.szk!=null)szPick(D.szk);
-  else if(D.szp){const k=szArea();S.szK=SZ_K.includes(k)?k:S.szK;S.szKd=t;S.szAll=!SZ_K.includes(k);go(D.szp);}
-  else if(D.szgo)fabStart(t,+D.szgo);
-  else if(D.szf)szFree(D.szf);
-  else if(D.szfz){fzSet(t,D.szfz,fzDay(t)[D.szfz]?null:1);render();}
-  else if(D.szy){S.szY=+D.szy;render();}
-  else if(D.szyo)frNew({cat:"mind",opt:"yoga",dur:S.szY||30},true);
-  else if(D.szyl){fzSet(t,"ymin",S.szY||30);toast(tr("Eingetragen"));render();}
-  else if(D.szopen){const s=S.sessions[D.szopen];if(s){S.active=D.szopen;go("log");}}
-  else if(D.szpz){const s=S.sessions[S.active];if(sessPaused(s))sessResume(S.active);else sessPause(S.active);}
-  else if(D.szend)stopSheet();
-  else if(D.szx){S.szX=D.szx;go("szex");}
-  else if(D.szl){S.szK=D.szl;S.szKd=t;S.szAll=false;render();}
-  else if(D.szall){S.szAll=true;render();}
-  else if(D.szfd){S.fzD=D.szfd;go("fasz");}
-  else if(D.szsick){sickAdd(t,"");szPick(null);}});
-{let x0=null,y0=0;document.addEventListener("touchstart",ev=>{const c=ev.target.closest&&ev.target.closest("[data-szsw]");x0=c&&!ev.target.closest(".szk")?ev.touches[0].clientX:null;y0=ev.touches[0].clientY;},{passive:true});
- document.addEventListener("touchend",ev=>{if(x0==null)return;const q=ev.changedTouches[0],dx=q.clientX-x0,dy=q.clientY-y0;x0=null;if(Math.abs(dx)<60||Math.abs(dy)>60)return;const A=szAreas(),i=A.indexOf(szArea()),n=i<0?(dx<0?0:A.length-1):i+(dx<0?1:-1);if(A[n])szPick(A[n]);},{passive:true});}
 /* ---------------- Teile einer Einheit (5.155, Olivers Wunsch 1.1.2027) ----------------
    In einer geöffneten Kraft- oder Ausdauer-Einheit oben umschaltbar: Knie-Reha · Training · Faszien (· Yoga, wenn geplant). Immer nur ein Teil sichtbar, kein Endlos-Scrollen.
    Reihenfolge: Knie zuerst, Faszien zuletzt. Ausnahme: Beintag + Schmerz um die Kniescheibe → Knie nach dem Training (sonst sind Hüfte und Oberschenkel vor den schweren Übungen müde).
@@ -2711,12 +2476,11 @@ function partNext(){const m=partMain();if(!m)return null;const L=partList(m),i=L
 function partNextBtn(){const n=partNext();return '<button type="button" class="btn primary block" data-part="next">'+(n?tr("Weiter")+': '+n.l+' →':tr("Fertig"))+'</button>';}
 function partLeave(){const id=S.active,s=S.sessions[id];if(s&&s.kind==="knee"){swCommitDrafts(id);if(hasData(s)){if(!s.end)s.end=Date.now();save("sessions",id,0);}}const n=partNext();if(n)partGo(n.k);else go("heute");}
 /* nach dem Training: am gleichen Tag weiter zum nächsten offenen Teil */
-function partAfter(id){if(szOn()){szFinish(id);return;}const s=S.sessions[id];if(s&&s.date===todayStr()&&["kraft","cardio"].includes(s.kind)){const L=partList(id),i=L.findIndex(x=>x.k==="tr"),n=L.slice(i+1).find(x=>!x.done);if(n){S.active=id;S.part={m:id,k:"tr"};partGo(n.k);return;}}go("heute");}
+function partAfter(id){const s=S.sessions[id];if(s&&s.date===todayStr()&&["kraft","cardio"].includes(s.kind)){const L=partList(id),i=L.findIndex(x=>x.k==="tr"),n=L.slice(i+1).find(x=>!x.done);if(n){S.active=id;S.part={m:id,k:"tr"};partGo(n.k);return;}}go("heute");}
 function partFz(k){const m=partMain(),s=S.sessions[m],d=s.date,pl=fzToday(d).includes("faszien");
   const body=plCard("",[partNote()])+(k==="yoga"?fzPartCard("y",d,1):fzPartCard("k",d,1)+(pl?fzPartCard("l",d,1):''));
   const end=partNextBtn()+'<button type="button" class="btn ghost block" data-tab="fasz">'+tr("Alles zu Faszien & Yoga")+' ›</button>';
   const t=esc(tr(s.title||"Einheit"));
-  if(szOn())return '<div class="szfull szl"><div class="szsc low">'+szSvg(SZ_C[k][0],"0 190 390 250",true,"YMid")+SZ_BACK+'</div><div class="szs"><div class="szh1"><span>'+t+'</span><span>'+fmtD(d)+'</span></div>'+partTabs()+'<div class="stack szinner">'+body+end+'</div></div></div>';
   return logHead(t,tr(k==="yoga"?"Yoga":"Faszien"))+partTabs()+body+end;}
 function partInfo(){fabClose();const s=S.sessions[partMain()],P=[];
   if(kneeReady()&&area("knie"))P.push([tr("Knie-Reha"),partKneeLate(s||{})?tr("Heute nach dem Training: Am Beintag sollen Hüfte und Oberschenkel bei den schweren Übungen noch frisch sein. Das ist eine Abwägung, eindeutige Studien gibt es dazu nicht."):kneeWhere()==="sehne"?tr("Zuerst: Was am Anfang kommt, machst du am frischesten. Halten senkte den Sehnenschmerz in einer kleinen Studie deutlich und rund 45 Minuten lang, in einer späteren nur wenig und kurz."):tr("Zuerst: Was am Anfang kommt, machst du am frischesten, und dort sind die Fortschritte bei der Kraft am grössten.")]);
@@ -2782,7 +2546,7 @@ function appBack(){if($("tour")){if(TOUR.i>0)tourGo(-1);else tourEnd();return;}i
   const t=S.tab==="setup"?"mehr":from?from:S.tab==="log"?"training":upOf(S.tab)||"start";
   NAVK="back";go(t);}
 try{const A=window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.App;if(A&&A.addListener)A.addListener("backButton",()=>appBack());}catch(e){}
-const PAGE_T={szplan:"Plan",szueb:"Übungen",szex:"Übung",szlog:"Verlauf",szinfo:"Gut zu wissen",szmehr:"Andere Einheit",szdone:"Geschafft!",exlog:"Trainings-Log",fasz:"Faszien & Yoga",erg:"Ergänzungen der App",wissen:"Wissen",kgoogle:"Google-Konto",khc:"Health Connect",ksave:"Sicherung & Export",ktest:"Testen & Beta",kpriv:"Datenschutz",kreset:"Alles zurücksetzen",darst:"Darstellung",signale:"Erinnerungen & Signale",funkt:"Funktionen",essen:"Ernährung",planed:"Plan bearbeiten",orte:"Orte & Geräte",werte:"Trends",form:"Tagesform",nacht:"Nacht-Check",quellen:"Datenquellen",start:"Dashboard",training:"Training",gesund:"Tageswerte",heute:"Plan",log:"Training",puls:"Puls",verlauf:"Trainings-Fortschritt",mehr:"Profil",kdaten:"Körper & Ernährung",plan:"Wochenplan",check:"Wochen-Check",kraft:"Kraft",ausdauer:"Ausdauer",knie:"Reha",cooper:"Ausdauer",buch:"Original",bibel:"Kurzfassung",qv:"Quellen",uebungen:"Übungen",sixpack:"Gewichtsziel",profil:"Konto & Daten",buecher:"Buch",planwiz:"Plan einrichten",programm:"Programm",zyklus:"Women’s Health",konfig:"Einstellungen",plaene:"Pläne",frei:"Freies Training"};
+const PAGE_T={exlog:"Trainings-Log",fasz:"Faszien & Yoga",erg:"Ergänzungen der App",wissen:"Wissen",kgoogle:"Google-Konto",khc:"Health Connect",ksave:"Sicherung & Export",ktest:"Testen & Beta",kpriv:"Datenschutz",kreset:"Alles zurücksetzen",darst:"Darstellung",signale:"Erinnerungen & Signale",funkt:"Funktionen",essen:"Ernährung",planed:"Plan bearbeiten",orte:"Orte & Geräte",werte:"Trends",form:"Tagesform",nacht:"Nacht-Check",quellen:"Datenquellen",start:"Dashboard",training:"Training",gesund:"Tageswerte",heute:"Plan",log:"Training",puls:"Puls",verlauf:"Trainings-Fortschritt",mehr:"Profil",kdaten:"Körper & Ernährung",plan:"Wochenplan",check:"Wochen-Check",kraft:"Kraft",ausdauer:"Ausdauer",knie:"Reha",cooper:"Ausdauer",buch:"Original",bibel:"Kurzfassung",qv:"Quellen",uebungen:"Übungen",sixpack:"Gewichtsziel",profil:"Konto & Daten",buecher:"Buch",planwiz:"Plan einrichten",programm:"Programm",zyklus:"Women’s Health",konfig:"Einstellungen",plaene:"Pläne",frei:"Freies Training"};
 function autoHead(tab){const i=info(todayStr()),hz=zones(),m=num(S.cfg.hfmax);
   const H={puls:["Max-Puls "+Math.round(hz.hf)+" · "+(m&&m>120?"gemessen":"geschätzt"),"Puls"],verlauf:["Seit "+fmtD(S.cfg.startDate),"Trainings-Fortschritt"],plan:[i.before?"Start "+fmtD(S.cfg.startDate):(i.pause?"Pausenwoche":phaseName(i.phase))+" · Woche "+i.week,"Plan"]}[tab];
   return H?'<div class="dhead"><div class="eyebrow">'+H[0]+'</div></div>':'';}
@@ -2802,11 +2566,11 @@ function render(){
   if(!pageOn(S.tab))S.tab=barTabs()[0]||"start";/* 5.101: Bereich ausgeschaltet */
   if(S.tab==="setup"&&!S.setupEdit&&profId()&&!S.ob)S.tab="start";
   document.documentElement.classList.toggle("insetup",S.tab==="setup"&&!S.setupEdit);
-  const views={szplan:szPlan,szueb:szUeb,szex:szEx,szlog:szLog,szinfo:szInfo,szmehr:szMehr,szdone:szDonePage,exlog:vExlog,fasz:vFasz,erg:vErg,wissen:vWissen,kgoogle:()=>kontoPage("google"),khc:()=>kontoPage("hc"),ksave:()=>kontoPage("save"),ktest:()=>kontoPage("test"),kpriv:()=>kontoPage("priv"),kreset:()=>kontoPage("reset"),darst:vDarst,signale:vSignale,funkt:vFunkt,essen:vEssen,planed:vPlanEd,orte:()=>placesCard(),werte:vWerte,form:()=>formCard(todayStr()),nacht:()=>nightCard(todayStr()),quellen:()=>{const o=dbBuild();return o.gate?o.gate:frCard(o.D)+srcPrefCard()+o.stand;},start:vStart,gesund:vGesund,zyklus:vZyklus,konfig:vKonfig,plaene:vPlaene,setup:()=>S.ob?vOnboard():"",check:vCheck,heute:vHeute,log:vLog,plan:vPlan,uebungen:vUebungen,knie:vKnie,kraft:vKraft,ausdauer:vAusdauer,puls:vPuls,cooper:vCooper,sixpack:vSixpack,verlauf:vVerlauf,bibel:vBibel,profil:vProfil,buecher:vBuecher,planwiz:vPlanWiz,programm:vProgramm,mehr:vMehr,buch:vBuch,frei:vFrei,qv:vQuellen,kdaten:vKoerperDaten,training:vTraining};
+  const views={exlog:vExlog,fasz:vFasz,erg:vErg,wissen:vWissen,kgoogle:()=>kontoPage("google"),khc:()=>kontoPage("hc"),ksave:()=>kontoPage("save"),ktest:()=>kontoPage("test"),kpriv:()=>kontoPage("priv"),kreset:()=>kontoPage("reset"),darst:vDarst,signale:vSignale,funkt:vFunkt,essen:vEssen,planed:vPlanEd,orte:()=>placesCard(),werte:vWerte,form:()=>formCard(todayStr()),nacht:()=>nightCard(todayStr()),quellen:()=>{const o=dbBuild();return o.gate?o.gate:frCard(o.D)+srcPrefCard()+o.stand;},start:vStart,gesund:vGesund,zyklus:vZyklus,konfig:vKonfig,plaene:vPlaene,setup:()=>S.ob?vOnboard():"",check:vCheck,heute:vHeute,log:vLog,plan:vPlan,uebungen:vUebungen,knie:vKnie,kraft:vKraft,ausdauer:vAusdauer,puls:vPuls,cooper:vCooper,sixpack:vSixpack,verlauf:vVerlauf,bibel:vBibel,profil:vProfil,buecher:vBuecher,planwiz:vPlanWiz,programm:vProgramm,mehr:vMehr,buch:vBuch,frei:vFrei,qv:vQuellen,kdaten:vKoerperDaten,training:vTraining};
   const wvX=(v.querySelector(".wvtabs")||{}).scrollLeft||0;
   const dk=S.tab+"|"+(S.active||"")+"|"+(S.hsub||"")+"|"+((S.ob||{}).step||""),dOpen=dk===DET_K?detOpen(v):[];DET_K=dk;
-  const extra=pvBanner()+(S.update&&S.tab!=="log"?'<div class="banner info"><b>Update '+esc(S.update)+(S.updateBeta?' (Beta)':'')+' bereit</b><span class="small">Neue App-Version geladen. Deine Daten bleiben.</span><button class="btn sm primary" data-act="appreload" type="button" style="align-self:flex-start">Jetzt neu starten</button></div>':''),page=autoHead(S.tab)+subTabs(S.tab)+(views[S.tab]||vHeute)(),szk=szKey();
-  v.innerHTML='<div class="stack'+(szk?' szroot':'')+'">'+(szk?szFrame(page,extra):extra+backBtn()+page)+'</div>';
+  const extra=pvBanner()+(S.update&&S.tab!=="log"?'<div class="banner info"><b>Update '+esc(S.update)+(S.updateBeta?' (Beta)':'')+' bereit</b><span class="small">Neue App-Version geladen. Deine Daten bleiben.</span><button class="btn sm primary" data-act="appreload" type="button" style="align-self:flex-start">Jetzt neu starten</button></div>':''),page=autoHead(S.tab)+subTabs(S.tab)+(views[S.tab]||vHeute)();
+  v.innerHTML='<div class="stack">'+extra+backBtn()+page+'</div>';
   detRestore(v,dOpen);
   /* Firmenstempel ganz unten auf jeder Seite */
   if(S.tab!=="setup")v.insertAdjacentHTML("beforeend",'<div class="stamp" translate="no">Little Globe Labs</div>');
@@ -2854,7 +2618,7 @@ const TILE_AR={form:"schlaf",night:"schlaf",sleep:"schlaf",rhr:"ausdauer",hrv:"a
 const RING_BUNT={steps:"#ffab3d",dist:"#ffd08a",floors:"#ffe0b3",akcal:"#ff9466",cmw:"#ffab3d",train:"#ff7a70",sleep:"#5cc6f7",food:"#45dca0",prot:"#9af0cf",fib:"#22a873",ferm:"#c6ecc0"};
 function arC(k){const a=OB_AREAS.find(x=>x[0]===k);return a?a[4]:"";}
 function pageAr(){const t=S.tab;if(t==="werte")return WV_AR[S.wm]||"schlaf";if(t==="log"){const s=S.sessions[S.active];if(!s)return "kraft";return s.kind==="cardio"?"ausdauer":s.kind==="knee"?"knie":"kraft";}return TAB_AR[t]||"";}
-function buntPage(){if(szPaint())return;const e=document.documentElement,c=bunt()?arI(pageAr()):"";if(c){e.style.setProperty("--accent",c);e.style.setProperty("--accent-soft","color-mix(in srgb,"+c+(lightOn()?" 11%,transparent)":" 18%,transparent)"));}else{e.style.removeProperty("--accent");e.style.removeProperty("--accent-soft");}}
+function buntPage(){const e=document.documentElement,c=bunt()?arI(pageAr()):"";if(c){e.style.setProperty("--accent",c);e.style.setProperty("--accent-soft","color-mix(in srgb,"+c+(lightOn()?" 11%,transparent)":" 18%,transparent)"));}else{e.style.removeProperty("--accent");e.style.removeProperty("--accent-soft");}}
 const RING_BUNTL={steps:"#f08a00",dist:"#f7b04a",floors:"#d99a4e",akcal:"#ef6a35",cmw:"#f08a00",train:"#e8564a",sleep:"#1f9bd6",food:"#12a56f",prot:"#4cc795",fib:"#0c7d55",ferm:"#8fbf5a"};
 function ringCol(d){return bunt()&&(lightOn()?RING_BUNTL:RING_BUNT)[d[0]]||d[4];}
 /* Kachel in Bereichsfarbe; ob ein Wert gut ist, steht im Text der Kachel */
@@ -3310,30 +3074,23 @@ function openSession(date,n){
   }
   S.part=null; S.active=id; go("log"); return true;
 }
-function swOn(s){return !!s&&modOn("swipe")&&(s.kind==="kraft"||s.kind==="knee"&&!!s.ktype&&kneeItems(s).length>0);}
-function vLog(){const pc=partCur();if(pc==="faszien"||pc==="yoga")return partFz(pc);return szOn()?szLogPage():vLogStd();}
+function swOn(s){return !!s&&(s.kind==="kraft"||s.kind==="knee"&&!!s.ktype&&kneeItems(s).length>0);}
+function vLog(){const pc=partCur();if(pc==="faszien"||pc==="yoga")return partFz(pc);return vLogStd();}
 function vLogStd(){
   const s=S.sessions[S.active]; if(!s) return '<div class="card">Keine Einheit gewählt.</div>';
   const d=s.kind==="knee"?(s.ktype?{title:"Knie-Reha",sub:tr("Stufe {0}").replace("{0}",s.stage||1)+" · "+tr(RT[s.ktype])}:{title:"Knie-Programm",sub:""}):day(s.dayN), i=info(s.date), phase=i.before?"basis":(i.phase==="pause"?"basis":i.phase);
   if(swOn(s))return vLogSwipe(s,d);
   let h=logHead((s.kind==="knee"?tr("Knie"):s.free?tr("Frei"):tr("Tag")+' '+s.dayN)+' · '+fmtD(s.date),esc(tr(d.title)));
   const PK=s.kind==="knee"&&partCur()==="knie";
-  if(!szOn())h+=partTabs();
-  if(s.kind==="cardio"||s.kind==="kraft"&&!s.free)h+=placeRow(s);/* 5.157: zuerst Ort und Hinweis, dann der Rest */
+  h+=partTabs();
+  if(s.kind==="cardio")h+=placeRow(s);/* 5.157: zuerst Ort und Hinweis, dann der Rest */
   if(!PK)h+='<div class="card"><p class="small" style="margin:0">'+esc(d.type==="cardio"&&cardioCustom(d)?cardioLine(d):(d.sub||""))+'</p>'+
      '<div class="grid2" style="margin-top:10px"><label class="f">Datum<input type="date" id="s-date" value="'+s.date+'"></label>'+
      '<div><div class="small muted">Dauer · Ziel '+(s.kind==="cardio"?cardioDur(d):s.kind==="knee"?"ca. 10":s.kind==="frei"?(d.dur||"–"):(s.free&&d.dur)||"60 ± 20")+' Min</div>'+(s.start?'<div class="row" style="gap:8px;align-items:center"><div class="clock" id="sclock">0:00</div>'+stopBtn(s)+'</div>':sessPast(s)?'<b>'+tr(s.end?"Nachgetragen":"Nachtragen, ohne Uhr")+'</b>':'<button class="btn primary" data-act="startsess" type="button">▶ Training starten</button>')+'</div></div>'+
-     (s.kind==="kraft"?'<p class="small muted" style="margin-top:8px">'+phaseName(phase)+' · Grundübungen '+rangeTxt("V",phase)+' · Einzelübungen '+rangeTxt("I",phase)+'. Erst 5 Min Ganzkörper-Warm-up (S. 233).</p>':'')+earlyBox(s)+tkLine(s)+'</div>';
+     earlyBox(s)+tkLine(s)+'</div>';
   h+=whLogCard(s);
   if(s.kind!=="cardio"&&!PK)h+=hrSessBox(s);
-  if(s.kind==="kraft"){
-    const md=s.mode==="hotel"?"hotel":s.mode==="bw"?"bw":"gym";
-    kneeOld(s).forEach(e=>{h+=exCard(s,e,"basis",false);});
-    const seen={};
-    sessEx(s,d,md).slice().sort((a,b)=>{const dn=x=>!s.end&&s.ex&&s.ex[x.id]&&s.ex[x.id].done?1:0;return dn(a)-dn(b);}).forEach(e=>{const first=!seen[e.group];seen[e.group]=1;h+=exCard(s,e,phase,first);});
-    if(d.video)h+='<a class="btn block ghost" href="'+d.video+'" target="_blank" rel="noopener">▶ Hubermans Video zu diesem Tag</a>';
-    h+='<div class="card flat small muted">Max. 2–3 Sätze pro Training über das Muskelversagen hinaus (Dropsätze, erzwungene Wdh.) – an müden, hungrigen oder gestressten Tagen weglassen (S. 258).</div>';
-  } else if(s.kind==="cardio"){ h+=cardioFree(s,d); if(d.cardio==="z34"&&!["home","room"].includes(locOf(s))) h+=coopBox(info(s.date),s.date)+'<div class="card stack" style="gap:8px"><h3>Lauf eintragen</h3>'+coopForm(s.date,"hc")+'</div>'; h+=cardioCard(s,d); kneeOld(s).forEach(e=>{h+=exCard(s,e,"basis",false);}); }
+  if(s.kind==="cardio"){ h+=cardioFree(s,d); if(d.cardio==="z34"&&!["home","room"].includes(locOf(s))) h+=coopBox(info(s.date),s.date)+'<div class="card stack" style="gap:8px"><h3>Lauf eintragen</h3>'+coopForm(s.date,"hc")+'</div>'; h+=cardioCard(s,d); kneeOld(s).forEach(e=>{h+=exCard(s,e,"basis",false);}); }
   else if(s.kind==="frei"){ h+=frLog(s,d); }
   else if(s.kind==="knee"&&s.ktype){ h+=rehaLog(s); }
   else if(s.kind==="knee"){
@@ -3505,7 +3262,7 @@ let clockInt=null;
 function startClock(){
   clearInterval(clockInt);
   const el=$("sclock"); if(!el) return; const s=S.sessions[S.active]; if(!s||!s.start) return;
-  const tick=()=>{const sec=Math.round(sessMs(s)/1000),pz=sessPaused(s);el.textContent=(pz?"⏸ ":"")+Math.floor(sec/60)+":"+pad(sec%60)+(s.end&&!sessEarly(s)?" ✓":"");el.style.color=pz?"var(--pause)":sec>4800?"var(--cardio)":"";szTick(s);};
+  const tick=()=>{const sec=Math.round(sessMs(s)/1000),pz=sessPaused(s);el.textContent=(pz?"⏸ ":"")+Math.floor(sec/60)+":"+pad(sec%60)+(s.end&&!sessEarly(s)?" ✓":"");el.style.color=pz?"var(--pause)":sec>4800?"var(--cardio)":"";};
   tick(); if(!s.end) clockInt=setInterval(tick,1000);
 }
 
@@ -3940,7 +3697,7 @@ function swCtaLabel(s){const L=swList(s);if(!L.length)return '';const i=Math.min
 function vLogSwipe(s,d){const L=swList(s),st=swSt(),i=Math.min(st.idx[S.active]||0,Math.max(0,L.length-1)),ph=swPhase(s),KN=s.kind==="knee",PK=KN&&partCur()==="knie";
   let h='<div class="row between" style="flex-wrap:nowrap;gap:8px"><button class="swback" data-act="back" type="button" aria-label="'+tr("Zurück")+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><div style="min-width:0;flex:1"><div class="eyebrow">'+(KN?stageName(s.stage||1)+' · '+tr(RT[s.ktype]):phaseName(ph)+' · '+(s.free?tr("Frei"):tr("Tag")+' '+s.dayN))+'</div><h2 class="swtitle">'+esc(d.title)+'</h2></div>'+
     (s.start?'<div class="swhead-r"><span class="clock swclock" id="sclock">0:00</span></div>':sessPast(s)?'<div class="swhead-r small muted">'+fmtD(s.date)+'</div>':PK?'':'<button class="btn sm primary" data-act="startsess" type="button">▶ '+tr("Start")+'</button>')+'</div>';
-  if(!szOn())h+=partTabs();
+  h+=partTabs();
   if(KN)h+=kneeHead(s);else if(!s.free)h+=placeRow(s);
   h+=earlyBox(s)+tkLine(s)+(PK?'':whLogCard(s)+hrSessBox(s));
   if(!L.length)return h+'<div class="card">'+tr("Keine Übungen für diesen Ort.")+'</div>';
@@ -3949,6 +3706,9 @@ function vLogSwipe(s,d){const L=swList(s),st=swSt(),i=Math.min(st.idx[S.active]|
   h+='<div class="small muted" style="text-align:center">'+tr(L.length>1?"Wischen = nächste Übung · Zahl antippen = selbst eintippen":"Zahl antippen = selbst eintippen")+'</div>';
   if(KN)h+=kneeRest(s);if(PK)return h+partNextBtn();
   if(d.video)h+='<a class="btn block ghost" href="'+d.video+'" target="_blank" rel="noopener">▶ '+tr("Hubermans Video zu diesem Tag")+'</a>';
+  /* 5.161: Listenansicht ist weg – Datum, Notiz und Löschen hier zugeklappt, nicht während die Einheit läuft */
+  const del='del-'+S.active;if(!s.start||s.end)h+=uiMore("swx",tr("Datum, Notiz & Löschen"),"",'<label class="f">'+tr("Datum")+'<input type="date" id="s-date" value="'+s.date+'"></label>'+(kneeOn()?'<label class="f">'+tr("Knie – Schmerz 0 bis 10 während der Einheit (0 = keiner)")+'<input inputmode="numeric" id="s-knee" value="'+esc(s.knee==null?"":s.knee)+'"></label>':'')+'<label class="f">'+tr("Notiz (Schlaf, Energie, Technik)")+'<textarea id="s-note">'+esc(s.note||"")+'</textarea></label>'+
+    (S.confirm===del?'<div class="confirm"><span>'+tr("Diese Einheit wirklich löschen?")+'</span><button class="btn sm danger" data-act="delsess" data-id="'+S.active+'" type="button">'+tr("Löschen")+'</button><button class="btn sm" data-act="cancel" type="button">'+tr("Abbrechen")+'</button></div>':'<button class="btn ghost danger block" data-act="askdel" data-id="'+S.active+'" type="button">'+tr("Einheit löschen")+'</button>'));
   /* 5.61: läuft die Einheit, beendet man sie über den Start-Knopf (Knie-Schmerz im Beenden-Fenster); nachgetragene Einheit hier speichern */
   h+=s.end?'<button class="btn block" data-act="back" type="button">✓ '+tr("Gespeichert – zurück")+'</button>':s.start?'':'<button class="btn primary block" data-act="finish" type="button">✓ '+tr("Einheit speichern")+'</button>';
   return h;}
@@ -8193,11 +7953,10 @@ function tourSteps(){const T=trainOn(),K=area("kraft"),A=area("ausdauer"),E=area
     [["start","#tabs","Hier wechselst du die Seite","Unten sind deine Bereiche. Es ist nur da, was du ausgewählt hast."]],
     on(N.includes("start"),"start","#view .dash1","Dein Tag auf einen Blick","Die Ringe füllen sich über den Tag. Tippe auf einen Ring, um mehr zu sehen."),
     on(N.includes("start"),"start",".dashpen","Passe das Dashboard an","Mit dem Stift wählst du Ringe und Kacheln und ihre Reihenfolge."),
-    on(T&&szOn(),"training","#view .szs","Dein Training","Hier steht die nächste Einheit. Oben wechselst du den Bereich, unten findest du Verlauf, Plan und Infos."),
-    on(T&&!szOn(),"training","#view .card","Dein Training","Hier steht, was heute dran ist. Vor dem Start siehst du, wann dein Plan beginnt."),
-    on(T&&!szOn(),"training","#view .card:has([data-act=sicknow]),#view .card:has([data-tab=plan])","Deine Woche","Tippe auf einen Tag, um das Training anzusehen. Bist du krank, ruht der Plan mit einem Tipp und nichts zählt als ausgefallen."),
-    on(T&&!szOn(),"training","#view .ilist:has([data-tab=frei])","Etwas anderes machen","Mit «Freies Training» trägst du ein, was nicht im Plan steht, zum Beispiel Wandern oder Schwimmen."),
-    on(T&&!szOn(),"training",".tmehr","Alles Weitere",K?"Unter «Mehr» findest du Wochenplan, Puls, Rekorde und alle Übungen.":"Unter «Mehr» findest du Wochenplan, Puls und Lauftest."),
+    on(T,"training","#view .card","Dein Training","Hier steht, was heute dran ist. Vor dem Start siehst du, wann dein Plan beginnt."),
+    on(T,"training","#view .card:has([data-act=sicknow]),#view .card:has([data-tab=plan])","Deine Woche","Tippe auf einen Tag, um das Training anzusehen. Bist du krank, ruht der Plan mit einem Tipp und nichts zählt als ausgefallen."),
+    on(T,"training","#view .ilist:has([data-tab=frei])","Etwas anderes machen","Mit «Freies Training» trägst du ein, was nicht im Plan steht, zum Beispiel Wandern oder Schwimmen."),
+    on(T,"training",".tmehr","Alles Weitere",K?"Unter «Mehr» findest du Wochenplan, Puls, Rekorde und alle Übungen.":"Unter «Mehr» findest du Wochenplan, Puls und Lauftest."),
     on(T&&!!document.querySelector("#tabs .fab"),"training","#tabs .fab","Training starten","Antippen und den Ort wählen. Die Uhr startest du danach selbst. Läuft das Training, kannst du hier auch pausieren und beenden."),
     on(K,"training","","So trägst du Sätze ein","Beim Krafttraining hat jede Übung eine Karte. Stell Gewicht und Wiederholungen mit − und ＋ ein und tippe auf «Satz fertig». Die Pause läuft dann von selbst. Wische zur nächsten Übung.",tourDemo),
     on(T,"puls","#view .hrm.off .hrm-connect,#view .hrm:not(.off)"/* 5.141: vorher das Puls-Fenster (erste .card) */,"Puls live","Verbinde deine Uhr oder deinen Brustgurt. Die App zeigt dir im Training, ob du im richtigen Bereich bist."),
@@ -9268,16 +9027,14 @@ const MODS=[
  ["vo2","VO₂max","Wie fit dein Herz ist – geschätzt aus Alter, Gewicht, Ruhepuls und Training","Training"],
  ["knee","Knie-Reha","Übungen bei Schmerzen rund um die Kniescheibe, Schritt für Schritt","Training"],
  ["wh","Women’s Health","Zyklus, Beschwerden & Hinweise im Training","Körper"],
- ["swipe","Wischkarten","Training als Karten zum Wischen – grosse Knöpfe, Hauptknopf unten","App"],
- ["szene","Training als Szene","Testversion: ein Bild pro Bereich, eine Einheit, ein Knopf. Aus = die bisherige Ansicht","Training"],
  ["notif","Erinnerungen","Trainingstag, Wochen-Check, Phasenwechsel","App"]];
 const MOD_SPECIAL=["knee","wh","notif"];
-const MOD_WHY={"szene": "Zum Ausprobieren: Oben wählst du den Bereich, darunter steht nur die nächste Einheit. Der Plan ist ein Weg auf den Berg, und am Ende jedes Trainings stehst du auf dem Gipfel. Deine Daten sind in beiden Ansichten dieselben, du kannst jederzeit zurückwechseln.", "swipe": "Für die Bedienung mit einer Hand im Gym: jede Übung ist eine Karte, du wischst zur nächsten. Gewicht und Wiederholungen stellst du mit grossen ±-Knöpfen ein, die Werte vom letzten Mal sind schon eingetragen – ein Tipp auf «Satz fertig» speichert und startet die Pause. Aus = die bisherige Ansicht mit Eingabefeldern.", "dash": "Dein Überblick am Morgen: Schritte, Cardio-Minuten, Schlaf, Puls und Gewicht von Uhr und Waage an einem Ort. Sinnvoll, wenn du eine Uhr oder einen Ring trägst. Ohne Health Connect bringt es wenig – dann ausschalten. Das Dashboard verschwindet aus der Leiste und die App öffnet mit dem ersten Bereich.", "form": "Beantwortet die Frage «Soll ich heute voll gehen oder locker?». Fasst HRV, Ruhepuls und Schlaf in einer Zahl zusammen und sagt konkret, was du mit dem heutigen Training machst. Hilft, an schlechten Tagen nicht stur durchzuziehen und an guten Tagen nicht zu bremsen. Braucht eine Uhr mit HRV und Schlaf.", "night": "Frühwarnsystem: Steigt der Ruhepuls und sinkt die HRV gleichzeitig deutlich unter deinen eigenen Normalbereich, ist oft ein Infekt im Anflug, zu viel Alkohol oder Stress im Spiel – oft bevor du es merkst. Vergleicht immer mit deinen eigenen 30 Nächten, nicht mit anderen Menschen.", "load": "Zeigt, ob du diese Woche viel mehr trainierst als sonst. Ein reiner Vergleich mit den letzten Wochen, keine Vorhersage für Verletzungen. Nützlich nach Ferien, Krankheit oder wenn du motiviert extra Einheiten einbaust. Braucht 3 Wochen Log.", "ktools": "Für Fortschritt im Krafttraining: zeigt Rekorde (auch während dem Training mit 🏆), schätzt dein Maximalgewicht (1RM) und rechnet aus, welche Scheiben du auf die Stange legen musst. Sinnvoll, wenn du mit freien Gewichten oder Maschinen mit Gewichtsangabe trainierst.", "vol": "Kontrolliert, ob jede Muskelgruppe genug – aber nicht zu viel – trainiert wird: laut Buch 4–9 Arbeitssätze pro Muskelgruppe und Einheit, mindestens 3 davon aus einer Grundübung. Hilft, Ungleichgewichte zu vermeiden (z. B. viel Brust, wenig Beine).", "vo2": "VO₂max ist einer der stärksten Marker für Ausdauer und Gesundheit im Alter. Die App schätzt ihn aus Alter, Gewicht, Ruhepuls und Training und zeigt, ob du dich verbesserst. Sinnvoll, wenn Ausdauer ein Ziel ist.", "knee": "Reha-Programm für Knieprobleme (z. B. Patellasehne, Läuferknie): Stufen, Schmerz-Ampel, Tests und ein vorsichtiger Knie-Lauf. Nur einschalten, wenn du Knieprobleme hast – sonst stört es im Plan.", "wh": "Für Frauen mit Zyklus: Periode und Beschwerden eintragen, Phase sehen, Gesundheits-Check (Zykluslänge, starke Blutung, ausbleibende Periode) und Hinweise direkt im Training, wenn Beschwerden da sind. Basiert auf Studien, nicht auf dem Buch.", "notif": "Erinnert dich an Trainingstage (Uhrzeit wählbar), montags an den Wochen-Check und an Phasenwechsel im Plan (z. B. Pausenwoche). Sinnvoll, wenn du regelmässig dranbleiben willst."};
+const MOD_WHY={"dash": "Dein Überblick am Morgen: Schritte, Cardio-Minuten, Schlaf, Puls und Gewicht von Uhr und Waage an einem Ort. Sinnvoll, wenn du eine Uhr oder einen Ring trägst. Ohne Health Connect bringt es wenig – dann ausschalten. Das Dashboard verschwindet aus der Leiste und die App öffnet mit dem ersten Bereich.", "form": "Beantwortet die Frage «Soll ich heute voll gehen oder locker?». Fasst HRV, Ruhepuls und Schlaf in einer Zahl zusammen und sagt konkret, was du mit dem heutigen Training machst. Hilft, an schlechten Tagen nicht stur durchzuziehen und an guten Tagen nicht zu bremsen. Braucht eine Uhr mit HRV und Schlaf.", "night": "Frühwarnsystem: Steigt der Ruhepuls und sinkt die HRV gleichzeitig deutlich unter deinen eigenen Normalbereich, ist oft ein Infekt im Anflug, zu viel Alkohol oder Stress im Spiel – oft bevor du es merkst. Vergleicht immer mit deinen eigenen 30 Nächten, nicht mit anderen Menschen.", "load": "Zeigt, ob du diese Woche viel mehr trainierst als sonst. Ein reiner Vergleich mit den letzten Wochen, keine Vorhersage für Verletzungen. Nützlich nach Ferien, Krankheit oder wenn du motiviert extra Einheiten einbaust. Braucht 3 Wochen Log.", "ktools": "Für Fortschritt im Krafttraining: zeigt Rekorde (auch während dem Training mit 🏆), schätzt dein Maximalgewicht (1RM) und rechnet aus, welche Scheiben du auf die Stange legen musst. Sinnvoll, wenn du mit freien Gewichten oder Maschinen mit Gewichtsangabe trainierst.", "vol": "Kontrolliert, ob jede Muskelgruppe genug – aber nicht zu viel – trainiert wird: laut Buch 4–9 Arbeitssätze pro Muskelgruppe und Einheit, mindestens 3 davon aus einer Grundübung. Hilft, Ungleichgewichte zu vermeiden (z. B. viel Brust, wenig Beine).", "vo2": "VO₂max ist einer der stärksten Marker für Ausdauer und Gesundheit im Alter. Die App schätzt ihn aus Alter, Gewicht, Ruhepuls und Training und zeigt, ob du dich verbesserst. Sinnvoll, wenn Ausdauer ein Ziel ist.", "knee": "Reha-Programm für Knieprobleme (z. B. Patellasehne, Läuferknie): Stufen, Schmerz-Ampel, Tests und ein vorsichtiger Knie-Lauf. Nur einschalten, wenn du Knieprobleme hast – sonst stört es im Plan.", "wh": "Für Frauen mit Zyklus: Periode und Beschwerden eintragen, Phase sehen, Gesundheits-Check (Zykluslänge, starke Blutung, ausbleibende Periode) und Hinweise direkt im Training, wenn Beschwerden da sind. Basiert auf Studien, nicht auf dem Buch.", "notif": "Erinnert dich an Trainingstage (Uhrzeit wählbar), montags an den Wochen-Check und an Phasenwechsel im Plan (z. B. Pausenwoche). Sinnvoll, wenn du regelmässig dranbleiben willst."};
 
 /* Quellen-Kürzel nicht mehr in der Oberfläche (5.31, alles im Quellenverzeichnis) */
-const MOD_SRC={};const MOD_SRC_OLD={swipe:"Studien zur Bedienung",form:"eigene Formel + Buch",night:"eigene Regel",load:"Sportwissenschaft",tags:"Buch",ktools:"Buch + Rechner",vol:"Buch",vo2:"Studien",wh:"Studien",knee:"Physio-Protokolle"};
+const MOD_SRC={};const MOD_SRC_OLD={form:"eigene Formel + Buch",night:"eigene Regel",load:"Sportwissenschaft",tags:"Buch",ktools:"Buch + Rechner",vol:"Buch",vo2:"Studien",wh:"Studien",knee:"Physio-Protokolle"};
 ICONS.konfig='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>';
-function modOn(k){if(k==="szene")return szSet();if(k==="knee")return kneeOn();if((k==="ktools"||k==="vol"||k==="swipe")&&!hasGoal("kraft"))return false;if((k==="form"||k==="night")&&!area("schlaf"))return false;if(k==="load"&&!trainOn()||k==="vo2"&&!area("ausdauer"))return false;if(k==="wh")return hasGoal("wh");if(k==="notif")return !!notifCfg().on;const m=S.cfg.mods||{};return m[k]==null?true:!!m[k];}
+function modOn(k){if(k==="knee")return kneeOn();if((k==="ktools"||k==="vol")&&!hasGoal("kraft"))return false;if((k==="form"||k==="night")&&!area("schlaf"))return false;if(k==="load"&&!trainOn()||k==="vo2"&&!area("ausdauer"))return false;if(k==="wh")return hasGoal("wh");if(k==="notif")return !!notifCfg().on;const m=S.cfg.mods||{};return m[k]==null?true:!!m[k];}
 async function modSet(k,v){
   if(k==="knee"){S.cfg.kneeOff=!v;if(v&&!S.cfg.knee)S.cfg.knee={start:todayStr(),env:"band",stage:1};}
   else if(k==="wh"){const g=goals().filter(x=>x!=="wh");if(v)g.push("wh");S.cfg.goals=g;/* 5.63: Zyklus-Karte auch auf Heute – bei angepasster Startseite oben einfügen */if(v&&Array.isArray(S.cfg.dash)&&!S.cfg.dash.includes("cyclecard"))S.cfg.dash=["cyclecard"].concat(S.cfg.dash);}
@@ -9305,8 +9062,8 @@ function vDarst(){const en=isEN();
 /* Funktionen: «Wozu?» als kleines ⓘ im Titel (aufklappen), damit die Seite kurz bleibt; Erinnerungen stehen nur noch unter «Erinnerungen & Signale» */
 function vFunkt(){let h='<p class="small muted keep" style="margin:0 2px">Wie ein Baukasten: schalte ein, was du brauchst. Ausgeschaltete Funktionen verschwinden aus der App – deine Daten bleiben gespeichert.</p>';
   h+=areaCard();/* 5.101: Bereiche an einer Stelle, Knie und Women’s Health stehen jetzt dort */
-  const MA={form:"schlaf",night:"schlaf",ktools:"kraft",vol:"kraft",swipe:"kraft",vo2:"ausdauer"};
-  const grp={};MODS.filter(m=>!MOD_SPECIAL.includes(m[0])&&(!MA[m[0]]||area(MA[m[0]]))&&(m[0]!=="load"||trainOn())&&(m[0]!=="dash"||trainOn())&&(m[0]!=="szene"||trainOn()&&(szSet()||betaOn()||isMain()))).forEach(m=>(grp[m[3]]=grp[m[3]]||[]).push(m));
+  const MA={form:"schlaf",night:"schlaf",ktools:"kraft",vol:"kraft",vo2:"ausdauer"};
+  const grp={};MODS.filter(m=>!MOD_SPECIAL.includes(m[0])&&(!MA[m[0]]||area(MA[m[0]]))&&(m[0]!=="load"||trainOn())&&(m[0]!=="dash"||trainOn())).forEach(m=>(grp[m[3]]=grp[m[3]]||[]).push(m));
   Object.entries(grp).forEach(([g,L])=>{h+='<div class="card stack" style="gap:2px"><div class="eyebrow">'+g+'</div>'+L.map(m=>{const why=MOD_WHY[m[0]]||"",op=S.modWhy===m[0];
     return '<div class="modit"><label class="swrow" for="mod-'+m[0]+'"><span><b>'+m[1]+'</b>'+(why?' <button type="button" class="modi" data-act="modwhy" data-k="'+m[0]+'" aria-label="'+tr("Wozu?")+'" aria-expanded="'+op+'">ⓘ</button>':'')+'<br><span class="small muted">'+m[2]+'</span></span><input type="checkbox" id="mod-'+m[0]+'" data-mod="'+m[0]+'"'+(modOn(m[0])?' checked':'')+'><i class="sw"></i></label>'+
       (op?'<div class="small modwhy">'+why+'</div>':'')+'</div>';}).join("")+'</div>';});
