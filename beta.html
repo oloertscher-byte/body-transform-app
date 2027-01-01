@@ -1100,7 +1100,7 @@ html:not([data-look="bunt"]) .obseg.on{color:var(--accent-ink)}html:not([data-lo
 <script>
 (function(){
 "use strict";
-const APP_VERSION="5.177";
+const APP_VERSION="5.178";
 /* Netz: normal über fetch; schlägt das fehl, über den Browser-fetch der WebView (CORS-fähige Ziele) */
 function xfetch(u,o){return fetch(u,o).catch(e=>{if(window.CapacitorWebFetch&&window.CapacitorWebFetch!==fetch)return window.CapacitorWebFetch(u,o);throw e;});}
 /* ---------------- Grunddaten aus dem Buch ---------------- */
@@ -4945,18 +4945,19 @@ function fzRows(p,d){const f=fzDay(d),L=FZ_EX.filter(x=>x[1]===p);let g="",body=
 function fzPartCard(p,d){
   const [,t,sub]=FZ_PARTS.find(x=>x[0]===p),f=fzDay(d),L=FZ_EX.filter(x=>x[1]===p);
     return '<div class="card stack fzpart" data-p="'+p+'" style="gap:6px"><div class="row between" style="align-items:flex-start;flex-wrap:nowrap"><div><h3 style="margin:0">'+tr(t)+'</h3><div class="small muted">'+tr(sub)+'</div></div>'+(fzDone(f,p)?uiChip('✓','ok'):L.length>1?'<span class="small muted num">'+fzCount(f,p)+' / '+L.length+'</span>':'')+'</div>'+(p==="y"?fzVid("yoga"):'')+fzRows(p,d)+'</div>';}
-/* 5.176 (Olivers Ja): gleiche Aufteilung wie die Trainingsseite – Heute (nur was dran ist, wie im Training) · Diese Woche (Kreise, antippen = nachtragen) · übrige Teile zugeklappt · Mehr */
-function fzTopParts(d){const P=fzToday(d),L=[];if(area("faszien")){L.push("k");if(P.includes("faszien"))L.push("l");}if(area("yoga")&&(P.includes("yoga")||!area("faszien")))L.push("y");return L;}
+/* 5.176 (Olivers Ja): Heute · Diese Woche (Kreise, antippen = nachtragen) · übrige Teile zugeklappt · Mehr.
+   5.178 (Olivers Wunsch): unter «Heute» offen «Täglich kurz», direkt darunter «Faszien & Mobilität» und «Yoga» als zwei gleiche Karten zum Aufklappen; «Diese Woche» erst danach. */
+function fzFold(p,d){const x=FZ_PARTS.find(y=>y[0]===p),f=fzDay(d),n=fzCount(f,p),ok=fzDone(f,p),plan=fzToday(d).includes(p==="y"?"yoga":p==="l"?"faszien":""),S2=[];
+  if(plan&&!ok)S2.push(tr("Geplant"));S2.push(tr(x[2]));if(n&&!ok)S2.push(n+" / "+fzTot(p));
+  return uiMore("fz_"+p,tr(x[1])+(ok?' ✓':''),S2.join(" · "),'<div class="fzpart" data-p="'+p+'">'+(p==="y"?fzVid("yoga"):'<p class="small muted keep" style="margin:0 0 6px">'+tr(x[3])+'</p>')+fzRows(p,d)+'</div>');}
 function fzWeekCard(d){const t=todayStr(),ws=fzWeekStart(t),w=fzWeek(ws),FA=area("faszien"),YO=area("yoga"),m=FA?"k":"y",WD=["So","Mo","Di","Mi","Do","Fr","Sa"];let h="";
   for(let i=0;i<7;i++){const dt=addDays(ws,i),f=fzDay(dt),P=fzToday(dt),done=fzDone(f,m),lo=FA&&(P.includes("faszien")||fzDone(f,"l")),yo=FA&&YO&&(P.includes("yoga")||fzDone(f,"y")),wd=tr(WD[parseD(dt).getDay()]);
     const lab=!FA?(P.includes("yoga")?tr("Geplant"):""):lo?tr("Lang")+(fzDone(f,"l")?" ✓":""):tr("Kurz");
     h+='<button type="button" class="wd'+(done?" done":"")+(dt===d?" today":"")+(dt<t&&!done?" miss":"")+'" style="--c:'+arI(FA?"faszien":"yoga")+'" data-act="fzday" data-d="'+dt+'"'+(dt>t?' disabled':'')+' aria-pressed="'+(dt===d)+'" aria-label="'+wd+' '+lab+(done?', '+tr("erledigt"):'')+'"><b>'+wd+'</b><i>'+(done?SW_I.check:arSvg(FA?"faszien":"yoga"))+'</i><span>'+(lab||"&nbsp;")+'</span>'+(FA&&YO?'<em class="plic">'+(yo?'<u class="'+(fzDone(f,"y")?'done':'')+'">'+arSvg("yoga")+'</u>':'')+'</em>':'')+'</button>';}
   const C=[];if(FA)C.push(tr("{0}× kurz").replace("{0}",w.k),tr("{0}× lang, Ziel 2–4×").replace("{0}",w.l));if(YO)C.push(w.y+"× "+tr("Yoga"));
   return '<div class="card stack" style="gap:10px"><div class="row between" style="flex-wrap:nowrap"><h3 style="margin:0">'+tr("Diese Woche")+'</h3>'+(pageOn("plan")?'':'<button type="button" class="btn sm" data-act="fzdays">'+tr("Tage wählen")+'</button>')+'</div><div class="wstrip">'+h+'</div><div class="small muted">'+C.join(" · ")+'</div>'+(pageOn("plan")?'<div class="small muted">'+tr("Die Tage wählst du unter Training › Plan.")+'</div>':'')+'</div>';}
-function vFasz(){const t=todayStr(),d=S.fzD&&S.fzD<=t&&S.fzD>=fzWeekStart(t)?S.fzD:t,FA=area("faszien"),YO=area("yoga"),top=fzTopParts(d),f=fzDay(d);
-  let h='<div class="eyebrow pgsec">'+(d===t?tr("Heute"):fmtD(d,true)+' · '+tr("Nachtragen"))+'</div>'+top.map(p=>fzPartCard(p,d)).join("")+fzWeekCard(d);
-  /* was heute nicht dran ist, zugeklappt */
-  FZ_PARTS.filter(x=>(x[0]==="y"?YO:FA)&&!top.includes(x[0])).forEach(x=>{h+=uiMore("fz_"+x[0],tr(x[1])+(fzDone(f,x[0])?' ✓':''),tr(x[2]),'<div class="fzpart" data-p="'+x[0]+'">'+(x[0]==="y"?fzVid("yoga"):'<p class="small muted keep" style="margin:0 0 6px">'+tr(x[3])+'</p>')+fzRows(x[0],d)+'</div>');});
+function vFasz(){const t=todayStr(),d=S.fzD&&S.fzD<=t&&S.fzD>=fzWeekStart(t)?S.fzD:t,FA=area("faszien"),YO=area("yoga");
+  let h='<div class="eyebrow pgsec">'+(d===t?tr("Heute"):fmtD(d,true)+' · '+tr("Nachtragen"))+'</div>'+(FA?fzPartCard("k",d)+fzFold("l",d)+(YO?fzFold("y",d):""):YO?fzPartCard("y",d):"")+fzWeekCard(d)+(FA?fzFold("r",d):"");
   if(!FA)return h;
   const sec=L=>L.map(x=>'<div><b>'+tr(x[0])+'</b><p class="small keep" style="margin:2px 0 0">'+tr(x[1])+' <span class="pg">'+fzSrc(x[2])+'</span></p></div>').join("");
   return h+uiMore("fzinfo",tr("Mehr"),tr("Worauf du achten solltest und was Faszien sind"),'<div class="eyebrow">'+tr("Das Wichtigste")+'</div>'+sec(FZ_INFO)+'<div class="eyebrow" style="margin-top:8px">'+tr("Faszien verstehen")+'</div><p class="small muted keep" style="margin:0">'+tr("Das sind Aussagen aus dem Podcast von Andrew Huberman. Nicht alle davon sind durch Studien gut belegt.")+'</p>'+sec(FZ_LEARN)+'<div class="row">'+fzVid("ep")+'</div>');}
@@ -9284,4 +9285,4 @@ document.addEventListener("visibilitychange",()=>{if(!document.hidden)appUpdateC
 </script>
 
 </body></html>
-<!--bt-sig:VVNKayTNSoJpx4GktSb6F/F+/MkepjH/RNntiGDtdi0bPbA93bGbkZivdfQPteDnjq0YG5bKzSI92hVxHXW5AtsrgQMnWHi1+fInxhOGI7dJKw6rqDuSFrzwP2kCLCBCj+2LlEnBYYNkyZOrdOlDsydZ6lGQa/HcqpOy9LYEnp63Uyr3Hf5miQ03o/N2BMBaoGrQ3h8+48AaW5JIkWMCu0SLTN6dnibCtLwx3vo4a1/v9VH46IX6mKA459eT0xEmeGs2xN2VNeVUgQoeeDIahRU3754/MAo/kXuJzGyy0Q5t3oJG6QWZv1RNH7P+75qoh5+gmVljALhXICoYs6Zc3g==-->
+<!--bt-sig:NzB49SqF8ims78cWyTNfQL0YKeQdlW8NU5ukITNEl1lHSrBx/lxX8066whZS+CbBqvkdNV/kaO9Z3+NpYYJwWCKvHnY31mHG/vseAe8NcQu0qu6eC3W0G3xyBDB/2aS1v6RnkhNN/HJmRLSJynq5J/wwCZHhhPrLHv9v4TFebpywfOVCj7FjVVq5Sa7iyGBYuiOjGQ8CA90R4FK91b6s4vneSQwrTmJmK0oM/uPYwFTjp7SYLZh3H88pMBDPJBoAcmE6RlDWWY0KkhwIkqsLOxCinEzrDLCVQti8S/qpIeqWT+S0I3DXO9D11TcZqU6NsuinpLTlgx796pZ/zSJcUw==-->
