@@ -37,13 +37,18 @@ service cloud.firestore {
     // x = Text, t = Zeit, vc = Stimmen, rc = Meldungen, h = ausgeblendet, ok = geprueft, s = Stand, a = Antwort des Entwicklers.
     function uid() { return request.auth.uid; }
     function isMod() { return exists(/databases/$(db)/documents/mod/$(uid())); }
+    // Ernannte Moderatoren (5.196): r = Rechte, nur vom Entwickler vergeben
+    function staffPath() { return /databases/$(db)/documents/staff/$(uid()); }
+    function isStaff() { return isMod() || exists(staffPath()); }
+    function can(x) { return isMod() || (exists(staffPath()) && x in get(staffPath()).data.r); }
+    function isTeam(u) { return exists(/databases/$(db)/documents/mod/$(u)) || exists(/databases/$(db)/documents/staff/$(u)); }
     match /forum/{id} {
       function was() { return resource.data; }
       function neu() { return request.resource.data; }
       function only(k) { return neu().diff(was()).affectedKeys().hasOnly(k); }
       function votePath() { return /databases/$(db)/documents/forum/$(id)/v/$(uid()); }
       function repPath() { return /databases/$(db)/documents/forum/$(id)/r/$(uid()); }
-      allow get, list: if request.auth != null && (resource.data.h == false || resource.data.u == uid() || isMod());
+      allow get, list: if request.auth != null && (resource.data.h == false || resource.data.u == uid() || isStaff());
       allow create: if request.auth != null && id.matches('^[0-9]{13}[a-z0-9]{8}$')
         && neu().keys().hasOnly(['u', 'n', 'k', 'x', 't', 'vc', 'rc', 'h', 'ok', 's', 'a'])
         && neu().keys().hasAll(['u', 'n', 'k', 'x', 't', 'vc', 'rc', 'h', 'ok', 's', 'a'])
@@ -58,9 +63,16 @@ service cloud.firestore {
         && getAfter(/databases/$(db)/documents/fu/$(uid())).data.t == request.time;
       allow update: if request.auth != null && (
         // Moderation: ausblenden, freigeben, Stand, Antwort. Nie den Text
-        (isMod() && only(['h', 'rc', 'ok', 's', 'a'])
+        (isMod() && only(['h', 'rc', 'ok', 's', 'a', 'b'])
+          && neu().get('b', 'dev') in ['dev', 'team']
           && neu().h is bool && neu().ok is bool && neu().rc is int
           && neu().s in ['', 'plan', 'done', 'no'] && neu().a is string && neu().a.size() <= 800)
+        // Ernannte: nur was ihr Recht erlaubt, nichts an Beitraegen oder Antworten des Entwicklers
+        || (only(['h', 'rc', 'ok']) && can('hide') && !exists(/databases/$(db)/documents/mod/$(was().u))
+          && neu().h is bool && neu().ok is bool && neu().rc is int)
+        || (only(['s']) && can('ans') && neu().s in ['', 'plan', 'done', 'no'])
+        || (only(['a', 'b']) && can('ans') && neu().b == 'team' && neu().a is string && neu().a.size() <= 800
+          && (was().a == '' || was().get('b', 'dev') == 'team'))
         // eine Stimme pro Person, nicht fuer sich selbst
         || (only(['vc']) && was().u != uid() && was().h == false
           && ((neu().vc == was().vc + 1 && !exists(votePath()) && existsAfter(votePath()))
@@ -69,7 +81,8 @@ service cloud.firestore {
         || (only(['rc', 'h']) && was().u != uid() && was().h == false
           && neu().rc == was().rc + 1 && !exists(repPath()) && existsAfter(repPath())
           && neu().h == (neu().rc >= 3 && was().ok == false)));
-      allow delete: if request.auth != null && (resource.data.u == uid() || isMod());
+      allow delete: if request.auth != null && (resource.data.u == uid() || isMod()
+        || (can('del') && !exists(/databases/$(db)/documents/mod/$(resource.data.u))));
 
       match /v/{u} {
         allow create: if request.auth != null && u == uid() && request.resource.data.keys().size() == 0
@@ -79,7 +92,8 @@ service cloud.firestore {
             || getAfter(/databases/$(db)/documents/forum/$(id)).data.vc == get(/databases/$(db)/documents/forum/$(id)).data.vc - 1);
       }
       match /r/{u} {
-        allow list, get, delete: if request.auth != null && isMod();
+        allow list, get: if request.auth != null && isStaff();
+        allow delete: if request.auth != null && isMod();
         allow create: if request.auth != null && u == uid()
           && request.resource.data.keys().hasOnly(['g']) && request.resource.data.g in ['sex', 'gewalt', 'hass', 'spam', 'andere']
           && getAfter(/databases/$(db)/documents/forum/$(id)).data.rc == get(/databases/$(db)/documents/forum/$(id)).data.rc + 1;
@@ -94,7 +108,22 @@ service cloud.firestore {
     }
     // Gesperrte Personen
     match /fban/{u} {
-      allow get, create, delete: if request.auth != null && isMod();
+      allow get, list, delete: if request.auth != null && can('ban');
+      // niemand aus dem Team laesst sich sperren
+      allow create, update: if request.auth != null && can('ban') && !isTeam(u)
+        && request.resource.data.keys().hasOnly(['n'])
+        && request.resource.data.get('n', '') is string && request.resource.data.get('n', '').size() <= 30;
+    }
+    // Ernennen und Rechte aendern kann nur der Entwickler; zuruecktreten kann jeder selbst
+    match /staff/{u} {
+      allow get: if request.auth != null && (u == uid() || isMod());
+      allow list: if request.auth != null && isMod();
+      allow create, update: if request.auth != null && isMod() && u != uid()
+        && request.resource.data.keys().hasOnly(['n', 'r']) && request.resource.data.keys().hasAll(['n', 'r'])
+        && request.resource.data.n is string && request.resource.data.n.size() <= 30
+        && request.resource.data.r is list && request.resource.data.r.size() > 0
+        && request.resource.data.r.hasOnly(['hide', 'del', 'ans', 'ban']);
+      allow delete: if request.auth != null && (u == uid() || isMod());
     }
     // Moderation: nur mit dem Code, den Oliver hat. Hier steht nur sein Fingerabdruck
     match /mod/{u} {
