@@ -1121,7 +1121,7 @@ html[data-pro][data-theme="light"] .prow .hrm .hrbox{--gold:#856800;--fg:#856800
 <script>
 (function(){
 "use strict";
-const APP_VERSION="5.196";
+const APP_VERSION="5.197";
 /* Netz: normal über fetch; schlägt das fehl, über den Browser-fetch der WebView (CORS-fähige Ziele) */
 function xfetch(u,o){return fetch(u,o).catch(e=>{if(window.CapacitorWebFetch&&window.CapacitorWebFetch!==fetch)return window.CapacitorWebFetch(u,o);throw e;});}
 /* ---------------- Grunddaten aus dem Buch ---------------- */
@@ -2506,7 +2506,7 @@ function plCard(cells,notes){const N=(notes||[]).filter(Boolean);return cells||N
 /* Ort und Geräte nebeneinander, für jede Einheit gleich */
 function placeRow(s,notes){const c=locChip(s);return fitCard(s)+plCard(c?c+eqChip(s):"",notes);}
 function eqSheet(A,cur,cb){fabClose();const E=cur.slice(),el=document.createElement("div");el.id="fabsheet";el.className="fabback";
-  const draw=()=>{el.innerHTML='<div class="fabsheet" role="dialog" aria-modal="true"><h2 style="margin:0 0 4px">'+tr("Was hast du hier?")+'</h2><p class="small muted" style="margin:0 0 12px">'+tr("Antippen, was da ist. Die Übungen passen sich an.")+'</p><div class="tagchips">'+A.map(x=>'<button type="button" class="tagc'+(E.includes(x[0])?' on':'')+'" aria-pressed="'+E.includes(x[0])+'" data-ke="'+x[0]+'">'+esc(x[1])+'</button>').join("")+'</div><div class="row" style="gap:8px;margin-top:14px"><button type="button" class="btn sm ghost" data-ke="*">'+tr("Alle")+'</button><button type="button" class="btn sm ghost" data-ke="-">'+tr("Keine")+'</button></div><button type="button" class="btn primary block" data-ke="ok" style="margin-top:12px">'+tr("Übernehmen")+'</button><button type="button" class="btn ghost block" data-ke="x" style="margin-top:8px">'+tr("Abbrechen")+'</button></div>';};
+  const draw=()=>keepY(el,()=>{el.innerHTML='<div class="fabsheet" role="dialog" aria-modal="true"><h2 style="margin:0 0 4px">'+tr("Was hast du hier?")+'</h2><p class="small muted" style="margin:0 0 12px">'+tr("Antippen, was da ist. Die Übungen passen sich an.")+'</p><div class="tagchips">'+A.map(x=>'<button type="button" class="tagc'+(E.includes(x[0])?' on':'')+'" aria-pressed="'+E.includes(x[0])+'" data-ke="'+x[0]+'">'+esc(x[1])+'</button>').join("")+'</div><div class="row" style="gap:8px;margin-top:14px"><button type="button" class="btn sm ghost" data-ke="*">'+tr("Alle")+'</button><button type="button" class="btn sm ghost" data-ke="-">'+tr("Keine")+'</button></div><button type="button" class="btn primary block" data-ke="ok" style="margin-top:12px">'+tr("Übernehmen")+'</button><button type="button" class="btn ghost block" data-ke="x" style="margin-top:8px">'+tr("Abbrechen")+'</button></div>';});
   draw();document.body.appendChild(el);el.addEventListener("click",ev=>{const b=ev.target.closest("[data-ke]");if(ev.target===el||(b&&b.dataset.ke==="x")){fabClose();return;}if(!b)return;const k=b.dataset.ke;if(k==="ok"){cb(E);fabClose();render();return;}
     if(k==="*"||k==="-"){E.length=0;if(k==="*")A.forEach(x=>E.push(x[0]));}else{const i=E.indexOf(k);if(i<0)E.push(k);else E.splice(i,1);}draw();});}
 document.addEventListener("click",ev=>{const b=ev.target.closest&&ev.target.closest("[data-eqs]");if(!b)return;const id=S.active,s=S.sessions[id];if(!s)return;
@@ -2625,7 +2625,9 @@ function autoHead(tab){const i=info(todayStr()),hz=zones(),m=num(S.cfg.hfmax);
   return H?'<div class="dhead"><div class="eyebrow">'+H[0]+'</div></div>':'';}
 window.addEventListener("scroll",()=>{document.documentElement.classList.toggle("scrolled",window.scrollY>60);},{passive:true});
 /* 5.96.3 (Olivers Wunsch): Aufgeklapptes bleibt offen, wenn dieselbe Seite neu gezeichnet wird (Satz speichern, Puls, Synchronisierung …) */
-let DET_K="";
+let DET_K="",OWP_K="";
+/* gleiches für Fenster, die sich beim Antippen neu zeichnen */
+function keepY(el,f){const y=(el.querySelector(".fabsheet")||{}).scrollTop||0;f();const b=el.querySelector(".fabsheet");if(b&&y)b.scrollTop=y;}
 function detKeys(v){const n={};return [...v.querySelectorAll("details:not([data-keep])")].map(d=>{const s=d.querySelector("summary"),h=s&&s.querySelector("h2,h3,b"),t=((h||s||{}).textContent||"").replace(/\d+/g,"#").trim(),i=n[t]=(n[t]||0)+1;return [d,t+"|"+i];});}
 function detOpen(v){return detKeys(v).filter(x=>x[0].open).map(x=>x[1]);}
 function detRestore(v,L){if(L.length)detKeys(v).forEach(x=>{if(L.includes(x[1]))x[0].open=true;});}
@@ -2642,10 +2644,10 @@ function render(){
   document.documentElement.classList.toggle("insetup",S.tab==="planwiz"||(S.tab==="setup"&&!S.setupEdit));
   const views={comm:vComm,forum:vForum,profil:kontoList,exlog:vExlog,fasz:vFasz,erg:vErg,wissen:vWissen,kgoogle:()=>kontoPage("google"),khc:()=>kontoPage("hc"),ksave:()=>kontoPage("save"),ktest:()=>kontoPage("test"),kpriv:()=>kontoPage("priv"),kreset:()=>kontoPage("reset"),darst:vDarst,signale:vSignale,funkt:vFunkt,essen:vEssen,planed:vPlanEd,orte:()=>placesCard(),werte:vWerte,form:()=>formCard(todayStr()),nacht:()=>nightCard(todayStr()),quellen:()=>{const o=dbBuild();return o.gate?o.gate:frCard(o.D)+srcPrefCard()+o.stand;},start:vStart,gesund:vGesund,zyklus:vZyklus,konfig:vKonfig,plaene:vPlaene,setup:()=>S.ob?vOnboard():"",check:vCheck,heute:vHeute,log:vLog,plan:vPlan,uebungen:vUebungen,knie:vKnie,kraft:vKraft,puls:vPuls,cooper:vCooper,sixpack:vSixpack,verlauf:vVerlauf,bibel:vBibel,buecher:vBuecher,planwiz:vPlanWiz,programm:vProgramm,mehr:vMehr,buch:vBuch,frei:vFrei,qv:vQuellen,kdaten:vKoerperDaten,training:vTraining};
   const wvX=(v.querySelector(".wvtabs")||{}).scrollLeft||0;
-  const dk=S.tab+"|"+(S.active||"")+"|"+(S.hsub||"")+"|"+((S.ob||{}).step||""),dOpen=dk===DET_K?detOpen(v):[];DET_K=dk;
+  const dk=S.tab+"|"+(S.active||"")+"|"+(S.hsub||"")+"|"+((S.ob||{}).step||""),dOpen=dk===DET_K?detOpen(v):[],/* 5.197 (Olivers Fund): bildschirmfüllende Seiten (.owp) rollen selbst – beim Neuzeichnen derselben Seite an der gleichen Stelle bleiben */wk=dk+"|"+((S.tab==="planwiz"?S.pwz:S.ob)||{}).wkM,owY=wk===OWP_K?(v.querySelector(".owp")||{}).scrollTop||0:0;DET_K=dk;OWP_K=wk;
   const extra=pvBanner()+(S.update&&S.tab!=="log"?'<div class="banner info"><b>Update '+esc(S.update)+(S.updateBeta?' (Beta)':'')+' bereit</b><span class="small">Neue App-Version geladen. Deine Daten bleiben.</span><button class="btn sm primary" data-act="appreload" type="button" style="align-self:flex-start">Jetzt neu starten</button></div>':''),page=autoHead(S.tab)+subTabs(S.tab)+(views[S.tab]||vHeute)();
   v.innerHTML='<div class="stack">'+extra+backBtn()+page+'</div>';
-  detRestore(v,dOpen);
+  detRestore(v,dOpen);if(owY){const o=v.querySelector(".owp");if(o)o.scrollTop=owY;}
   /* Firmenstempel ganz unten auf jeder Seite */
   if(S.tab!=="setup"&&S.tab!=="planwiz")v.insertAdjacentHTML("beforeend",'<div class="stamp" translate="no">Little Globe Labs</div>');
   document.documentElement.classList.toggle("hashead",!!v.querySelector(".dhead"));document.documentElement.classList.toggle("signon",!!v.querySelector(".signin"));
@@ -8088,7 +8090,7 @@ function fzDays(k){fzRestFix();if(k==="fkurz"){const a=S.cfg.areaDays||{},L=Arra
 function fzPlanTxt(){return ["faszien","fkurz","yoga"].filter(k=>fzDays(k).length).map(k=>tr(k==="yoga"?"Yoga":k==="fkurz"?"Faszien kurz":"Faszien")+" "+fzDays(k).slice().sort().map(w=>tr(WDM[w])).join(", ")).join(" · ");}
 function fzToday(t){const w=(parseD(t).getDay()+6)%7;return ["faszien","fkurz","yoga"].filter(k=>fzDays(k).includes(w));}
 function fzDaysSheet(){fabClose();const el=document.createElement("div");el.id="fabsheet";el.className="fabback";const K=plKinds(),D={};K.forEach(k=>{D[k]=fzDays(k).slice();});if(D.faszien)D.fkurz=fzDays("fkurz").slice();const wd=k=>'<div class="fzwd">'+WDM.map((d,w)=>'<button type="button" data-fd="'+k+'" data-w="'+w+'" aria-pressed="'+D[k].includes(w)+'"'+(D[k].includes(w)?' class="on"':'')+'>'+tr(d)+'</button>').join("")+'</div>';
-  const draw=()=>{el.innerHTML='<div class="fabsheet" role="dialog" aria-modal="true"><h2 style="margin:0 0 12px">'+tr("An welchen Tagen?")+'</h2>'+K.map(k=>'<div class="plh">'+arSvg(k)+'<span><b>'+tr(PL_NAME[k])+'</b>'+(k!=="faszien"&&plGoal(k)?'<small>'+plGoal(k)+'</small>':'')+'</span></div>'+(k==="faszien"?["l","k"].map(x=>'<div class="fzk-h"><b>'+tr(FZ_WHEN[x][0])+'</b><small>'+tr(FZ_WHEN[x][1])+'</small></div>'+wd(x==="l"?"faszien":"fkurz")).join("")+'<div class="fzk">'+fzMix('data-fd="mix"')+'</div>':wd(k))).join("")+'<button type="button" class="btn primary block" data-fd="ok">'+tr("Speichern")+'</button><button type="button" class="btn ghost block" data-fd="x" style="margin-top:8px">'+tr("Abbrechen")+'</button></div>';};
+  const draw=()=>keepY(el,()=>{el.innerHTML='<div class="fabsheet" role="dialog" aria-modal="true"><h2 style="margin:0 0 12px">'+tr("An welchen Tagen?")+'</h2>'+K.map(k=>'<div class="plh">'+arSvg(k)+'<span><b>'+tr(PL_NAME[k])+'</b>'+(k!=="faszien"&&plGoal(k)?'<small>'+plGoal(k)+'</small>':'')+'</span></div>'+(k==="faszien"?["l","k"].map(x=>'<div class="fzk-h"><b>'+tr(FZ_WHEN[x][0])+'</b><small>'+tr(FZ_WHEN[x][1])+'</small></div>'+wd(x==="l"?"faszien":"fkurz")).join("")+'<div class="fzk">'+fzMix('data-fd="mix"')+'</div>':wd(k))).join("")+'<button type="button" class="btn primary block" data-fd="ok">'+tr("Speichern")+'</button><button type="button" class="btn ghost block" data-fd="x" style="margin-top:8px">'+tr("Abbrechen")+'</button></div>';});
   draw();document.body.appendChild(el);el.addEventListener("click",ev=>{const b=ev.target.closest("[data-fd]");if(ev.target===el||(b&&b.dataset.fd==="x")){fabClose();return;}if(!b)return;const k=b.dataset.fd;if(k==="ok"){S.cfg.areaDays=Object.assign({},S.cfg.areaDays||{},D);save("config","main",0);fabClose();render();return;}if(k==="mix"){D.faszien=FZ_SPREAD.slice();D.fkurz=[0,1,2,3,4,5,6].filter(w=>!FZ_SPREAD.includes(w));draw();return;}const w=+b.dataset.w,i=D[k].indexOf(w),ot=k==="faszien"?"fkurz":k==="fkurz"?"faszien":"";if(ot&&D[ot].includes(w))D[ot].splice(D[ot].indexOf(w),1);if(i<0)D[k].push(w);else D[k].splice(i,1);draw();});}
 document.addEventListener("click",ev=>{if(ev.target.closest&&ev.target.closest('[data-act="fzdays"]'))fzDaysSheet();});
 /* ---------------- Rundgang durch die App (5.106, Olivers Wunsch) ----------------
@@ -9663,4 +9665,4 @@ document.addEventListener("visibilitychange",()=>{if(!document.hidden)appUpdateC
 </script>
 
 </body></html>
-<!--bt-sig:Lb3HPinvqA3j7Xb98pWAdEiFixwxKDZdP+m4XIfuVW44ajwobn0ndV//n5afG9b6xYbEEJOu/l/umnUus3gSbuJmWSDnu59MdsbOrgZeSJ2bikywi1O8oCXpDrZ2NCB5A6qXdOe4VDPYWuqx4784DxopNOyeEZEVs6tQ399yI/4MeNjXC6hc6h0eNlxhvzSsEUqmOvc5JFs5czYTCsBBbjBjyoAPQmtQlr8BG6hUPuC7kfJeOF22MXaBSeWbSPSurQMabJbgZZVa1AsckzBPTTbkZSxcO7P1RKMLf93qpf01NKipplvM8Kq1OeUA66d3QPZdhHFdYZVbRKb4GgDsSA==-->
+<!--bt-sig:BIHB3wR5cSf1HeF17NdIdaPRtzDL/KrazwrMXrLahxX0NcaQ99MvCpgTxyyHXC9Z9JBa5HK8G4jrtmI/70ORGJqEpeobk7MVhQRxtD8ftsj94nDx1nT1j4eo64SPz1MqQpycRYjdS2z/ct+ElmOqsgYvBywTQKvWh2tGH9CPh5xJkBBRRxXhIHv5F/R2EtkdhMfOJoE4e7VAm9oSzqvkdadsTmS8FRNULnPY/fn6SrSxBeRcHMW4I3o5KYvzVTgvAPeeeQXeAUMJb+iOM1MdcuR+Jz/7R/l5jF4qv3XP/uvKB+AGazhY5rg0XaYPyxIrq3ilPEfVlmEtY2SuPXC4SQ==-->
