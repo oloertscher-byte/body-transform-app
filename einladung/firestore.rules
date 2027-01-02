@@ -1,0 +1,107 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{db}/documents {
+    // Eine Verbindung = genau zwei Personen. m = ihre Kennungen, t = Zeitpunkt der Einladung.
+    match /pairs/{p} {
+      function me() { return request.auth.uid; }
+      function free() {
+        return resource.data.m.size() == 1
+          && request.time < resource.data.t + duration.value(24, 'h');
+      }
+      allow get: if request.auth != null && (me() in resource.data.m || free());
+      allow create: if request.auth != null && p.size() == 32
+        && request.resource.data.keys().hasOnly(['m', 't'])
+        && request.resource.data.m == [me()]
+        && request.resource.data.t == request.time;
+      allow update: if request.auth != null && free()
+        && !(me() in resource.data.m)
+        && request.resource.data.keys().hasOnly(['m', 't'])
+        && request.resource.data.t == resource.data.t
+        && request.resource.data.m == [resource.data.m[0], me()];
+      allow delete: if request.auth != null && me() in resource.data.m;
+
+      // c = verschluesselter Inhalt, lesbar nur mit dem Code der beiden Handys
+      match /d/{u} {
+        function pair() { return get(/databases/$(db)/documents/pairs/$(p)).data; }
+        allow get, delete: if request.auth != null && me() in pair().m;
+        allow create, update: if request.auth != null && me() == u
+          && me() in pair().m && pair().m.size() == 2
+          && request.resource.data.keys().hasOnly(['c'])
+          && request.resource.data.c is string
+          && request.resource.data.c.size() < 4000;
+      }
+    }
+
+    // ---------- Forum «App verbessern» (5.194) ----------
+    // Öffentlich für alle mit der App, nicht verschluesselt. u = anonyme Kennung, n = Name (freiwillig), k = w (Wunsch) | f (Fehler),
+    // x = Text, t = Zeit, vc = Stimmen, rc = Meldungen, h = ausgeblendet, ok = geprueft, s = Stand, a = Antwort des Entwicklers.
+    function uid() { return request.auth.uid; }
+    function isMod() { return exists(/databases/$(db)/documents/mod/$(uid())); }
+    match /forum/{id} {
+      function was() { return resource.data; }
+      function neu() { return request.resource.data; }
+      function only(k) { return neu().diff(was()).affectedKeys().hasOnly(k); }
+      function votePath() { return /databases/$(db)/documents/forum/$(id)/v/$(uid()); }
+      function repPath() { return /databases/$(db)/documents/forum/$(id)/r/$(uid()); }
+      allow get, list: if request.auth != null && (resource.data.h == false || resource.data.u == uid() || isMod());
+      allow create: if request.auth != null && id.matches('^[0-9]{13}[a-z0-9]{8}$')
+        && neu().keys().hasOnly(['u', 'n', 'k', 'x', 't', 'vc', 'rc', 'h', 'ok', 's', 'a'])
+        && neu().keys().hasAll(['u', 'n', 'k', 'x', 't', 'vc', 'rc', 'h', 'ok', 's', 'a'])
+        && neu().u == uid() && neu().t == request.time
+        && neu().n is string && neu().n.size() <= 30
+        && neu().k in ['w', 'f']
+        && neu().x is string && neu().x.size() >= 10 && neu().x.size() <= 800
+        && !neu().x.lower().matches('(?s).*(https?:|www[.]|@[a-z0-9-]+[.]).*')
+        && !neu().n.lower().matches('(?s).*(https?:|www[.]|@).*')
+        && neu().vc == 0 && neu().rc == 0 && neu().h == false && neu().ok == false && neu().s == '' && neu().a == ''
+        && !exists(/databases/$(db)/documents/fban/$(uid()))
+        && getAfter(/databases/$(db)/documents/fu/$(uid())).data.t == request.time;
+      allow update: if request.auth != null && (
+        // Moderation: ausblenden, freigeben, Stand, Antwort. Nie den Text
+        (isMod() && only(['h', 'rc', 'ok', 's', 'a'])
+          && neu().h is bool && neu().ok is bool && neu().rc is int
+          && neu().s in ['', 'plan', 'done', 'no'] && neu().a is string && neu().a.size() <= 800)
+        // eine Stimme pro Person, nicht fuer sich selbst
+        || (only(['vc']) && was().u != uid() && was().h == false
+          && ((neu().vc == was().vc + 1 && !exists(votePath()) && existsAfter(votePath()))
+            || (neu().vc == was().vc - 1 && exists(votePath()) && !existsAfter(votePath()))))
+        // eine Meldung pro Person, ab der dritten ausgeblendet, ausser die Moderation hat den Beitrag schon geprueft
+        || (only(['rc', 'h']) && was().u != uid() && was().h == false
+          && neu().rc == was().rc + 1 && !exists(repPath()) && existsAfter(repPath())
+          && neu().h == (neu().rc >= 3 && was().ok == false)));
+      allow delete: if request.auth != null && (resource.data.u == uid() || isMod());
+
+      match /v/{u} {
+        allow create: if request.auth != null && u == uid() && request.resource.data.keys().size() == 0
+          && getAfter(/databases/$(db)/documents/forum/$(id)).data.vc == get(/databases/$(db)/documents/forum/$(id)).data.vc + 1;
+        allow delete: if request.auth != null && u == uid()
+          && (!exists(/databases/$(db)/documents/forum/$(id))
+            || getAfter(/databases/$(db)/documents/forum/$(id)).data.vc == get(/databases/$(db)/documents/forum/$(id)).data.vc - 1);
+      }
+      match /r/{u} {
+        allow list, get, delete: if request.auth != null && isMod();
+        allow create: if request.auth != null && u == uid()
+          && request.resource.data.keys().hasOnly(['g']) && request.resource.data.g in ['sex', 'gewalt', 'hass', 'spam', 'andere']
+          && getAfter(/databases/$(db)/documents/forum/$(id)).data.rc == get(/databases/$(db)/documents/forum/$(id)).data.rc + 1;
+      }
+    }
+    // Zeitpunkt des letzten Beitrags: hoechstens einer pro Minute
+    match /fu/{u} {
+      allow create, update: if request.auth != null && u == uid()
+        && request.resource.data.keys().hasOnly(['t']) && request.resource.data.t == request.time
+        && (resource == null || request.time > resource.data.t + duration.value(60, 's'));
+      allow delete: if request.auth != null && u == uid();
+    }
+    // Gesperrte Personen
+    match /fban/{u} {
+      allow get, create, delete: if request.auth != null && isMod();
+    }
+    // Moderation: nur mit dem Code, den Oliver hat. Hier steht nur sein Fingerabdruck
+    match /mod/{u} {
+      allow get: if request.auth != null && u == uid();
+      allow create, update: if request.auth != null && u == uid() && request.resource.data.keys().hasOnly(['k'])
+        && hashing.sha256(request.resource.data.k).toHexString().lower() == '91747eb29ae2f12c2e932b9ae9b122f74be09ca056bb5a97d3dc69c0ca94e64a';
+      allow delete: if request.auth != null && u == uid();
+    }
+  }
+}
